@@ -1,5 +1,5 @@
 /* Pixel Arcade service worker: offline play + fast updates */
-const VERSION = 'ba2438b5ff';
+const VERSION = 'e70bff5991';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open('core-' + VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

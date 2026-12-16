@@ -6987,7 +6987,12 @@ function stPmeAt(s, D, rid) {
 function stHelpers(s, D) { return s.ppl.filter(p => p.kind !== 'clk' && stWorking(s, D, p.id)); }
 function stIssues(s, D, L) {
   L = L || stLoad(s, D); const out = [], dif = ST_DIFF[s.diff];
-  const roomies = s.ppl.filter(p => p.kind !== 'clk' && stWorking(s, D, p.id) && (p.kind === 'cca' || p.odl === '12')).map(p => ({ p, r: Math.max(0, stHard(p) - 0.25 - ((L[p.id] || { h: 0 }).h)) })).sort((a, b) => b.r - a.r), room = roomies.length ? roomies[0].r : 0;
+  const pool = s.ppl.filter(p => p.kind !== 'clk' && stWorking(s, D, p.id) && (p.kind === 'cca' || p.odl === '12'));
+  const roomOf = lim => pool.map(p => ({ p, r: Math.max(0, lim(p) - 0.25 - ((L[p.id] || { h: 0 }).h)) })).sort((a, b) => b.r - a.r);
+  const roomies = roomOf(stHard), room = roomies.length ? roomies[0].r : 0;
+  /* the auxiliary-assistance memo: management needn't use an ODL carrier for help if it puts them in penalty overtime */
+  const auxies = roomOf(p => (dif.dec ? stHard(p) : 10)), auxRoom = auxies.length ? auxies[0].r : 0;
+  const junior = s.ppl.filter(p => p.kind === 'reg' && stWorking(s, D, p.id) && p.odl !== '12').sort((a, b) => a.yrs - b.yrs)[0];
   for (const r of s.routes) if (!D.asg[r.id].who) out.push({ sev: 'bad', r: r.id, t: `${r.id} has no carrier. Open its card and pick someone, or call an ODL regular in on their day off.` });
   for (const p of stHelpers(s, D)) {
     const h = (L[p.id] || { h: 0 }).h, ns = D.ns[p.id];
@@ -6996,8 +7001,9 @@ function stIssues(s, D, L) {
     else if (p.kind !== 'cca' && h > stCap(p) + (L[p.id].parts.every(x => x.k === 'main' && (p.route === x.r || p.hold === x.r)) ? 0.25 : 0.05) && !D.ns[p.id]) {
       const what = p.odl === 'ns' ? 'are only on the ODL for their days off' : 'are not on the overtime desired list';
       const own = L[p.id].parts.every(x => x.k === 'main' && (p.route === x.r || p.hold === x.r));
-      out.push(room > 0.5 ? { sev: 'bad', p: p.id, t: own ? `${p.n} (${stOdl(p)}) is planned for ${stHM(h)} on their own route. Before making a carrier who isn't on the list work overtime on their own route, Article 8 says management must seek auxiliary assistance first, and ${roomies[0] && roomies[0].p.n} (${roomies[0] && stOdl(roomies[0].p)}) could still take ${stHM(room)}. Pivot the extra time.` : `Mandating ${p.n}: they ${what} but are planned for ${stHM(h)}, while ${roomies[0] && roomies[0].p.n} (${roomies[0] && stOdl(roomies[0].p)}) could still take ${stHM(room)}. Under Article 8.5.G that is a grievance. Pivot their extra time to someone on the list.` }
-        : { sev: 'warn', p: p.id, t: `${p.n} (${stOdl(p)}) is planned for ${stHM(h)}. Everyone on the list is maxed, so this mandate is allowed, but it hurts morale.` });
+      const R0 = own ? auxRoom : room, who0 = own ? auxies[0] : roomies[0];
+      out.push(R0 > 0.5 ? { sev: 'bad', p: p.id, t: own ? `${p.n} (${stOdl(p)}) is planned for ${stHM(h)} on their own route. Before making a carrier who isn't on the list work overtime on their own route, Article 8 says management must seek auxiliary assistance first, and ${who0 && who0.p.n} (${who0 && stOdl(who0.p)}) could still take ${stHM(R0)} without going into penalty overtime. Pivot the extra time.` : `Mandating ${p.n}: they ${what} but are planned for ${stHM(h)}, while ${roomies[0] && roomies[0].p.n} (${roomies[0] && stOdl(roomies[0].p)}) could still take ${stHM(room)}. Under Article 8.5.G that is a grievance. Pivot their extra time to someone on the list.` }
+        : { sev: 'warn', p: p.id, t: `${p.n} (${stOdl(p)}) is planned for ${stHM(h)}. Everyone on the list is maxed, so this mandate is allowed, but it hurts morale. Under Article 8.5.D, mandates rotate starting with the junior carrier${junior ? ` (here, ${junior.n}, ${junior.yrs} years)` : ''}.` });
     }
     if (ns && h > 8.05 && p.odl === 'ns') out.push({ sev: 'bad', p: p.id, t: `${p.n} signed the ODL for days off only, which means up to 8 hours on a non-scheduled day. They're planned for ${stHM(h)}.` });
     if (!dif.dec && h > (ns ? 8 : 10) + 0.05 && h <= 12.01) out.push({ sev: 'warn', p: p.id, t: `${p.n} goes past ${ns ? '8 hours on a day off' : '10 hours'}: penalty overtime at double pay.` });
@@ -7210,7 +7216,7 @@ const ST_GLOS = [
   ['DCV', 'Delivery Condition Visualization', 'Where delayed mail is reported, twice a day. Underreporting it is a common audit finding.'],
   ['ODL / OTDL', 'Overtime Desired List', 'Carriers who signed up to work overtime, in the two weeks before each quarter. Since July 2025 there are two lists: up to 12 hours on scheduled days, and 8 hours on days off (carriers can sign both). The old 10-hour list is gone. Overtime goes to them first.'],
   ['WAL', 'Work Assignment List', 'Carriers who only want overtime on their own route.'],
-  ['Mandate', 'Mandatory overtime', 'Forcing a carrier who is not on the ODL to work overtime. Under Article 8.5.G it is allowed only after everyone on the ODL is used up to 12 hours (60 a week).'],
+  ['Mandate', 'Mandatory overtime', 'Forcing a carrier who is not on the ODL to work overtime. Under Article 8.5.G it is allowed only after everyone on the ODL is used up to 12 hours (60 a week), and under 8.5.D it rotates, starting with the junior carrier. On a carrier\'s own route, management must first seek auxiliary help, but not from ODL carriers already in penalty overtime.'],
   ['Article 8', 'Hours of work', 'The part of the union contract covering overtime: who gets it, limits and penalty pay.'],
   ['12/60', 'The daily and weekly limits', 'Since July 2025: carriers not on the ODL can stop at 11:30 of work and can\'t be disciplined for it; CCAs stop at 11:30 too (12 hours with lunch, ELM 432.32). ODL carriers can be required up to 12 hours a day and 60 a week, and may volunteer past that. Every hour past 12 in a day or 60 in a week pays 2.5x, automatically, even in December.'],
   ['Penalty OT', 'Penalty overtime', 'Double pay. Full-time carriers get it past 10 hours on a scheduled day, past 8 on a day off, and in a few other cases; CCAs past 10 hours a day or 56 a week. It doesn\'t apply during the four December exclusion weeks. Past 12 hours or 60 a week is 2.5x, always.'],
@@ -7602,10 +7608,10 @@ const SW_CASES = [
   { id: 'sickdoc', t: 'A doctor\'s note for one day', occ: [1, 5], viol: true, art: '10', ok: ['19'],
     intake: '{G} called in sick for one day with a stomach bug. {S} says bring a doctor\'s note or it\'s AWOL. "I wasn\'t sick enough to see a doctor!"',
     src: [['memo', '{S}\'s notice on the board', 'doc', 0.25, ['a']], ['rsl', 'Is {G} on restricted sick leave?', 'doc', 0.5, ['b']], ['3971', '{G}\'s PS 3971', 'doc', 0.25, ['c']], ['o', 'Interview {O}', 'int', 1, ['d']], ['s', 'Interview {S}', 'int', 1, ['e']]],
-    facts: { a: ['A notice on the board says: "Medical documentation required for ALL sick leave, any length."', 1], b: ['{G} is not on restricted sick leave.', 1], c: ['{G} called in before the shift and asked for 8 hours of sick leave, and has the balance.', 0], d: ['{O} had to bring a note for a one-day absence too.', 1], e: ['{S}: "I can ask for documentation whenever I want. It protects the Postal Service."', 0] },
+    facts: { a: ['A notice on the board says: "Medical documentation required for ALL sick leave, any length."', 1], b: ['{G} is not on restricted sick leave, and has used 2 sick days all year with no record of abuse.', 1], c: ['{G} called in before the shift and asked for 8 hours of sick leave, and has the balance.', 0], d: ['{O} had to bring a note for a one-day absence too.', 1], e: ['{S}: "I can ask for documentation whenever I want. It protects the Postal Service."', 0] },
     args: [['"The ELM lets me require documentation when I think it\'s needed."', 'a'], ['"{G} calls out a lot."', 'b']],
     rem: [['Approve the sick leave, cancel the AWOL, repay any doctor bill, and take the blanket notice down', 'ok', 8], ['Discipline {S} and pay {G} damages', 'over', 0], ['Let {G} turn in a note late', 'under', 0]],
-    lesson: 'For absences of three days or less, ELM 513.36 lets a supervisor require documentation if the carrier is on restricted sick leave, or when the supervisor decides it is needed to protect the Postal Service. That decision must be made case by case; the union has to show it was arbitrary. A notice demanding notes from everyone for any absence is the textbook arbitrary rule.' },
+    lesson: 'For absences of three days or less, ELM 513.36 lets a supervisor require documentation if the carrier is on restricted sick leave, or when the supervisor decides it is needed to protect the Postal Service. The JCAM says the union has to show the demand was arbitrary, capricious or unreasonable, and should show the member has a good sick-leave record with no abuse. A notice demanding notes from everyone for any absence is the textbook arbitrary rule.' },
   { id: 'opt', t: 'Bumped off a hold-down', occ: [1, 4], viol: true, art: '41', ok: [],
     intake: '{G}, a CCA, opted on Route C09 while its regular is on vacation for two weeks. On day three {S} moved {G} to scattered pivots and put someone else on C09. {G} is getting fewer hours.',
     src: [['optf', '{G}\'s opting request', 'doc', 0.25, ['a']], ['vac', 'The leave calendar for C09\'s regular', 'doc', 0.5, ['b']], ['tacs', 'TACS for the week', 'doc', 0.5, ['c']], ['s', 'Interview {S}', 'int', 1, ['d']], ['lmou', 'The local agreement (LMOU)', 'doc', 0.5, ['e']]],
@@ -7626,7 +7632,7 @@ const SW_CASES = [
     facts: { a: ['The LOW quotes {G}\'s answers from that office meeting.', 1], b: ['{G} says they asked for a steward before answering anything.', 1], c: ['{W} heard {G} ask "Can I get my steward?" and {S} answer "You don\'t need one."', 1], d: ['The accident report shows a bumped mirror and no injuries.', 0], e: ['{S}: "It was a discussion, not an interview."', 0] },
     args: [['"It was just a discussion, not an investigation."', 'a'], ['"{G} never asked for a steward."', 'c']],
     rem: [['Rescind the Letter of Warning and remove it from the file', 'ok', 0], ['Rescind it and discipline {S}', 'over', 0], ['Reduce it to an official discussion', 'under', 0]],
-    lesson: 'A carrier has the right to a steward in an investigative interview they reasonably believe could lead to discipline: the Weingarten right, covered in the JCAM under Article 17. Questioning someone, refusing the steward, then disciplining them with the answers also fails the just-cause test of a fair investigation.' },
+    lesson: 'A carrier has the right to a steward in any investigatory interview they reasonably believe may lead to discipline: the Weingarten right, covered in the JCAM under Article 17. It doesn\'t apply to an official discussion under Article 16.2, which isn\'t discipline, but a meeting whose answers end up quoted in a Letter of Warning was an investigation. Refusing the steward also fails the just-cause test of a fair investigation.' },
 ];
 
 function swNew(seed) {
