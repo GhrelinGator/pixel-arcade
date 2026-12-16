@@ -730,6 +730,10 @@ textarea.code { width: 100%; height: 84px; font: inherit; font-size: 16px; backg
 .st .sf-chips button { font-size: 7.5px; }
 .sf-mode { width: 100%; display: grid; gap: 8px; }
 .sf-mode .sf-card .hd b { font-family: var(--font-d); font-size: 11px; color: var(--warn); }
+
+/* MAIL CALL: steward */
+.st-pick button.on { box-shadow: inset 3px 0 0 var(--good); background: #1d3b2a; }
+.sw .st-pick button b { line-height: 1.1; }
 </style>
 </head>
 <body>
@@ -4105,8 +4109,8 @@ function openHub() {
       <div class="ftext">
         <span class="tag">CARTRIDGE 04 · NEW</span>
         <h2 id="g4">MAIL CALL</h2>
-        <p>Supervise a post office: sick calls, DOIS projections, carriers' 3996s, the overtime list, pivots, union grievances and TACS payroll. Or run the sorting plant that feeds it.</p>
-        <ul class="chips"><li>Management sim</li><li>Delivery station</li><li>Sorting plant</li><li>Real postal rules</li><li>Glossary of every acronym</li><li>3 difficulty levels</li></ul>
+        <p>Supervise a post office: sick calls, DOIS projections, 3996s, the overtime list and TACS payroll. Switch sides as the union steward and fight grievances through the contract. Or run the sorting plant that feeds it all.</p>
+        <ul class="chips"><li>Management sim</li><li>Delivery station</li><li>Sorting plant</li><li>Union steward mode</li><li>Real postal rules</li><li>Glossary of every acronym</li><li>3 difficulty levels</li></ul>
         <div><a class="btn primary big" href="#sorting-floor">${(SFS.run && !SFS.run.over) || (SFS.station && !SFS.station.over) ? 'CONTINUE' : 'PLAY FREE'}</a></div>
         <p class="save-note">${SFS.station && !SFS.station.over ? esc(`Your station: day ${SFS.station.day + 1} of ${ST_DAYS} · ${ST_DIFF[SFS.station.diff].t}`) : SFS.run && !SFS.run.over ? esc(`Your plant: day ${SFS.run.day} of ${SF_QDAYS} · ${sfMoney(SFS.run.cash)}`) : 'Progress saves in this browser.'}</p>
       </div>
@@ -4645,7 +4649,7 @@ function arcadeLoad(code) {
     if (o.clinic && o.clinic.v === 1) { S = Object.assign(newSave(), o.clinic, { cur: null }); P = null; CS = null; persist(); got.push('Pixel Clinic'); }
     if (o.deep && o.deep.v === 1) { DRS = Object.assign(drNewState(), o.deep); drSave(); got.push('The Deep Rear'); }
     if (o.turnover && o.turnover.v === 1) { const t = tnNewSave(); t.meta = Object.assign(t.meta, o.turnover.meta || {}); t.run = o.turnover.run && o.turnover.run.v === 2 ? o.turnover.run : null; TNS = t; tnSave(); got.push('TURNOVER'); }
-    if (o.sorting && o.sorting.v === 1) { sfStopTimer(); const x = sfNewSave(); x.meta = Object.assign(x.meta, o.sorting.meta || {}); x.run = o.sorting.run && o.sorting.run.v === 1 && Array.isArray(o.sorting.run.emps) ? Object.assign(o.sorting.run, { speed: 0 }) : null; x.station = o.sorting.station && o.sorting.station.v === 1 && o.sorting.station.D ? o.sorting.station : null; SFS = x; sfStore(); got.push('Mail Call'); }
+    if (o.sorting && o.sorting.v === 1) { sfStopTimer(); const x = sfNewSave(); x.meta = Object.assign(x.meta, o.sorting.meta || {}); x.run = o.sorting.run && o.sorting.run.v === 1 && Array.isArray(o.sorting.run.emps) ? Object.assign(o.sorting.run, { speed: 0 }) : null; x.station = o.sorting.station && o.sorting.station.v === 1 && o.sorting.station.D ? o.sorting.station : null; x.steward = o.sorting.steward && o.sorting.steward.v === 1 && Array.isArray(o.sorting.steward.docket) ? o.sorting.steward : null; SFS = x; sfStore(); got.push('Mail Call'); }
   } else if (o && o.v === 1 && 'lvl' in o) { S = Object.assign(newSave(), o, { cur: null }); P = null; CS = null; persist(); got.push('Pixel Clinic'); }
   else if (o && o.v === 1 && 'cycle' in o) { DRS = Object.assign(drNewState(), o); drSave(); got.push('The Deep Rear'); }
   if (!got.length) throw new Error('empty');
@@ -6515,11 +6519,11 @@ const sfMoney = x => (x < 0 ? '-$' : '$') + Math.abs(Math.round(x)).toLocaleStri
 const sfK = n => (n >= 10000 ? Math.round(n / 1000) + 'k' : n >= 1000 ? (n / 1000).toFixed(1) + 'k' : String(Math.round(n)));
 const sfDur = m => (m >= 60 ? Math.floor(m / 60) + 'h ' + String(m % 60).padStart(2, '0') + 'm' : m + 'm');
 const sfTone = (v, good, mid) => (v >= good ? 'ok' : v >= mid ? 'warn' : 'bad');
-function sfNewSave() { return { v: 1, meta: { quarters: 0, best: '' }, run: null, station: null }; }
+function sfNewSave() { return { v: 1, meta: { quarters: 0, best: '' }, run: null, station: null, steward: null }; }
 function sfLoad() {
   try {
     const o = JSON.parse(localStorage.getItem(SF_KEY) || 'null');
-    if (o && o.v === 1) { const x = sfNewSave(); x.meta = Object.assign(x.meta, o.meta || {}); x.run = o.run && o.run.v === 1 && Array.isArray(o.run.emps) && o.run.st ? o.run : null; if (x.run) x.run.speed = 0; x.station = o.station && o.station.v === 1 && o.station.D && Array.isArray(o.station.ppl) ? o.station : null; return x; }
+    if (o && o.v === 1) { const x = sfNewSave(); x.meta = Object.assign(x.meta, o.meta || {}); x.run = o.run && o.run.v === 1 && Array.isArray(o.run.emps) && o.run.st ? o.run : null; if (x.run) x.run.speed = 0; x.station = o.station && o.station.v === 1 && o.station.D && Array.isArray(o.station.ppl) ? o.station : null; x.steward = o.steward && o.steward.v === 1 && Array.isArray(o.steward.docket) ? o.steward : null; return x; }
   } catch (e) {}
   return sfNewSave();
 }
@@ -6564,6 +6568,7 @@ function sfRender(keep) {
   const prev = document.querySelector('.sf-main'), top = keep && prev ? prev.scrollTop : 0, R = SFS.run;
   let html;
   if (SFU.screen === 'st') html = stHTML();
+  else if (SFU.screen === 'sw') html = swHTML();
   else if (SFU.screen === 'stdiff') html = stDiffHTML();
   else if (SFU.screen === 'end' && R && R.over) html = sfEndHTML(R);
   else if (SFU.screen === 'run' && R) html = `<div class="sf"><div class="sf-top" id="sf-top">${sfTopHTML(R)}</div><nav class="sf-tabs" id="sf-tabs">${sfTabsHTML(R)}</nav><div class="sf-main" id="sf-main">${sfBody(R)}</div></div>`;
@@ -6741,10 +6746,12 @@ function sfTitleHTML() {
   return `<div class="sf"><div class="sf-main sf-title"><a class="sf-back" href="#">◀ Arcade</a>
     <div class="sf-frame"><canvas data-scene="st-brief" width="160" height="100" aria-label="A post office workroom with carrier cases and parcel hampers"></canvas></div>
     <h1 class="sf-logo">MAIL<span>CALL</span></h1>
-    <p class="sf-lede">Two jobs in the mail. Run a delivery station's carriers, overtime and payroll, or run the processing plant that feeds it.</p>
+    <p class="sf-lede">Three jobs in the mail: supervise a delivery station, fight grievances as the union steward, or run the processing plant that feeds them.</p>
     <div class="sf-mode">
       <div class="sf-card"><div class="hd"><b>THE STATION</b><span class="sf-chip in">DELIVERY UNIT</span></div><div class="sub">You're the supervisor at a 12-route post office: sick calls, DOIS, 3996s, the overtime list, pivots, Express, the union and TACS payroll. Two weeks, graded daily.</div>
         <div class="sf-acts">${tl ? `<button class="btn primary sm" data-st="stcont">CONTINUE · DAY ${T.day + 1}</button>` : ''}<button class="btn sm ${tl ? '' : 'primary'}" data-st="pickdiff">NEW STATION</button><button class="btn sm" data-st="glos">GLOSSARY</button></div></div>
+      <div class="sf-card"><div class="hd"><b>THE STEWARD</b><span class="sf-chip warn">UNION</span></div><div class="sub">Be the shop steward. Investigate complaints, find the article in the binder, ask for the right remedy and fight it from Informal Step A to arbitration, all inside the 14-day clock.</div>
+        <div class="sf-acts">${SFS.steward && !SFS.steward.over ? `<button class="btn primary sm" data-sw="swcont">CONTINUE · CASE ${SFS.steward.i + 1}</button>` : ''}<button class="btn sm ${SFS.steward && !SFS.steward.over ? '' : 'primary'}" data-sw="newsw">NEW DOCKET</button><button class="btn sm" data-sw="binder">THE BINDER</button></div></div>
       <div class="sf-card"><div class="hd"><b>THE PLANT</b><span class="sf-chip">SORTING FLOOR</span></div><div class="sub">Run the Riverbend Sort Center through a 30-day peak season: three tours, machines that jam, trucks and the books.</div>
         <div class="sf-acts">${R && !R.over ? `<button class="btn primary sm" data-sf="continue">CONTINUE · DAY ${R.day}</button>` : R && R.over ? `<button class="btn sm" data-sf="seeend">LAST RESULT</button>` : ''}<button class="btn sm" data-sf="${R && !R.over ? 'newask' : 'new'}">NEW PLANT</button><button class="btn sm" data-sf="howto">HOW IT WORKS</button></div></div>
     </div>
@@ -6986,7 +6993,8 @@ function stIssues(s, D, L) {
     if (h > 12.01) out.push({ sev: 'bad', p: p.id, t: `${p.n} is planned for ${stHM(h)}. Nobody may work past 12 hours in a day (ELM 432.32). Pivot some of it away.` });
     else if (p.kind !== 'cca' && h > stCap(p) + 0.05) {
       const what = p.odl === '10' ? 'are only on the 10-hour ODL' : 'are not on the overtime desired list';
-      out.push(room > 0.5 ? { sev: 'bad', p: p.id, t: `Mandating ${p.n}: they ${what} but are planned for ${stHM(h)}, while ${roomies[0] && roomies[0].p.n} (${roomies[0] && stOdl(roomies[0].p)}) could still take ${stHM(room)}. Under Article 8.5.G that is a grievance. Pivot their extra time to someone on the list.` }
+      const own = L[p.id].parts.every(x => x.k === 'main' && (p.route === x.r || p.hold === x.r));
+      out.push(room > 0.5 ? { sev: 'bad', p: p.id, t: own ? `${p.n} (${stOdl(p)}) is planned for ${stHM(h)} on their own route. Before making a carrier who isn't on the list work overtime on their own route, Article 8 says management must seek auxiliary assistance first, and ${roomies[0] && roomies[0].p.n} (${roomies[0] && stOdl(roomies[0].p)}) could still take ${stHM(room)}. Pivot the extra time.` : `Mandating ${p.n}: they ${what} but are planned for ${stHM(h)}, while ${roomies[0] && roomies[0].p.n} (${roomies[0] && stOdl(roomies[0].p)}) could still take ${stHM(room)}. Under Article 8.5.G that is a grievance. Pivot their extra time to someone on the list.` }
         : { sev: 'warn', p: p.id, t: `${p.n} (${p.odl === '10' ? '10-hour ODL' : 'not on the ODL'}) is planned for ${stHM(h)}. Everyone on the list is maxed, so this mandate is allowed, but it hurts morale.` });
     }
     if (!dif.dec && h > (ns ? 8 : 10) + 0.05 && h <= 12.01) out.push({ sev: 'warn', p: p.id, t: `${p.n} goes past ${ns ? '8 hours on a day off' : '10 hours'}: penalty overtime at double pay.` });
@@ -7475,6 +7483,294 @@ function stScene(cv, ts) {
   R(70, 2, 20, 7, '#10121e'); c.fillStyle = '#a7f070'; c.font = '6px monospace'; c.fillText(D && D.phase === 'brief' ? sfClock(Math.min(D.arrive + 40, 449)) : '07:30', 71, 8);
 }
 /* ===== end MAIL CALL: THE STATION UI ===== */
+/* ===== MAIL CALL: THE STEWARD (union grievances) — ENGINE ===== */
+const SW_CASES_PER_DOCKET = 8;
+/* the binder: articles of the National Agreement and the handbooks it pulls in */
+const SW_BINDER = [
+  ['1.6', 'Art. 1.6', 'Supervisors doing our work', 'Supervisors, including 204-Bs on detail, are barred from doing bargaining-unit work except in narrow cases such as a real emergency or training. The PS Form 1723 shows when a 204-B detail starts and ends.'],
+  ['3', 'Art. 3', 'Management rights', 'Management directs the work, hires, assigns and decides methods, but only "subject to the provisions of this Agreement." Management cites it in almost every meeting.'],
+  ['8.5C', 'Art. 8.5.C', 'Sharing out the overtime', 'Overtime goes to carriers on the Overtime Desired List, and over the quarter it must be distributed equitably among them. A carrier on their own route on a regular day can be given its overtime first.'],
+  ['8.5G', 'Art. 8.5.G', 'Mandates and the 12/60 limits', 'Carriers not on the ODL may be required to work overtime only after everyone available on the list has been used to their limit. Nobody works more than 12 hours a day or 60 a week (outside December for the ODL). Timely grievances over hours past 12/60 get an extra 50% of base pay.'],
+  ['10', 'Art. 10', 'Leave', 'Annual and sick leave rules. The details live in the ELM, which Article 19 makes part of the contract.'],
+  ['14', 'Art. 14', 'Safety and health', 'Management is responsible for safe working conditions; carriers can report hazards and grieve unsafe conditions. Vehicle defects get tagged out for repair.'],
+  ['15', 'Art. 15', 'The grievance procedure', 'Informal Step A within 14 days of when the member learned of the problem; Formal Step A within 7 days after that; Step B (a two-person Dispute Resolution Team) within 7 more; arbitration if Step B impasses. Miss a deadline and the case can be thrown out.'],
+  ['16.1', 'Art. 16.1', 'Just cause', 'No discipline without just cause. The supervisor must investigate first (usually a PDI with a steward), the rule must be known and reasonable, the penalty must fit, and it must be applied the same to everyone. Discipline is meant to correct, not punish.'],
+  ['16.7', 'Art. 16.7', 'Emergency placement', 'A carrier can be put off the clock right away only for things like intoxication, theft, failing safety rules, or when keeping them on could cause injury or damage. Being argumentative is not one of them.'],
+  ['16.10', 'Art. 16.10', 'The two-year rule', 'Discipline older than two years (with no further discipline since) cannot be cited or considered in a new disciplinary action.'],
+  ['17', 'Art. 17', 'Steward rights', 'Stewards get paid time to investigate and to meet with members and management, and that time may not be unreasonably denied or delayed.'],
+  ['19', 'Art. 19', 'Handbooks and manuals', 'Handbooks like the ELM (including the 12-hour limit in ELM 432.32) and the M-41 carrier rules are part of the contract when they cover wages, hours or working conditions.'],
+  ['31', 'Art. 31', 'Right to information', 'Management must give the union the documents it needs to investigate a grievance: clock rings, DOIS reports, discipline files, forms.'],
+  ['41', 'Art. 41', 'Letter carrier rules', 'Bidding on routes, seniority, hold-downs and other carrier-craft rules.'],
+];
+const swArt = k => SW_BINDER.find(a => a[0] === k);
+/* cases: {G} grievant, {S} supervisor, {O} other carrier, {W} witness. Each source reveals facts; key facts build the case. */
+const SW_CASES = [
+  { id: 'odl', t: 'Forced off the list', occ: [1, 4], viol: true, art: '8.5G', ok: ['8.5C'],
+    intake: '{G} corners you in the swing room. Yesterday {S} made them carry two hours of another route after finishing their own. {G} is not on the overtime list and had a kid to pick up. "Can they do that?"',
+    src: [['odl', 'ODL sign-up sheet', 'doc', 0.5, ['a']], ['tacs', 'TACS clock rings for that day', 'doc', 0.5, ['b', 'c']], ['g', 'Interview {G}', 'int', 1, ['d']], ['o', 'Interview {O} (ODL carrier)', 'int', 1, ['e']], ['s', 'Interview {S}', 'int', 1, ['f']], ['dois', 'DOIS workload report', 'doc', 0.5, ['g']]],
+    facts: { a: ['{G} is not on the ODL. {O} is on the 12-hour list.', 1], b: ['{G} worked 10:05 that day, 2:05 of it on someone else\'s route.', 1], c: ['{O} clocked out at 8:15 the same afternoon.', 1], d: ['{G} told {S} they couldn\'t stay and was told "it\'s not optional."', 0], e: ['{O} says they asked {S} for overtime that afternoon and were sent home.', 1], f: ['{S} says {O} "had a doctor\'s appointment."', 0], g: ['DOIS shows the station was about 14 hours short that day.', 0] },
+    args: [['"{O} had a doctor\'s appointment, so the list wasn\'t available."', 'e'], ['"It was an operational need. The mail had to go out."', 'c']],
+    rem: [['Pay {G} an extra 50% of base rate for the 2:05 of forced overtime, plus a cease and desist', 'ok', 0.5 * 2.08], ['Double time for {G}\'s entire day plus $500', 'over', 0], ['An apology and a promise it won\'t happen again', 'under', 0]],
+    lesson: 'Under Article 8.5.G, a carrier not on the ODL can be made to work overtime only after everyone on the list has been used up to their limit. {O} went home at 8:15, so the list wasn\'t used up. The usual remedy is an extra 50% of base pay for the forced hours.' },
+  { id: 'twelve', t: 'Past twelve hours', occ: [2, 6], viol: true, art: '8.5G', ok: ['19'],
+    intake: '{G}, who is on the 12-hour ODL, worked a brutal day last week. "My feet were done. I think I went over twelve. Is there anything for that?"',
+    src: [['tacs', 'TACS clock rings', 'doc', 0.5, ['a', 'b']], ['cal', 'Check the date', 'doc', 0.25, ['c']], ['s', 'Interview {S}', 'int', 1, ['d']], ['g', 'Interview {G}', 'int', 1, ['e']], ['3996', '{G}\'s 3996 for that day', 'doc', 0.5, ['f']]],
+    facts: { a: ['TACS shows {G} worked 12:40, not counting lunch.', 1], b: ['The rings show {G} was told to finish two pivots after 18:00.', 1], c: ['It happened in October, not December.', 1], d: ['{S}: "{G} volunteered. They\'re on the list."', 0], e: ['{G} says {S} radioed at 6 pm: "finish them or bring me a reason."', 0], f: ['The 3996 asked for 1:30 of overtime; {S} approved all of it and more.', 0] },
+    args: [['"{G} volunteered. They signed the ODL."', 'a'], ['"It was peak season. The limits are relaxed."', 'c']],
+    rem: [['An extra 50% of base rate for the 0:40 worked past 12 hours', 'ok', 0.5 * 0.67], ['Removal of {S} from supervision', 'over', 0], ['Nothing, just a reminder to management', 'under', 0]],
+    lesson: 'Signing the ODL caps you at 12 hours a day and 60 a week. Volunteering doesn\'t waive that, and outside December it\'s a hard limit. A timely grievance gets an extra 50% of base pay for each hour past the limit.' },
+  { id: 'low', t: 'Letter of warning for running late', occ: [1, 5], viol: true, art: '16.1', ok: ['19'],
+    intake: '{G} hands you a Letter of Warning for "failure to follow instructions": {S} approved 30 minutes of overtime and {G} came back 50 minutes late. "I called for help. Nobody answered."',
+    src: [['low', 'The Letter of Warning', 'doc', 0.25, ['a']], ['3996', '{G}\'s 3996', 'doc', 0.5, ['b']], ['phone', 'Station phone log', 'doc', 0.5, ['c']], ['pdi', 'Ask {S} for the PDI notes', 'doc', 0.5, ['d']], ['s', 'Interview {S}', 'int', 1, ['e']], ['w', 'Interview {W} (clerk)', 'int', 1, ['f']]],
+    facts: { a: ['The LOW cites "failure to follow instructions" and nothing else.', 0], b: ['{G}\'s 3996 asked for 1:00; {S} approved 0:30 without saying why.', 1], c: ['The phone log shows two calls from {G} at 14:10 and 14:40. Neither was returned.', 1], d: ['There are no PDI notes. {S} never interviewed {G} before issuing the letter.', 1], e: ['{S}: "I don\'t need to interview anyone. The clock says what happened."', 0], f: ['{W} heard the desk phone ring twice and {S} say "let it go."', 1] },
+    args: [['"The instruction was clear: 30 minutes, period."', 'c'], ['"The clock rings are all the investigation I needed."', 'd']],
+    rem: [['Rescind the Letter of Warning and remove it from {G}\'s file', 'ok', 0], ['Rescind it and discipline {S}', 'over', 0], ['Reduce it to an official discussion', 'under', 0]],
+    lesson: 'Article 16 requires just cause, and a fair investigation is part of it: no PDI means the supervisor never heard {G}\'s side. {G} also asked for help, which is what a carrier who can\'t finish is supposed to do. Rescind and remove.' },
+  { id: 'old', t: 'Suspension built on old history', occ: [2, 6], viol: true, art: '16.10', ok: ['16.1'],
+    intake: '{G} got a 7-day suspension for a scanning mistake. "Seven days? For one bad scan? They\'re saying I have a record."',
+    src: [['susp', 'The suspension letter', 'doc', 0.25, ['a']], ['file', 'Request {G}\'s discipline file', 'doc', 1, ['b', 'c']], ['g', 'Interview {G}', 'int', 1, ['d']], ['s', 'Interview {S}', 'int', 1, ['e']], ['scan', 'Scan data for the day', 'doc', 0.5, ['f']]],
+    facts: { a: ['The suspension cites a Letter of Warning as "prior discipline."', 1], b: ['That Letter of Warning is three years old.', 1], c: ['{G} has had no other discipline since then.', 1], d: ['{G} says the scanner froze and they rescanned at the next stop.', 0], e: ['{S}: "Progressive discipline. The LOW was step one, so this is step two."', 0], f: ['The scan data shows one missed scan, then the rescan 4 minutes later.', 0] },
+    args: [['"It\'s progressive discipline. The LOW was step one."', 'b'], ['"{G} has a pattern of scanning problems."', 'c']],
+    rem: [['Rescind the suspension and expunge it; the old LOW cannot be cited', 'ok', 0], ['Rescind it and pay {G} a week of overtime', 'over', 0], ['Cut it to a 3-day suspension', 'under', 0]],
+    lesson: 'Article 16.10: discipline older than two years, with nothing since, cannot be cited or considered. Strip the old LOW and a 7-day suspension for one scan has no foundation.' },
+  { id: '204b', t: 'The 204-B cased a route', occ: [1, 3], viol: true, art: '1.6', ok: ['3'],
+    intake: '{W} tells you that Monday morning the acting supervisor, {S}, spent over an hour casing Route C05 while {G}, a CCA, was sent home early "for lack of work."',
+    src: [['1723', 'PS Form 1723 (204-B detail)', 'doc', 0.5, ['a']], ['w', 'Interview {W}', 'int', 1, ['b']], ['tacs', 'TACS clock rings', 'doc', 0.5, ['c']], ['dois', 'DOIS volume for Monday', 'doc', 0.5, ['d']], ['s', 'Interview {S}', 'int', 1, ['e']]],
+    facts: { a: ['The PS 1723 shows {S} was on a 204-B detail that day.', 1], b: ['{W} watched {S} case flats into C05 from about 7:40 to 9:10.', 1], c: ['{G} was clocked out at 12:30 that day.', 1], d: ['DOIS shows a normal Monday. No unexpected volume.', 1], e: ['{S}: "It was an emergency. The route was going to be late."', 0] },
+    args: [['"It was an emergency. Supervisors can help in an emergency."', 'd'], ['"{S} is a carrier. It\'s their craft anyway."', 'a']],
+    rem: [['Pay {G} the 1:30 they should have worked, at their regular rate', 'ok', 1.5], ['Remove {S} from the 204-B program and pay $1,000', 'over', 0], ['Just ask {S} to stop', 'under', 0]],
+    lesson: 'Article 1.6 bars supervisors, including 204-Bs while on detail, from bargaining-unit work outside narrow exceptions like a true emergency. A normal Monday isn\'t an emergency. The usual remedy pays the carrier who should have done the work.' },
+  { id: 'stime', t: 'Steward time, "maybe tomorrow"', occ: [3, 7], viol: true, art: '17', ok: ['31', '15'],
+    intake: 'This one is yours. For five days you\'ve asked {S} for steward time to investigate a member\'s complaint. Every day it\'s "maybe tomorrow." The member\'s 14 days are ticking.',
+    src: [['req', 'Your written requests for steward time', 'doc', 0.25, ['a']], ['s', 'Ask {S} for a reason in writing', 'int', 0.5, ['b']], ['tacs', 'TACS for those days', 'doc', 0.5, ['c']], ['g', 'Talk to the member waiting on you', 'int', 0.5, ['d']]],
+    facts: { a: ['You have five dated written requests, one each day.', 1], b: ['{S} won\'t put a reason in writing.', 1], c: ['TACS shows {S} gave 6 hours of overtime to the office those same days, so it wasn\'t too busy.', 1], d: ['The member is losing faith in the union.', 0] },
+    args: [['"Operational needs come first. I\'ll give you time when I can."', 'c'], ['"You never asked properly."', 'a']],
+    rem: [['Grant the steward time now, extend the member\'s deadline, and a cease and desist', 'ok', 0], ['Pay you 40 hours of steward time as damages', 'over', 0], ['Just schedule the time next week', 'under', 0]],
+    lesson: 'Article 17 gives stewards paid time to investigate and says it may not be unreasonably denied or delayed. Delaying it is also a way to run out the clock on someone else\'s grievance, which is why you document every request.' },
+  { id: 'aux', t: 'Made to stay on my own route', occ: [1, 4], viol: false, art: null, ok: [],
+    intake: '{G}, not on the ODL, is furious: {S} made them carry 30 minutes of overtime on their own route on a regular day. "I\'m not on the list! File on them!"',
+    src: [['odl', 'ODL sign-up sheet', 'doc', 0.5, ['a']], ['tacs', 'TACS clock rings', 'doc', 0.5, ['b', 'c']], ['s', 'Interview {S}', 'int', 1, ['d']], ['g', 'Interview {G}', 'int', 1, ['e']]],
+    facts: { a: ['{G} is not on the ODL. The list has three carriers.', 0], b: ['All three ODL carriers and both CCAs worked 11:30 to 12:00 that day.', 1], c: ['{G} worked 8:30, all on their own route.', 1], d: ['{S}: "I pivoted to everyone I had. There was nobody left."', 1], e: ['{G} says they just don\'t like overtime.', 0] },
+    args: [], rem: [], lesson: 'Before requiring a non-ODL carrier to work overtime on their own route, management must seek auxiliary assistance from the ODL and CCAs. Here every one of them was already near 12 hours. That\'s not a violation. A good steward explains it to the member instead of filing a grievance that will lose.' },
+  { id: 'equit', t: 'Shut out of the overtime', occ: [2, 6], viol: true, art: '8.5C', ok: ['8.5G'],
+    intake: 'At the end of the quarter, {G}, who has been on the 12-hour ODL all quarter, shows you their pay stubs. "I got almost no overtime while {O} got tons. We\'re on the same list."',
+    src: [['odl', 'ODL sign-up sheet', 'doc', 0.5, ['a']], ['ot', 'Quarterly overtime report for ODL carriers', 'doc', 1, ['b']], ['avail', '{G}\'s availability (leave records)', 'doc', 0.5, ['c']], ['s', 'Interview {S}', 'int', 1, ['d']], ['o', 'Interview {O}', 'int', 1, ['e']]],
+    facts: { a: ['{G} and {O} both signed the 12-hour list at the start of the quarter.', 1], b: ['{O} got 71 overtime hours this quarter; {G} got 19. The list averaged 58.', 1], c: ['{G} had no leave and was available every day.', 1], d: ['{S}: "{G} is slow. I give overtime to people who get it done."', 1], e: ['{O} says {S} "takes care of" them.', 0] },
+    args: [['"I gave overtime to the carriers who work fastest. That\'s my right."', 'b'], ['"Maybe {G} wasn\'t available."', 'c']],
+    rem: [['Pay {G} for the overtime hours they were short of the list average, at the overtime rate', 'ok', 1.5 * 39], ['Pay {G} {O}\'s entire overtime total', 'over', 0], ['Promise {G} more overtime next quarter', 'under', 0]],
+    lesson: 'Article 8.5.C requires overtime to be distributed equitably among carriers on the list over the quarter. "They\'re faster" isn\'t an exception. When the gap is big and unexplained, the usual remedy pays the carrier for the opportunities they missed.' },
+  { id: 'llv', t: 'Bad brakes', occ: [0, 2], viol: true, art: '14', ok: ['19'],
+    intake: '{G} reported soft brakes on their LLV yesterday. {S} said "drive it, there\'s no spare," and {G} rolled through a stop sign on the route. Nobody was hurt.',
+    src: [['4565', 'Vehicle repair tag (PS 4565)', 'doc', 0.5, ['a']], ['g', 'Interview {G}', 'int', 1, ['b']], ['vmf', 'Call the vehicle maintenance shop', 'int', 1, ['c']], ['s', 'Interview {S}', 'int', 1, ['d']], ['spare', 'Check the spare-vehicle log', 'doc', 0.5, ['e']]],
+    facts: { a: ['{G} filed a repair tag on the brakes at 7:50 that morning.', 1], b: ['{G} says the pedal went nearly to the floor.', 0], c: ['The shop found the brakes worn past the safety limit.', 1], d: ['{S}: "Carriers always say their trucks are broken."', 0], e: ['The spare-vehicle log shows a spare was available after 9:00.', 1] },
+    args: [['"There was no spare. The mail had to move."', 'e'], ['"It\'s just {G}\'s opinion the brakes were bad."', 'c']],
+    rem: [['Tag out the vehicle, a cease and desist on driving tagged vehicles, and a safety talk for supervisors', 'ok', 0], ['Discipline for {S} and new vehicles for the station', 'over', 0], ['A promise to look at the brakes soon', 'under', 0]],
+    lesson: 'Article 14 makes management responsible for safe working conditions. A tagged vehicle with failed brakes, with a spare available, should never have gone out.' },
+  { id: 'place', t: 'Sent home for "attitude"', occ: [1, 4], viol: true, art: '16.7', ok: ['16.1'],
+    intake: '{G} was put off the clock on the spot for "being argumentative" during a talk with {S} about their route time, and has missed three days of pay.',
+    src: [['notice', 'The placement notice', 'doc', 0.25, ['a']], ['w', 'Interview {W} (witness)', 'int', 1, ['b']], ['s', 'Interview {S}', 'int', 1, ['c']], ['g', 'Interview {G}', 'int', 1, ['d']], ['tacs', 'TACS for the days off', 'doc', 0.5, ['e']]],
+    facts: { a: ['The notice says "argumentative and insubordinate" and cites Article 16.7.', 1], b: ['{W} says both of them raised their voices, but there were no threats.', 1], c: ['{S}: "I felt disrespected."', 0], d: ['{G} admits they got loud about being told to "make it work."', 0], e: ['{G} has been off the clock and unpaid for 3 days.', 1] },
+    args: [['"{G} was insubordinate. I had to remove them."', 'b'], ['"Emergency placement is my call."', 'a']],
+    rem: [['Back pay for the 3 days and remove the placement from {G}\'s record', 'ok', 24], ['Back pay plus damages for stress', 'over', 0], ['Return {G} to work starting tomorrow', 'under', 0]],
+    lesson: 'Article 16.7 is for real emergencies: intoxication, theft, safety failures, or when keeping someone on could cause injury or damage. A loud argument with no threats isn\'t one. The fix is back pay and clearing the record.' },
+];
+
+function swNew(seed) {
+  const s = { v: 1, seed: (seed == null ? (Date.now() & 0x7fffffff) : seed) | 0, trust: 60, cred: 60, i: 0, docket: [], done: [], money: 0, rescinded: 0, wins: 0, losses: 0, untimely: 0, C: null, over: null };
+  const rest = SW_CASES.map(c => c.id).filter(id => id !== 'odl');
+  for (let i = rest.length - 1; i > 0; i--) { const j = Math.floor(sfRnd(s) * (i + 1)); [rest[i], rest[j]] = [rest[j], rest[i]]; }
+  s.docket = ['odl'].concat(rest.slice(0, SW_CASES_PER_DOCKET - 1));
+  swOpen(s);
+  return s;
+}
+function swDef(id) { return SW_CASES.find(c => c.id === id); }
+function swOpen(s) {
+  const def = swDef(s.docket[s.i]), used = new Set(), nm = () => { for (;;) { const n = ST_FN[Math.floor(sfRnd(s) * ST_FN.length)] + ' ' + ST_LN[Math.floor(sfRnd(s) * ST_LN.length)]; if (!used.has(n)) { used.add(n); return n; } } };
+  const names = { G: nm(), S: nm(), O: nm(), W: nm() };
+  s.C = { id: def.id, names, rate: 31 + Math.round(sfRnd(s) * 50) / 10, day: def.occ[0] + Math.floor(sfRnd(s) * (def.occ[1] - def.occ[0] + 1)) + (s.i > 0 && sfRnd(s) < 0.3 ? 4 + Math.floor(sfRnd(s) * 3) : 0), hrs: 5, got: [], found: [], arts: [], rem: null, noviol: false, phase: 'intake', reb: [], argI: 0, log: [], step: null, result: null };
+}
+const swFill = (s, t) => t.replace(/\{([GSOW])\}/g, (m, k) => s.C.names[k]);
+function swStrength(s) {
+  const C = s.C, def = swDef(C.id), keys = Object.keys(def.facts).filter(k => def.facts[k][1]), got = keys.filter(k => C.found.includes(k)).length;
+  let sc = (keys.length ? got / keys.length : 0) * 45;
+  if (def.art && C.arts.includes(def.art)) sc += 30;
+  sc -= C.arts.filter(a => a !== def.art && !def.ok.includes(a)).length * 7;
+  const r = C.rem != null && def.rem[C.rem]; if (r) sc += r[1] === 'ok' ? 15 : r[1] === 'under' ? 8 : 0;
+  sc += C.reb.filter(x => x).length * 8 - C.reb.filter(x => x === false).length * 4;
+  return Math.round(sfClamp(sc, 0, 100));
+}
+function swPull(s, srcId) {
+  const C = s.C, def = swDef(C.id), src = def.src.find(x => x[0] === srcId); if (!src || C.got.includes(srcId)) return '';
+  const hrs = src[3]; if (C.hrs < hrs) return 'You are out of steward time for this case. Move on to the meeting.';
+  /* management sometimes drags its feet on documents (Article 31) */
+  let delay = src[2] === 'doc' && sfRnd(s) < (s.cred < 45 ? 0.45 : 0.2) ? 1 + Math.floor(sfRnd(s) * 2) : 0;
+  C.hrs -= hrs; C.day += (src[2] === 'int' ? 1 : 0.5) + delay; C.got.push(srcId);
+  src[4].forEach(f => { if (!C.found.includes(f)) C.found.push(f); });
+  C.log.push({ t: swFill(s, src[1]), d: delay });
+  return delay ? `Management took ${delay} extra day${delay > 1 ? 's' : ''} to hand it over.` : '';
+}
+/* outcome bands; credibility moves the bar */
+function swDecide(s, step) {
+  const sc = swStrength(s) + (s.cred - 60) / 4, r = sfRnd(s) * 8 - 4, v = sc + r;
+  if (step === 'infA') return v >= 82 ? 'full' : v >= 62 ? 'partial' : 'deny';
+  if (step === 'formA') return v >= 74 ? 'full' : v >= 56 ? 'partial' : 'deny';
+  if (step === 'stepB') return v >= 62 ? 'full' : v >= 48 ? 'impasse' : 'deny';
+  return sfRnd(s) < sfClamp((v - 30) / 60, 0.05, 0.92) ? 'full' : 'deny';
+}
+function swClose(s, kind, note) {
+  const C = s.C, def = swDef(C.id), r = C.rem != null ? def.rem[C.rem] : null;
+  let money = 0, rescind = 0;
+  if (kind === 'full' || kind === 'partial') {
+    const mult = kind === 'full' ? 1 : 0.5;
+    if (r && r[2]) money = Math.round(r[2] * C.rate * mult * (r[1] === 'ok' ? 1 : 0.6));
+    if (['low', 'old', 'place'].includes(C.id)) rescind = kind === 'full' ? 1 : 0.5;
+    s.wins++; s.trust += kind === 'full' ? 8 : 4; s.cred += r && r[1] === 'over' ? -6 : 3;
+  } else if (kind === 'explained') { s.cred += 8; s.trust -= 2; }
+  else if (kind === 'missed') { s.trust -= 12; s.losses++; }
+  else if (kind === 'untimely') { s.trust -= 10; s.untimely++; s.losses++; }
+  else { s.losses++; s.trust -= 5; if (!def.viol) s.cred -= 9; }
+  s.money += money; s.rescinded += rescind; s.trust = sfClamp(s.trust, 0, 100); s.cred = sfClamp(s.cred, 0, 100);
+  C.result = { kind, money, note: note || '', strength: swStrength(s) };
+  C.phase = 'closed';
+  /* binder mastery: using the right article for a real violation */
+  if (def.art && C.arts.includes(def.art)) { SFS.meta.binder = SFS.meta.binder || {}; SFS.meta.binder[def.art] = (SFS.meta.binder[def.art] || 0) + 1; }
+  s.done.push({ id: C.id, t: def.t, kind, money, g: C.names.G });
+}
+function swNext(s) {
+  s.i++;
+  if (s.i >= s.docket.length || s.trust <= 15) {
+    const wins = s.wins, score = s.trust * 0.5 + s.cred * 0.3 + wins * 4 - s.untimely * 6;
+    s.over = { kind: s.trust <= 15 ? 'recalled' : 'done', rank: s.trust <= 15 ? 'Voted out' : score >= 78 ? 'Knows the binder cold' : score >= 64 ? 'Chief steward material' : score >= 50 ? 'Solid steward' : 'Still learning the contract' };
+    s.C = null; return;
+  }
+  swOpen(s);
+}
+/* ===== end MAIL CALL: THE STEWARD ENGINE ===== */
+
+/* ===================== MAIL CALL: THE STEWARD — UI ===================== */
+const SW_PH = { intake: 'New complaint', inv: 'Investigation', theory: 'The binder', remedy: 'The remedy', infA: 'Informal Step A', formA: 'Formal Step A', stepB: 'Step B', arb: 'Arbitration', closed: 'Case closed' };
+const swMast = k => ((SFS.meta.binder || {})[k] || 0) >= 2;
+function swHTML() {
+  const s = SFS.steward; if (!s) return sfTitleHTML();
+  if (s.over) return swEndHTML(s);
+  const C = s.C, def = swDef(C.id);
+  return `<div class="sf st sw"><div class="sf-top">${swTop(s, C)}</div><div class="sf-main" id="sf-main">${({ intake: swIntake, inv: swInv, theory: swTheory, remedy: swRemedy, infA: swMeet, formA: swMeet, stepB: swMeet, arb: swMeet, closed: swClosed })[C.phase](s, C, def)}</div></div>`;
+}
+function swTop(s, C) {
+  const left = Math.max(0, Math.floor(14 - C.day)), tone = C.phase === 'closed' || ['formA', 'stepB', 'arb'].includes(C.phase) ? '' : left <= 2 ? 'bad' : left <= 5 ? 'warn' : 'ok';
+  return `<div class="sf-row"><a class="ib" href="#" aria-label="Back to the arcade">◀</a>
+    <div class="sf-clock"><b>CASE ${s.i + 1} OF ${s.docket.length} · ${esc(swDef(C.id).t).toUpperCase()}</b><span>${SW_PH[C.phase]}</span></div>
+    <button class="ib" data-sw="menu" aria-label="Steward menu">☰</button></div>
+    <div class="sf-kpi"><div><span>DAYS LEFT</span><b class="${tone}">${['formA', 'stepB', 'arb', 'closed'].includes(C.phase) ? '-' : left}</b></div><div><span>STEWARD HRS</span><b class="${C.hrs < 1 ? 'warn' : ''}">${stHM(C.hrs)}</b></div><div><span>MEMBERS</span><b class="${sfTone(s.trust, 60, 40)}">${Math.round(s.trust)}</b></div><div><span>CREDIBILITY</span><b class="${sfTone(s.cred, 60, 40)}">${Math.round(s.cred)}</b></div></div>`;
+}
+function swFacts(s, C, def, pick) {
+  if (!C.found.length) return '<p class="sub">Nothing in the file yet.</p>';
+  return C.found.map(k => { const f = def.facts[k]; return pick ? `<button data-sw="reb" data-v="${k}"><b>${esc(swFill(s, f[0]))}</b></button>` : `<div class="sf-card ${C.phase === 'closed' && f[1] ? 'good' : ''}"><div class="sub" style="color:var(--ink)">${esc(swFill(s, f[0]))}</div></div>`; }).join('');
+}
+function swIntake(s, C, def) {
+  return `<div class="sf-frame"><canvas data-scene="st-brief" width="160" height="100" aria-label="The station workroom"></canvas></div>
+  ${s.i === 0 ? `<div class="sf-tip"><b>YOU'RE THE STEWARD</b>Carriers bring you problems. You investigate, find the article in the binder (the National Agreement and the JCAM that explains it), ask for a fair remedy and argue it step by step. A grievance has to reach Informal Step A within 14 days of when the member learned of the problem, or it can be thrown out. Some complaints aren't violations at all; the good steward says so.</div>` : ''}
+  <section class="sf-sec"><h3><span>THE COMPLAINT</span><em>${Math.floor(C.day)} day${Math.floor(C.day) === 1 ? '' : 's'} ago${C.day > 7 ? ' · they waited to tell you' : ''}</em></h3><div class="sf-card"><b style="font-weight:normal;font-size:22px;line-height:1.1">${esc(swFill(s, def.intake))}</b></div></section>
+  <div class="sf-card"><div class="sf-nums"><span>Grievant <b>${esc(C.names.G)}</b></span><span>Supervisor <b>${esc(C.names.S)}</b></span><span>Steward time for this case <b>${stHM(C.hrs)}</b></span></div><div class="sub">Every document or interview costs steward time and pushes the calendar toward the 14-day deadline.</div></div>
+  <button class="btn primary block big" data-sw="go" data-v="inv">START INVESTIGATING ▶</button>`;
+}
+function swInv(s, C, def) {
+  const hint = def.art && swMast(def.art);
+  return `<section class="sf-sec"><h3><span>SOURCES</span><em>${hint ? '★ = the binder in your head says check this' : 'tap to pull'}</em></h3>
+    <div class="st-pick">${def.src.map(x => { const done = C.got.includes(x[0]), key = x[4].some(f => def.facts[f][1]); return `<button data-sw="pull" data-v="${x[0]}" ${done || C.hrs < x[3] ? 'disabled' : ''}><b>${hint && key ? '★ ' : ''}${esc(swFill(s, x[1]))}</b><span>${x[2] === 'doc' ? 'Document request (Art. 31)' : 'Interview'} · ${stHM(x[3])} of steward time${done ? ' · in the file' : ''}</span></button>`; }).join('')}</div></section>
+  <section class="sf-sec"><h3><span>CASE FILE</span><em>${C.found.length} fact${C.found.length === 1 ? '' : 's'}</em></h3>${swFacts(s, C, def)}</section>
+  <button class="btn primary block big" data-sw="go" data-v="theory">OPEN THE BINDER ▶</button>`;
+}
+function swTheory(s, C, def) {
+  return `<div class="sf-tip"><b>WHAT WAS VIOLATED?</b>Pick the article or articles your case rests on (up to 3). The right one carries the case; padding it with wrong ones costs you. If the facts don't show a violation, say so.</div>
+  <div class="st-pick">${SW_BINDER.map(a => `<button data-sw="art" data-v="${a[0]}" aria-pressed="${C.arts.includes(a[0])}" class="${C.arts.includes(a[0]) ? 'on' : ''}"><b>${C.arts.includes(a[0]) ? '✓ ' : ''}${esc(a[1])}: ${esc(a[2])}${swMast(a[0]) ? ' ★' : ''}</b><span>${esc(a[3])}</span></button>`).join('')}</div>
+  <section class="sf-sec" style="margin-top:12px"><h3><span>CASE FILE</span></h3>${swFacts(s, C, def)}</section>
+  <div class="sf-acts"><button class="btn primary sm" data-sw="go" data-v="remedy" ${C.arts.length ? '' : 'disabled'}>WRITE THE REMEDY ▶</button><button class="btn sm" data-sw="noviol">NO VIOLATION: EXPLAIN IT TO ${esc(C.names.G.split(' ')[0]).toUpperCase()}</button></div>`;
+}
+function swRemedy(s, C, def) {
+  const opts = def.rem.length ? def.rem : [['Cease and desist', 'under', 0], ['Pay for the overtime worked at double time', 'over', 0]];
+  return `<div class="sf-tip"><b>WHAT DO YOU ASK FOR?</b>The remedy should make the member whole: put them where they would have been without the violation. Asking for too much hurts your credibility with management; asking for too little leaves money on the table.</div>
+  <div class="st-pick">${opts.map((r, i) => `<button data-sw="rem" data-v="${i}"><b>${esc(swFill(s, r[0]))}</b>${r[2] ? `<span>About ${sfMoney(r[2] * C.rate)} at ${esc(C.names.G.split(' ')[0])}'s $${C.rate.toFixed(2)}/hr</span>` : ''}</button>`).join('')}</div>`;
+}
+function swMeet(s, C, def) {
+  const who = { infA: `${C.names.S}, the supervisor`, formA: 'the postmaster (your branch president argues it from your file)', stepB: 'the Dispute Resolution Team (one union rep, one manager)', arb: 'an arbitrator' }[C.phase];
+  const arg = C.step && C.step.arg != null ? def.args[C.step.arg] : null;
+  if (C.step && C.step.offer) {
+    const o = C.step.offer;
+    return `<div class="sf-card ${o === 'full' ? 'good' : o === 'deny' ? 'hot' : 'amber'}"><div class="hd"><b>${SW_PH[C.phase]}</b><span class="sf-chip ${o === 'full' ? 'ok' : o === 'deny' ? 'bad' : 'warn'}">${{ full: 'GRANTED', partial: 'PARTIAL OFFER', deny: 'DENIED', impasse: 'IMPASSE' }[o]}</span></div>
+      <div class="sub" style="color:var(--ink)">${esc(C.step.say)}</div></div>
+    ${C.log.length ? '' : ''}
+    <div class="sf-acts">${o === 'full' ? '<button class="btn primary sm" data-sw="settle" data-v="full">CLOSE THE CASE ▶</button>'
+      : o === 'partial' ? `<button class="btn primary sm" data-sw="settle" data-v="partial">ACCEPT THE SETTLEMENT</button><button class="btn sm" data-sw="appeal">APPEAL TO ${C.phase === 'infA' ? 'FORMAL STEP A' : 'STEP B'} (7 DAYS)</button>`
+      : o === 'impasse' ? `<button class="btn primary sm" data-sw="appeal">APPEAL TO ARBITRATION</button><button class="btn sm" data-sw="settle" data-v="deny">DROP IT</button>`
+      : C.phase === 'arb' || C.phase === 'stepB' ? '<button class="btn sm" data-sw="settle" data-v="deny">CLOSE THE CASE</button>'
+      : `<button class="btn primary sm" data-sw="appeal">APPEAL TO ${C.phase === 'infA' ? 'FORMAL STEP A' : 'STEP B'} (7 DAYS)</button><button class="btn sm" data-sw="settle" data-v="deny">DROP IT</button>`}</div>`;
+  }
+  return `<div class="sf-card"><div class="hd"><b>${SW_PH[C.phase]}</b><span class="sf-chip">DAY ${Math.floor(C.day)}</span></div><div class="sub">Across the table: ${esc(who)}.</div></div>
+  ${arg ? `<div class="sf-tip bad"><b>THEY SAY</b>${esc(swFill(s, arg[0]))}</div><section class="sf-sec"><h3><span>YOUR ANSWER</span><em>point to the file</em></h3><div class="st-pick">${swFacts(s, C, def, true)}<button data-sw="reb" data-v=""><b>"We'll take that up at the next step."</b></button></div></section>`
+    : `<div class="sf-card"><div class="sub">${C.phase === 'stepB' ? 'The team reads both sides\' file and writes a decision. No arguing in person.' : C.phase === 'arb' ? 'Months later, a hearing. The arbitrator rules on the record.' : 'Management has nothing more to say. Time for their answer.'}</div></div><button class="btn primary block big" data-sw="decide">${C.phase === 'stepB' ? 'SEND THE FILE ▶' : C.phase === 'arb' ? 'HEAR THE AWARD ▶' : 'HEAR THEIR ANSWER ▶'}</button>`}`;
+}
+function swClosed(s, C, def) {
+  const R = C.result, good = ['full', 'partial', 'explained'].includes(R.kind);
+  const title = { full: 'WON', partial: 'SETTLED', deny: 'LOST', explained: 'GOOD CALL', missed: 'MISSED IT', untimely: 'UNTIMELY' }[R.kind];
+  const say = { full: `${C.names.G} gets the full remedy.`, partial: `${C.names.G} gets part of it.`, deny: def.viol ? 'Management\'s answer stands. With a stronger file this one was winnable.' : 'Denied, as it should have been. There was no violation, and management noticed you filed anyway.', explained: def.viol ? '' : `You walked ${C.names.G} through why it wasn't a violation. They're not happy, but management respects that you don't file junk.`, missed: `This was a real violation, and you told ${C.names.G} it wasn't. Word gets around the swing room.`, untimely: 'Management raised timeliness: the Informal Step A meeting came after the 14 days. The case died on procedure.' }[R.kind];
+  return `<div class="sf-card" style="text-align:center"><div class="sf-grade ${good ? '' : 'lose'}" style="font-size:40px">${title}</div><div class="sub">${esc(say)}${R.money ? ` Recovered ${sfMoney(R.money)}.` : ''}</div><div class="sub">Case strength ${R.strength}/100</div></div>
+  <div class="sf-tip"><b>WHAT THE BINDER SAYS</b>${esc(swFill(s, def.lesson))}${def.art ? ` (${esc(swArt(def.art)[1])}${swMast(def.art) ? ', now ★ memorized' : ''})` : ''}</div>
+  <section class="sf-sec"><h3><span>THE FILE</span><em>${C.found.length} of ${Object.keys(def.facts).length} facts found</em></h3>${Object.keys(def.facts).map(k => `<div class="sf-card ${def.facts[k][1] ? (C.found.includes(k) ? 'good' : 'hot') : ''}"><div class="sub" style="color:${C.found.includes(k) ? 'var(--ink)' : 'var(--mute)'}">${C.found.includes(k) ? '' : 'MISSED: '}${esc(swFill(s, def.facts[k][0]))}${def.facts[k][1] ? ' · key' : ''}</div></div>`).join('')}</section>
+  <button class="btn primary block big" data-sw="next">${s.i + 1 >= s.docket.length ? 'CLOSE THE DOCKET ▶' : 'NEXT COMPLAINT ▶'}</button>`;
+}
+function swEndHTML(s) {
+  return `<div class="sf"><div class="sf-main sf-end"><a class="sf-back" href="#">◀ Arcade</a>
+    <div class="sf-grade ${s.over.kind === 'recalled' ? 'lose' : ''}" style="font-size:clamp(26px,7vw,44px)">${esc(s.over.rank).toUpperCase()}</div>
+    <p class="sf-lede">${s.over.kind === 'recalled' ? 'The members lost faith and elected a new steward.' : `You worked a docket of ${s.docket.length} complaints.`}</p>
+    <div class="sf-card" style="width:100%"><div class="sf-ledger"><div><span>Won or settled</span><b>${s.wins}</b></div><div><span>Lost or dropped</span><b>${s.losses}</b></div><div><span>Thrown out as untimely</span><b>${s.untimely}</b></div><div><span>Back pay recovered</span><b>${sfMoney(s.money)}</b></div><div><span>Discipline cleared</span><b>${s.rescinded}</b></div><div><span>Members' trust</span><b>${Math.round(s.trust)}</b></div><div><span>Credibility with management</span><b>${Math.round(s.cred)}</b></div></div></div>
+    <table class="sf-tbl"><tr><th>Case</th><th>Member</th><th>Result</th></tr>${s.done.map(d => `<tr><td>${esc(d.t)}</td><td>${esc(d.g.split(' ')[0])}</td><td>${{ full: 'Won', partial: 'Settled', deny: 'Lost', explained: 'Explained', missed: 'Missed', untimely: 'Untimely' }[d.kind]}</td></tr>`).join('')}</table>
+    <p class="sf-lede dim">Articles memorized: ${SW_BINDER.filter(a => swMast(a[0])).length} of ${SW_BINDER.length}. They carry over to your next docket.</p>
+    <div class="sf-menu"><button class="btn primary big" data-sw="newsw">NEW DOCKET</button><button class="btn" data-sw="binder">THE BINDER</button></div></div></div>`;
+}
+function swBinderModal() {
+  modal(`<button class="x" data-act="close">CLOSE</button><h2>THE BINDER</h2><p class="hint">The articles a steward reaches for most, in plain English. ★ means you've used it right twice and know it by heart.</p>
+    ${SW_BINDER.map(a => `<div class="sf-card" style="margin-bottom:6px"><div class="hd"><b style="font-weight:normal;font-size:22px">${esc(a[1])} · ${esc(a[2])}</b>${swMast(a[0]) ? '<span class="sf-chip ok">★</span>' : ''}</div><div class="sub" style="color:var(--ink)">${esc(a[3])}</div></div>`).join('')}
+    <p class="hint">Simplified for play. The real National Agreement and JCAM run hundreds of pages, and Step B decisions and arbitration awards keep refining them.</p>`);
+}
+function swMenu() {
+  modal(`<button class="x" data-act="close">CLOSE</button><h2>STEWARD MENU</h2><div class="sf-acts"><button class="btn sm" data-sw="binder">THE BINDER</button><button class="btn sm" data-st="glos">GLOSSARY</button><button class="btn sm" data-sf="mute">SOUND: ${S.muted ? 'OFF' : 'ON'}</button><button class="btn sm" data-act="backup">BACK UP SAVES</button><button class="btn sm" data-st="totitle">MAIN MENU</button><button class="btn sm danger" data-sw="newsw">NEW DOCKET</button></div>`);
+}
+function swDecideStep(s, C) {
+  const o = swDecide(s, C.phase), S = C.names.S;
+  const say = {
+    infA: { full: `${S} reads the file twice and signs: "Fine. Grievance resolved."`, partial: `${S}: "I'll meet you halfway." They offer part of the remedy.`, deny: `${S}: "Denied. Take it up the chain."` },
+    formA: { full: 'The postmaster resolves it in full at Formal Step A.', partial: 'The postmaster offers to settle for part of the remedy.', deny: 'Formal Step A: denied. Both sides write up their facts and contentions.' },
+    stepB: { full: 'The Dispute Resolution Team resolves it in the union\'s favor and writes a decision explaining why.', impasse: 'The Dispute Resolution Team can\'t agree. Impasse.', deny: 'The Dispute Resolution Team resolves it against the grievance: the file didn\'t prove the violation.' },
+    arb: { full: 'The arbitrator sustains the grievance.', deny: 'The arbitrator denies the grievance.' },
+  }[C.phase][o];
+  C.step = { arg: C.step ? C.step.arg : null, offer: o, say };
+}
+document.addEventListener('click', e => {
+  if (UI.view !== 'sf') return; const b = e.target.closest('[data-sw]'); if (!b || b.disabled) return; e.preventDefault();
+  const a = b.dataset.sw, v = b.dataset.v, s = SFS.steward, C = s && s.C, def = C && swDef(C.id), save = () => sfStore(), re = keep => { save(); sfRender(keep); };
+  switch (a) {
+    case 'newsw': closeModal(); sfStopTimer(); SFS.steward = swNew(); SFU.screen = 'sw'; SFX.good(); re(); break;
+    case 'swcont': sfStopTimer(); SFU.screen = 'sw'; SFX.tap(); sfRender(); break;
+    case 'menu': SFX.tap(); swMenu(); break;
+    case 'binder': swBinderModal(); break;
+    case 'go': C.phase = v; SFX.paper(); re(); break;
+    case 'pull': { const msg = swPull(s, v); if (msg) toast(msg); SFX.ok(); re(true); break; }
+    case 'art': { const i = C.arts.indexOf(v); if (i >= 0) C.arts.splice(i, 1); else if (C.arts.length < 3) C.arts.push(v); else { toast('Three articles at most.'); break; } SFX.tap(); re(true); break; }
+    case 'noviol': swClose(s, def.viol ? 'missed' : 'explained'); def.viol ? SFX.bad() : SFX.level(); re(); break;
+    case 'rem': C.rem = Number(v); C.phase = 'infA'; C.day += sfRnd(s) < (s.cred < 45 ? 0.5 : 0.25) ? 2 : 1;
+      if (C.day > 14) { swClose(s, 'untimely'); SFX.bad(); re(); break; }
+      C.step = def.args[0] ? { arg: 0 } : null; SFX.paper(); re(); break;
+    case 'reb': { const want = def.args[C.step.arg][1]; if (v) { C.reb.push(v === want); v === want ? SFX.ok() : SFX.bad(); toast(v === want ? 'That lands.' : 'That doesn\'t answer what they said.'); } else C.reb.push(null);
+      swDecideStep(s, C); re(); break; }
+    case 'decide': swDecideStep(s, C); SFX.blip(); re(); break;
+    case 'appeal': { const nx = { infA: 'formA', formA: 'stepB', stepB: 'arb' }[C.phase]; C.phase = nx; C.day += nx === 'arb' ? 120 : 7; C.step = nx === 'formA' && def.args[1] ? { arg: 1 } : null; SFX.paper(); re(); break; }
+    case 'settle': swClose(s, v); v === 'deny' ? SFX.bad() : SFX.level(); re(); break;
+    case 'next': swNext(s); SFX.blip(); re(); break;
+  }
+});
+/* ===== end MAIL CALL: THE STEWARD UI ===== */
+
 
 
 </script>
