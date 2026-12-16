@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pixel Arcade</title>
-<meta name="description" content="Free browser games: Pixel Clinic, The Deep Rear and Turnover.">
+<meta name="description" content="Free browser games: Pixel Clinic, The Deep Rear, Turnover and Sorting Floor.">
 <meta name="theme-color" content="#1a1c2c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -615,6 +615,105 @@ textarea.code { width: 100%; height: 84px; font: inherit; font-size: 16px; backg
 .clinicmenu .row { margin-top: 10px; }
 .clinicmenu a.btn { text-decoration: none; }
 
+/* ====================== SORTING FLOOR ====================== */
+.sf-feature { background: #2b2822; }
+.sf-feature h2 { color: #ffcd75; }
+.sf-feature .tag { background: #ffcd75; color: #1a1c2c; }
+.sf { height: 100%; display: flex; flex-direction: column; max-width: 900px; margin: 0 auto; }
+.sf-top { flex: none; background: var(--bg2); border-bottom: 3px solid #000; padding: 6px 10px 8px; display: grid; gap: 6px; }
+.sf-row { display: flex; align-items: center; gap: 10px; }
+.sf-top .ib { width: 38px; height: 38px; display: grid; place-items: center; background: var(--panel2); font-family: var(--font-d); font-size: 12px; flex: none; color: var(--ink); text-decoration: none; }
+.sf-clock { flex: 1; min-width: 0; display: grid; line-height: 1; }
+.sf-clock b { font-family: var(--font-d); font-size: 9px; color: var(--warn); font-weight: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sf-clock span { font-size: 22px; font-variant-numeric: tabular-nums; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sf-ctl { display: grid; grid-template-columns: repeat(4, 1fr) 1.15fr 1.7fr; gap: 3px; }
+.sf-ctl button { font-family: var(--font-d); font-size: 8px; padding: 10px 2px; background: var(--panel2); color: var(--mute); line-height: 1.2; }
+.sf-ctl button[aria-pressed="true"] { background: var(--warn); color: var(--bg); }
+.sf-ctl button:disabled { opacity: .4; }
+.sf-kpi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; }
+.sf-kpi div { background: var(--panel); padding: 5px 5px 5px; display: grid; line-height: 1; min-width: 0; }
+.sf-kpi span { font-family: var(--font-d); font-size: 6px; color: var(--mute); margin-bottom: 4px; }
+.sf-kpi b { font-weight: normal; font-size: 21px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sf .ok { color: var(--good); } .sf .warn { color: var(--warn); } .sf .bad { color: var(--bad); }
+.sf-tabs { flex: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; padding: 6px 8px 0; background: var(--bg); }
+.sf-tabs button { font-family: var(--font-d); font-size: 6.5px; padding: 11px 0; background: var(--panel2); color: var(--mute); position: relative; letter-spacing: -.2px; }
+.sf-tabs button[aria-selected="true"] { background: var(--warn); color: var(--bg); }
+.sf-tabs .badge { position: absolute; top: 2px; right: 2px; background: var(--bad); color: var(--bg); font-size: 6px; padding: 2px 3px; }
+.sf-main { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 10px 12px 44px; }
+.sf-main > * + * { margin-top: 12px; }
+.sf-frame { background: #000; padding: 4px; box-shadow: 0 0 0 3px var(--panel2); }
+.sf-frame canvas { width: 100%; height: auto; display: block; }
+.sf-sec h3 { font-family: var(--font-d); font-size: 9px; color: var(--ink); margin: 0 0 8px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.sf-sec h3 span { background: var(--warn); color: var(--bg); padding: 5px 8px; }
+.sf-sec h3 em { font-style: normal; font-family: var(--font-b); font-size: 17px; color: var(--mute); text-align: right; }
+.sf-card { background: var(--panel2); padding: 9px 10px; display: grid; gap: 6px; margin-bottom: 8px; box-shadow: inset 3px 0 0 var(--line); }
+.sf-card.hot { box-shadow: inset 3px 0 0 var(--bad); } .sf-card.good { box-shadow: inset 3px 0 0 var(--good); } .sf-card.amber { box-shadow: inset 3px 0 0 var(--warn); }
+.sf-card .hd { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.sf-card .hd b { font-weight: normal; font-size: 23px; line-height: 1; }
+.sf-card .sub { color: var(--mute); font-size: 18px; line-height: 1.05; }
+.sf-chip { font-family: var(--font-d); font-size: 7px; padding: 4px 6px; background: var(--bg2); color: var(--mute); white-space: nowrap; flex: none; }
+.sf-chip.ok { background: #1d3b2a; color: var(--good); } .sf-chip.warn { background: #46381d; color: var(--warn); } .sf-chip.bad { background: #4d2218; color: var(--bad); } .sf-chip.in { background: #1d3150; color: var(--accent); }
+.sf-bar { height: 12px; background: var(--bg); display: flex; overflow: hidden; }
+.sf-bar i { display: block; height: 100%; }
+.sf-bar .d { background: #3b5dc9; } .sf-bar .q { background: var(--warn); } .sf-bar .r { background: var(--good); }
+.sf-meter { height: 8px; background: var(--bg); position: relative; } .sf-meter i { position: absolute; inset: 0 auto 0 0; }
+.sf-nums { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 19px; color: var(--mute); line-height: 1.05; }
+.sf-nums b { color: var(--ink); font-weight: normal; }
+.sf-tip { background: #3a3220; color: #ffe7b0; padding: 8px 10px; font-size: 20px; line-height: 1.1; box-shadow: inset 3px 0 0 var(--warn); }
+.sf-tip.bad { background: #43211a; color: #ffd0c2; box-shadow: inset 3px 0 0 var(--bad); }
+.sf-tip + .sf-tip { margin-top: 6px; }
+.sf-tip b { font-family: var(--font-d); font-weight: normal; font-size: 8px; display: block; margin-bottom: 5px; color: var(--warn); }
+.sf-goal { display: grid; gap: 5px; background: var(--panel); padding: 8px 10px; }
+.sf-goal .l { display: flex; justify-content: space-between; font-size: 20px; color: var(--mute); gap: 10px; }
+.sf-goal .l b { color: var(--ink); font-weight: normal; }
+.sf .btn.sm { padding: 9px 9px; font-size: 8px; margin: 2px; }
+.sf .btn.tiny { padding: 7px 8px; font-size: 7px; margin: 2px; }
+.sf-acts { display: flex; flex-wrap: wrap; gap: 0; align-items: center; }
+.sf-grid { width: 100%; border-collapse: separate; border-spacing: 3px; }
+.sf-grid th { font-family: var(--font-d); font-size: 7px; color: var(--mute); font-weight: normal; padding: 4px 2px; text-align: center; }
+.sf-grid th:first-child { text-align: left; }
+.sf-grid td { text-align: center; background: var(--panel2); padding: 7px 2px; font-size: 21px; font-variant-numeric: tabular-nums; }
+.sf-grid tr.now th:first-child { color: var(--warn); }
+.sf-grid td.ok { color: var(--good); } .sf-grid td.warn { color: var(--warn); background: #46381d; } .sf-grid td.bad { color: var(--bad); background: #4d2218; }
+.sf select { font: inherit; font-size: 19px; color: var(--ink); background: var(--bg); border: 2px solid var(--line); padding: 5px 4px; max-width: 100%; min-width: 0; }
+.sf-hire { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; align-items: end; }
+.sf-hire label { display: grid; gap: 3px; font-size: 17px; color: var(--mute); min-width: 0; }
+.sf-hire .btn { grid-column: 1 / -1; margin: 2px 0 0; width: 100%; }
+.sf-chips { display: flex; gap: 4px; flex-wrap: wrap; }
+.sf-chips button { font-family: var(--font-d); font-size: 8px; padding: 8px 9px; background: var(--panel2); color: var(--mute); }
+.sf-chips button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+.sf-emp .pick { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.sf-emp .pick select { width: 100%; }
+.sf-tbl { width: 100%; border-collapse: collapse; font-size: 20px; }
+.sf-tbl td, .sf-tbl th { padding: 4px 3px; text-align: right; border-top: 1px dashed var(--line); font-variant-numeric: tabular-nums; }
+.sf-tbl th { font-family: var(--font-d); font-size: 7px; color: var(--mute); font-weight: normal; border-top: 0; }
+.sf-tbl td:first-child, .sf-tbl th:first-child { text-align: left; }
+.sf-ledger { display: grid; gap: 2px; font-size: 21px; }
+.sf-ledger div { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--line); padding: 3px 0; gap: 10px; }
+.sf-ledger div.tot { border-bottom: 0; border-top: 3px solid var(--line); padding-top: 6px; font-size: 24px; }
+.sf-ledger span { color: var(--mute); } .sf-ledger b { font-weight: normal; font-variant-numeric: tabular-nums; }
+.sf-spark { width: 100%; height: 70px; display: block; background: var(--bg); }
+.sf-log { display: grid; gap: 6px; max-height: none; }
+.sf-ev { background: var(--panel2); padding: 7px 9px; display: grid; gap: 3px; box-shadow: inset 3px 0 0 var(--line); position: relative; }
+.sf-ev.critical { box-shadow: inset 3px 0 0 var(--bad); } .sf-ev.warning { box-shadow: inset 3px 0 0 var(--warn); } .sf-ev.positive { box-shadow: inset 3px 0 0 var(--good); } .sf-ev.old { opacity: .62; }
+.sf-ev b { font-weight: normal; font-size: 21px; line-height: 1; padding-right: 28px; } .sf-ev p { margin: 0; font-size: 18px; color: var(--mute); line-height: 1.05; } .sf-ev small { font-family: var(--font-d); font-size: 6.5px; color: var(--line); }
+.sf-ev .xx { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; font-family: var(--font-d); font-size: 9px; background: var(--bg2); color: var(--mute); }
+.sf-title, .sf-end { max-width: 720px; margin: 0 auto; display: grid; gap: 14px; justify-items: start; padding-top: 10px; }
+.sf-back { font-family: var(--font-d); font-size: 9px; color: var(--mute); text-decoration: none; padding: 8px 0; }
+.sf-logo { font-family: var(--font-d); font-size: clamp(24px, 7vw, 44px); line-height: 1.15; margin: 0; color: var(--ink); text-shadow: 4px 4px 0 var(--red); }
+.sf-logo span { display: block; color: var(--warn); }
+.sf-lede { margin: 0; font-size: 23px; max-width: 58ch; color: #dfe7ee; } .sf-lede.dim { color: var(--mute); font-size: 20px; }
+.sf-menu { display: flex; flex-wrap: wrap; gap: 4px; }
+.sf-grade { font-family: var(--font-d); font-size: 64px; line-height: 1; color: var(--warn); text-shadow: 5px 5px 0 var(--red); }
+.sf-grade.lose { color: var(--bad); text-shadow: 5px 5px 0 #000; }
+.sf-title .sf-frame, .sf-end .sf-frame { width: 100%; }
+.sf-how { font-size: 21px; line-height: 1.1; } .sf-how li { margin-bottom: 7px; } .sf-how ul { padding-left: 20px; margin: 0 0 8px; }
+.sf-how h4 { font-family: var(--font-d); font-size: 9px; color: var(--warn); margin: 12px 0 6px; }
+@media (min-width: 760px) { .sf-main { padding: 14px 18px 48px; } .sf-tabs button { font-size: 9px; } .sf-kpi b { font-size: 25px; } .sf-ctl button { font-size: 9px; } }
+@media (max-width: 380px) { .sf-tabs button { font-size: 6px; } .sf-kpi b { font-size: 19px; } }
+#modal .sf-ledger b.ok, #modal p b.ok { color: var(--good); } #modal .sf-ledger b.bad, #modal p b.bad { color: var(--bad); } #modal .sf-ledger b.warn, #modal p b.warn { color: var(--warn); }
+#modal .sf-acts .btn.sm { padding: 10px 10px; font-size: 8px; margin: 3px; }
+#modal .sf-how p, #modal .sf-how li { font-size: 21px; } #modal .sf-ledger { font-size: 21px; }
 </style>
 </head>
 <body>
@@ -3932,7 +4031,8 @@ function route() {
   const h = location.hash.replace('#', '');
   closeModal(); /* a modal belongs to the screen that opened it; its buttons are dead anywhere else */
   document.body.classList.toggle('tn-on', h === 'turnover');
-  if (h === 'pixel-clinic') openGame(); else if (h === 'deep-rear') openDeep(); else if (h === 'turnover') openTn(); else openHub();
+  if (h !== 'sorting-floor' && typeof sfLeave === 'function') sfLeave();
+  if (h === 'pixel-clinic') openGame(); else if (h === 'deep-rear') openDeep(); else if (h === 'turnover') openTn(); else if (h === 'sorting-floor') openSf(); else openHub();
 }
 window.addEventListener('hashchange', route);
 
@@ -3984,9 +4084,20 @@ function openHub() {
         <p class="save-note">${TNS.run && !TNS.run.over ? esc(`Your lab: year ${tnYear(TNS.run)} of ${TNS.run.years} · ${TNS.run.E.name} · ★ ${TNS.run.prestige}`) : TNS.meta.hist.length ? esc(`${TNS.meta.hist.length} past lab${TNS.meta.hist.length === 1 ? '' : 's'} · ${TNS.meta.laurels} laurels`) : 'Progress saves in this browser.'}</p>
       </div>
     </section>
+    <section class="feature pbox sf-feature" aria-labelledby="g4">
+      <div class="thumb"><canvas data-scene="sf-hub" width="160" height="100" aria-label="Sorting Floor: a mail plant with sorting machines, conveyor belts and trucks at the dock"></canvas></div>
+      <div class="ftext">
+        <span class="tag">CARTRIDGE 04 · NEW</span>
+        <h2 id="g4">SORTING FLOOR</h2>
+        <p>Run a mail sort center through a 30-day peak season. Staff three shifts, keep the sorting machines from jamming, hold or charter trucks, and keep the books in the black while the mail keeps climbing.</p>
+        <ul class="chips"><li>Management sim</li><li>3 shifts</li><li>24-person crew</li><li>Machines that jam</li><li>Truck schedule</li><li>Graded quarters</li></ul>
+        <div><a class="btn primary big" href="#sorting-floor">${SFS.run && !SFS.run.over ? 'CONTINUE' : 'PLAY FREE'}</a></div>
+        <p class="save-note">${SFS.run && !SFS.run.over ? esc(`Your plant: day ${SFS.run.day} of ${SF_QDAYS}${SFS.run.quarter > 1 ? ', quarter ' + SFS.run.quarter : ''} · ${sfMoney(SFS.run.cash)}`) : SFS.meta.quarters ? esc(`${SFS.meta.quarters} quarter${SFS.meta.quarters === 1 ? '' : 's'} finished · best grade ${SFS.meta.best}`) : 'Progress saves in this browser.'}</p>
+      </div>
+    </section>
     <h3 class="shelf-h">MORE CARTRIDGES</h3>
     <div class="shelf">
-      ${[4].map(n => `<div class="cart" aria-label="Empty slot"><div class="label">?</div><div class="ridges"><i></i><i></i><i></i><i></i><i></i></div><h4>SLOT 0${n}</h4><p>Coming soon</p></div>`).join('')}
+      ${[5].map(n => `<div class="cart" aria-label="Empty slot"><div class="label">?</div><div class="ridges"><i></i><i></i><i></i><i></i><i></i></div><h4>SLOT 0${n}</h4><p>Coming soon</p></div>`).join('')}
     </div>
     ${isBdayToday() ? '<div class="bday-banner">★ 7 SEPTEMBER ★ Happy birthday to the designer of The Deep Rear! ★</div>' : ''}
     <footer class="hub-foot"><span>PIXEL ARCADE</span><span>Games save to this browser only.</span><button class="linkbtn" data-act="backup">Back up or move your saves</button><span>Pixel Clinic is a game, not medical advice.</span>${installHint()}</footer>
@@ -4510,7 +4621,7 @@ function handbook(tab = 'cond') {
 /* ---------- arcade-wide backup codes ---------- */
 const enc = o => btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 const dec = c => JSON.parse(decodeURIComponent(escape(atob(c.trim()))));
-function arcadeCode() { return enc({ arcade: 1, clinic: Object.assign({}, S, { cur: null }), deep: DRS, turnover: TNS }); }
+function arcadeCode() { return enc({ arcade: 1, clinic: Object.assign({}, S, { cur: null }), deep: DRS, turnover: TNS, sorting: SFS }); }
 function arcadeLoad(code) {
   const o = dec(code);
   const got = [];
@@ -4518,6 +4629,7 @@ function arcadeLoad(code) {
     if (o.clinic && o.clinic.v === 1) { S = Object.assign(newSave(), o.clinic, { cur: null }); P = null; CS = null; persist(); got.push('Pixel Clinic'); }
     if (o.deep && o.deep.v === 1) { DRS = Object.assign(drNewState(), o.deep); drSave(); got.push('The Deep Rear'); }
     if (o.turnover && o.turnover.v === 1) { const t = tnNewSave(); t.meta = Object.assign(t.meta, o.turnover.meta || {}); t.run = o.turnover.run && o.turnover.run.v === 2 ? o.turnover.run : null; TNS = t; tnSave(); got.push('TURNOVER'); }
+    if (o.sorting && o.sorting.v === 1) { sfStopTimer(); const x = sfNewSave(); x.meta = Object.assign(x.meta, o.sorting.meta || {}); x.run = o.sorting.run && o.sorting.run.v === 1 && Array.isArray(o.sorting.run.emps) ? Object.assign(o.sorting.run, { speed: 0 }) : null; SFS = x; sfStore(); got.push('Sorting Floor'); }
   } else if (o && o.v === 1 && 'lvl' in o) { S = Object.assign(newSave(), o, { cur: null }); P = null; CS = null; persist(); got.push('Pixel Clinic'); }
   else if (o && o.v === 1 && 'cycle' in o) { DRS = Object.assign(drNewState(), o); drSave(); got.push('The Deep Rear'); }
   if (!got.length) throw new Error('empty');
@@ -4642,6 +4754,7 @@ function loop(ts) {
     const ctx = cv.getContext('2d');
     if (cv.dataset.scene.startsWith('dr-')) { drScene(cv, ts); return; }
     if (cv.dataset.scene.startsWith('tn-')) { tnScene(cv, ts); return; }
+    if (cv.dataset.scene.startsWith('sf-')) { sfScene(cv, ts); return; }
     if (cv.dataset.scene === 'hub') drawScene(ctx, { t: ts, lvl: Math.max(5, S.lvl), clock: 540 + (ts / 400) % 540, patient: { x: 96, look: DEMO, talking: Math.floor(ts / 2600) % 2 === 1 }, fx: Math.floor(ts / 2600) % 3 === 2 ? { icon: 'thermo' } : null });
     else drawScene(ctx, sceneOpts(ts));
   });
@@ -6006,6 +6119,730 @@ function tnScene(cv, ts) {
   c.beginPath(); c.moveTo(px - 5, py + H * 0.18); c.lineTo(px, py + H * 0.25); c.lineTo(px + 5, py + H * 0.18); c.fillStyle = '#d8d0bd'; c.fill();
   if (ph > 0.4) { const dy = (ph - 0.4) / 0.6; c.fillStyle = 'rgba(31,78,140,.8)'; c.beginPath(); c.arc(px, py + H * 0.26 + dy * H * 0.5, 4, 0, 7); c.fill(); }
 }
+
+
+/* ===== SORTING FLOOR: ENGINE (pure game logic, no DOM) ===== */
+const SF_KEY = 'pixel-arcade/sorting-floor/v1';
+const SF_QDAYS = 30;
+const SF_TOURS = ['Tour 1', 'Tour 2', 'Tour 3'];
+const SF_TOUR_INFO = { 'Tour 1': '22:00-06:00', 'Tour 2': '06:00-14:00', 'Tour 3': '14:00-22:00' };
+const SF_DEPTS = ['letters', 'parcels', 'dock', 'maint'];
+const SF_DEPT = { letters: { n: 'Letter Floor', s: 'LETTER' }, parcels: { n: 'Parcel Floor', s: 'PARCEL' }, dock: { n: 'Dock', s: 'DOCK' }, maint: { n: 'Maintenance', s: 'MAINT' } };
+const SF_CATS = ['fc', 'fl', 'pri', 'gnd'];
+/* rev = $ per piece sorted, pen = fine weight for late mail, pph = hand-sort pieces/hr per worker, tgt = backlog the district tolerates,
+   w = share of truck volume, tr = per-tick trickle of local collections, dm = most staged mail the outbound dock tolerates, sv = weight in the service score */
+const SF_CAT = {
+  fc:  { n: 'Letters',  dept: 'letters', rev: 0.10, pen: 0.09, pph: 950, tgt: 14000, w: 0.56, tr: 210, dm: 16000, sv: 0.35 },
+  fl:  { n: 'Flats',    dept: 'letters', rev: 0.09, pen: 0.05, pph: 520, tgt: 8000,  w: 0.22, tr: 80,  dm: 8000, sv: 0.15 },
+  pri: { n: 'Express',  dept: 'parcels', rev: 0.80, pen: 0.65, pph: 240, tgt: 3500,  w: 0.11, tr: 50,  dm: 5000, sv: 0.30 },
+  gnd: { n: 'Ground',   dept: 'parcels', rev: 0.50, pen: 0.32, pph: 290, tgt: 5500,  w: 0.11, tr: 60,  dm: 8000, sv: 0.20 },
+};
+const SF_TARGET = {
+  'Tour 1': { letters: 4, parcels: 3, dock: 2, maint: 1 },
+  'Tour 2': { letters: 2, parcels: 2, dock: 2, maint: 2 },
+  'Tour 3': { letters: 3, parcels: 3, dock: 2, maint: 1 },
+};
+const SF_WEEK = [1.15, 1.0, 0.95, 0.95, 1.0, 0.8, 0.5]; /* day 1 is a Monday */
+const SF_DAYNAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+/* balance knobs */
+const SF_BAL = {
+  startCash: 60000, bankrupt: -25000, overhead: 24, upkeep: 6, pmCost: 300, repairTick: 28, hireFee: 650, holdFee: 180, charterFee: 650,
+  growth: 0.022, revScale: 0.6, qGrowth: 0.12, otQueue: 12000, svcFloor: 65, svcStrikes: 3, trickle: [0.35, 0.85, 1.35], dockPph: 4400, randEvent: 0.055,
+};
+
+function sfRnd(s) { s.seed = (s.seed + 0x6D2B79F5) | 0; let t = Math.imul(s.seed ^ (s.seed >>> 15), 1 | s.seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+const sfClamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const sfClock = m => { m = ((m % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+const sfTourAt = m => (m >= 360 && m < 840 ? 'Tour 2' : m >= 840 && m < 1320 ? 'Tour 3' : 'Tour 1');
+const sfDow = day => (day - 1) % 7;
+const sfVolFor = (day, q) => SF_WEEK[sfDow(day)] * (1 + SF_BAL.growth * (day - 1)) * (1 + SF_BAL.qGrowth * ((q || 1) - 1));
+
+function sfRoster() {
+  const R = [
+    ['Marcus Vance', 'Machine Clerk', 'letters', 'Tour 2', 1.18, 9, 31.5, 0.96, 12, 1], ['Elena Rostova', 'Flex Clerk', 'letters', 'Tour 2', 0.96, 2, 21.4, 0.91, 15, 0],
+    ['Devon Brooks', 'Mail Handler', 'parcels', 'Tour 2', 1.09, 6, 28.2, 0.94, 18, 1], ['Priya Nair', 'Flex Clerk', 'parcels', 'Tour 2', 0.92, 1, 20.8, 0.89, 10, 0],
+    ['Carlos Mendez', 'Mail Handler', 'dock', 'Tour 2', 1.15, 11, 30.4, 0.97, 14, 1], ['Hannah Cho', 'Mail Handler', 'dock', 'Tour 2', 1.04, 4, 26.5, 0.93, 11, 0],
+    ['Arthur Pendelton', 'Mechanic', 'maint', 'Tour 2', 1.26, 14, 36.8, 0.98, 8, 1], ['Tasha Williams', 'Mechanic', 'maint', 'Tour 2', 1.08, 5, 32.1, 0.93, 10, 0],
+    ['Gregory Alvarez', 'Machine Clerk', 'letters', 'Tour 3', 1.22, 12, 32.9, 0.95, 10, 1], ['Nadia Kowalski', 'Machine Clerk', 'letters', 'Tour 3', 1.05, 5, 28.9, 0.92, 12, 0],
+    ['Jermaine Holloway', 'Flex Clerk', 'letters', 'Tour 3', 0.88, 1, 20.5, 0.87, 14, 0], ['Brenda Okafor', 'Mail Handler', 'parcels', 'Tour 3', 1.14, 8, 29.6, 0.96, 9, 1],
+    ['Kyle Lindqvist', 'Flex Clerk', 'parcels', 'Tour 3', 0.95, 2, 21.8, 0.9, 11, 1], ['Samira Haddad', 'Mail Handler', 'dock', 'Tour 3', 1.11, 7, 28.7, 0.94, 13, 0],
+    ['Trevor McAllister', 'Mail Handler', 'dock', 'Tour 3', 0.99, 3, 25.4, 0.91, 16, 0], ['Derrick Vance-Wu', 'Mechanic', 'maint', 'Tour 3', 1.15, 7, 34.0, 0.95, 10, 1],
+    ['Victor Chen', 'Machine Clerk', 'letters', 'Tour 1', 1.29, 15, 34.5, 0.97, 14, 1], ['Lydia Morales', 'Machine Clerk', 'letters', 'Tour 1', 1.12, 6, 30.2, 0.93, 16, 1],
+    ['Owen Gallagher', 'Flex Clerk', 'letters', 'Tour 1', 0.91, 2, 22.1, 0.88, 18, 0], ['Kendra Foster', 'Mail Handler', 'parcels', 'Tour 1', 1.17, 9, 31.1, 0.94, 12, 1],
+    ['Isaac Boateng', 'Flex Clerk', 'parcels', 'Tour 1', 0.97, 3, 23.0, 0.9, 15, 0], ['Raymundo Silva', 'Mail Handler', 'dock', 'Tour 1', 1.09, 6, 28.9, 0.92, 14, 1],
+    ['Monica Sato', 'Mail Handler', 'dock', 'Tour 1', 1.03, 4, 27.1, 0.94, 12, 0], ['Wayne Mercer', 'Mechanic', 'maint', 'Tour 1', 1.2, 10, 35.4, 0.96, 11, 1],
+  ];
+  const ids = { 'Tour 2': 100, 'Tour 3': 200, 'Tour 1': 300 };
+  return R.map(r => ({ id: 'E' + (++ids[r[3]]), n: r[0], pos: r[1], dept: r[2], tour: r[3], skill: r[4], exp: r[5], rate: r[6], att: r[7], fat: r[8], otAuth: !!r[9],
+    st: r[3] === 'Tour 2' ? 'Active' : 'Scheduled', otLeft: 0, hrs: 0, otWk: 0 }));
+}
+function sfMachines() {
+  const M = (id, n, dept, serves, base, minStaff, cond) => ({ id, n, dept, serves, base, minStaff, cond, st: 'Running', mLeft: 0, util: 0 });
+  return [
+    M('LA', 'Letter Sorter A', 'letters', ['fc'], 7800, 2, 91), M('LB', 'Letter Sorter B', 'letters', ['fc'], 6800, 2, 76),
+    M('FS', 'Flat Sorter', 'letters', ['fl'], 4200, 2, 84), M('PS', 'Parcel Sorter', 'parcels', ['pri', 'gnd'], 2600, 2, 88),
+    M('DC', 'Dock Conveyor', 'dock', SF_CATS.slice(), 0, 2, 86),
+  ];
+}
+function sfRuns() {
+  const R = (id, code, place, dir, veh, at, cap, serves) => ({ id, code, place, dir, veh, at, cap, st: 'Scheduled', delay: 0, hold: 0, last: 0, serves, charter: false, due: 0 });
+  const all = SF_CATS.slice();
+  return [
+    R('T8', 'IN-705', 'Night air feeder', 'in', 'Air van', 90, 9500, ['fc', 'pri']), R('T9', 'OUT-810', 'Delivery units', 'out', '53ft trailer', 285, 32000, all),
+    R('T1', 'IN-104', 'Metro hub', 'in', '53ft trailer', 450, 18000, all), R('T2', 'OUT-201', 'Downtown stations', 'out', '24ft box truck', 600, 22000, all),
+    R('T3', 'IN-309', 'Regional hub', 'in', '53ft trailer', 795, 24000, all), R('T4', 'OUT-205', 'Suburban stations', 'out', '53ft trailer', 870, 28000, all),
+    R('T5', 'OUT-402', 'Air cargo terminal', 'out', 'Air van', 990, 8000, ['fc', 'pri']), R('T6', 'IN-512', 'Collection sweep', 'in', '53ft trailer', 1125, 28000, all),
+    R('T10', 'OUT-315', 'Evening stations', 'out', '24ft box truck', 1155, 16000, all), R('T7', 'OUT-618', 'Linehaul north', 'out', '53ft trailer', 1290, 30000, all),
+  ];
+}
+function sfStream(dock, queue, ready) { return { dock, queue, ready, proc: 0, disp: 0, late: 0, sc: 96 }; }
+function sfNew(seed) {
+  const s = {
+    v: 1, plant: 'Riverbend Sort Center', seed: (seed == null ? (Date.now() & 0x7fffffff) : seed) | 0, quarter: 1, day: 1, min: 360, tour: 'Tour 2', speed: 0, ticks: 0,
+    cash: SF_BAL.startCash, startCash: SF_BAL.startCash,
+    fin: { rev: 0, labor: 0, ot: 0, equip: 0, over: 0, fines: 0, bonus: 0, hire: 0 },
+    emps: sfRoster(), eq: sfMachines(), runs: sfRuns(),
+    st: { fc: sfStream(1800, 6500, 2400), fl: sfStream(700, 3200, 1000), pri: sfStream(350, 1000, 400), gnd: sfStream(450, 1300, 500) },
+    ev: [{ id: 'e0', day: 1, t: '06:00', title: 'Day one on the floor', desc: 'Tour 2 has clocked in. Peak season is coming: volume climbs every day, so build your crew and keep the machines healthy.', sev: 'info', cat: 'Audit', ttl: 16, dis: false }],
+    hist: [], days: [], mod: { vol: 1, delay: 0, abs: 0 }, procHr: 0, svcSum: 0, svcN: 0, dSum: 0, dN: 0, lowStreak: 0, report: null, over: null, evN: 1, hireN: 0,
+  };
+  return s;
+}
+function sfNextQuarter(s) {
+  s.quarter++; s.day = 1; s.min = 360; s.tour = 'Tour 2'; s.over = null; s.report = null; s.days = []; s.lowStreak = 0; s.startCash = Math.round(s.cash);
+  s.fin = { rev: 0, labor: 0, ot: 0, equip: 0, over: 0, fines: 0, bonus: 0, hire: 0 }; s.svcSum = 0; s.svcN = 0; s.dSum = 0; s.dN = 0; s.hist = []; s.mod = { vol: 1, delay: 0, abs: 0 };
+  SF_CATS.forEach(c => { const x = s.st[c]; x.proc = 0; x.disp = 0; });
+  s.runs.forEach(r => { r.st = 'Scheduled'; r.delay = 0; r.hold = 0; r.last = 0; });
+  s.runs = s.runs.filter(r => !r.charter);
+  s.emps.forEach(e => { e.hrs = 0; e.otWk = 0; e.otLeft = 0; e.fat = Math.min(e.fat, 12); e.st = e.tour === 'Tour 2' ? 'Active' : 'Scheduled'; });
+  s.ev = [{ id: 'q' + s.quarter, day: 1, t: '06:00', title: 'Quarter ' + s.quarter + ' begins', desc: 'Volume baseline is ' + Math.round(sfVolFor(1, s.quarter) / sfVolFor(1, 1) * 100 - 100) + '% above last quarter. Keep your cash and service up.', sev: 'info', cat: 'Audit', ttl: 16, dis: false }];
+}
+
+/* ---------- derived numbers ---------- */
+function sfLabor(s, dept) {
+  let n = 0, power = 0, pay = 0;
+  for (const e of s.emps) {
+    if (e.dept !== dept || (e.st !== 'Active' && e.st !== 'Overtime')) continue;
+    n++; power += e.skill * (e.fat > 75 ? 0.82 : e.fat > 50 ? 0.92 : 1); pay += e.rate * (e.st === 'Overtime' ? 1.5 : 1);
+  }
+  return { n, power, pay };
+}
+/* Capacity in pieces/hour per stream. The floor's crew is shared between the streams in its department in proportion to
+   how much mail is waiting (weighted by how costly it is to be late), so one crew is never counted twice. */
+function sfCaps(s) {
+  const caps = { fc: 0, fl: 0, pri: 0, gnd: 0 }, used = { fc: 0, fl: 0, pri: 0, gnd: 0 };
+  for (const dept of ['letters', 'parcels']) {
+    const L = sfLabor(s, dept); if (L.n === 0) continue;
+    const cats = SF_CATS.filter(c => SF_CAT[c].dept === dept), ms = s.eq.filter(m => m.dept === dept && (m.st === 'Running' || m.st === 'Degraded'));
+    const w = {}; let wt = 0; cats.forEach(c => { w[c] = (s.st[c].queue + 300) * SF_CAT[c].pen; wt += w[c]; });
+    const nm = {}; cats.forEach(c => { nm[c] = ms.filter(m => m.serves.includes(c)).length; });
+    const dm = ms.map(m => m.serves.reduce((a, c) => a + (nm[c] ? w[c] / nm[c] : 0), 0)), dt = dm.reduce((a, b) => a + b, 0);
+    ms.forEach((m, i) => {
+      if (dt <= 0) return;
+      const staff = L.n * dm[i] / dt, ratio = Math.min(1.15, staff / Math.max(1, m.minStaff));
+      const cf = m.st === 'Degraded' ? Math.max(0.35, m.cond / 120) : 0.75 + m.cond / 100 * 0.25;
+      const cap = m.base * ratio * cf;
+      m.serves.forEach(c => { if (nm[c] && dm[i] > 0) caps[c] += cap * (w[c] / nm[c]) / dm[i]; });
+    });
+    cats.forEach(c => { caps[c] += L.power * SF_CAT[c].pph * 0.45 * (w[c] / wt); });
+  }
+  SF_CATS.forEach(c => { caps[c] = Math.round(caps[c]); });
+  return caps;
+}
+function sfDockCap(s) {
+  const L = sfLabor(s, 'dock'); if (L.n === 0) return 1500;
+  const c = s.eq.find(m => m.id === 'DC'), mult = c && (c.st === 'Running' || c.st === 'Degraded') ? 0.65 + c.cond / 100 * 0.55 : 0.4;
+  return Math.round(L.power * SF_BAL.dockPph * mult);
+}
+function sfService(s) { let t = 0; SF_CATS.forEach(c => { t += s.st[c].sc * SF_CAT[c].sv; }); return Math.round(t * 10) / 10; }
+function sfSum(s) {
+  const o = { dock: 0, queue: 0, ready: 0, late: 0, proc: 0, disp: 0 };
+  SF_CATS.forEach(c => { const x = s.st[c]; o.dock += x.dock; o.queue += x.queue; o.ready += x.ready; o.late += x.late; o.proc += x.proc; o.disp += x.disp; });
+  o.backlog = o.dock + o.queue; o.svc = sfService(s);
+  const act = s.emps.filter(e => e.st === 'Active' || e.st === 'Overtime');
+  o.crew = act.length; o.ot = s.emps.filter(e => e.st === 'Overtime').length; o.absent = s.emps.filter(e => e.st === 'Absent').length;
+  o.want = SF_DEPTS.reduce((a, d) => a + SF_TARGET[s.tour][d], 0); o.fill = Math.round(o.crew / o.want * 100);
+  const f = s.fin; o.costs = f.labor + f.ot + f.equip + f.over + f.fines + f.hire; o.net = f.rev + f.bonus - o.costs;
+  o.alerts = s.ev.filter(e => !e.dis && e.ttl > 0).length; o.payroll = s.emps.reduce((a, e) => a + e.rate * 8, 0);
+  o.vol = sfVolFor(s.day, s.quarter) * s.mod.vol;
+  return o;
+}
+function sfEta(r) { return (r.at + r.delay + r.hold) % 1440; }
+function sfPush(s, title, desc, sev, cat, ttl) {
+  s.ev.unshift({ id: 'e' + (++s.evN), day: s.day, t: sfClock(s.min), title, desc, sev, cat, ttl: ttl || 8, dis: false });
+  if (s.ev.length > 40) s.ev.length = 40;
+}
+
+/* ---------- the tick: 15 simulated minutes ---------- */
+function sfTick(s) {
+  if (s.over) return;
+  s.ticks++;
+  let m = s.min + 15, rolled = false;
+  if (m >= 1440) { m -= 1440; s.day++; rolled = true; }
+  s.min = m;
+  const tour = sfTourAt(m), changed = tour !== s.tour, prevTour = s.tour; s.tour = tour;
+  const clk = sfClock(m);
+  if (rolled) { sfCloseDay(s); if (s.over) return; }
+  if (changed) sfHandoff(s, prevTour, tour, clk);
+
+  /* pay and fatigue */
+  let lab = 0, ot = 0;
+  for (const e of s.emps) {
+    if (e.st === 'Active') { e.hrs += 0.25; e.fat = sfClamp(e.fat + 0.7, 0, 100); lab += e.rate * 0.25; }
+    else if (e.st === 'Overtime') {
+      e.hrs += 0.25; e.otWk += 0.25; e.fat = sfClamp(e.fat + 1.35, 0, 100); ot += e.rate * 1.5 * 0.25; e.otLeft--;
+      if (e.otLeft <= 0) e.st = e.tour === tour ? 'Active' : 'Off';
+    } else e.fat = sfClamp(e.fat - 0.9, 0, 100);
+  }
+  s.fin.labor += lab; s.fin.ot += ot; s.cash -= lab + ot;
+  s.fin.over += SF_BAL.overhead; s.cash -= SF_BAL.overhead;
+
+  /* machines */
+  const mech = sfLabor(s, 'maint');
+  let eqc = 0;
+  for (const q of s.eq) {
+    if (q.st === 'Maintenance') {
+      q.util = 0; q.mLeft--; q.cond = sfClamp(q.cond + 8 + mech.power * 2, 0, 100); eqc += 12;
+      if (q.mLeft <= 0 || q.cond >= 99) { q.cond = 100; q.st = 'Running'; q.mLeft = 0; }
+    } else if (q.st === 'Breakdown') {
+      q.util = 0; q.cond = sfClamp(q.cond + 6 + mech.power * 5.5, 0, 100); eqc += SF_BAL.repairTick;
+      if (q.cond >= 75) { q.st = 'Running'; sfPush(s, q.n + ' restored', 'The mechanics cleared the fault and the machine is back in service.', 'positive', 'Equipment', 8); }
+    } else {
+      eqc += SF_BAL.upkeep;
+      q.cond = sfClamp(q.cond - 0.24 + mech.power * 0.13, 15, 100);
+      if (q.cond < 50 && q.st === 'Running') q.st = 'Degraded'; else if (q.cond >= 60 && q.st === 'Degraded') q.st = 'Running';
+      const p = q.cond < 45 ? 0.045 : q.cond < 65 ? 0.012 : 0.002;
+      if (sfRnd(s) < p) { q.st = 'Breakdown'; q.cond = Math.max(20, q.cond - 18); sfPush(s, q.n + ' jammed', 'The machine faulted from wear and is offline. Mechanics are on it.', 'critical', 'Equipment', 12); }
+    }
+  }
+  s.fin.equip += eqc; s.cash -= eqc;
+
+  sfTrucks(s, clk);
+
+  /* local collections trickle in */
+  const vol = sfVolFor(s.day, s.quarter) * s.mod.vol, tk = SF_BAL.trickle[tour === 'Tour 3' ? 2 : tour === 'Tour 2' ? 1 : 0];
+  SF_CATS.forEach(c => { s.st[c].dock += Math.round(SF_CAT[c].tr * tk * vol); });
+
+  /* dock -> sort queue */
+  const dockCap = Math.round(sfDockCap(s) / 4), waiting = SF_CATS.reduce((a, c) => a + s.st[c].dock, 0);
+  if (waiting > 0) {
+    const ratio = Math.min(1, dockCap / waiting);
+    SF_CATS.forEach(c => { const x = s.st[c], mv = Math.round(x.dock * ratio); x.dock = Math.max(0, x.dock - mv); x.queue += mv; });
+  }
+  const dc = s.eq.find(q => q.id === 'DC'); if (dc && (dc.st === 'Running' || dc.st === 'Degraded')) dc.util = Math.min(100, Math.round(Math.min(waiting, dockCap) / Math.max(1, dockCap) * 100));
+
+  /* sorting */
+  const caps = sfCaps(s); let proc = 0, rev = 0; const lab4 = {};
+  SF_CATS.forEach(c => {
+    const x = s.st[c], per = Math.round(caps[c] / 4), done = Math.min(x.queue, per);
+    x.queue -= done; x.ready += done; x.proc += done; proc += done; rev += done * SF_CAT[c].rev * SF_BAL.revScale; lab4[c] = per > 0 ? done / per : 0;
+  });
+  s.eq.forEach(q => {
+    if (q.dept === 'dock' || (q.st !== 'Running' && q.st !== 'Degraded')) return;
+    let u = 0; q.serves.forEach(c => { u = Math.max(u, lab4[c] || 0); }); q.util = Math.round(u * 100);
+  });
+  s.procHr += proc; s.fin.rev += rev; s.cash += rev;
+
+  /* late mail and fines */
+  let fine = 0;
+  SF_CATS.forEach(c => {
+    const x = s.st[c], k = SF_CAT[c], over = Math.max(0, x.dock + x.queue - k.tgt) + Math.max(0, x.ready - k.dm);
+    if (over > 0) { x.late = Math.round(x.late * 0.7 + over * 0.3); x.sc = sfClamp(x.sc - Math.min(1.8, over / 6000), 40, 100); fine += over / 1000 * k.pen * 10; }
+    else { x.late = Math.round(x.late * 0.75); x.sc = sfClamp(x.sc + 0.35, 40, 100); }
+  });
+  s.fin.fines += fine; s.cash -= fine;
+  const svc = sfService(s); s.svcSum += svc; s.svcN++; s.dSum += svc; s.dN++;
+
+  /* events */
+  s.ev.forEach(e => { if (e.ttl > 0) e.ttl--; });
+  if (s.mod.vol !== 1) { s.mod.vol = 1 + (s.mod.vol - 1) * 0.92; if (Math.abs(s.mod.vol - 1) < 0.03) s.mod.vol = 1; }
+  if (s.mod.delay > 0) s.mod.delay = Math.max(0, s.mod.delay - 3);
+  if (s.mod.abs > 0) s.mod.abs = Math.max(0, s.mod.abs - 0.005);
+  sfRandomEvent(s, svc);
+
+  if (s.min % 60 === 0) {
+    const sm = sfSum(s);
+    s.hist.push({ l: 'D' + s.day + ' ' + clk, h: s.min / 60, bl: sm.backlog, pr: s.procHr, sv: sm.svc, cash: Math.round(s.cash) });
+    if (s.hist.length > 72) s.hist.shift(); s.procHr = 0;
+  }
+}
+function sfHandoff(s, out, inn, clk) {
+  const pressure = SF_CATS.reduce((a, c) => a + s.st[c].queue, 0) > SF_BAL.otQueue;
+  let absent = 0, held = 0;
+  for (const e of s.emps) {
+    if (e.tour === out) {
+      if ((e.st === 'Active' || e.st === 'Overtime') && e.otAuth && pressure && e.fat < 78) { e.st = 'Overtime'; e.otLeft = 8; held++; }
+      else { e.st = 'Off'; e.otLeft = 0; }
+    } else if (e.tour === inn) {
+      const a = sfClamp(e.att - (e.fat > 65 ? 0.09 : 0) - s.mod.abs, 0.55, 0.99);
+      if (sfRnd(s) <= a) e.st = 'Active'; else { e.st = 'Absent'; absent++; }
+    } else if (e.st !== 'Overtime' && e.st !== 'Absent') e.st = 'Scheduled';
+  }
+  const parts = [inn + ' crew clocked in at ' + clk + '.'];
+  if (absent) parts.push(absent + ' called out.');
+  if (held) parts.push(held + ' held over on overtime.');
+  sfPush(s, 'Shift change: ' + inn, parts.join(' '), absent >= 2 ? 'warning' : 'info', 'Staffing', 10);
+}
+function sfTrucks(s, clk) {
+  const cur = s.min;
+  for (const r of s.runs) {
+    if (r.st === 'Completed') continue;
+    let arrive = false;
+    if (r.charter) { arrive = s.ticks >= r.due; }
+    else {
+      const eta = sfEta(r), until = (eta - cur + 1440) % 1440, since = (cur - eta + 1440) % 1440;
+      if (r.st === 'Scheduled' && until > 0 && until <= 90) {
+        if (s.mod.delay > 0 && r.delay === 0 && sfRnd(s) < 0.6) { r.delay = s.mod.delay; r.st = 'Delayed'; } else r.st = 'En Route';
+      }
+      arrive = since < 30;
+    }
+    if (!arrive) continue;
+    if (r.dir === 'in') {
+      const n = Math.round(r.cap * (0.72 + sfRnd(s) * 0.28) * sfVolFor(s.day, s.quarter) * s.mod.vol);
+      r.last = n; r.st = 'Completed';
+      const wsum = r.serves.reduce((a, c) => a + SF_CAT[c].w, 0);
+      r.serves.forEach(c => { s.st[c].dock += Math.round(n * SF_CAT[c].w / wsum); });
+      sfPush(s, 'Inbound: ' + r.code, r.place + ' unloaded ' + n.toLocaleString('en-US') + ' pieces at ' + clk + '.', n > 24000 ? 'warning' : 'info', 'Transport', 6);
+    } else {
+      let loaded = 0; const tot = r.serves.reduce((q, c) => q + s.st[c].ready, 0), f = tot > 0 ? Math.min(1, r.cap / tot) : 0;
+      for (const c of r.serves) { const x = s.st[c], take = Math.floor(x.ready * f); x.ready -= take; x.disp += take; loaded += take; }
+      r.last = loaded; r.st = 'Completed'; const fill = Math.round(loaded / Math.max(1, r.cap) * 100);
+      sfPush(s, 'Outbound: ' + r.code, 'Sent ' + loaded.toLocaleString('en-US') + ' pieces (' + fill + '% full) to ' + r.place + '.', fill < 35 ? 'warning' : 'positive', 'Transport', 6);
+    }
+  }
+}
+function sfRandomEvent(s, svc) {
+  if (s.ticks < 4 || sfRnd(s) > SF_BAL.randEvent) return;
+  const roll = sfRnd(s);
+  if (roll < 0.28) { s.mod.vol = 1.45; sfPush(s, 'Mailer surge', 'Big shippers dumped extra volume: about 45% more mail on the next few trucks.', 'warning', 'Volume', 12); }
+  else if (roll < 0.52) { s.mod.delay = 30; sfPush(s, 'Highway backup', 'A crash on the interstate is delaying the next trucks by about 30 minutes.', 'warning', 'Transport', 10); }
+  else if (roll < 0.76) {
+    const pool = s.emps.filter(e => e.st === 'Active' && e.dept !== 'maint');
+    if (pool.length > 2) { const t = pool[Math.floor(sfRnd(s) * pool.length)]; t.st = 'Absent'; s.mod.abs = 0.05; sfPush(s, t.n + ' went home sick', t.n + ' (' + SF_DEPT[t.dept].n + ') left mid-tour. Call someone in or run short.', 'warning', 'Staffing', 10); }
+  } else if (svc >= 92) { const b = 1200; s.cash += b; s.fin.bonus += b; sfPush(s, 'Service bonus', 'The district paid $' + b.toLocaleString('en-US') + ' for holding ' + svc + ' service.', 'positive', 'Audit', 10); }
+}
+function sfGrade(s) {
+  const avg = s.svcN ? s.svcSum / s.svcN : 0, gain = s.cash - s.startCash;
+  const g = avg >= 96 && gain >= 45000 ? 'S' : avg >= 90 && gain >= 15000 ? 'A' : avg >= 82 && gain >= 0 ? 'B' : 'C';
+  return { grade: g, svc: Math.round(avg * 10) / 10, gain: Math.round(gain) };
+}
+function sfCloseDay(s) {
+  const f = s.fin, d = s.day - 1, sm = sfSum(s), costs = f.labor + f.ot + f.equip + f.over + f.fines + f.hire;
+  const avgSvc = s.dN ? Math.round(s.dSum / s.dN * 10) / 10 : 0;
+  const row = { day: d, rev: Math.round(f.rev + f.bonus), cost: Math.round(costs), net: Math.round(f.rev + f.bonus - costs), svc: avgSvc, svcEnd: sm.svc, proc: sm.proc, disp: sm.disp, left: sm.backlog,
+    labor: Math.round(f.labor + f.ot), ot: Math.round(f.ot), equip: Math.round(f.equip), over: Math.round(f.over), fines: Math.round(f.fines), hire: Math.round(f.hire), cash: Math.round(s.cash) };
+  s.days.push(row); s.report = row;
+  s.lowStreak = sm.svc < SF_BAL.svcFloor ? s.lowStreak + 1 : 0;
+  s.fin = { rev: 0, labor: 0, ot: 0, equip: 0, over: 0, fines: 0, bonus: 0, hire: 0 }; s.dSum = 0; s.dN = 0;
+  SF_CATS.forEach(c => { s.st[c].proc = 0; s.st[c].disp = 0; });
+  s.emps.forEach(e => { e.hrs = 0; if ((d % 7) === 0) e.otWk = 0; });
+  s.runs = s.runs.filter(r => !r.charter || r.st !== 'Completed');
+  s.runs.forEach(r => { if (!r.charter) { r.st = 'Scheduled'; r.delay = 0; r.hold = 0; r.last = 0; } });
+  if (s.cash < SF_BAL.bankrupt) { s.over = { kind: 'bankrupt', day: d }; return; }
+  if (s.lowStreak >= SF_BAL.svcStrikes) { s.over = { kind: 'replaced', day: d }; return; }
+  if (d >= SF_QDAYS) { s.over = Object.assign({ kind: 'win', day: d }, sfGrade(s)); }
+}
+function sfAdvanceTour(s) { const t0 = s.tour; let g = 0; while (!s.over && s.tour === t0 && g < 40) { sfTick(s); g++; } }
+
+/* ---------- player actions: each returns an error message, or '' on success ---------- */
+function sfEmp(s, id) { return s.emps.find(e => e.id === id); }
+function sfReassign(s, id, up) {
+  const e = sfEmp(s, id); if (!e) return 'No such employee.';
+  if (up.dept) e.dept = up.dept;
+  if (up.tour && up.tour !== e.tour) { e.tour = up.tour; if (e.st !== 'Absent' && e.st !== 'Overtime') e.st = up.tour === s.tour ? 'Active' : 'Scheduled'; }
+  return '';
+}
+function sfToggleOT(s, id) { const e = sfEmp(s, id); if (e) e.otAuth = !e.otAuth; return ''; }
+function sfCallIn(s, id) {
+  const e = sfEmp(s, id); if (!e) return '';
+  if (e.st !== 'Scheduled' && e.st !== 'Off') return 'That person is already working or out sick.';
+  if (e.fat > 70) return e.n + ' is too tired to come in.';
+  e.st = 'Overtime'; e.otAuth = true; e.otLeft = 8; return '';
+}
+function sfHire(s, dept, tour, pos) {
+  if (s.cash < SF_BAL.hireFee) return 'Not enough cash to onboard someone.';
+  const base = { 'Mechanic': 31, 'Machine Clerk': 27.5, 'Mail Handler': 24.5, 'Flex Clerk': 20.5 }[pos] || 20.5;
+  const fn = ['Jordan', 'Taylor', 'Morgan', 'Casey', 'Riley', 'Avery', 'Quinn', 'Rowan', 'Sasha', 'Devin'], ln = ['Delgado', 'Kim', 'Patel', 'Sullivan', 'Novak', 'Barnes', 'Reese', 'Ortiz', 'Hale', 'Ibarra'];
+  s.hireN++;
+  const e = { id: 'N' + (400 + s.hireN), n: fn[Math.floor(sfRnd(s) * fn.length)] + ' ' + ln[Math.floor(sfRnd(s) * ln.length)], pos, dept, tour, skill: Math.round((0.92 + sfRnd(s) * 0.16) * 100) / 100,
+    exp: pos === 'Flex Clerk' ? 1 : 3, rate: base, att: 0.92, fat: 5, otAuth: false, st: tour === s.tour ? 'Active' : 'Scheduled', otLeft: 0, hrs: 0, otWk: 0, hired: true };
+  s.emps.unshift(e); s.cash -= SF_BAL.hireFee; s.fin.hire += SF_BAL.hireFee; return '';
+}
+function sfRelease(s, id) { const i = s.emps.findIndex(e => e.id === id && e.hired); if (i < 0) return 'Only new hires can be let go.'; s.emps.splice(i, 1); return ''; }
+function sfPM(s, id) {
+  const q = s.eq.find(x => x.id === id); if (!q) return '';
+  if (q.st === 'Maintenance') return 'Already being serviced.'; if (q.st === 'Breakdown') return 'It is broken down. The mechanics are already repairing it.';
+  if (q.cond > 96) return 'It is in great shape already.'; if (s.cash < SF_BAL.pmCost) return 'Not enough cash for parts.';
+  q.st = 'Maintenance'; q.mLeft = 4; s.cash -= SF_BAL.pmCost; s.fin.equip += SF_BAL.pmCost; return '';
+}
+function sfHold(s, id) {
+  const r = s.runs.find(x => x.id === id); if (!r || r.dir !== 'out' || r.st === 'Completed') return 'That truck has already left.';
+  if (s.cash < SF_BAL.holdFee) return 'Not enough cash for the detention fee.';
+  r.hold += 30; s.cash -= SF_BAL.holdFee; s.fin.equip += SF_BAL.holdFee; return '';
+}
+function sfCharter(s, cat) {
+  if (s.cash < SF_BAL.charterFee) return 'Not enough cash to charter a truck.';
+  if (s.st[cat].ready < 500) return 'Less than 500 pieces are staged, so a truck would leave empty.';
+  s.cash -= SF_BAL.charterFee; s.fin.equip += SF_BAL.charterFee;
+  s.runs.push({ id: 'C' + s.ticks, code: 'CHARTER', place: 'Express ' + SF_CAT[cat].n + ' run', dir: 'out', veh: '24ft box truck', at: 0, cap: 11000, st: 'En Route', delay: 0, hold: 0, last: 0, serves: [cat], charter: true, due: s.ticks + 2 });
+  return '';
+}
+function sfDismiss(s, id) { const e = s.ev.find(x => x.id === id); if (e) e.dis = true; return ''; }
+/* ===== end SORTING FLOOR: ENGINE ===== */
+
+/* ===================== SORTING FLOOR: UI ===================== */
+let SFS = sfLoad();
+const SFU = { screen: 'title', tab: 'floor', filter: 'All', pos: 'Mail Handler', dept: 'dock', tour: 'Tour 1', cat: 'fc', down: false, last: 0, timer: null, tick: 0 };
+const SF_MS = [0, 600, 250, 100];
+const sfMoney = x => (x < 0 ? '-$' : '$') + Math.abs(Math.round(x)).toLocaleString('en-US');
+const sfK = n => (n >= 10000 ? Math.round(n / 1000) + 'k' : n >= 1000 ? (n / 1000).toFixed(1) + 'k' : String(Math.round(n)));
+const sfDur = m => (m >= 60 ? Math.floor(m / 60) + 'h ' + String(m % 60).padStart(2, '0') + 'm' : m + 'm');
+const sfTone = (v, good, mid) => (v >= good ? 'ok' : v >= mid ? 'warn' : 'bad');
+function sfNewSave() { return { v: 1, meta: { quarters: 0, best: '' }, run: null }; }
+function sfLoad() {
+  try {
+    const o = JSON.parse(localStorage.getItem(SF_KEY) || 'null');
+    if (o && o.v === 1) { const x = sfNewSave(); x.meta = Object.assign(x.meta, o.meta || {}); x.run = o.run && o.run.v === 1 && Array.isArray(o.run.emps) && o.run.st ? o.run : null; if (x.run) x.run.speed = 0; return x; }
+  } catch (e) {}
+  return sfNewSave();
+}
+function sfStore() { try { localStorage.setItem(SF_KEY, JSON.stringify(SFS)); } catch (e) {} }
+
+/* ---------- entry, timer ---------- */
+function openSf() {
+  UI.view = 'sf'; closeModal(); sfStopTimer();
+  SFU.screen = SFS.run ? (SFS.run.over ? 'end' : 'run') : 'title'; sfRender();
+}
+function sfStopTimer() { if (SFU.timer) { clearInterval(SFU.timer); SFU.timer = null; } if (SFS.run) SFS.run.speed = 0; }
+function sfLeave() { if (SFU.timer || (SFS.run && SFS.run.speed)) { sfStopTimer(); sfStore(); } }
+function sfSetSpeed(n) {
+  const R = SFS.run; if (!R || R.over) return;
+  sfStopTimer(); R.speed = n;
+  if (n > 0) SFU.timer = setInterval(sfStep, SF_MS[n]);
+  sfRefresh(true);
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden && UI.view === 'sf' && SFS.run && SFS.run.speed) { sfSetSpeed(0); sfStore(); } });
+function sfStep() {
+  const R = SFS.run; if (UI.view !== 'sf' || !R || R.over) { sfStopTimer(); return; }
+  const n0 = R.evN; sfTick(R); SFU.tick++;
+  if (R.evN > n0) {
+    const fresh = R.ev.slice(0, R.evN - n0);
+    const crit = fresh.find(e => e.sev === 'critical');
+    if (crit) { sfSetSpeed(0); toast('Paused: ' + crit.title); SFX.bad(); }
+    else if (fresh.some(e => e.sev === 'warning')) SFX.tap();
+  }
+  if (R.report || R.over) { sfSetSpeed(0); sfStore(); sfAfterDay(); return; }
+  if (SFU.tick % 8 === 0) sfStore();
+  sfRefresh();
+}
+function sfAfterDay() {
+  const R = SFS.run;
+  if (R.over) { SFU.screen = 'end'; if (R.over.kind === 'win') { SFS.meta.quarters++; const rank = { S: 4, A: 3, B: 2, C: 1 }; if (!SFS.meta.best || rank[R.over.grade] > rank[SFS.meta.best]) SFS.meta.best = R.over.grade; } sfStore(); R.report = null; sfRender(); R.over.kind === 'win' ? SFX.level() : SFX.bad(); return; }
+  sfRefresh(true); sfReportModal(R);
+}
+
+/* ---------- rendering ---------- */
+function sfRender(keep) {
+  if (UI.view !== 'sf') return;
+  const prev = document.querySelector('.sf-main'), top = keep && prev ? prev.scrollTop : 0, R = SFS.run;
+  let html;
+  if (SFU.screen === 'end' && R && R.over) html = sfEndHTML(R);
+  else if (SFU.screen === 'run' && R) html = `<div class="sf"><div class="sf-top" id="sf-top">${sfTopHTML(R)}</div><nav class="sf-tabs" id="sf-tabs">${sfTabsHTML(R)}</nav><div class="sf-main" id="sf-main">${sfBody(R)}</div></div>`;
+  else html = sfTitleHTML();
+  $('#app').innerHTML = html;
+  const m = document.querySelector('.sf-main'); if (m) m.scrollTop = top;
+}
+/* cheap refresh while the clock runs: top bar always; the open tab unless the player is mid-touch or editing a dropdown */
+function sfRefresh(force) {
+  if (UI.view !== 'sf' || SFU.screen !== 'run' || !SFS.run) return;
+  const R = SFS.run, t = $('#sf-top'), tb = $('#sf-tabs'), m = $('#sf-main'); if (!t || !m) return;
+  t.innerHTML = sfTopHTML(R); tb.innerHTML = sfTabsHTML(R);
+  const now = performance.now(), ae = document.activeElement, editing = ae && ae.tagName === 'SELECT' && m.contains(ae);
+  if (!force && (SFU.down || editing || now - SFU.last < 450 || document.getElementById('modal'))) return;
+  SFU.last = now; const top = m.scrollTop; m.innerHTML = sfBody(R); m.scrollTop = top;
+}
+document.addEventListener('pointerdown', () => { SFU.down = true; }, true);
+['pointerup', 'pointercancel', 'dragend'].forEach(n => document.addEventListener(n, () => { setTimeout(() => { SFU.down = false; }, 60); }, true));
+
+function sfTopHTML(R) {
+  const m = sfSum(R), sp = R.speed || 0;
+  const cash = R.cash < 0 ? 'bad' : R.cash < 15000 ? 'warn' : 'ok', sv = sfTone(m.svc, 90, 75), bl = m.backlog > 30000 ? 'bad' : m.backlog > 15000 ? 'warn' : 'ok', cr = sfTone(m.fill, 100, 85);
+  return `<div class="sf-row"><a class="ib" href="#" aria-label="Back to the arcade">◀</a>
+    <div class="sf-clock"><b>DAY ${R.day} OF ${SF_QDAYS} · ${SF_DAYNAMES[sfDow(R.day)].toUpperCase()}${R.quarter > 1 ? ' · Q' + R.quarter : ''}</b><span>${sfClock(R.min)} · ${R.tour}</span></div>
+    <button class="ib" data-sf="menu" aria-label="Plant menu">☰</button></div>
+    <div class="sf-ctl">${[0, 1, 2, 3].map(n => `<button data-sf="speed" data-v="${n}" aria-pressed="${sp === n}" aria-label="${['Pause', 'Play', 'Fast', 'Faster'][n]}">${['❚❚', '▶', '▶▶', '▶▶▶'][n]}</button>`).join('')}<button data-sf="step" ${sp ? 'disabled' : ''} aria-label="Advance 15 minutes">+15M</button><button data-sf="tour" ${sp ? 'disabled' : ''} aria-label="Skip to next tour">NEXT TOUR</button></div>
+    <div class="sf-kpi"><div><span>CASH</span><b class="${cash}" title="${sfMoney(R.cash)}">${R.cash < 0 ? '-' : ''}$${sfK(Math.abs(R.cash))}</b></div><div><span>SERVICE</span><b class="${sv}">${m.svc.toFixed(0)}%</b></div><div><span>BACKLOG</span><b class="${bl}">${sfK(m.backlog)}</b></div><div><span>CREW NOW</span><b class="${cr}">${m.crew}/${m.want}</b></div></div>`;
+}
+function sfTabsHTML(R) {
+  const m = sfSum(R), broken = R.eq.filter(q => q.st === 'Breakdown').length;
+  const T = [['floor', 'FLOOR', m.alerts], ['crew', 'CREW', 0], ['mail', 'MAIL', 0], ['trucks', 'TRUCKS', 0], ['machines', 'MACHINES', broken], ['books', 'BOOKS', 0]];
+  return T.map(([k, t, b]) => `<button data-sf="tab" data-v="${k}" aria-selected="${SFU.tab === k}">${t}${b ? `<span class="badge">${b}</span>` : ''}</button>`).join('');
+}
+function sfBody(R) { return { floor: sfFloor, crew: sfCrew, mail: sfMail, trucks: sfTrucksTab, machines: sfMachinesTab, books: sfBooks }[SFU.tab](R); }
+
+/* foreman's tips: the few most urgent things to look at */
+function sfTips(R, m, caps) {
+  const out = [];
+  if (R.lowStreak > 0) out.push([9, 'bad', 'DISTRICT WARNING', `Service ended the day under ${SF_BAL.svcFloor}%. Strike ${R.lowStreak} of ${SF_BAL.svcStrikes}: another ${SF_BAL.svcStrikes - R.lowStreak} bad day${SF_BAL.svcStrikes - R.lowStreak === 1 ? '' : 's'} and you are replaced.`]);
+  if (R.cash < 0) out.push([8, 'bad', 'OVERDRAWN', `You are ${sfMoney(-R.cash)} in the red. Past ${sfMoney(SF_BAL.bankrupt)} the district freezes your budget.`]);
+  R.eq.forEach(q => { if (q.st === 'Breakdown') out.push([7, 'bad', 'MACHINE DOWN', `${q.n} is jammed. Mechanics are repairing it (${Math.round(q.cond)}% of 75% needed).`]); else if (q.cond < 62 && q.st !== 'Maintenance') out.push([5, '', 'WEAR WARNING', `${q.n} is at ${Math.round(q.cond)}% and can jam at any time. Book a service on the MACHINES tab.`]); });
+  if (m.crew < m.want) out.push([6, '', 'SHORT CREW', `${R.tour} is ${m.want - m.crew} short of its target. Hire, move someone, or call a day-off worker in on the CREW tab.`]);
+  SF_CATS.forEach(c => { const x = R.st[c], k = SF_CAT[c]; if (x.ready > k.dm * 0.7) out.push([6, '', 'MAIL IS STACKING UP', `${k.n}: ${sfK(x.ready)} sorted pieces are waiting for a truck. Hold the next outbound or charter one (TRUCKS tab).`]); else if (x.dock + x.queue > k.tgt * 0.9) out.push([4, '', 'BACKLOG', `${k.n} is at ${sfK(x.dock + x.queue)}; the district tolerates ${sfK(k.tgt)}. Add hands on its floor.`]); });
+  const tmr = sfVolFor(R.day + 1, R.quarter) / sfVolFor(R.day, R.quarter);
+  if (tmr > 1.12) out.push([3, '', 'HEADS UP', `Tomorrow (${SF_DAYNAMES[sfDow(R.day + 1)]}) brings about ${Math.round((tmr - 1) * 100)}% more mail than today.`]);
+  if (!out.length) out.push([0, '', 'FOREMAN', R.day <= 2 ? 'Peak season is building: mail volume climbs about 2% a day. Keep every tour fully crewed and the machines healthy.' : 'Floor looks steady. Watch the volume curve and hire ahead of it.']);
+  return out.sort((a, b) => b[0] - a[0]).slice(0, 3).map(t => `<div class="sf-tip ${t[1]}"><b>${t[2]}</b>${esc(t[3])}</div>`).join('');
+}
+function sfStreamCard(R, c, caps, actions) {
+  const x = R.st[c], k = SF_CAT[c], back = x.dock + x.queue, scale = Math.max(k.tgt * 1.5, back + x.ready, 1), p = n => Math.min(100, n / scale * 100);
+  const hrs = caps[c] > 0 ? x.queue / caps[c] : 99, tone = x.sc >= 90 ? 'ok' : x.sc >= 75 ? 'warn' : 'bad';
+  return `<div class="sf-card ${tone === 'bad' ? 'hot' : tone === 'warn' ? 'amber' : ''}">
+    <div class="hd"><b>${k.n}</b><span class="sf-chip ${tone}">SERVICE ${x.sc.toFixed(0)}%</span></div>
+    <div class="sf-bar" role="img" aria-label="Dock ${x.dock}, sort queue ${x.queue}, ready ${x.ready}"><i class="d" style="width:${p(x.dock)}%"></i><i class="q" style="width:${p(x.queue)}%"></i><i class="r" style="width:${p(x.ready)}%"></i></div>
+    <div class="sf-nums"><span>Dock <b>${sfK(x.dock)}</b></span><span>Sort <b>${sfK(x.queue)}</b></span><span>Ready <b>${sfK(x.ready)}</b></span><span>Cap <b>${sfK(caps[c])}/hr</b></span>${actions ? `<span>Clears in <b>${caps[c] === 0 ? 'never' : hrs.toFixed(1) + 'h'}</b></span><span>Late <b class="${x.late > 0 ? 'bad' : ''}">${sfK(x.late)}</b></span><span>Sorted today <b>${sfK(x.proc)}</b></span>` : ''}</div>
+    ${actions ? `<div class="sf-acts"><button class="btn sm" data-sf="charter" data-v="${c}" ${R.cash < SF_BAL.charterFee || x.ready < 500 ? 'disabled' : ''} title="Send a box truck in 30 minutes">CHARTER TRUCK ${sfMoney(SF_BAL.charterFee)}</button></div>` : ''}
+  </div>`;
+}
+
+/* ---------- FLOOR ---------- */
+function sfFloor(R) {
+  const m = sfSum(R), caps = sfCaps(R), runs = R.runs.filter(r => r.st !== 'Completed').map(r => [sfUntil(R, r), r]).sort((a, b) => a[0] - b[0]).slice(0, 3);
+  const alerts = R.ev.filter(e => !e.dis && e.ttl > 0).slice(0, 4), vol = m.vol;
+  const worst = R.lowStreak;
+  return `<div class="sf-frame"><canvas data-scene="sf-floor" width="160" height="100" aria-label="The sorting floor, live"></canvas></div>
+  <div class="sf-goal"><div class="l"><span>Quarter progress</span><b>Day ${R.day} of ${SF_QDAYS}</b></div><div class="sf-meter"><i style="width:${Math.min(100, (R.day - 1 + R.min / 1440) / SF_QDAYS * 100)}%;background:var(--warn)"></i></div>
+    <div class="l"><span>Mail volume today</span><b class="${vol > 1.4 ? 'bad' : vol > 1.15 ? 'warn' : ''}">${vol.toFixed(2)}x (${SF_DAYNAMES[sfDow(R.day)]})</b></div>
+    <div class="l"><span>Today so far</span><b class="${m.net >= 0 ? 'ok' : 'bad'}">${m.net >= 0 ? '+' : ''}${sfMoney(m.net)}</b></div>
+    ${worst ? `<div class="l"><span>District strikes</span><b class="bad">${worst} of ${SF_BAL.svcStrikes}</b></div>` : ''}</div>
+  <div>${sfTips(R, m, caps)}</div>
+  <section class="sf-sec"><h3><span>MAIL FLOW</span><em><i style="color:#7f9cf5">■</i> dock <i style="color:var(--warn)">■</i> sort <i style="color:var(--good)">■</i> ready</em></h3>${SF_CATS.map(c => sfStreamCard(R, c, caps, false)).join('')}</section>
+  <section class="sf-sec"><h3><span>NEXT TRUCKS</span><em>TRUCKS tab for more</em></h3>${runs.map(([u, r]) => sfRunMini(R, r, u)).join('') || '<p class="sub">No more trucks today.</p>'}</section>
+  <section class="sf-sec"><h3><span>ALERTS</span><em>${alerts.length ? alerts.length + ' active' : 'all clear'}</em></h3>${alerts.length ? '<div class="sf-log">' + alerts.map(e => sfEvHTML(e, true)).join('') + '</div>' : '<p class="sub">Nothing needs you right now.</p>'}</section>`;
+}
+function sfUntil(R, r) { return r.charter ? Math.max(0, (r.due - R.ticks) * 15) : (sfEta(r) - R.min + 1440) % 1440; }
+function sfRunMini(R, r, u) {
+  const st = r.st === 'Delayed' ? 'warn' : r.st === 'En Route' ? 'in' : '';
+  return `<div class="sf-card ${r.dir === 'in' ? '' : 'good'}"><div class="hd"><b>${esc(r.code)} · ${esc(r.place)}</b><span class="sf-chip ${st}">${r.dir === 'in' ? 'INBOUND' : 'OUTBOUND'}</span></div><div class="sub">${r.charter ? 'Charter' : 'Due ' + sfClock(sfEta(r))} · in ${sfDur(u)} · ${esc(r.st)} · cap ${sfK(r.cap)}</div></div>`;
+}
+function sfEvHTML(e, dismiss) {
+  return `<div class="sf-ev ${e.sev}${e.ttl > 0 ? '' : ' old'}"><small>DAY ${e.day} · ${e.t} · ${esc(e.cat).toUpperCase()}</small><b>${esc(e.title)}</b><p>${esc(e.desc)}</p>${dismiss && !e.dis ? `<button class="xx" data-sf="dismiss" data-id="${e.id}" aria-label="Dismiss">X</button>` : ''}</div>`;
+}
+
+/* ---------- CREW ---------- */
+function sfCrew(R) {
+  const act = {}; SF_TOURS.forEach(t => { act[t] = R.emps.filter(e => e.tour === t && (e.st === 'Active' || e.st === 'Overtime')).length; });
+  const grid = `<table class="sf-grid"><tr><th>Assigned / need</th>${SF_DEPTS.map(d => `<th>${SF_DEPT[d].s}</th>`).join('')}</tr>${SF_TOURS.map(t => `<tr class="${t === R.tour ? 'now' : ''}"><th>${t.replace('Tour ', 'T')} ${SF_TOUR_INFO[t].slice(0, 2)}h${t === R.tour ? ' ●' : ''}</th>${SF_DEPTS.map(d => {
+    const have = R.emps.filter(e => e.tour === t && e.dept === d).length, want = SF_TARGET[t][d];
+    return `<td class="${have >= want ? 'ok' : have === want - 1 ? 'warn' : 'bad'}">${have}/${want}</td>`; }).join('')}</tr>`).join('')}</table>`;
+  const list = R.emps.filter(e => SFU.filter === 'All' || e.tour === SFU.filter).sort((a, b) => SF_TOURS.indexOf(a.tour) - SF_TOURS.indexOf(b.tour) || SF_DEPTS.indexOf(a.dept) - SF_DEPTS.indexOf(b.dept));
+  const pays = { 'Flex Clerk': 20.5, 'Mail Handler': 24.5, 'Machine Clerk': 27.5, 'Mechanic': 31 };
+  return `<section class="sf-sec"><h3><span>COVERAGE</span><em>on floor now: ${act[R.tour]} this tour</em></h3>${grid}</section>
+  <section class="sf-sec"><h3><span>HIRE</span><em>${sfMoney(SF_BAL.hireFee)} onboarding, then paid every tour</em></h3><div class="sf-card"><div class="sf-hire">
+    <label>Role<select data-sfsel="pos">${Object.keys(pays).map(p => `<option ${SFU.pos === p ? 'selected' : ''} value="${p}">${p} $${pays[p].toFixed(2)}/h</option>`).join('')}</select></label>
+    <label>Floor<select data-sfsel="dept">${SF_DEPTS.map(d => `<option ${SFU.dept === d ? 'selected' : ''} value="${d}">${SF_DEPT[d].n}</option>`).join('')}</select></label>
+    <label>Tour<select data-sfsel="tour">${SF_TOURS.map(t => `<option ${SFU.tour === t ? 'selected' : ''} value="${t}">${t}</option>`).join('')}</select></label>
+    <button class="btn primary sm" data-sf="hire" ${R.cash < SF_BAL.hireFee ? 'disabled' : ''}>HIRE ${sfMoney(SF_BAL.hireFee)}</button></div></div></section>
+  <section class="sf-sec"><h3><span>ROSTER</span><em>${R.emps.length} people</em></h3>
+    <div class="sf-chips" style="margin-bottom:8px">${['All'].concat(SF_TOURS).map(f => `<button data-sf="filter" data-v="${f}" aria-pressed="${SFU.filter === f}">${f.replace('Tour ', 'T')}</button>`).join('')}</div>
+    ${list.map(e => sfEmpCard(R, e)).join('')}</section>`;
+}
+function sfEmpCard(R, e) {
+  const stc = { Active: 'ok', Overtime: 'warn', Absent: 'bad', Scheduled: '', Off: '' }[e.st], fat = Math.round(e.fat);
+  return `<div class="sf-card sf-emp ${e.st === 'Absent' ? 'hot' : e.st === 'Overtime' ? 'amber' : ''}"><div class="hd"><b>${esc(e.n)}</b><span class="sf-chip ${stc}">${e.st.toUpperCase()}</span></div>
+    <div class="sub">${esc(e.pos)} · skill ${Math.round(e.skill * 100)}% · $${e.rate.toFixed(2)}/h · shows up ${Math.round(e.att * 100)}% · OT this week ${e.otWk.toFixed(1)}h</div>
+    <div class="sf-meter" title="Fatigue ${fat}%"><i style="width:${fat}%;background:${fat > 75 ? 'var(--bad)' : fat > 50 ? 'var(--warn)' : 'var(--good)'}"></i></div>
+    <div class="pick"><select data-sfsel="edept" data-id="${e.id}" aria-label="Floor for ${esc(e.n)}">${SF_DEPTS.map(d => `<option value="${d}" ${e.dept === d ? 'selected' : ''}>${SF_DEPT[d].n}</option>`).join('')}</select>
+      <select data-sfsel="etour" data-id="${e.id}" aria-label="Tour for ${esc(e.n)}">${SF_TOURS.map(t => `<option ${e.tour === t ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+    <div class="sf-acts"><button class="btn sm ${e.otAuth ? 'warn' : ''}" data-sf="otauth" data-id="${e.id}" title="Hold over for 2 hours at tour end when the sort queue is big">${e.otAuth ? 'OT: AUTO' : 'OT: NO'}</button>
+      ${e.st === 'Scheduled' || e.st === 'Off' ? `<button class="btn sm" data-sf="callin" data-id="${e.id}" title="2 hours at 1.5x pay">CALL IN</button>` : ''}
+      ${e.hired ? `<button class="btn sm danger" data-sf="release" data-id="${e.id}">LET GO</button>` : ''}</div></div>`;
+}
+
+/* ---------- MAIL ---------- */
+function sfMail(R) {
+  const m = sfSum(R), caps = sfCaps(R), dock = sfDockCap(R);
+  return `<section class="sf-sec"><h3><span>PIPELINE</span><em>${R.tour}</em></h3><div class="sf-card"><div class="sf-nums"><span>At dock <b>${sfK(m.dock)}</b></span><span>Dock moves <b>${sfK(dock)}/hr</b></span><span>Sort queue <b>${sfK(m.queue)}</b></span><span>Ready <b>${sfK(m.ready)}</b></span><span>Sorted today <b>${sfK(m.proc)}</b></span><span>Dispatched today <b>${sfK(m.disp)}</b></span></div>
+    <div class="sub">Trucks drop mail at the dock. The dock crew and conveyor move it to the sort floor. Sorter crews and machines turn it into ready mail. Outbound trucks take what is ready.</div></div></section>
+  <section class="sf-sec"><h3><span>STREAMS</span><em>late mail costs fines</em></h3>${SF_CATS.map(c => sfStreamCard(R, c, caps, true)).join('')}</section>`;
+}
+
+/* ---------- TRUCKS ---------- */
+function sfTrucksTab(R) {
+  const rows = R.runs.map(r => [r.st === 'Completed' ? 9999 : sfUntil(R, r), r]).sort((a, b) => a[0] - b[0]);
+  return `<section class="sf-sec"><h3><span>FLEET</span><em>${SF_DAYNAMES[sfDow(R.day)]} schedule</em></h3><div class="sf-card"><div class="sub">Inbound trucks fill the dock. Outbound trucks take whatever is sorted and ready when they leave, split evenly across the streams they carry. Holding a truck buys sorting time but costs ${sfMoney(SF_BAL.holdFee)} per 30 minutes.</div>
+    <div class="sf-hire" style="grid-template-columns:1fr 1fr"><label>Charter a truck for<select data-sfsel="cat">${SF_CATS.map(c => `<option value="${c}" ${SFU.cat === c ? 'selected' : ''}>${SF_CAT[c].n} (${sfK(R.st[c].ready)} ready)</option>`).join('')}</select></label>
+    <button class="btn primary sm" data-sf="charter" data-v="${SFU.cat}" ${R.cash < SF_BAL.charterFee ? 'disabled' : ''}>CHARTER ${sfMoney(SF_BAL.charterFee)}</button></div></div></section>
+  <section class="sf-sec"><h3><span>RUNS</span><em>soonest first</em></h3>${rows.map(([u, r]) => sfRunCard(R, r, u)).join('')}</section>`;
+}
+function sfRunCard(R, r, u) {
+  const done = r.st === 'Completed', delayed = r.delay > 0 || r.hold > 0, staged = r.dir === 'out' ? r.serves.reduce((a, c) => a + R.st[c].ready, 0) : 0;
+  return `<div class="sf-card ${done ? '' : r.dir === 'in' ? '' : 'good'}"><div class="hd"><b>${esc(r.code)}</b><span class="sf-chip ${r.dir === 'in' ? 'in' : 'ok'}">${r.dir === 'in' ? 'INBOUND' : 'OUTBOUND'}</span></div>
+    <div class="sub">${esc(r.place)} · ${esc(r.veh)}</div>
+    <div class="sf-nums"><span>${r.charter ? 'Charter' : 'ETA'} <b class="${delayed ? 'warn' : ''}">${r.charter ? 'soon' : sfClock(sfEta(r))}${delayed ? ' (+' + (r.delay + r.hold) + 'm)' : ''}</b></span><span>${done ? 'Moved <b class="ok">' + r.last.toLocaleString('en-US') + '</b>' : 'In <b>' + sfDur(u) + '</b>'}</span><span>Cap <b>${sfK(r.cap)}</b></span><span>${esc(r.st)}</span>${!done && r.dir === 'out' ? `<span>Ready for it <b class="${staged < r.cap * 0.3 ? 'warn' : 'ok'}">${sfK(staged)}</b></span>` : ''}</div>
+    ${!done && r.dir === 'out' && !r.charter ? `<div class="sf-acts"><button class="btn sm warn" data-sf="hold" data-id="${r.id}" ${R.cash < SF_BAL.holdFee ? 'disabled' : ''}>HOLD +30M ${sfMoney(SF_BAL.holdFee)}</button></div>` : ''}</div>`;
+}
+
+/* ---------- MACHINES ---------- */
+function sfMachinesTab(R) {
+  return `<section class="sf-sec"><h3><span>MACHINES</span><em>below 60% they start jamming</em></h3>${R.eq.map(q => {
+    const c = Math.round(q.cond), tone = q.st === 'Breakdown' ? 'bad' : q.st === 'Degraded' || q.st === 'Maintenance' ? 'warn' : 'ok';
+    return `<div class="sf-card ${q.st === 'Breakdown' ? 'hot' : q.st === 'Running' ? '' : 'amber'}"><div class="hd"><b>${esc(q.n)}</b><span class="sf-chip ${tone}">${q.st.toUpperCase()}</span></div>
+      <div class="sf-meter"><i style="width:${c}%;background:${c >= 75 ? 'var(--good)' : c >= 50 ? 'var(--warn)' : 'var(--bad)'}"></i></div>
+      <div class="sf-nums"><span>Condition <b>${c}%</b></span><span>${q.dept === 'dock' ? 'Moves dock mail' : 'Load <b>' + q.util + '%</b>'}</span>${q.base ? `<span>Rated <b>${sfK(q.base)}/hr</b></span>` : ''}</div>
+      <div class="sf-acts"><button class="btn sm" data-sf="pm" data-id="${q.id}" ${q.st === 'Maintenance' || q.st === 'Breakdown' || q.cond > 96 ? 'disabled' : ''}>${q.st === 'Maintenance' ? 'IN SERVICE ' + q.mLeft * 15 + 'M' : 'SERVICE 1H ' + sfMoney(SF_BAL.pmCost)}</button></div></div>`; }).join('')}</section>
+  <section class="sf-sec"><h3><span>EVENT LOG</span><em>${R.ev.length} recent</em></h3><div class="sf-log">${R.ev.map(e => sfEvHTML(e, false)).join('')}</div></section>`;
+}
+
+/* ---------- BOOKS ---------- */
+function sfSpark(vals, color) {
+  if (vals.length < 2) return '<div class="sub">Fills in as days pass.</div>';
+  const w = 300, h = 70, lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), sp = hi - lo || 1;
+  const pts = vals.map((v, i) => (i / (vals.length - 1) * w).toFixed(1) + ',' + (h - 6 - (v - lo) / sp * (h - 12)).toFixed(1)).join(' ');
+  return `<svg class="sf-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="Trend"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2.5"/></svg>`;
+}
+function sfBooks(R) {
+  const m = sfSum(R), f = R.fin, last = R.days.slice(-7), cashPts = R.hist.map(h => h.cash);
+  const avg = R.svcN ? R.svcSum / R.svcN : 0, gain = R.cash - R.startCash;
+  return `<section class="sf-sec"><h3><span>TODAY'S LEDGER</span><em>day ${R.day}</em></h3><div class="sf-card"><div class="sf-ledger">
+    <div><span>Sorting revenue</span><b class="ok">+${sfMoney(f.rev + f.bonus)}</b></div><div><span>Regular payroll</span><b>-${sfMoney(f.labor)}</b></div><div><span>Overtime (1.5x)</span><b>-${sfMoney(f.ot)}</b></div>
+    <div><span>Machines, parts, truck fees</span><b>-${sfMoney(f.equip)}</b></div><div><span>Building and utilities</span><b>-${sfMoney(f.over)}</b></div><div><span>Late-mail fines</span><b class="${f.fines > 0 ? 'bad' : ''}">-${sfMoney(f.fines)}</b></div><div><span>Hiring</span><b>-${sfMoney(f.hire)}</b></div>
+    <div class="tot"><span>Net so far</span><b class="${m.net >= 0 ? 'ok' : 'bad'}">${m.net >= 0 ? '+' : '-'}${sfMoney(Math.abs(m.net))}</b></div></div></div></section>
+  <section class="sf-sec"><h3><span>QUARTER GOALS</span><em>Q${R.quarter}</em></h3><div class="sf-card"><div class="sf-ledger">
+    <div><span>Survive to day ${SF_QDAYS}</span><b>${R.day - 1} done</b></div><div><span>Cash vs start (${sfMoney(R.startCash)})</span><b class="${gain >= 0 ? 'ok' : 'bad'}">${gain >= 0 ? '+' : '-'}${sfMoney(Math.abs(gain))}</b></div>
+    <div><span>Average service</span><b class="${sfTone(avg, 90, 80)}">${avg ? avg.toFixed(1) : '-'}%</b></div><div><span>Daily payroll now</span><b>${sfMoney(m.payroll)}</b></div></div>
+    <div class="sub">Grade: S needs 96%+ service and +$45k, A needs 90%+ and +$15k, B needs 82%+ and no loss. You lose the plant if cash falls below ${sfMoney(SF_BAL.bankrupt)} or service ends ${SF_BAL.svcStrikes} days in a row under ${SF_BAL.svcFloor}%.</div></div></section>
+  <section class="sf-sec"><h3><span>CASH TREND</span><em>last 72 hours</em></h3>${sfSpark(cashPts, '#a7f070')}</section>
+  <section class="sf-sec"><h3><span>RECENT DAYS</span><em>net / service</em></h3>${last.length ? `<table class="sf-tbl"><tr><th>Day</th><th>Revenue</th><th>Costs</th><th>Net</th><th>Svc</th></tr>${last.map(d => `<tr><td>${d.day} ${SF_DAYNAMES[sfDow(d.day)]}</td><td>${sfK(d.rev)}</td><td>${sfK(d.cost)}</td><td class="${d.net >= 0 ? 'ok' : 'bad'}">${d.net >= 0 ? '+' : '-'}${sfK(Math.abs(d.net))}</td><td class="${sfTone(d.svcEnd, 90, 75)}">${d.svcEnd.toFixed(0)}%</td></tr>`).join('')}</table>` : '<p class="sub">The first day report appears at midnight.</p>'}</section>
+  <section class="sf-sec"><div class="sf-acts"><button class="btn sm" data-sf="save">SAVE NOW</button><button class="btn sm" data-act="backup">BACK UP ALL SAVES</button><button class="btn sm" data-sf="howto">HOW TO PLAY</button><button class="btn sm danger" data-sf="newask">NEW PLANT</button></div></section>`;
+}
+
+/* ---------- title, end, modals ---------- */
+function sfTitleHTML() {
+  const R = SFS.run, M = SFS.meta;
+  return `<div class="sf"><div class="sf-main sf-title"><a class="sf-back" href="#">◀ Arcade</a>
+    <div class="sf-frame"><canvas data-scene="sf-title" width="160" height="100" aria-label="A busy mail sorting plant with a truck at the dock"></canvas></div>
+    <h1 class="sf-logo">SORTING<span>FLOOR</span></h1>
+    <p class="sf-lede">You manage the Riverbend Sort Center. Trucks drop mail at the dock, crews and machines sort it, trucks haul it out. Run three shifts for a 30-day peak season: hire ahead of the volume, keep the machines alive and watch the cash.</p>
+    <div class="sf-menu">${R && !R.over ? `<button class="btn primary big" data-sf="continue">CONTINUE · DAY ${R.day}</button>` : ''}<button class="btn ${R && !R.over ? '' : 'primary big'}" data-sf="${R && !R.over ? 'newask' : 'new'}">NEW PLANT</button><button class="btn" data-sf="howto">HOW TO PLAY</button></div>
+    ${M.quarters ? `<p class="sf-lede dim">Quarters finished: ${M.quarters} · best grade ${esc(M.best)}</p>` : ''}</div></div>`;
+}
+function sfEndHTML(R) {
+  const o = R.over, win = o.kind === 'win';
+  const why = { bankrupt: 'Cash fell below ' + sfMoney(SF_BAL.bankrupt) + '. The district froze your budget and brought in a new manager.', replaced: 'Service ended ' + SF_BAL.svcStrikes + ' days in a row under ' + SF_BAL.svcFloor + '%. The district replaced you.' }[o.kind];
+  return `<div class="sf"><div class="sf-main sf-end"><a class="sf-back" href="#">◀ Arcade</a>
+    <div class="sf-frame"><canvas data-scene="sf-title" width="160" height="100" aria-label="The sorting plant"></canvas></div>
+    ${win ? `<div class="sf-grade">${esc(o.grade)}</div><h1 class="sf-logo" style="font-size:clamp(16px,4.5vw,26px)">QUARTER ${R.quarter} COMPLETE</h1>
+      <p class="sf-lede">Average service <b>${o.svc}%</b>. Cash went from ${sfMoney(R.startCash)} to <b>${sfMoney(R.cash)}</b> (${o.gain >= 0 ? '+' : '-'}${sfMoney(Math.abs(o.gain))}).</p>
+      <p class="sf-lede dim">${{ S: 'A model plant. The district wants you running the next one.', A: 'Strong work. A little more margin and it is an S.', B: 'Solid, but the books were thin.', C: 'You kept the doors open. Next time hire ahead of the volume.' }[o.grade]}</p>
+      <div class="sf-menu"><button class="btn primary big" data-sf="nextq">QUARTER ${R.quarter + 1} (+${Math.round(SF_BAL.qGrowth * 100)}% MAIL)</button><button class="btn" data-sf="new">NEW PLANT</button></div>`
+    : `<div class="sf-grade lose">FIRED</div><h1 class="sf-logo" style="font-size:clamp(16px,4.5vw,26px)">DAY ${o.day} OF ${SF_QDAYS}</h1><p class="sf-lede">${why}</p>
+      <p class="sf-lede dim">Volume grows about 2% a day all quarter, so a crew that was enough in week one is not enough in week four.</p>
+      <div class="sf-menu"><button class="btn primary big" data-sf="new">TRY AGAIN</button></div>`}</div></div>`;
+}
+function sfReportModal(R) {
+  const d = R.report; if (!d) return; R.report = null; sfStore();
+  const tomorrow = sfVolFor(R.day, R.quarter), today = sfVolFor(R.day - 1, R.quarter), chg = Math.round((tomorrow / today - 1) * 100);
+  modal(`<h2>DAY ${d.day} REPORT · ${SF_DAYNAMES[sfDow(d.day)].toUpperCase()}</h2>
+    <div class="sf-ledger"><div><span>Revenue</span><b class="ok">+${sfMoney(d.rev)}</b></div><div><span>Payroll (incl. overtime ${sfMoney(d.ot)})</span><b>-${sfMoney(d.labor)}</b></div><div><span>Machines and truck fees</span><b>-${sfMoney(d.equip)}</b></div>
+      <div><span>Building and utilities</span><b>-${sfMoney(d.over)}</b></div><div><span>Late-mail fines</span><b class="${d.fines ? 'bad' : ''}">-${sfMoney(d.fines)}</b></div><div><span>Hiring</span><b>-${sfMoney(d.hire)}</b></div>
+      <div class="tot"><span>Net</span><b class="${d.net >= 0 ? 'ok' : 'bad'}">${d.net >= 0 ? '+' : '-'}${sfMoney(Math.abs(d.net))}</b></div></div>
+    <p style="margin-top:10px">Service averaged <b>${d.svc.toFixed(1)}%</b> and ended at <b class="${sfTone(d.svcEnd, 90, 75)}">${d.svcEnd.toFixed(0)}%</b>. ${sfK(d.proc)} sorted, ${sfK(d.disp)} dispatched, ${sfK(d.left)} left on the floor. Cash: <b>${sfMoney(d.cash)}</b>.</p>
+    <p>Tomorrow is ${SF_DAYNAMES[sfDow(R.day)]}: ${chg > 2 ? `about <b class="warn">${chg}% more</b> mail than today.` : chg < -2 ? `about <b class="ok">${-chg}% less</b> mail than today.` : 'about the same mail as today.'}${R.lowStreak ? ` <b class="bad">Strike ${R.lowStreak} of ${SF_BAL.svcStrikes}.</b>` : ''}</p>
+    <div class="row"><button class="btn primary" data-sf="cont">START DAY ${R.day}</button></div>`);
+}
+function sfHowModal() {
+  modal(`<button class="x" data-act="close">CLOSE</button><h2>HOW TO RUN THE FLOOR</h2><div class="sf-how">
+    <h4>THE FLOW</h4><p>Trucks unload at the <b>dock</b>. Dock crews move mail to the <b>sort queue</b>. Letter and parcel crews on machines sort it into <b>ready</b>. Outbound trucks haul ready mail away and you earn money for every piece sorted.</p>
+    <h4>THREE TOURS</h4><p>The plant runs three shifts (22:00, 06:00, 14:00). People can call out sick when a tour starts, and tired workers are slower and miss more shifts. Overtime pays 1.5x.</p>
+    <h4>WHAT YOU CONTROL</h4><ul><li><b>CREW:</b> hire, move people between floors and tours, set who can be held over, call someone in.</li><li><b>MACHINES:</b> service them before they hit 60% or they jam.</li><li><b>TRUCKS:</b> hold an outbound truck for 30 minutes or charter an extra one.</li></ul>
+    <h4>HOW YOU LOSE</h4><p>Cash below ${sfMoney(SF_BAL.bankrupt)}, or service under ${SF_BAL.svcFloor}% at midnight ${SF_BAL.svcStrikes} days running. Mail volume climbs about 2% a day, and Mondays are the heaviest.</p>
+    <h4>CONTROLS</h4><p>Play with the speed buttons. The game pauses by itself at midnight for the day report and whenever a machine jams. Progress saves automatically.</p></div>
+    <div class="row"><button class="btn primary" data-act="close">GOT IT</button></div>`);
+}
+function sfMenuModal() {
+  modal(`<button class="x" data-act="close">CLOSE</button><h2>PLANT MENU</h2><div class="sf-acts">
+    <button class="btn sm" data-sf="save">SAVE NOW</button><button class="btn sm" data-sf="howto">HOW TO PLAY</button><button class="btn sm" data-sf="mute">SOUND: ${S.muted ? 'OFF' : 'ON'}</button>
+    <button class="btn sm" data-act="backup">BACK UP ALL SAVES</button><button class="btn sm danger" data-sf="newask">NEW PLANT</button></div>`);
+}
+function sfNewAsk() { modal(`<h2>START A NEW PLANT?</h2><p>This erases your current plant in this browser.</p><div class="row"><button class="btn" data-act="close">CANCEL</button><button class="btn danger" data-sf="new">ERASE &amp; START</button></div>`); }
+
+/* ---------- input ---------- */
+document.addEventListener('click', e => {
+  if (UI.view !== 'sf') return;
+  const b = e.target.closest('[data-sf]'); if (!b || b.disabled) return;
+  const R = SFS.run, a = b.dataset.sf, v = b.dataset.v, id = b.dataset.id, res = msg => { if (msg) { toast(msg); SFX.bad(); } else SFX.ok(); sfStore(); sfRefresh(true); };
+  switch (a) {
+    case 'new': closeModal(); sfStopTimer(); SFS.run = sfNew(); SFU.screen = 'run'; SFU.tab = 'floor'; sfStore(); SFX.good(); sfRender(); if (!SFS.meta.quarters) sfHowModal(); break;
+    case 'newask': sfNewAsk(); break;
+    case 'continue': SFU.screen = 'run'; SFX.tap(); sfRender(); break;
+    case 'nextq': sfNextQuarter(R); SFU.screen = 'run'; SFU.tab = 'floor'; sfStore(); SFX.good(); sfRender(); break;
+    case 'tab': SFU.tab = v; SFX.tap(); sfRender(); break;
+    case 'speed': SFX.tap(); sfSetSpeed(Number(v)); break;
+    case 'step': if (R && !R.speed) { sfTick(R); if (R.report || R.over) { sfStore(); sfAfterDay(); break; } sfRefresh(true); SFX.tap(); } break;
+    case 'tour': if (R && !R.speed) { sfAdvanceTour(R); if (R.report || R.over) { sfStore(); sfAfterDay(); break; } sfStore(); sfRefresh(true); SFX.blip(); } break;
+    case 'cont': closeModal(); SFX.blip(); break;
+    case 'menu': SFX.tap(); sfSetSpeed(0); sfMenuModal(); break;
+    case 'howto': sfSetSpeed(0); sfHowModal(); break;
+    case 'save': sfStore(); closeModal(); toast('Plant saved.'); break;
+    case 'mute': S.muted = !S.muted; persist(); closeModal(); toast('Sound ' + (S.muted ? 'off' : 'on') + '.'); break;
+    case 'filter': SFU.filter = v; SFX.tap(); sfRefresh(true); break;
+    case 'dismiss': sfDismiss(R, id); SFX.tap(); sfRefresh(true); break;
+    case 'hire': res(sfHire(R, SFU.dept, SFU.tour, SFU.pos)); break;
+    case 'release': res(sfRelease(R, id)); break;
+    case 'otauth': res(sfToggleOT(R, id)); break;
+    case 'callin': res(sfCallIn(R, id)); break;
+    case 'pm': res(sfPM(R, id)); break;
+    case 'hold': res(sfHold(R, id)); break;
+    case 'charter': res(sfCharter(R, v)); break;
+  }
+});
+document.addEventListener('change', e => {
+  if (UI.view !== 'sf') return; const el = e.target.closest('[data-sfsel]'); if (!el) return; const R = SFS.run, k = el.dataset.sfsel, v = el.value;
+  if (k === 'pos' || k === 'dept' || k === 'tour' || k === 'cat') { SFU[k] = v; return; }
+  if (k === 'edept') sfReassign(R, el.dataset.id, { dept: v }); else if (k === 'etour') sfReassign(R, el.dataset.id, { tour: v });
+  SFX.tap(); sfStore(); sfRefresh(true);
+});
+
+/* ---------- art: the plant ---------- */
+function sfScene(cv, ts) {
+  const c = cv.getContext('2d'), W = cv.width, H = cv.height, t = ts / 1000, live = cv.dataset.scene === 'sf-floor' && SFS.run, R = live ? SFS.run : null;
+  const hr = R ? R.min / 60 : (t / 3) % 24, night = hr < 6 || hr >= 22, dusk = (hr >= 18 && hr < 22) || (hr >= 5 && hr < 6);
+  const CL = ['#73eff7', '#ffcd75', '#ef7d57', '#a7f070'], rect = (x, y, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), w, h); };
+  rect(0, 0, W, H, '#1a1c2c'); rect(0, 0, W, 54, '#29366f'); rect(0, 54, W, 46, '#333c57');
+  for (let y = 62; y < H; y += 16) rect(0, y, W, 1, '#3d4866'); for (let x = 0; x < W; x += 20) rect(x, 54, 1, 46, '#3d4866');
+  for (let i = 0; i < 4; i++) { const x = 8 + i * 38; rect(x - 1, 3, 30, 13, '#10121e'); rect(x, 4, 28, 11, night ? '#1a1c2c' : dusk ? '#ef7d57' : '#73eff7'); if (night) { rect(x + 5 + (i * 7) % 15, 7, 1, 1, '#f4f4f4'); rect(x + 20, 11, 1, 1, '#f4f4f4'); rect(x + 12, 6, 1, 1, '#94b0c2'); } }
+  /* dock doors, hazard stripe, trucks */
+  const inb = R ? R.runs.find(r => r.dir === 'in' && r.st !== 'Completed' && sfUntil(R, r) <= 60) : null, outb = R ? R.runs.find(r => r.dir === 'out' && r.st !== 'Completed' && sfUntil(R, r) <= 30) : null;
+  const demo = !R, ph = (t % 9) / 9;
+  for (let i = 0; i < 3; i++) { rect(6 + i * 40, 20, 30, 30, '#10121e'); rect(6 + i * 40, 20, 30, 2, '#566c86'); }
+  const truck = (x, col) => { rect(x, 30, 22, 17, '#f4f4f4'); rect(x, 36, 22, 3, col); rect(x + 22, 34, 8, 13, col); rect(x + 24, 36, 4, 4, '#73eff7'); rect(x + 3, 46, 5, 5, '#1a1c2c'); rect(x + 22, 46, 5, 5, '#1a1c2c'); };
+  if (inb || (demo && ph < 0.6)) { const k = inb ? Math.max(0, Math.min(1, 1 - sfUntil(R, inb) / 60)) : Math.min(1, ph / 0.2); truck(-30 + 36 * k, '#3b5dc9'); }
+  if (outb || (demo && ph > 0.4)) { const k = outb ? Math.max(0, Math.min(1, 1 - sfUntil(R, outb) / 30)) : Math.min(1, (ph - 0.4) / 0.2); truck(166 - 70 * k - (R ? 0 : 0), '#b13e53'); }
+  for (let x = 0; x < W; x += 8) rect(x, 52, 4, 2, (x / 8) % 2 ? '#ffcd75' : '#1a1c2c');
+  /* belts and boxes */
+  const flow = R ? SF_CATS.map(cc => R.st[cc].dock + R.st[cc].queue) : [5000, 2000, 900, 1100];
+  rect(0, 58, W, 5, '#566c86'); for (let x = -((t * 14) % 8); x < W; x += 8) rect(x, 60, 3, 1, '#333c57');
+  rect(0, 94, W, 4, '#566c86');
+  const boxes = (y, n, speed, seed, cols) => { for (let i = 0; i < n; i++) { const x = ((i * 31 + seed * 7 + t * speed) % (W + 12)) - 8; rect(x, y, 5, 4, cols[(i + seed) % cols.length]); rect(x, y, 5, 1, '#f4f4f4'); } };
+  const total = flow.reduce((a, b) => a + b, 0);
+  boxes(55, Math.max(2, Math.min(9, Math.round(total / 2500))), 18, 1, CL);
+  boxes(90, Math.max(2, Math.min(8, Math.round((R ? SF_CATS.reduce((a, cc) => a + R.st[cc].ready, 0) : 12000) / 3500))), 16, 3, CL);
+  /* machines, crews */
+  const defs = [['LA', 10, 30], ['LB', 46, 30], ['FS', 82, 24], ['PS', 110, 22]];
+  defs.forEach(([id, x, w], i) => {
+    const q = R ? R.eq.find(m => m.id === id) : { st: 'Running', util: 80 }, bad = q.st === 'Breakdown', deg = q.st === 'Degraded' || q.st === 'Maintenance';
+    rect(x, 66, w, 24, bad ? '#6a2a30' : '#566c86'); rect(x, 66, w, 4, bad ? '#b13e53' : '#94b0c2'); rect(x + 3, 74, w - 6, 8, '#333c57');
+    for (let k = 0; k < 3; k++) rect(x + 4 + k * 6, 76, 4, 4, !bad && ((t * 3 + k + i) % 3 < 1.6) ? '#a7f070' : '#29366f');
+    const blink = bad ? (Math.floor(t * 3) % 2 === 0) : true; rect(x + w - 6, 67, 3, 2, blink ? (bad ? '#ef7d57' : deg ? '#ffcd75' : '#a7f070') : '#333c57');
+    const dept = i < 3 ? 'letters' : 'parcels', n = R ? Math.min(2, R.emps.filter(e => e.dept === dept && (e.st === 'Active' || e.st === 'Overtime')).length) : 2;
+    for (let k = 0; k < n; k++) { const px = x + 5 + k * 10 + (Math.floor(t * 1.2 + i + k) % 2); rect(px, 85, 3, 3, '#e8b58c'); rect(px, 88, 3, 5, ['#3b5dc9', '#38b764', '#b13e53'][(i + k) % 3]); rect(px, 93, 1, 2, '#1a1c2c'); rect(px + 2, 93, 1, 2, '#1a1c2c'); }
+  });
+  /* dispatch cage */
+  const rdy = R ? SF_CATS.reduce((a, cc) => a + R.st[cc].ready, 0) : 12000, stack = Math.max(1, Math.min(7, Math.round(rdy / 3500)));
+  rect(136, 60, 22, 32, '#1a1c2c'); rect(136, 60, 22, 1, '#ffcd75'); for (let k = 0; k < stack; k++) rect(138 + (k % 2) * 8, 88 - k * 4, 8, 4, CL[k % 4]);
+  if (night) { c.fillStyle = 'rgba(16,18,30,.28)'; c.fillRect(0, 0, W, H); }
+}
+/* ===== end SORTING FLOOR: UI ===== */
 
 </script>
 </body>

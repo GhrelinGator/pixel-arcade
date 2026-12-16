@@ -1,7 +1,7 @@
 {
   "name": "Pixel Arcade",
   "short_name": "Pixel Arcade",
-  "description": "Free pixel-art browser games: Pixel Clinic and The Deep Rear.",
+  "description": "Free pixel-art browser games: Pixel Clinic, The Deep Rear, Turnover and Sorting Floor.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
