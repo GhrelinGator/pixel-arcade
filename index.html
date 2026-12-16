@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pixel Arcade</title>
-<meta name="description" content="Free browser games: Pixel Clinic, The Deep Rear, Turnover and Sorting Floor.">
+<meta name="description" content="Free browser games: Pixel Clinic, The Deep Rear, Turnover and Mail Call.">
 <meta name="theme-color" content="#1a1c2c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -635,6 +635,7 @@ textarea.code { width: 100%; height: 84px; font: inherit; font-size: 16px; backg
 .sf-kpi span { font-family: var(--font-d); font-size: 6px; color: var(--mute); margin-bottom: 4px; }
 .sf-kpi b { font-weight: normal; font-size: 21px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sf .ok { color: var(--good); } .sf .warn { color: var(--warn); } .sf .bad { color: var(--bad); }
+.sf .btn.warn { color: var(--bg); } .sf .btn.danger { color: var(--ink); }
 .sf-tabs { flex: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; padding: 6px 8px 0; background: var(--bg); }
 .sf-tabs button { font-family: var(--font-d); font-size: 6.5px; padding: 11px 0; background: var(--panel2); color: var(--mute); position: relative; letter-spacing: -.2px; }
 .sf-tabs button[aria-selected="true"] { background: var(--warn); color: var(--bg); }
@@ -714,6 +715,21 @@ textarea.code { width: 100%; height: 84px; font: inherit; font-size: 16px; backg
 #modal .sf-ledger b.ok, #modal p b.ok { color: var(--good); } #modal .sf-ledger b.bad, #modal p b.bad { color: var(--bad); } #modal .sf-ledger b.warn, #modal p b.warn { color: var(--warn); }
 #modal .sf-acts .btn.sm { padding: 10px 10px; font-size: 8px; margin: 3px; }
 #modal .sf-how p, #modal .sf-how li { font-size: 21px; } #modal .sf-ledger { font-size: 21px; }
+/* MAIL CALL: station */
+.st abbr, .sf-tip abbr { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
+.st-bar { position: relative; height: 12px; background: var(--bg); margin: 10px 0 2px; }
+.st-bar i { position: absolute; inset: 0 auto 0 0; }
+.st-bar em { position: absolute; top: -10px; transform: translateX(-50%); font-style: normal; font-size: 13px; color: var(--mute); }
+.st-bar em::after { content: ''; position: absolute; left: 50%; top: 10px; width: 1px; height: 12px; background: var(--line); }
+.st-bar u { position: absolute; top: -2px; bottom: -2px; width: 3px; background: var(--bad); text-decoration: none; }
+.st-pick { display: grid; gap: 6px; margin-top: 6px; }
+.st-pick button { text-align: left; background: var(--bg2); padding: 9px 11px; display: grid; gap: 2px; box-shadow: inset 3px 0 0 var(--line); }
+.st-pick button b { font-weight: normal; font-size: 21px; color: var(--ink); } .st-pick button span { font-size: 17px; color: var(--mute); }
+.st-pick button.over { box-shadow: inset 3px 0 0 var(--bad); } .st-pick button:disabled { opacity: .4; }
+.st-pick i { font-style: normal; } .st-pick i.ok { color: var(--good); } .st-pick i.warn { color: var(--warn); } .st-pick i.bad { color: var(--bad); }
+.st .sf-chips button { font-size: 7.5px; }
+.sf-mode { width: 100%; display: grid; gap: 8px; }
+.sf-mode .sf-card .hd b { font-family: var(--font-d); font-size: 11px; color: var(--warn); }
 </style>
 </head>
 <body>
@@ -4085,14 +4101,14 @@ function openHub() {
       </div>
     </section>
     <section class="feature pbox sf-feature" aria-labelledby="g4">
-      <div class="thumb"><canvas data-scene="sf-hub" width="160" height="100" aria-label="Sorting Floor: a mail plant with sorting machines, conveyor belts and trucks at the dock"></canvas></div>
+      <div class="thumb"><canvas data-scene="sf-hub" width="160" height="100" aria-label="Mail Call: a mail plant with sorting machines, conveyor belts and trucks at the dock"></canvas></div>
       <div class="ftext">
         <span class="tag">CARTRIDGE 04 · NEW</span>
-        <h2 id="g4">SORTING FLOOR</h2>
-        <p>Run a mail sort center through a 30-day peak season. Staff three shifts, keep the sorting machines from jamming, hold or charter trucks, and keep the books in the black while the mail keeps climbing.</p>
-        <ul class="chips"><li>Management sim</li><li>3 shifts</li><li>24-person crew</li><li>Machines that jam</li><li>Truck schedule</li><li>Graded quarters</li></ul>
-        <div><a class="btn primary big" href="#sorting-floor">${SFS.run && !SFS.run.over ? 'CONTINUE' : 'PLAY FREE'}</a></div>
-        <p class="save-note">${SFS.run && !SFS.run.over ? esc(`Your plant: day ${SFS.run.day} of ${SF_QDAYS}${SFS.run.quarter > 1 ? ', quarter ' + SFS.run.quarter : ''} · ${sfMoney(SFS.run.cash)}`) : SFS.meta.quarters ? esc(`${SFS.meta.quarters} quarter${SFS.meta.quarters === 1 ? '' : 's'} finished · best grade ${SFS.meta.best}`) : 'Progress saves in this browser.'}</p>
+        <h2 id="g4">MAIL CALL</h2>
+        <p>Supervise a post office: sick calls, DOIS projections, carriers' 3996s, the overtime list, pivots, union grievances and TACS payroll. Or run the sorting plant that feeds it.</p>
+        <ul class="chips"><li>Management sim</li><li>Delivery station</li><li>Sorting plant</li><li>Real postal rules</li><li>Glossary of every acronym</li><li>3 difficulty levels</li></ul>
+        <div><a class="btn primary big" href="#sorting-floor">${(SFS.run && !SFS.run.over) || (SFS.station && !SFS.station.over) ? 'CONTINUE' : 'PLAY FREE'}</a></div>
+        <p class="save-note">${SFS.station && !SFS.station.over ? esc(`Your station: day ${SFS.station.day + 1} of ${ST_DAYS} · ${ST_DIFF[SFS.station.diff].t}`) : SFS.run && !SFS.run.over ? esc(`Your plant: day ${SFS.run.day} of ${SF_QDAYS} · ${sfMoney(SFS.run.cash)}`) : 'Progress saves in this browser.'}</p>
       </div>
     </section>
     <h3 class="shelf-h">MORE CARTRIDGES</h3>
@@ -4629,7 +4645,7 @@ function arcadeLoad(code) {
     if (o.clinic && o.clinic.v === 1) { S = Object.assign(newSave(), o.clinic, { cur: null }); P = null; CS = null; persist(); got.push('Pixel Clinic'); }
     if (o.deep && o.deep.v === 1) { DRS = Object.assign(drNewState(), o.deep); drSave(); got.push('The Deep Rear'); }
     if (o.turnover && o.turnover.v === 1) { const t = tnNewSave(); t.meta = Object.assign(t.meta, o.turnover.meta || {}); t.run = o.turnover.run && o.turnover.run.v === 2 ? o.turnover.run : null; TNS = t; tnSave(); got.push('TURNOVER'); }
-    if (o.sorting && o.sorting.v === 1) { sfStopTimer(); const x = sfNewSave(); x.meta = Object.assign(x.meta, o.sorting.meta || {}); x.run = o.sorting.run && o.sorting.run.v === 1 && Array.isArray(o.sorting.run.emps) ? Object.assign(o.sorting.run, { speed: 0 }) : null; SFS = x; sfStore(); got.push('Sorting Floor'); }
+    if (o.sorting && o.sorting.v === 1) { sfStopTimer(); const x = sfNewSave(); x.meta = Object.assign(x.meta, o.sorting.meta || {}); x.run = o.sorting.run && o.sorting.run.v === 1 && Array.isArray(o.sorting.run.emps) ? Object.assign(o.sorting.run, { speed: 0 }) : null; x.station = o.sorting.station && o.sorting.station.v === 1 && o.sorting.station.D ? o.sorting.station : null; SFS = x; sfStore(); got.push('Mail Call'); }
   } else if (o && o.v === 1 && 'lvl' in o) { S = Object.assign(newSave(), o, { cur: null }); P = null; CS = null; persist(); got.push('Pixel Clinic'); }
   else if (o && o.v === 1 && 'cycle' in o) { DRS = Object.assign(drNewState(), o); drSave(); got.push('The Deep Rear'); }
   if (!got.length) throw new Error('empty');
@@ -4754,6 +4770,7 @@ function loop(ts) {
     const ctx = cv.getContext('2d');
     if (cv.dataset.scene.startsWith('dr-')) { drScene(cv, ts); return; }
     if (cv.dataset.scene.startsWith('tn-')) { tnScene(cv, ts); return; }
+    if (cv.dataset.scene.startsWith('st-')) { stScene(cv, ts); return; }
     if (cv.dataset.scene.startsWith('sf-')) { sfScene(cv, ts); return; }
     if (cv.dataset.scene === 'hub') drawScene(ctx, { t: ts, lvl: Math.max(5, S.lvl), clock: 540 + (ts / 400) % 540, patient: { x: 96, look: DEMO, talking: Math.floor(ts / 2600) % 2 === 1 }, fx: Math.floor(ts / 2600) % 3 === 2 ? { icon: 'thermo' } : null });
     else drawScene(ctx, sceneOpts(ts));
@@ -6152,7 +6169,7 @@ const SF_BAL = {
 
 function sfRnd(s) { s.seed = (s.seed + 0x6D2B79F5) | 0; let t = Math.imul(s.seed ^ (s.seed >>> 15), 1 | s.seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
 const sfClamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const sfClock = m => { m = ((m % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+const sfClock = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
 const sfTourAt = m => (m >= 360 && m < 840 ? 'Tour 2' : m >= 840 && m < 1320 ? 'Tour 3' : 'Tour 1');
 const sfDow = day => (day - 1) % 7;
 const sfVolFor = (day, q) => SF_WEEK[sfDow(day)] * (1 + SF_BAL.growth * (day - 1)) * (1 + SF_BAL.qGrowth * ((q || 1) - 1));
@@ -6498,11 +6515,11 @@ const sfMoney = x => (x < 0 ? '-$' : '$') + Math.abs(Math.round(x)).toLocaleStri
 const sfK = n => (n >= 10000 ? Math.round(n / 1000) + 'k' : n >= 1000 ? (n / 1000).toFixed(1) + 'k' : String(Math.round(n)));
 const sfDur = m => (m >= 60 ? Math.floor(m / 60) + 'h ' + String(m % 60).padStart(2, '0') + 'm' : m + 'm');
 const sfTone = (v, good, mid) => (v >= good ? 'ok' : v >= mid ? 'warn' : 'bad');
-function sfNewSave() { return { v: 1, meta: { quarters: 0, best: '' }, run: null }; }
+function sfNewSave() { return { v: 1, meta: { quarters: 0, best: '' }, run: null, station: null }; }
 function sfLoad() {
   try {
     const o = JSON.parse(localStorage.getItem(SF_KEY) || 'null');
-    if (o && o.v === 1) { const x = sfNewSave(); x.meta = Object.assign(x.meta, o.meta || {}); x.run = o.run && o.run.v === 1 && Array.isArray(o.run.emps) && o.run.st ? o.run : null; if (x.run) x.run.speed = 0; return x; }
+    if (o && o.v === 1) { const x = sfNewSave(); x.meta = Object.assign(x.meta, o.meta || {}); x.run = o.run && o.run.v === 1 && Array.isArray(o.run.emps) && o.run.st ? o.run : null; if (x.run) x.run.speed = 0; x.station = o.station && o.station.v === 1 && o.station.D && Array.isArray(o.station.ppl) ? o.station : null; return x; }
   } catch (e) {}
   return sfNewSave();
 }
@@ -6511,7 +6528,7 @@ function sfStore() { try { localStorage.setItem(SF_KEY, JSON.stringify(SFS)); } 
 /* ---------- entry, timer ---------- */
 function openSf() {
   UI.view = 'sf'; closeModal(); sfStopTimer();
-  SFU.screen = SFS.run ? (SFS.run.over ? 'end' : 'run') : 'title'; sfRender();
+  SFU.screen = 'title'; sfRender();
 }
 function sfStopTimer() { if (SFU.timer) { clearInterval(SFU.timer); SFU.timer = null; } if (SFS.run) SFS.run.speed = 0; }
 function sfLeave() { if (SFU.timer || (SFS.run && SFS.run.speed)) { sfStopTimer(); sfStore(); } }
@@ -6546,7 +6563,9 @@ function sfRender(keep) {
   if (UI.view !== 'sf') return;
   const prev = document.querySelector('.sf-main'), top = keep && prev ? prev.scrollTop : 0, R = SFS.run;
   let html;
-  if (SFU.screen === 'end' && R && R.over) html = sfEndHTML(R);
+  if (SFU.screen === 'st') html = stHTML();
+  else if (SFU.screen === 'stdiff') html = stDiffHTML();
+  else if (SFU.screen === 'end' && R && R.over) html = sfEndHTML(R);
   else if (SFU.screen === 'run' && R) html = `<div class="sf"><div class="sf-top" id="sf-top">${sfTopHTML(R)}</div><nav class="sf-tabs" id="sf-tabs">${sfTabsHTML(R)}</nav><div class="sf-main" id="sf-main">${sfBody(R)}</div></div>`;
   else html = sfTitleHTML();
   $('#app').innerHTML = html;
@@ -6718,13 +6737,18 @@ function sfBooks(R) {
 
 /* ---------- title, end, modals ---------- */
 function sfTitleHTML() {
-  const R = SFS.run, M = SFS.meta;
+  const R = SFS.run, M = SFS.meta, T = SFS.station, tl = T && !T.over;
   return `<div class="sf"><div class="sf-main sf-title"><a class="sf-back" href="#">◀ Arcade</a>
-    <div class="sf-frame"><canvas data-scene="sf-title" width="160" height="100" aria-label="A busy mail sorting plant with a truck at the dock"></canvas></div>
-    <h1 class="sf-logo">SORTING<span>FLOOR</span></h1>
-    <p class="sf-lede">You manage the Riverbend Sort Center. Trucks drop mail at the dock, crews and machines sort it, trucks haul it out. Run three shifts for a 30-day peak season: hire ahead of the volume, keep the machines alive and watch the cash.</p>
-    <div class="sf-menu">${R && !R.over ? `<button class="btn primary big" data-sf="continue">CONTINUE · DAY ${R.day}</button>` : ''}<button class="btn ${R && !R.over ? '' : 'primary big'}" data-sf="${R && !R.over ? 'newask' : 'new'}">NEW PLANT</button><button class="btn" data-sf="howto">HOW TO PLAY</button></div>
-    ${M.quarters ? `<p class="sf-lede dim">Quarters finished: ${M.quarters} · best grade ${esc(M.best)}</p>` : ''}</div></div>`;
+    <div class="sf-frame"><canvas data-scene="st-brief" width="160" height="100" aria-label="A post office workroom with carrier cases and parcel hampers"></canvas></div>
+    <h1 class="sf-logo">MAIL<span>CALL</span></h1>
+    <p class="sf-lede">Two jobs in the mail. Run a delivery station's carriers, overtime and payroll, or run the processing plant that feeds it.</p>
+    <div class="sf-mode">
+      <div class="sf-card"><div class="hd"><b>THE STATION</b><span class="sf-chip in">DELIVERY UNIT</span></div><div class="sub">You're the supervisor at a 12-route post office: sick calls, DOIS, 3996s, the overtime list, pivots, Express, the union and TACS payroll. Two weeks, graded daily.</div>
+        <div class="sf-acts">${tl ? `<button class="btn primary sm" data-st="stcont">CONTINUE · DAY ${T.day + 1}</button>` : ''}<button class="btn sm ${tl ? '' : 'primary'}" data-st="pickdiff">NEW STATION</button><button class="btn sm" data-st="glos">GLOSSARY</button></div></div>
+      <div class="sf-card"><div class="hd"><b>THE PLANT</b><span class="sf-chip">SORTING FLOOR</span></div><div class="sub">Run the Riverbend Sort Center through a 30-day peak season: three tours, machines that jam, trucks and the books.</div>
+        <div class="sf-acts">${R && !R.over ? `<button class="btn primary sm" data-sf="continue">CONTINUE · DAY ${R.day}</button>` : R && R.over ? `<button class="btn sm" data-sf="seeend">LAST RESULT</button>` : ''}<button class="btn sm" data-sf="${R && !R.over ? 'newask' : 'new'}">NEW PLANT</button><button class="btn sm" data-sf="howto">HOW IT WORKS</button></div></div>
+    </div>
+    ${M.quarters ? `<p class="sf-lede dim">Plant quarters finished: ${M.quarters} · best grade ${esc(M.best)}</p>` : ''}</div></div>`;
 }
 function sfEndHTML(R) {
   const o = R.over, win = o.kind === 'win';
@@ -6762,7 +6786,7 @@ function sfHowModal() {
 function sfMenuModal() {
   modal(`<button class="x" data-act="close">CLOSE</button><h2>PLANT MENU</h2><div class="sf-acts">
     <button class="btn sm" data-sf="save">SAVE NOW</button><button class="btn sm" data-sf="howto">HOW TO PLAY</button><button class="btn sm" data-sf="mute">SOUND: ${S.muted ? 'OFF' : 'ON'}</button>
-    <button class="btn sm" data-act="backup">BACK UP ALL SAVES</button><button class="btn sm danger" data-sf="newask">NEW PLANT</button></div>`);
+    <button class="btn sm" data-act="backup">BACK UP ALL SAVES</button><button class="btn sm" data-st="totitle">MAIN MENU</button><button class="btn sm danger" data-sf="newask">NEW PLANT</button></div>`);
 }
 function sfNewAsk() { modal(`<h2>START A NEW PLANT?</h2><p>This erases your current plant in this browser.</p><div class="row"><button class="btn" data-act="close">CANCEL</button><button class="btn danger" data-sf="new">ERASE &amp; START</button></div>`); }
 
@@ -6775,6 +6799,7 @@ document.addEventListener('click', e => {
     case 'new': closeModal(); sfStopTimer(); SFS.run = sfNew(); SFU.screen = 'run'; SFU.tab = 'floor'; sfStore(); SFX.good(); sfRender(); if (!SFS.meta.quarters) sfHowModal(); break;
     case 'newask': sfNewAsk(); break;
     case 'continue': SFU.screen = 'run'; SFX.tap(); sfRender(); break;
+    case 'seeend': SFU.screen = 'end'; sfRender(); break;
     case 'nextq': sfNextQuarter(R); SFU.screen = 'run'; SFU.tab = 'floor'; sfStore(); SFX.good(); sfRender(); break;
     case 'tab': SFU.tab = v; SFX.tap(); sfRender(); break;
     case 'speed': SFX.tap(); sfSetSpeed(Number(v)); break;
@@ -6843,6 +6868,613 @@ function sfScene(cv, ts) {
   if (night) { c.fillStyle = 'rgba(16,18,30,.28)'; c.fillRect(0, 0, W, H); }
 }
 /* ===== end SORTING FLOOR: UI ===== */
+/* ===== MAIL CALL: THE STATION (delivery unit) — ENGINE ===== */
+const ST_DAYS = 12, ST_DN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const ST_START = 450, ST_DISPATCH = 1050, ST_DARK = 1020;
+const ST_DIFF = {
+  b204: { n: '204-B', t: 'Acting supervisor', d: 'Fewer call-outs and normal volume. The best way to learn the job.', sick: 0.03, vol: 1, par: 1, late: 0.12, ev: 2, dec: false },
+  scs: { n: 'SCS', t: 'Supervisor, Customer Services', d: 'A normal station: call-outs, late trucks, carriers who pad their 3996s and grievances waiting to happen.', sick: 0.05, vol: 1.05, par: 1.12, late: 0.22, ev: 3, dec: false },
+  peak: { n: 'PEAK', t: 'December peak', d: 'Parcels nearly double, it is dark by five and everyone is tired. December has no 2x penalty overtime, but the 12-hour limit still stands.', sick: 0.06, vol: 1.08, par: 1.7, late: 0.3, ev: 4, dec: true },
+};
+const ST_DOWV = [1.12, 1.04, 0.95, 0.97, 1.0, 0.88], ST_DOWP = [1.28, 1.08, 0.97, 0.95, 1.0, 0.92];
+const ST_STREETS = ['Oak Hill', 'Riverside', 'Mill Street', 'Cedar Park', 'Old Town', 'Fairview', 'Lakeshore', 'Maple Row', 'Hillcrest', 'Depot Road', 'Westgate', 'Brookside'];
+const ST_FN = ['Pat', 'Dana', 'Luis', 'Keisha', 'Tom', 'Ana', 'Rob', 'Mei', 'Darnell', 'Sue', 'Hector', 'Jen', 'Omar', 'Linda', 'Cody', 'Tasha', 'Vic', 'Rosa', 'Earl', 'Bri', 'Sam', 'Gloria', 'Nate', 'Ivy'];
+const ST_LN = ['Ruiz', 'Barnes', 'Okafor', 'Klein', 'Moss', 'Tran', 'Ellis', 'Grant', 'Pruitt', 'Vega', 'Hall', 'Cho', 'Dixon', 'Webb', 'Nash', 'Ortiz', 'Fry', 'Lowe', 'Price', 'Shaw', 'Bauer', 'Kemp', 'Yates', 'Lin'];
+
+const stP = (s, id) => s.ppl.find(p => p.id === id);
+const stR = (s, id) => s.routes.find(r => r.id === id);
+const stQ = m => Math.round(m * 4) / 4;
+const stHM = h => { const m = Math.round(h * 60); return (m < 0 ? '-' : '') + Math.floor(Math.abs(m) / 60) + ':' + String(Math.abs(m) % 60).padStart(2, '0'); };
+const stKind = p => ({ reg: 'Regular', t6: 'Carrier tech (T-6)', cca: 'CCA', clk: 'Clerk' })[p.kind];
+const stOdl = p => (p.kind === 'cca' ? 'CCA' : p.odl === '12' ? 'ODL 12' : p.odl === '10' ? 'ODL 10' : 'Not on ODL');
+/* the most a person should work without breaking a rule: non-ODL regulars 8, 10-hour list 10, 12-hour list and CCAs 12 */
+const stCap = p => (p.kind === 'cca' ? 12 : p.odl === '12' ? 12 : p.odl === '10' ? 10 : 8);
+
+function stNew(diff, seed) {
+  const s = { v: 1, seed: (seed == null ? (Date.now() & 0x7fffffff) : seed) | 0, diff, day: 0, routes: [], ppl: [], hist: [], seen: {}, over: null, streak: 0, D: null, tot: { grv: 0, viol: 0, cmp: 0, delayed: 0, pay: 0 } };
+  const used = new Set(), nm = () => { for (;;) { const n = ST_FN[Math.floor(sfRnd(s) * ST_FN.length)] + ' ' + ST_LN[Math.floor(sfRnd(s) * ST_LN.length)]; if (!used.has(n)) { used.add(n); return n; } } };
+  for (let i = 0; i < 12; i++) { const del = 430 + Math.round(sfRnd(s) * 200); s.routes.push({ id: 'C' + String(i + 1).padStart(2, '0'), n: ST_STREETS[i], del, sb: 5.85 + (del - 430) / 200 * 0.45 + sfRnd(s) * 0.25, ns: i % 6, mounted: sfRnd(s) < 0.4 }); }
+  for (let i = 0; i < 11; i++) { const r = sfRnd(s); s.ppl.push({ id: 'R' + (i + 1), n: nm(), kind: 'reg', route: s.routes[i].id, odl: r < 0.27 ? '12' : r < 0.45 ? '10' : 'none', spd: 0.92 + sfRnd(s) * 0.2, rate: 30.5 + sfRnd(s) * 5.5, yrs: 3 + Math.floor(sfRnd(s) * 24), pad: 1 + sfRnd(s) * 0.4, stc: sfRnd(s) < 0.2, mor: 70, wk: 0 }); }
+  s.ppl.push({ id: 'T1', n: nm(), kind: 't6', str: s.routes.slice(0, 5).map(r => r.id), off: 5, odl: '12', spd: 1.02, rate: 36.2, yrs: 14, pad: 1.05, stc: false, mor: 70, wk: 0 });
+  s.ppl.push({ id: 'T2', n: nm(), kind: 't6', str: s.routes.slice(5, 10).map(r => r.id), off: 4, odl: 'none', spd: 0.98, rate: 35.4, yrs: 9, pad: 1.1, stc: false, mor: 70, wk: 0 });
+  [[2, 'C12'], [3, null], [5, null], [1, null]].forEach(([off, hold], i) => s.ppl.push({ id: 'A' + (i + 1), n: nm(), kind: 'cca', hold, off, spd: 0.86 + sfRnd(s) * 0.16, rate: 20.2 + sfRnd(s) * 1.4, yrs: 0, pad: 1, stc: sfRnd(s) < 0.3, mor: 72, wk: 0 }));
+  if (diff === 'peak') [[0], [4], [2]].forEach(([off], i) => s.ppl.push({ id: 'A' + (5 + i), n: nm(), kind: 'cca', hold: null, off, peak: true, spd: 0.84 + sfRnd(s) * 0.12, rate: 20.2, yrs: 0, pad: 1, stc: sfRnd(s) < 0.35, mor: 70, wk: 0 }));
+  for (let i = 0; i < (diff === 'peak' ? 4 : 3); i++) s.ppl.push({ id: 'K' + (i + 1), n: nm(), kind: 'clk', off: [0, 2, 5][i] === 0 ? 6 : [0, 2, 5][i], rate: 27 + sfRnd(s) * 3, mor: 70, wk: 0 });
+  stMorning(s);
+  return s;
+}
+
+function stMorning(s) {
+  const dif = ST_DIFF[s.diff], dow = s.day % 6;
+  const D = { day: s.day, dow, phase: 'brief', calls: [], vol: {}, asg: {}, st: {}, ns: {}, req: {}, ev: [], t: 480, w: null, tacs: [], extraClerk: false, delayed: 0, pmeFail: [], lateCol: [], viol: [], grv: [], cmp: 0, log: [], res: null, notes: [] };
+  for (const p of s.ppl) if (p.kind === 'cca' && !p.gone && p.mor < 25 && sfRnd(s) < 0.45) { p.gone = true; D.calls.push({ t: '04:50', p: p.id, kind: 'quit', txt: `${p.n} (CCA) texted that they quit. Burned-out CCAs leaving is one of the biggest staffing problems in delivery.` }); }
+  for (const p of s.ppl) {
+    p.sickToday = false;
+    if (p.gone) { D.st[p.id] = 'gone'; continue; }
+    const off = p.kind === 'reg' ? stR(s, p.route).ns === dow : p.off === dow;
+    if (off) { D.st[p.id] = 'off'; continue; }
+    const extra = (p.wk > 48 ? 0.03 : 0) + (p.mor < 40 ? 0.04 : 0);
+    if (sfRnd(s) < dif.sick + extra) {
+      D.st[p.id] = 'sick'; p.sickToday = true;
+      D.calls.push({ t: sfClock(260 + Math.floor(sfRnd(s) * 75)), p: p.id, kind: 'sick', txt: `${p.n} (${stKind(p)}${p.route ? ', ' + p.route : ''}) called in sick. They owe you a PS 3971.` });
+    } else D.st[p.id] = 'work';
+  }
+  D.calls.sort((a, b) => a.t.localeCompare(b.t));
+  D.late = sfRnd(s) < dif.late ? 20 + Math.round(sfRnd(s) * 55) : 0; D.arrive = 330 + D.late;
+  D.wx = dif.dec ? 'dark' : sfRnd(s) < 0.12 ? 'heat' : sfRnd(s) < 0.12 ? 'rain' : 'clear';
+  const v0 = ST_DOWV[dow] * dif.vol, p0 = ST_DOWP[dow] * dif.par;
+  for (const r of s.routes) {
+    const v = v0 * (0.93 + sfRnd(s) * 0.14), pp = p0 * (0.86 + sfRnd(s) * 0.28);
+    const dps = Math.round(r.del * 3.1 * v), cl = Math.round(r.del * 0.45 * v), fl = Math.round(r.del * 0.55 * v), pc = Math.round(r.del * 0.13 * pp);
+    const off = 33 + cl / 18 + fl / 8 + (cl + fl) / 70 + pc * 0.25;
+    const str = r.sb * 60 + (dps - r.del * 3.1) * 0.01 + (fl - r.del * 0.55) * 0.03 + (pc - r.del * 0.13) * 1.2;
+    const pme = sfRnd(s) < (dif.dec ? 0.35 : 0.22) ? [630, 720, 900][Math.floor(sfRnd(s) * 3)] : 0;
+    D.vol[r.id] = { dps, cl, fl, pc, off, str, W: (off + str) / 60, pme, pos: 0.15 + sfRnd(s) * 0.7 };
+  }
+  s.D = D;
+  stDefaultPlan(s, D);
+  for (const r of s.routes) {
+    const a = D.asg[r.id]; if (!a.who) continue; const p = stP(s, a.who); if (p.kind === 'cca') continue;
+    const h = D.vol[r.id].W * stF(p, r.id) + stWait(s, D) / 60;
+    if (h > 8.1) D.req[r.id] = { who: p.id, h: Math.max(0.25, stQ((h - 8) * p.pad)) };
+  }
+}
+function stWorking(s, D, id) { return D.st[id] === 'work' || D.ns[id]; }
+function stDefaultPlan(s, D) {
+  const taken = new Set();
+  for (const r of s.routes) {
+    let who = null; const reg = s.ppl.find(p => p.kind === 'reg' && p.route === r.id);
+    if (reg && stWorking(s, D, reg.id)) who = reg.id;
+    else { const t6 = s.ppl.find(p => p.kind === 't6' && p.str.includes(r.id) && stWorking(s, D, p.id)); const hold = s.ppl.find(p => p.hold === r.id && stWorking(s, D, p.id)); who = t6 ? t6.id : hold ? hold.id : null; }
+    if (who && taken.has(who)) who = null; if (who) taken.add(who);
+    D.asg[r.id] = { who, piv: [], curt: 0, pmeRun: null };
+  }
+}
+function stF(p, rid) { const own = p.route === rid || p.hold === rid, str = p.str && p.str.includes(rid); return (1 / (p.spd || 1)) * (own ? 1 : str ? 1.03 : 1.12); }
+function stClerks(s, D) { return s.ppl.filter(p => p.kind === 'clk' && D.st[p.id] === 'work').length + (D.extraClerk ? 1 : 0); }
+function stDUT(s, D) {
+  let m = 0; for (const r of s.routes) { const V = D.vol[r.id]; m += V.pc * 0.15 + V.cl * 0.03 + V.fl * 0.01; }
+  const c = stClerks(s, D); return Math.round(D.arrive + (c ? m / c : 400) + (D.extraClerk ? -20 : 0));
+}
+function stWait(s, D) { return Math.max(0, stDUT(s, D) - ST_START); }
+/* planned hours per person */
+function stLoad(s, D) {
+  const L = {}, add = (id, h, part) => { if (!L[id]) L[id] = { h: 0, parts: [] }; L[id].h += h; L[id].parts.push(part); };
+  for (const r of s.routes) {
+    const a = D.asg[r.id], V = D.vol[r.id], pivH = a.piv.reduce((x, y) => x + y.h, 0);
+    if (a.who) add(a.who, Math.max(0, V.W - pivH - a.curt) * stF(stP(s, a.who), r.id), { r: r.id, k: 'main' });
+    a.piv.forEach(pv => add(pv.who, pv.h * stF(stP(s, pv.who), r.id) + 0.15, { r: r.id, k: 'piv', h: pv.h }));
+    if (a.pmeRun) add(a.pmeRun, 0.5, { r: r.id, k: 'pme' });
+  }
+  const w = stWait(s, D) / 60; for (const id in L) L[id].h += w;
+  return L;
+}
+function stLeave(s, D, rid) { const a = D.asg[rid]; if (!a.who) return null; return ST_START + stWait(s, D) + D.vol[rid].off * stF(stP(s, a.who), rid); }
+function stPmeAt(s, D, rid) {
+  const a = D.asg[rid], V = D.vol[rid]; if (!V.pme || !a.who) return null;
+  const lv = stLeave(s, D, rid), streetLeft = Math.max(0, V.W * 60 - V.off) - (a.piv.reduce((x, y) => x + y.h, 0) + a.curt) * 60;
+  return lv + V.pos * Math.max(60, streetLeft) * stF(stP(s, a.who), rid);
+}
+function stHelpers(s, D) { return s.ppl.filter(p => p.kind !== 'clk' && stWorking(s, D, p.id)); }
+function stIssues(s, D, L) {
+  L = L || stLoad(s, D); const out = [], dif = ST_DIFF[s.diff];
+  const room = s.ppl.filter(p => p.kind !== 'clk' && stWorking(s, D, p.id) && (p.kind === 'cca' || p.odl === '12')).reduce((a, p) => a + Math.max(0, 11.75 - ((L[p.id] || { h: 0 }).h)), 0);
+  for (const r of s.routes) if (!D.asg[r.id].who) out.push({ sev: 'bad', r: r.id, t: `${r.id} has no carrier. Open its card and pick someone, or call an ODL regular in on their day off.` });
+  for (const p of stHelpers(s, D)) {
+    const h = (L[p.id] || { h: 0 }).h, ns = D.ns[p.id];
+    if (!L[p.id]) { out.push({ sev: 'warn', p: p.id, t: `${p.n} is on the clock with no route or pivots.${p.kind === 'cca' ? ' Give them a piece of a heavy route.' : ' A regular is paid 8 hours no matter what.'}` }); continue; }
+    if (h > 12.01) out.push({ sev: 'bad', p: p.id, t: `${p.n} is planned for ${stHM(h)}. Nobody may work past 12 hours in a day (ELM 432.32). Pivot some of it away.` });
+    else if (p.kind !== 'cca' && h > stCap(p) + 0.05) {
+      const what = p.odl === '10' ? 'is only on the 10-hour ODL' : 'is not on the overtime desired list';
+      out.push(room > 0.5 ? { sev: 'bad', p: p.id, t: `Mandating ${p.n}: they ${what} but are planned for ${stHM(h)}, while ODL carriers and CCAs still have ${stHM(room)} of room. Under Article 8.5.G that is a grievance. Pivot their extra time to someone on the list.` }
+        : { sev: 'warn', p: p.id, t: `${p.n} ${what} and is planned for ${stHM(h)}. Everyone on the list is maxed, so this mandate is allowed, but it hurts morale.` });
+    }
+    if (!dif.dec && h > (ns ? 8 : 10) + 0.05 && h <= 12.01) out.push({ sev: 'warn', p: p.id, t: `${p.n} goes past ${ns ? '8 hours on a day off' : '10 hours'}: penalty overtime at double pay.` });
+    if (p.kind !== 'cca' && p.wk + h > 60) out.push({ sev: 'bad', p: p.id, t: `${p.n} would pass 60 hours this service week (${stHM(p.wk + h)}). That is a hard limit.` });
+  }
+  for (const r of s.routes) {
+    const at = stPmeAt(s, D, r.id), V = D.vol[r.id];
+    if (V.pme && !D.asg[r.id].pmeRun && at && at > V.pme) out.push({ sev: 'bad', r: r.id, t: `${r.id} has a Priority Mail Express due by ${sfClock(V.pme)}, but its carrier reaches that stop around ${sfClock(at)}. Assign a PME run (30 minutes of someone's time).` });
+  }
+  for (const r of s.routes) { const a = D.asg[r.id]; if (!a.who || !L[a.who]) continue; const back = ST_START + L[a.who].h * 60 + 15; if (back > ST_DISPATCH) out.push({ sev: 'warn', r: r.id, t: `${r.id}'s carrier gets back around ${sfClock(back)}, after the ${sfClock(ST_DISPATCH)} truck. Their collection mail will miss today's dispatch.` }); }
+  const dut = stDUT(s, D); if (dut > ST_START + 5) out.push({ sev: 'warn', t: `DUT is ${sfClock(dut)}. Carriers start at ${sfClock(ST_START)}, so everyone stands around for ${dut - ST_START} minutes on the clock.` });
+  return out.sort((a, b) => (a.sev === 'bad' ? 0 : 1) - (b.sev === 'bad' ? 0 : 1));
+}
+function stAddPivot(s, D, rid, who, h) {
+  const a = D.asg[rid], V = D.vol[rid], pivH = a.piv.reduce((x, y) => x + y.h, 0);
+  if (a.who === who) return 'That is already their route.';
+  if (V.W - pivH - a.curt - h < 1) return 'Leave the main carrier at least an hour of the route.';
+  const ex = a.piv.find(x => x.who === who); if (ex) ex.h += h; else a.piv.push({ who, h }); return '';
+}
+function stSetMain(s, D, rid, who) {
+  for (const r of s.routes) { const a = D.asg[r.id]; if (who && a.who === who && r.id !== rid) a.who = null; }
+  D.asg[rid].who = who || null; D.asg[rid].piv = D.asg[rid].piv.filter(x => x.who !== who); return '';
+}
+function stAuto(s, D) {
+  stDefaultPlan(s, D);
+  /* cover empty routes with free CCAs, then ODL regulars on their day off */
+  const L0 = stLoad(s, D);
+  for (const r of s.routes) {
+    if (D.asg[r.id].who) continue;
+    const free = s.ppl.find(p => p.kind === 'cca' && stWorking(s, D, p.id) && !s.routes.some(x => D.asg[x.id].who === p.id));
+    if (free) { D.asg[r.id].who = free.id; continue; }
+    const odl = s.ppl.find(p => p.kind !== 'clk' && p.kind !== 'cca' && D.st[p.id] === 'off' && p.odl !== 'none' && p.wk < 44 && !D.ns[p.id]);
+    if (odl) { D.ns[odl.id] = true; D.asg[r.id].who = odl.id; }
+  }
+  /* move overtime off people who should not carry it */
+  for (let pass = 0; pass < 40; pass++) {
+    const L = stLoad(s, D); let moved = false;
+    const over = stHelpers(s, D).filter(p => (L[p.id] || { h: 0 }).h > Math.min(stCap(p), 12) + 0.1).sort((a, b) => L[b.id].h - L[a.id].h)[0];
+    if (!over) break;
+    const rid = s.routes.find(r => D.asg[r.id].who === over.id); if (!rid) break;
+    const cands = stHelpers(s, D).filter(p => p.id !== over.id).map(p => ({ p, h: (L[p.id] || { h: 0 }).h })).filter(x => x.h + 0.7 <= Math.min(stCap(x.p), 11.75)).sort((a, b) => (a.h > 9.9 ? 1 : 0) - (b.h > 9.9 ? 1 : 0) || a.h - b.h);
+    if (cands.length && !stAddPivot(s, D, rid.id, cands[0].p.id, 0.5)) moved = true;
+    if (!moved) break;
+  }
+  /* the quick plan leaves Express runs, the extra clerk and fine-tuning to you */
+}
+
+/* ---------- the street ---------- */
+const ST_EVW = { behind: 5, vehicle: 2, stc: 2, dog: 2, sick: 1.4, steward: 1, weather: 1, pme: 0 };
+function stDispatch(s, D) {
+  const dif = ST_DIFF[s.diff], L = stLoad(s, D), wf = D.wx === 'heat' ? 1.05 : D.wx === 'rain' ? 1.06 : 1;
+  D.plan = L; D.w = {};
+  for (const id in L) {
+    const p = stP(s, id), plan = L[id].h; let act = plan * (0.95 + sfRnd(s) * 0.12) * wf;
+    let et = ST_START + act * 60 + 30; if (D.wx === 'dark' && et > ST_DARK) { act += (et - ST_DARK) * 0.12 / 60; }
+    const main = s.routes.find(r => D.asg[r.id].who === id);
+    D.w[id] = { plan, act, extra: 0, main: main ? main.id : null, leave: main ? stLeave(s, D, main.id) : ST_START + stWait(s, D) + 20, curt: 0, lunch: true, notes: [] };
+  }
+  const ids = Object.keys(D.w), n = Math.max(1, dif.ev + (sfRnd(s) < 0.5 ? 0 : 1) - (s.day === 0 ? 1 : 0)), keys = Object.keys(ST_EVW);
+  for (let i = 0; i < n; i++) {
+    let x = sfRnd(s) * keys.reduce((a, k) => a + ST_EVW[k], 0), type = 'behind'; for (const k of keys) { x -= ST_EVW[k]; if (x <= 0) { type = k; break; } }
+    if (type === 'steward' && !s.tot.grv) type = 'behind';
+    if (D.ev.some(e => e.type === type && type !== 'behind')) type = 'behind';
+    const pid = ids[Math.floor(sfRnd(s) * ids.length)];
+    D.ev.push({ t: 600 + Math.round(sfRnd(s) * 11) * 30, type, pid, done: false, roll: sfRnd(s) });
+  }
+  D.ev.sort((a, b) => a.t - b.t); D.t = 480; D.phase = 'street';
+}
+function stET(D, id) { const w = D.w[id]; return ST_START + (w.act + w.extra / 60) * 60 + (w.lunch ? 30 : 0); }
+function stRoom(s, D, exclude) {
+  return Object.keys(D.w).filter(id => id !== exclude).map(id => ({ p: stP(s, id), h: D.w[id].act + D.w[id].extra / 60 })).filter(x => stET(D, x.p.id) > D.t + 30 && x.h < Math.min(stCap(x.p), 11.6) - 0.5).sort((a, b) => a.h - b.h)[0];
+}
+/* each event: text + options; an option's fx changes the day and returns what happened */
+function stEvent(s, D, e) {
+  const p = stP(s, e.pid), w = D.w[e.pid], nm = p.n, helper = stRoom(s, D, e.pid), extra = 30 + Math.round(e.roll * 4) * 10;
+  switch (e.type) {
+    case 'behind': return { title: `${nm} calls from the street`, text: `"I'm running behind, I need about ${extra} more minutes."${p.pad > 1.25 ? ' They tend to pad their estimates.' : ''} They're at ${stHM(w.act + w.extra / 60)} so far.`, opts: [
+      { t: `Authorize ${extra} min OT`, fx: () => { w.extra += extra * (p.pad > 1.25 ? 0.7 : 1); return 'You authorized it.'; } },
+      { t: helper ? `Send ${helper.p.n} to help` : 'Nobody has room to help', dis: !helper, fx: () => { D.w[helper.p.id].extra += extra * 0.85 + 10; w.extra += 5; return `${helper.p.n} picked up a piece of it.`; } },
+      { t: 'Bring it back (curtail)', fx: () => { const n = extra * 4; w.curt += n; D.delayed += n; return `About ${n} pieces come back undelivered and get reported as delayed mail (PS 1571 / DCV).`; } }] };
+    case 'vehicle': return { title: `${nm}'s ${s.routes.find(r => r.id === w.main) && s.routes.find(r => r.id === w.main).mounted ? 'LLV' : 'vehicle'} won't start`, text: 'It died at a park point. The spare is back at the station.', opts: [
+      { t: 'Send the spare with a clerk (1h clerk OT)', fx: () => { D.clerkOT = (D.clerkOT || 0) + 1; w.extra += 20; return 'The clerk drove the spare out; the carrier lost 20 minutes.'; } },
+      { t: 'Wait for the tow', fx: () => { w.extra += 80; return 'They lost about 80 minutes waiting.'; } }] };
+    case 'stc': return { title: 'Customer complaint (C360)', text: `A customer on ${w.main || 'a route'} says their package shows "Delivered" at ${sfClock(w.leave + 70)} but never came. ${p.stc ? 'The scan GPS puts the stop-the-clock scan at the station, not the address.' : 'The scan GPS is at the address; there is a photo of the porch.'}`, opts: [
+      { t: 'Pull the scan data, talk to the carrier', fx: () => { if (p.stc) { p.stc = false; return 'You showed them the GPS. They admit scanning at the station to "save time". It stops. The package is found in the truck and delivered tomorrow.'; } return 'The scan was good. You let the customer know it was delivered; it turns up at a neighbor\'s.'; } },
+      { t: 'Hold a PDI (pre-disciplinary interview)', fx: () => { if (p.stc) { p.stc = false; p.mor -= 8; return 'A formal PDI with a steward present. The habit stops, but the carrier is sour.'; } p.mor -= 12; D.grv.push(`${nm}: PDI over a scan that was fine`); return 'The scan was at the address. The union files a grievance over the PDI.'; } },
+      { t: 'Tell the customer to wait a day', fx: () => { if (p.stc) { D.cmp += 2; return 'The package was sitting in the carrier\'s truck. The customer escalates to the district.'; } D.cmp += 0.5; return 'It turns up the next day, but the customer is annoyed.'; } }] };
+    case 'dog': return { title: `${nm}: loose dog`, text: 'An aggressive dog is loose at an address on the route. The carrier asks what to do.', opts: [
+      { t: 'Skip the stop, leave a dog notice', fx: () => { D.delayed += 6; return 'One stop curtailed; mail held until the owner restrains the dog. Safe call.'; } },
+      { t: 'Tell them to deliver anyway', fx: () => { if (e.roll < 0.45) { D.injury = nm; w.extra += 90; D.cmp += 1; return `${nm} was bitten. Medical, a CA-1 claim for workers' comp, a safety talk, and the district calls. Never push a carrier past a loose dog.`; } return 'They got through, but you got lucky. Dog bites are a top cause of carrier injuries.'; } }] };
+    case 'sick': { const left = Math.max(0.5, (stET(D, e.pid) - e.t - 30) / 60); return { title: `${nm} is going home sick`, text: `They feel awful and want to leave at ${sfClock(e.t)}. About ${stHM(left)} of work is left on their route.`, opts: [
+      { t: helper ? `Give the rest to ${helper.p.n}` : 'Nobody has room', dis: !helper, fx: () => { D.w[helper.p.id].extra += left * 60 * 1.1 + 15; w.extra -= left * 60; return `${helper.p.n} finishes the route.`; } },
+      { t: 'Curtail what is left', fx: () => { const n = Math.round(left * 60 * 4); w.extra -= left * 60; w.curt += n; D.delayed += n; return `${n} pieces go back as delayed mail.`; } }] }; }
+    case 'steward': return { title: 'The steward wants time', text: `The NALC steward (${nm}) asks for 45 minutes of steward time to investigate one of this week's grievances.`, opts: [
+      { t: 'Approve the steward time', fx: () => { w.extra += 45; return 'Granted. Steward time is paid time, and denying it without reason is itself grievable.'; } },
+      { t: 'Deny it: "operational needs"', fx: () => { if (e.roll < 0.6) { D.grv.push(`${nm}: steward time denied`); return 'They file a grievance for denial of steward time.'; } return 'They let it go until tomorrow.'; } }] };
+    case 'weather': return { title: D.wx === 'heat' ? 'Heat advisory' : 'Storm rolling in', text: 'The district sends a safety message. Carriers will slow down.', opts: [
+      { t: 'Text everyone a safety reminder', fx: () => { Object.values(D.w).forEach(x => { x.extra += 15; }); return 'Everyone takes about 15 minutes longer, safely.'; } }] };
+  }
+}
+function stNextEvent(D) { return D.ev.find(e => !e.done && e.t <= D.t); }
+function stStreetDone(D) { return D.t >= Math.max.apply(null, Object.keys(D.w).map(id => stET(D, id))); }
+
+/* ---------- close-out: pay, rules, TACS ---------- */
+function stPay(p, h, ns, dec) {
+  const pen = dec ? 1.5 : 2, r = p.rate, seg = (a, b) => Math.max(0, Math.min(h, b) - a);
+  if (p.kind === 'cca') { const hh = Math.max(4, h); return r * (Math.min(hh, 8) + 1.5 * seg(8, 10) + pen * seg(10, 12) + 2.5 * seg(12, 99)); }
+  if (ns) return r * (1.5 * Math.min(h, 8) + pen * seg(8, 12) + 2.5 * seg(12, 99));
+  return r * (8 + 1.5 * seg(8, 10) + pen * seg(10, 12) + 2.5 * seg(12, 99));
+}
+function stFinishStreet(s, D) {
+  const dif = ST_DIFF[s.diff]; let pay = 0, earned = 0;
+  D.rows = [];
+  for (const id in D.w) {
+    const p = stP(s, id), w = D.w[id], h = Math.max(0.5, w.act + w.extra / 60), et = stET(D, id), ret = et - 15;
+    const pv = stPay(p, h, D.ns[id], dif.dec); pay += pv;
+    D.rows.push({ id, h, et, ret, pay: pv, leave: w.leave });
+    if (h > 12.01) D.viol.push(`${p.n} worked ${stHM(h)}, past the 12-hour limit`);
+    if (p.kind !== 'cca' && p.wk + h > 60.01) D.viol.push(`${p.n} passed 60 hours this week`);
+    if (w.main && ret > ST_DISPATCH) D.lateCol.push(w.main);
+  }
+  /* mandates that happened in practice */
+  const room = Object.keys(D.w).map(id => ({ p: stP(s, id), h: D.rows.find(r => r.id === id).h })).filter(x => (x.p.kind === 'cca' || x.p.odl === '12') && x.h < 11);
+  for (const r of D.rows) { const p = stP(s, r.id); if (p.kind !== 'cca' && r.h > stCap(p) + 0.25 && D.plan[r.id].h > stCap(p) + 0.1 && room.length && sfRnd(s) < 0.55 + (p.mor < 50 ? 0.2 : 0)) D.grv.push(`${p.n} was mandated (${stHM(r.h)}) while ${room[0].p.n} had room`); }
+  for (const r of s.routes) { const V = D.vol[r.id], a = D.asg[r.id]; if (!V.pme || !a.who) continue; if (a.pmeRun) continue; const w = D.w[a.who]; const at = stPmeAt(s, D, r.id) + (w ? w.extra * V.pos : 0); if (at > V.pme) { D.pmeFail.push(r.id); D.cmp += 1; } }
+  for (const r of s.routes) { const a = D.asg[r.id]; if (a.curt) D.delayed += Math.round(a.curt * 60 * 4); if (!a.who) D.delayed += Math.round(D.vol[r.id].W * 60 * 4); }
+  for (const p of s.ppl) if (p.kind === 'clk' && D.st[p.id] === 'work') pay += p.rate * 8;
+  if (D.extraClerk) pay += 28 * 1.5 * 2; if (D.clerkOT) pay += 28 * 1.5 * D.clerkOT;
+  for (const r of s.routes) earned += D.vol[r.id].W * 33;
+  earned += 3 * 8 * 30;
+  D.pay = pay; D.earned = earned;
+  /* TACS problems to fix */
+  const ids = Object.keys(D.w).filter(id => stP(s, id).kind !== 'clk'); const pickId = () => ids[Math.floor(sfRnd(s) * ids.length)];
+  const used = new Set(), want = 2 + (sfRnd(s) < 0.5 ? 1 : 0);
+  const types = ['noET', 'lunch', 'early', 'move'];
+  for (let i = 0; i < want && ids.length; i++) {
+    let id = pickId(), g = 0; while (used.has(id) && g++ < 10) id = pickId(); used.add(id);
+    const type = types[Math.floor(sfRnd(s) * types.length)], row = D.rows.find(r => r.id === id), p = stP(s, id);
+    D.tacs.push(stTacsIssue(s, D, type, p, row));
+  }
+  const sick = D.calls.find(c => c.kind === 'sick' && stP(s, c.p).kind !== 'cca');
+  if (sick) D.tacs.push(stTacsIssue(s, D, 'leave', stP(s, sick.p), null));
+  D.phase = 'tacs';
+}
+function stTacsIssue(s, D, type, p, row) {
+  const mix = (opts, ok) => { const o = opts.map((t, i) => ({ t, ok: i === ok })); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(sfRnd(s) * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; };
+  switch (type) {
+    case 'noET': return { type, p: p.id, title: `${p.n}: no End Tour ring`, ev: `They forgot to swipe out. Last scan ${sfClock(row.ret - 18)}, vehicle back at ${sfClock(row.ret)}, then about 15 minutes of PM office work.`, opts: mix([`Enter ET ${sfClock(row.et)}`, `Enter ET ${sfClock(ST_START + 510)} (scheduled end)`, 'Leave it for tomorrow'], 0), why: 'Pay for the time actually worked: return plus PM office time. A missing ring left open shows up as a pay error and a grievance.', done: null };
+    case 'lunch': { const took = sfRnd(s) < 0.65; return { type, p: p.id, title: `${p.n}: no lunch rings (OL/IL)`, ev: took ? `Their scanner shows no deliveries from 12:10 to 12:40 at a lunch spot. They say they took lunch.` : `Scans run nonstop through midday. They say the route was too heavy to stop and you OK'd it on the phone.`, opts: mix(['Insert a 30-minute lunch 12:10-12:40', 'Pay straight through, no lunch deducted', 'Deduct an hour to be safe'], took ? 0 : 1), why: took ? 'They took lunch, so it is unpaid: insert OL and IL.' : 'If they worked through lunch with your OK, that half hour is worked time and must be paid.', done: null }; }
+    case 'early': return { type, p: p.id, title: `${p.n}: clocked in 07:05, scheduled 07:30`, ev: 'They came in early and started casing flats without asking. DOIS shows the casing was done.', opts: mix(['Pay the 25 minutes, then talk to them about early clock-ins', 'Change the BT to 07:30', 'Mark them AWOL for 25 minutes'], 0), why: 'Time actually worked has to be paid, even if you did not approve it. You fix the behavior with a conversation, never by editing the clock.', done: null };
+    case 'move': return { type, p: p.id, title: `${p.n}: no move to street`, ev: `Their whole day shows as office time. First delivery scan ${sfClock(row.leave + 18)}; it is about a 15-minute drive to the first stop.`, opts: mix([`Insert MV to street at ${sfClock(row.leave)}`, `Insert MV to street at ${sfClock(ST_START)}`, 'Leave it as office time'], 0), why: 'Office and street time feed DOIS and the route evaluations. A wrong split makes the route look different than it is next time it is inspected.', done: null };
+    case 'leave': return { type, p: p.id, title: `${p.n}: called in sick this morning`, ev: 'They called before their start time and have sick leave on the books. You need to code the absence.', opts: mix(['Sick leave (SL), they owe a 3971', 'Annual leave (AL)', 'AWOL'], 0), why: 'They followed call-in procedure and have the balance, so it is sick leave. AWOL is for no-call, no-show.', done: null };
+  }
+}
+function stCloseDay(s, D) {
+  const dif = ST_DIFF[s.diff];
+  const tacsBad = D.tacs.filter(x => x.done && !x.done.ok);
+  tacsBad.forEach(x => { if (sfRnd(s) < 0.6) D.grv.push(`${stP(s, x.p).n}: pay/clock-ring error`); });
+  const ratio = D.pay / D.earned, last = Math.max.apply(null, D.rows.map(r => r.ret));
+  let sc = 100;
+  sc -= Math.max(0, (ratio - 1)) * 110; sc += Math.max(0, 1 - ratio) * 40;
+  sc -= D.delayed / 40; sc -= D.pmeFail.length * 7; sc -= D.lateCol.length * 3; sc -= D.viol.length * 12; sc -= D.grv.length * 6; sc -= D.cmp * 4; sc -= tacsBad.length * 4;
+  sc -= Math.max(0, last - 1080) / 8; if (D.injury) sc -= 15;
+  sc = Math.round(sfClamp(sc, 0, 100));
+  const grade = sc >= 88 ? 'A' : sc >= 76 ? 'B' : sc >= 62 ? 'C' : sc >= 48 ? 'D' : 'F';
+  /* people */
+  for (const r of D.rows) {
+    const p = stP(s, r.id); p.wk += r.h;
+    if (p.kind === 'cca') p.mor += r.h > 11.5 ? -12 : r.h > 10 ? -6 : r.h < 9 ? 4 : 0;
+    else if (p.kind !== 'clk') p.mor += r.h > stCap(p) + 0.25 ? -10 : 1;
+    p.mor = sfClamp(p.mor, 0, 100);
+  }
+  for (const p of s.ppl) if (!D.w || !D.w[p.id]) p.mor = sfClamp(p.mor + 3, 0, 100);
+  if (D.dow === 5) s.ppl.forEach(p => { p.wk = 0; });
+  D.res = { sc, grade, ratio, last, ot: D.rows.reduce((a, r) => a + Math.max(0, r.h - 8), 0), pay: D.pay, earned: D.earned, grv: D.grv.slice(), viol: D.viol.slice() };
+  s.tot.grv += D.grv.length; s.tot.viol += D.viol.length; s.tot.cmp += D.cmp; s.tot.delayed += D.delayed; s.tot.pay += D.pay;
+  s.hist.push({ day: s.day, dow: D.dow, sc, grade, ratio: Math.round(ratio * 100), grv: D.grv.length, delayed: D.delayed, last });
+  s.streak = grade === 'F' ? s.streak + 1 : 0;
+  D.phase = 'report';
+  if (s.streak >= 3) s.over = { kind: 'pulled', day: s.day + 1 };
+  else if (s.day + 1 >= ST_DAYS) { const avg = s.hist.reduce((a, h) => a + h.sc, 0) / s.hist.length; s.over = { kind: 'done', avg: Math.round(avg), rank: avg >= 86 ? 'Postmaster material' : avg >= 74 ? 'Permanent SCS' : avg >= 60 ? 'Detail extended' : 'Back to the craft' }; }
+}
+function stNextDay(s) { s.day++; stMorning(s); }
+
+/* ---------- glossary: what she means ---------- */
+const ST_GLOS = [
+  ['SCS', 'Supervisor, Customer Services', 'The first-level boss at a post office or delivery station (pay grade EAS-17). Runs the carriers and clerks, the timekeeping and the day\'s plan.'],
+  ['204-B', 'Acting supervisor', 'A craft employee (carrier or clerk) filling in as a supervisor. Many supervisors started this way.'],
+  ['EAS', 'Executive and Administrative Schedule', 'The pay scale for postal managers and supervisors.'],
+  ['DOIS', 'Delivery Operations Information System', 'The program that takes the day\'s mail volume and projects each route\'s office time, street time and leave time. The supervisor plans the day with it.'],
+  ['TACS', 'Time and Attendance Collection System', 'Where every clock ring lands and where the supervisor fixes them. This is the "payroll" part of the job.'],
+  ['BT / OL / IL / ET', 'Clock rings', 'Begin Tour, Out to Lunch, In from Lunch, End Tour. A missing or wrong ring means someone gets paid wrong.'],
+  ['MV', 'Move ring', 'A swipe that moves a carrier from office time to street time (and back). It splits the day for DOIS and route inspections.'],
+  ['3996', 'PS Form 3996', 'A carrier\'s written request for overtime or auxiliary assistance: "I can\'t do this route in 8 hours, I need 1:15 more."'],
+  ['3971', 'PS Form 3971', 'Request for (or notice of) leave: sick, annual, and so on.'],
+  ['1571', 'PS Form 1571', 'Undelivered mail report. Mail that comes back gets counted and reported.'],
+  ['DCV', 'Delivery Condition Visualization', 'Where delayed and undelivered mail is reported each day. District watches it.'],
+  ['ODL / OTDL', 'Overtime Desired List', 'Carriers who signed up to work overtime, on a 10-hour or 12-hour list. Overtime goes to them first.'],
+  ['WAL', 'Work Assignment List', 'Carriers who only want overtime on their own route.'],
+  ['Mandate', 'Mandatory overtime', 'Forcing a carrier who is not on the ODL to work overtime. Under Article 8.5.G it is allowed only after everyone on the ODL is used up to 12 hours (60 a week).'],
+  ['Article 8', 'Hours of work', 'The part of the union contract covering overtime: who gets it, limits and penalty pay.'],
+  ['12/60', 'The 12- and 60-hour limits', 'No carrier may work more than 12 hours in a day or 60 in a service week. This holds even in December.'],
+  ['Penalty OT', 'Penalty overtime', 'Double pay. For CCAs it starts after 10 hours in a day or 56 in a week. Most of it does not apply in December, but past 12 hours or 60 in a week the pay is 2.5x.'],
+  ['CCA', 'City Carrier Assistant', 'A non-career carrier. Cheaper and flexible, but they burn out and quit when the hours are brutal.'],
+  ['T-6', 'Carrier technician', 'A regular who runs a "string" of about five routes, covering each one on its carrier\'s day off.'],
+  ['NS day', 'Non-scheduled day', 'A carrier\'s day off. Calling someone in on it is all overtime.'],
+  ['Pivot', 'Pivoting', 'Splitting a route\'s work into pieces (often 30-60 minutes) and handing them to carriers who have time.'],
+  ['Aux', 'Auxiliary assistance', 'Help given to a route (pivots) instead of letting its carrier run overtime.'],
+  ['Curtail', 'Curtailed mail', 'Mail deliberately left undelivered today. It becomes delayed mail and shows up in DCV.'],
+  ['DPS', 'Delivery Point Sequence', 'Letters the plant already sorted into the exact order the carrier walks the route. They go straight to the street.'],
+  ['Casing', 'Casing mail', 'Sorting letters and flats that are not in DPS into the carrier\'s case. The standard is about 18 letters or 8 flats a minute.'],
+  ['Throw', 'Throwing parcels', 'Clerks sorting the morning\'s parcels into each route\'s hamper or cage.'],
+  ['DUT', 'Distribution up-time', 'When the clerks finish distributing mail to the routes. If it is after carriers start, carriers stand around on the clock.'],
+  ['Leave time', 'Leave time', 'When DOIS says a carrier should leave for the street. Supervisors push carriers to make it.'],
+  ['STC', 'Stop-the-clock scan', 'The "Delivered" or "Attempted" scan. It must be done at the address; scanning at the station is a big audit finding.'],
+  ['C360', 'Customer 360', 'The system where customer complaints and inquiries land and get assigned to the station.'],
+  ['PME', 'Priority Mail Express', 'Guaranteed by a set time (10:30, noon, 3 pm). Missing it means a refund and a failure on the report.'],
+  ['PDI', 'Pre-disciplinary interview', 'A formal meeting, with a steward present, before any discipline.'],
+  ['Grievance', 'Union grievance', 'A formal complaint that management broke the contract. Remedies can mean back pay.'],
+  ['NALC', 'National Association of Letter Carriers', 'The city carriers\' union. Clerks are APWU.'],
+  ['LLV', 'Long Life Vehicle', 'The boxy old postal truck. Its replacement is the NGDV.'],
+  ['Arrow key', 'Arrow key', 'The master key that opens collection boxes and apartment mailboxes. Every one is counted every day.'],
+  ['Dispatch', 'The dispatch', 'The evening truck that takes collected mail to the plant. Miss it and that mail is a day late.'],
+  ['Earned hours', 'Earned hours / workhours to plan', 'The hours the volume says you should have needed. Using more than you earned is what the district calls you about.'],
+];
+/* ===== end MAIL CALL: THE STATION ENGINE ===== */
+
+/* ===================== MAIL CALL: THE STATION — UI ===================== */
+const STU = { view: 'routes', pivH: 0.5, pivR: null, mode: 'piv' };
+const ST_PHASE = { brief: 'Morning', plan: 'DOIS plan', street: 'On the street', tacs: 'TACS close-out', report: 'Day report' };
+const ST_TERMS = { brief: ['SCS', 'DPS', 'Casing', 'Throw', 'DUT', '3971', 'PME'], plan: ['DOIS', '3996', 'ODL / OTDL', 'Mandate', 'Article 8', '12/60', 'Penalty OT', 'CCA', 'T-6', 'NS day', 'Pivot', 'Aux', 'Curtail', 'Leave time', 'Dispatch'], street: ['STC', 'C360', 'LLV', 'PDI', 'Grievance', 'NALC', '1571', 'DCV'], tacs: ['TACS', 'BT / OL / IL / ET', 'MV'], report: ['Earned hours'] };
+function stSee(s, ph) { const D = s.D; D.newT = D.newT || []; (ST_TERMS[ph] || []).forEach(k => { if (!s.seen[k]) { s.seen[k] = s.day + 1; D.newT.push(k); } }); }
+const stGl = k => { const g = ST_GLOS.find(x => x[0] === k); return g ? `<abbr title="${esc(g[1])}">${esc(k)}</abbr>` : esc(k); };
+
+function stHTML() {
+  const s = SFS.station; if (!s) return sfTitleHTML();
+  if (s.over && (!s.D || s.D.phase !== 'report')) return stEndHTML(s);
+  const D = s.D; stSee(s, D.phase);
+  return `<div class="sf st"><div class="sf-top">${stTop(s, D)}</div><div class="sf-main" id="sf-main">${({ brief: stBrief, plan: stPlan, street: stStreet, tacs: stTacs, report: stReport })[D.phase](s, D)}</div></div>`;
+}
+function stRerender(keep) { if (UI.view !== 'sf' || SFU.screen !== 'st') return; sfRender(keep); }
+function stTop(s, D) {
+  const L = D.phase === 'plan' ? stLoad(s, D) : null, iss = L ? stIssues(s, D, L) : null;
+  let k = [];
+  if (D.phase === 'plan') { const ot = Object.values(L).reduce((a, x) => a + Math.max(0, x.h - 8), 0), bad = iss.filter(x => x.sev === 'bad').length; k = [['PROJ. OT', stHM(ot), ot > 12 ? 'warn' : 'ok'], ['PROBLEMS', String(bad), bad ? 'bad' : 'ok'], ['DUT', sfClock(stDUT(s, D)), stDUT(s, D) > ST_START ? 'warn' : 'ok'], ['ON CLOCK', String(stHelpers(s, D).length), '']]; }
+  else if (D.phase === 'street') { const ids = Object.keys(D.w), back = ids.filter(id => stET(D, id) <= D.t).length; k = [['TIME', sfClock(D.t), ''], ['OUT', String(ids.length - back), 'warn'], ['BACK', String(back), 'ok'], ['CALLS', String(D.ev.filter(e => e.done).length), '']]; }
+  else { const h = s.hist; k = [['DAY', `${s.day + 1}/${ST_DAYS}`, ''], ['GRIEV.', String(s.tot.grv), s.tot.grv ? 'warn' : 'ok'], ['AVG GRADE', h.length ? String(Math.round(h.reduce((a, x) => a + x.sc, 0) / h.length)) : '-', ''], ['LEVEL', ST_DIFF[s.diff].n, '']]; }
+  return `<div class="sf-row"><a class="ib" href="#" aria-label="Back to the arcade">◀</a>
+    <div class="sf-clock"><b>DAY ${s.day + 1} OF ${ST_DAYS} · ${ST_DN[D.dow].toUpperCase()}</b><span>${ST_PHASE[D.phase]}</span></div>
+    <button class="ib" data-st="menu" aria-label="Station menu">☰</button></div>
+    <div class="sf-kpi">${k.map(x => `<div><span>${x[0]}</span><b class="${x[2]}">${x[1]}</b></div>`).join('')}</div>`;
+}
+
+/* ---------- morning ---------- */
+function stBrief(s, D) {
+  const tot = { dps: 0, cl: 0, fl: 0, pc: 0, pme: 0 }; for (const r of s.routes) { const V = D.vol[r.id]; tot.dps += V.dps; tot.cl += V.cl; tot.fl += V.fl; tot.pc += V.pc; if (V.pme) tot.pme++; }
+  const by = st => s.ppl.filter(p => p.kind !== 'clk' && D.st[p.id] === st), dut = stDUT(s, D), clk = stClerks(s, D);
+  const wx = { dark: 'December: dark by 5 pm. Carriers slow down after dark.', heat: 'Heat advisory today. Street time runs long.', rain: 'Rain all day. Street time runs long.', clear: '' }[D.wx];
+  return `<div class="sf-frame"><canvas data-scene="st-brief" width="160" height="100" aria-label="The station workroom: carrier cases, parcel hampers and the plant truck at the dock"></canvas></div>
+  ${s.day === 0 ? `<div class="sf-tip"><b>YOUR FIRST DAY</b>You're the ${esc(ST_DIFF[s.diff].t.toLowerCase())} at Riverbend Station: 12 city routes. Every morning you read the mail and the call-outs, plan the day in DOIS, handle calls while carriers are out, then fix payroll in TACS. Tap any underlined acronym or open ☰ → Glossary.</div>` : ''}
+  <section class="sf-sec"><h3><span>THE TRUCK</span><em>from the plant</em></h3><div class="sf-card ${D.late ? 'amber' : ''}"><div class="hd"><b>Arrived ${sfClock(D.arrive)}</b><span class="sf-chip ${D.late ? 'warn' : 'ok'}">${D.late ? D.late + ' MIN LATE' : 'ON TIME'}</span></div>
+    <div class="sf-nums"><span>${stGl('DPS')} letters <b>${tot.dps.toLocaleString('en-US')}</b></span><span>Letters to case <b>${tot.cl.toLocaleString('en-US')}</b></span><span>Flats <b>${tot.fl.toLocaleString('en-US')}</b></span><span>Parcels <b>${tot.pc.toLocaleString('en-US')}</b></span><span>${stGl('PME')} Express <b>${tot.pme}</b></span></div>
+    <div class="sub">${ST_DN[D.dow]}s run ${Math.round((ST_DOWV[D.dow] - 1) * 100) >= 0 ? '+' : ''}${Math.round((ST_DOWV[D.dow] - 1) * 100)}% letters and ${Math.round((ST_DOWP[D.dow] - 1) * 100) >= 0 ? '+' : ''}${Math.round((ST_DOWP[D.dow] - 1) * 100)}% parcels against an average day.</div></div></section>
+  <section class="sf-sec"><h3><span>CALL-INS</span><em>since 4:00 am</em></h3>${D.calls.length ? D.calls.map(c => `<div class="sf-card ${c.kind === 'quit' ? 'hot' : 'amber'}"><div class="sub">${c.t}</div><b style="font-weight:normal;font-size:21px">${esc(c.txt)}</b></div>`).join('') : '<div class="sf-card good"><b style="font-weight:normal">Nobody called out. Enjoy it.</b></div>'}</section>
+  <section class="sf-sec"><h3><span>CREW</span><em>carriers</em></h3><div class="sf-card"><div class="sf-nums"><span>Working <b class="ok">${by('work').length}</b></span><span>Day off <b>${by('off').length}</b></span><span>Sick <b class="${by('sick').length ? 'bad' : ''}">${by('sick').length}</b></span>${s.ppl.some(p => p.gone) ? `<span>Quit <b class="bad">${s.ppl.filter(p => p.gone).length}</b></span>` : ''}</div>
+    <div class="sub">Off today: ${by('off').map(p => esc(p.n) + (p.route ? ' (' + p.route + ')' : '')).join(', ') || 'nobody'}.</div></div></section>
+  <section class="sf-sec"><h3><span>CLERKS</span><em>throwing parcels</em></h3><div class="sf-card ${dut > ST_START ? 'amber' : ''}"><div class="sf-nums"><span>Clerks <b>${clk}</b></span><span>${stGl('DUT')} <b class="${dut > ST_START ? 'warn' : 'ok'}">${sfClock(dut)}</b></span><span>Carriers start <b>${sfClock(ST_START)}</b></span></div>
+    <div class="sub">${dut > ST_START ? `Clerks won't finish until ${sfClock(dut)}. Every carrier waits ${dut - ST_START} minutes on the clock.` : 'The clerks will finish before carriers start.'}</div>
+    <div class="sf-acts"><button class="btn sm ${D.extraClerk ? 'warn' : ''}" data-st="clerk">${D.extraClerk ? 'EXTRA CLERK: ON (2H OT)' : 'CALL A CLERK IN 2H EARLY · $84'}</button></div></div></section>
+  ${wx ? `<div class="sf-tip">${esc(wx)}</div>` : ''}
+  <button class="btn primary block big" data-st="toplan">OPEN DOIS ▶</button>`;
+}
+
+/* ---------- planning ---------- */
+function stPlan(s, D) {
+  const L = stLoad(s, D), iss = stIssues(s, D, L), bad = iss.filter(x => x.sev === 'bad');
+  return `<div class="sf-chips">${[['routes', 'ROUTES'], ['people', 'CARRIERS'], ['issues', `PROBLEMS ${bad.length ? '(' + bad.length + ')' : ''}`]].map(([k, t]) => `<button data-st="view" data-v="${k}" aria-pressed="${STU.view === k}">${t}</button>`).join('')}</div>
+  ${STU.view !== 'issues' && iss.length ? `<div class="sf-tip ${bad.length ? 'bad' : ''}"><b>${bad.length ? bad.length + ' PROBLEM' + (bad.length > 1 ? 'S' : '') : iss.length + ' NOTE' + (iss.length > 1 ? 'S' : '')}</b>${esc(iss[0].t)}${iss.length > 1 ? ` <a href="#" data-st="view" data-v="issues" style="color:inherit">See all ${iss.length}.</a>` : ''}</div>` : ''}
+  ${STU.view === 'routes' ? s.routes.map(r => stRouteCard(s, D, r, L)).join('') : STU.view === 'people' ? stPeople(s, D, L) : (iss.length ? iss.map(x => `<div class="sf-tip ${x.sev === 'bad' ? 'bad' : ''}">${esc(x.t)}</div>`).join('') : '<div class="sf-card good"><b style="font-weight:normal">No problems. Ready to dispatch.</b></div>')}
+  <div class="sf-acts" style="margin-top:12px"><button class="btn sm" data-st="auto">QUICK PLAN</button><button class="btn primary sm" data-st="dispatch">SEND THEM OUT ▶</button></div>
+  <p class="sub" style="color:var(--mute);font-size:18px">QUICK PLAN covers routes and moves extra time off people who shouldn't carry it. It leaves the Express runs, the clerks and the fine-tuning to you.</p>`;
+}
+function stHoursChip(p, h) { const cap = stCap(p), c = h > 12 ? 'bad' : h > cap + 0.05 ? 'bad' : h > 10 ? 'warn' : h > 8 ? 'warn' : 'ok'; return `<span class="sf-chip ${c}">${stHM(h)}</span>`; }
+function stRouteCard(s, D, r, L) {
+  const a = D.asg[r.id], V = D.vol[r.id], p = a.who && stP(s, a.who), pivH = a.piv.reduce((x, y) => x + y.h, 0), req = D.req[r.id];
+  const opts = stHelpers(s, D).filter(x => x.id === a.who || !s.routes.some(q => D.asg[q.id].who === x.id));
+  const pmeAt = stPmeAt(s, D, r.id), pmeBad = V.pme && !a.pmeRun && pmeAt > V.pme;
+  const lv = stLeave(s, D, r.id);
+  return `<div class="sf-card ${!p || pmeBad ? 'hot' : p && L[p.id] && L[p.id].h > stCap(p) + 0.05 ? 'amber' : ''}" id="rt-${r.id}">
+    <div class="hd"><b>${r.id} · ${esc(r.n)}</b>${p && L[p.id] ? stHoursChip(p, L[p.id].h) : '<span class="sf-chip bad">NO CARRIER</span>'}</div>
+    <div class="sub">${r.del} deliveries · ${r.mounted ? 'mounted (curbside boxes)' : 'park & loop'} · regular day off ${ST_DN[r.ns]}</div>
+    <div class="sf-nums"><span>DPS <b>${V.dps}</b></span><span>Case <b>${V.cl}</b></span><span>Flats <b>${V.fl}</b></span><span>Parcels <b>${V.pc}</b></span>${V.pme ? `<span class="${pmeBad ? 'bad' : ''}">PME by <b>${sfClock(V.pme)}</b>${a.pmeRun ? ' ✓' : ''}</span>` : ''}</div>
+    <div class="sf-nums"><span>${stGl('DOIS')}: office <b>${stHM(V.off / 60)}</b></span><span>street <b>${stHM(V.W - V.off / 60)}</b></span><span>total <b>${stHM(V.W)}</b></span>${lv ? `<span>leave <b>${sfClock(lv)}</b></span>` : ''}</div>
+    ${req ? `<div class="sub" style="color:var(--warn)">${stGl('3996')} from ${esc(stP(s, req.who).n)}: asking for ${stHM(req.h)} of overtime. DOIS says about ${stHM(Math.max(0, V.W * stF(stP(s, req.who), r.id) + stWait(s, D) / 60 - 8))}.</div>` : ''}
+    <label class="sub">Carrier <select data-stsel="main" data-r="${r.id}" style="width:100%">${!a.who ? '<option value="">— nobody —</option>' : ''}${opts.map(x => `<option value="${x.id}" ${x.id === a.who ? 'selected' : ''}>${esc(x.n)} · ${stKind(x)}${x.kind !== 'cca' ? ' · ' + stOdl(x) : ''}${x.route === r.id || x.hold === r.id ? ' · own route' : ''}</option>`).join('')}${a.who ? '<option value="">— nobody —</option>' : ''}</select></label>
+    ${a.piv.length || a.curt ? `<div class="sf-chips">${a.piv.map(x => `<button data-st="unpiv" data-r="${r.id}" data-id="${x.who}" title="Remove">${stHM(x.h)} → ${esc(stP(s, x.who).n.split(' ')[0])} ✕</button>`).join('')}${a.curt ? `<button data-st="uncurt" data-r="${r.id}">CURTAIL ${stHM(a.curt)} ✕</button>` : ''}</div>` : ''}
+    <div class="sf-acts"><button class="btn sm" data-st="pick" data-r="${r.id}" data-m="piv" ${!a.who || V.W - pivH - a.curt < 1.5 ? 'disabled' : ''}>+ PIVOT</button><button class="btn sm" data-st="curt" data-r="${r.id}" ${!a.who || V.W - pivH - a.curt < 1.5 ? 'disabled' : ''}>CURTAIL 30M</button>${V.pme ? `<button class="btn sm ${pmeBad ? 'warn' : ''}" data-st="pick" data-r="${r.id}" data-m="pme">${a.pmeRun ? 'PME: ' + esc(stP(s, a.pmeRun).n.split(' ')[0]) : 'PME RUN'}</button>` : ''}</div>
+  </div>`;
+}
+function stBar(p, h) {
+  const pct = x => Math.min(100, x / 12.5 * 100), cap = stCap(p);
+  return `<div class="st-bar"><i style="width:${pct(h)}%;background:${h > 12 || h > cap + 0.05 ? 'var(--bad)' : h > 8 ? 'var(--warn)' : 'var(--good)'}"></i>${[8, 10, 12].map(m => `<em style="left:${pct(m)}%">${m}</em>`).join('')}${cap < 12 ? `<u style="left:${pct(cap)}%"></u>` : ''}</div>`;
+}
+function stPeople(s, D, L) {
+  const card = p => {
+    const h = L[p.id] ? L[p.id].h : 0, parts = L[p.id] ? L[p.id].parts : [], ns = D.ns[p.id];
+    return `<div class="sf-card ${h > stCap(p) + 0.05 ? 'hot' : ''}"><div class="hd"><b>${esc(p.n)}</b>${stHoursChip(p, h)}</div>
+      <div class="sf-chips"><span class="sf-chip">${stKind(p)}</span>${p.kind !== 'cca' ? `<span class="sf-chip ${p.odl === 'none' ? '' : 'ok'}">${stOdl(p)}</span>` : ''}${ns ? '<span class="sf-chip warn">CALLED IN ON NS DAY</span>' : ''}${p.route ? `<span class="sf-chip">${p.route}</span>` : ''}${p.peak ? '<span class="sf-chip in">PEAK HIRE</span>' : ''}</div>
+      ${stBar(p, h)}
+      <div class="sub">Planned ${stHM(h)} · this week ${stHM(p.wk)} · morale ${Math.round(p.mor)}${parts.length ? ' · ' + parts.map(x => x.k === 'main' ? x.r : x.k === 'pme' ? 'PME ' + x.r : stHM(x.h) + ' of ' + x.r).join(', ') : ' · nothing assigned'}</div>
+      ${ns ? `<div class="sf-acts"><button class="btn sm" data-st="nsoff" data-id="${p.id}">SEND HOME</button></div>` : ''}</div>`;
+  };
+  const on = stHelpers(s, D), off = s.ppl.filter(p => p.kind !== 'clk' && !stWorking(s, D, p.id) && !p.gone);
+  return on.map(card).join('') + `<section class="sf-sec" style="margin-top:14px"><h3><span>NOT WORKING</span><em>off, sick or gone</em></h3>${off.map(p => `<div class="sf-card"><div class="hd"><b>${esc(p.n)}</b><span class="sf-chip ${D.st[p.id] === 'sick' ? 'bad' : ''}">${D.st[p.id] === 'sick' ? 'SICK' : 'NS DAY'}</span></div><div class="sub">${stKind(p)}${p.kind !== 'cca' ? ' · ' + stOdl(p) : ''} · this week ${stHM(p.wk)}</div>${D.st[p.id] === 'off' && p.kind !== 'cca' && p.odl !== 'none' ? `<div class="sf-acts"><button class="btn sm" data-st="nson" data-id="${p.id}">CALL IN ON NS DAY (ALL OT)</button></div>` : D.st[p.id] === 'off' && p.kind !== 'cca' ? '<div class="sub">Not on the ODL: you can\'t call them in on their day off.</div>' : ''}</div>`).join('') || '<p class="sub">Everyone is working.</p>'}</section>`;
+}
+function stPicker(s, D, rid, m) {
+  const L = stLoad(s, D), a = D.asg[rid], list = stHelpers(s, D).filter(p => p.id !== a.who).map(p => ({ p, h: L[p.id] ? L[p.id].h : 0 })).sort((x, y) => x.h - y.h);
+  modal(`<button class="x" data-act="close">CLOSE</button><h2>${m === 'pme' ? `WHO RUNS ${rid}'S EXPRESS?` : `GIVE PART OF ${rid} TO…`}</h2>
+    ${m === 'piv' ? `<div class="sf-chips" style="margin-bottom:10px">${[0.5, 1, 1.5, 2].map(h => `<button data-st="pivh" data-v="${h}" data-r="${rid}" aria-pressed="${STU.pivH === h}">${stHM(h)}</button>`).join('')}</div>` : '<p>A 30-minute drive to drop the Express off on time.</p>'}
+    <div class="st-pick">${list.map(({ p, h }) => { const nh = h + (m === 'pme' ? 0.5 : STU.pivH * stF(p, rid) + 0.15), over = nh > stCap(p) + 0.05, pen = !ST_DIFF[s.diff].dec && nh > 10; return `<button data-st="${m === 'pme' ? 'pmeto' : 'pivto'}" data-r="${rid}" data-id="${p.id}" class="${over ? 'over' : ''}"><b>${esc(p.n)}</b><span>${stKind(p)}${p.kind !== 'cca' ? ' · ' + stOdl(p) : ''}</span><span>${stHM(h)} → <i class="${over ? 'bad' : pen ? 'warn' : 'ok'}">${stHM(nh)}</i>${over ? ' · over their limit' : pen ? ' · penalty OT' : ''}</span></button>`; }).join('')}
+    ${m === 'pme' && a.pmeRun ? `<button data-st="pmeto" data-r="${rid}" data-id=""><b>No PME run</b><span>The carrier takes it on the route</span></button>` : ''}</div>`);
+}
+
+/* ---------- street ---------- */
+function stStreet(s, D) {
+  const ids = Object.keys(D.w).sort((a, b) => stET(D, a) - stET(D, b)), done = stStreetDone(D);
+  return `<div class="sf-frame"><canvas data-scene="st-street" width="160" height="100" aria-label="Carriers out on their routes"></canvas></div>
+  <div class="sf-acts">${done ? '<button class="btn primary sm" data-st="totacs">CLOSE OUT IN TACS ▶</button>' : '<button class="btn sm" data-st="step">▶ 30 MIN</button><button class="btn primary sm" data-st="run">▶▶ TO NEXT CALL</button>'}</div>
+  <section class="sf-sec"><h3><span>BOARD</span><em>projected end of tour</em></h3>${ids.map(id => {
+    const p = stP(s, id), w = D.w[id], et = stET(D, id), h = w.act + w.extra / 60, lv = w.leave, prog = sfClamp((D.t - lv) / Math.max(30, et - 45 - lv), 0, 1);
+    const st = D.t < lv ? 'In the office' : D.t >= et ? 'Clocked out' : D.t >= et - 45 ? 'Back, PM office' : 'On the street';
+    return `<div class="sf-card ${h > 12 || h > stCap(p) + 0.25 ? 'hot' : D.t >= et ? 'good' : ''}"><div class="hd"><b>${esc(p.n)}${w.main ? ' · ' + w.main : ''}</b>${stHoursChip(p, h)}</div><div class="sf-meter"><i style="width:${prog * 100}%;background:${D.t >= et ? 'var(--good)' : 'var(--accent)'}"></i></div><div class="sub">${st} · ends ${sfClock(et)}${w.curt ? ` · ${w.curt} pieces curtailed` : ''}${et - 15 > ST_DISPATCH && w.main ? ' · misses dispatch' : ''}</div></div>`; }).join('')}</section>
+  ${D.log.length ? `<section class="sf-sec"><h3><span>CALLS TODAY</span></h3><div class="sf-log">${D.log.map(x => `<div class="sf-ev ${x.sev}"><small>${x.t}</small><b>${esc(x.title)}</b><p>${esc(x.out)}</p></div>`).join('')}</div></section>` : ''}`;
+}
+function stAdvance(s, D, toCall) {
+  for (let g = 0; g < 60; g++) {
+    const e = stNextEvent(D); if (e) { stCall(s, D, e); return; }
+    if (stStreetDone(D)) { stRerender(true); return; }
+    D.t += 30; if (!toCall) { const e2 = stNextEvent(D); if (e2) { stCall(s, D, e2); return; } break; }
+  }
+  sfStore(); stRerender(true);
+}
+function stCall(s, D, e) {
+  const ev = stEvent(s, D, e); STU.ev = { e, ev }; SFX.blip();
+  modal(`<h2>${sfClock(e.t)} · ${esc(ev.title).toUpperCase()}</h2><p>${esc(ev.text)}</p><div class="st-pick">${ev.opts.map((o, i) => `<button data-st="evopt" data-v="${i}" ${o.dis ? 'disabled' : ''}><b>${esc(o.t)}</b></button>`).join('')}</div>`);
+}
+
+/* ---------- TACS ---------- */
+function stTacs(s, D) {
+  const left = D.tacs.filter(x => !x.done).length;
+  return `<div class="sf-tip"><b>${stGl('TACS')}</b>Every clock ring from today lands here. Fix the problems before the timekeeping deadline, or people get paid wrong and the union finds out first.</div>
+  ${D.tacs.map((x, i) => `<div class="sf-card ${x.done ? (x.done.ok ? 'good' : 'hot') : 'amber'}"><div class="hd"><b>${esc(x.title)}</b><span class="sf-chip ${x.done ? (x.done.ok ? 'ok' : 'bad') : 'warn'}">${x.done ? (x.done.ok ? 'FIXED' : 'WRONG') : 'FIX'}</span></div><div class="sub">${esc(x.ev)}</div>
+    ${x.done ? `<div class="sub" style="color:var(--ink)">You chose: ${esc(x.done.t)}. ${x.done.ok ? '' : 'Not right. '}${esc(x.why)}</div>` : `<div class="st-pick">${x.opts.map((o, j) => `<button data-st="tacs" data-i="${i}" data-v="${j}"><b>${esc(o.t)}</b></button>`).join('')}</div>`}</div>`).join('')}
+  <section class="sf-sec"><h3><span>CLOCK RINGS</span><em>${stGl('BT / OL / IL / ET')}</em></h3><p class="sub" style="color:var(--mute);font-size:18px;margin:0 0 4px">Everyone's BT is ${sfClock(ST_START)}. MV is the move to street.</p><table class="sf-tbl"><tr><th>Who</th><th>MV</th><th>ET</th><th>Hrs</th><th>Pay</th></tr>${D.rows.map(r => `<tr><td>${esc(stP(s, r.id).n.split(' ')[0])}</td><td>${sfClock(r.leave)}</td><td>${sfClock(r.et)}</td><td class="${r.h > 10 ? 'warn' : ''}">${stHM(r.h)}</td><td>${sfMoney(r.pay)}</td></tr>`).join('')}</table></section>
+  <button class="btn primary block big" data-st="payroll" ${left ? 'disabled' : ''}>${left ? `${left} TO FIX` : 'SUBMIT TO PAYROLL ▶'}</button>`;
+}
+
+/* ---------- report ---------- */
+function stAskMom(s, D) {
+  const q = [];
+  if (D.calls.some(c => c.kind === 'sick')) q.push(`How many people usually call out on a ${ST_DN[D.dow]}, and who does she call first to cover a route?`);
+  if (Object.keys(D.req).length) q.push(`How many 3996s did she get today, and how does she decide how much overtime to approve?`);
+  if (D.late) q.push('What time did the truck from the plant get in today, and what happens to her morning when it is late?');
+  if (D.res.grv.length) q.push('How many grievances does her station have open right now, and what step are they at?');
+  if (D.tacs.length) q.push('What is the clock-ring mistake she fixes most often in TACS?');
+  if (D.log.some(x => /C360/.test(x.title))) q.push('How often does she find stop-the-clock scans done at the station instead of at the door?');
+  if (Object.values(D.vol).some(v => v.pme)) q.push('Has she ever had to send someone out on a special run for an Express?');
+  if (Object.keys(D.ns).length) q.push('When does she call someone in on their day off instead of pivoting the route?');
+  if (ST_DIFF[s.diff].dec) q.push('What was last December like at her station?');
+  q.push('What time does her last carrier usually get back?', 'Does she use DOIS leave times, and do carriers actually make them?', 'Who is on her ODL, and does anyone ever get mandated?');
+  return q[(s.day * 7 + q.length) % q.length];
+}
+function stReport(s, D) {
+  const R = D.res, g = R.grade;
+  return `<div class="sf-card" style="text-align:center"><div class="sf-grade ${g === 'F' ? 'lose' : ''}" style="font-size:54px">${g}</div><div class="sub">Day ${s.day + 1} score ${R.sc}/100 · ${ST_DN[D.dow]}</div></div>
+  <section class="sf-sec"><h3><span>THE DISTRICT TELECON</span><em>what they'll ask about</em></h3><div class="sf-card"><div class="sf-ledger">
+    <div><span>Workhours vs ${stGl('Earned hours')}</span><b class="${R.ratio > 1.08 ? 'bad' : R.ratio > 1 ? 'warn' : 'ok'}">${Math.round(R.ratio * 100)}%</b></div>
+    <div><span>Carrier + clerk pay today</span><b>${sfMoney(R.pay)}</b></div>
+    <div><span>Overtime hours</span><b>${stHM(R.ot)}</b></div>
+    <div><span>Last carrier back</span><b class="${R.last > 1080 ? 'bad' : R.last > 1020 ? 'warn' : 'ok'}">${sfClock(R.last - 15)}</b></div>
+    <div><span>Delayed mail (${stGl('DCV')})</span><b class="${D.delayed ? 'bad' : 'ok'}">${D.delayed.toLocaleString('en-US')} pcs</b></div>
+    <div><span>Express failures</span><b class="${D.pmeFail.length ? 'bad' : 'ok'}">${D.pmeFail.length}</b></div>
+    <div><span>Collections that missed dispatch</span><b class="${D.lateCol.length ? 'warn' : 'ok'}">${D.lateCol.length}</b></div>
+    <div><span>Complaints</span><b class="${D.cmp ? 'warn' : 'ok'}">${Math.ceil(D.cmp)}</b></div>
+    <div><span>Grievances filed</span><b class="${R.grv.length ? 'bad' : 'ok'}">${R.grv.length}</b></div>
+    <div><span>12/60 violations</span><b class="${R.viol.length ? 'bad' : 'ok'}">${R.viol.length}</b></div></div>
+    ${R.grv.concat(R.viol).length ? `<div class="sub" style="margin-top:6px">${R.grv.concat(R.viol).map(esc).join('<br>')}</div>` : ''}${D.injury ? `<div class="sub" style="color:var(--bad)">Injury: ${esc(D.injury)}. That's an accident report and a safety stand-up tomorrow.</div>` : ''}</div></section>
+  <div class="sf-tip"><b>ASK MOM</b>${esc(stAskMom(s, D))}</div>
+  ${D.newT && D.newT.length ? `<section class="sf-sec"><h3><span>NEW WORDS TODAY</span><em>${D.newT.length}</em></h3>${D.newT.map(k => { const g2 = ST_GLOS.find(x => x[0] === k); return g2 ? `<div class="sf-card"><div class="hd"><b>${esc(g2[0])}</b><span class="sf-chip">${esc(g2[1])}</span></div><div class="sub">${esc(g2[2])}</div></div>` : ''; }).join('')}</section>` : ''}
+  <button class="btn primary block big" data-st="nextday">${s.over ? 'SEE HOW THE DETAIL WENT ▶' : `START ${ST_DN[(D.dow + 1) % 6].toUpperCase()} ▶`}</button>`;
+}
+function stEndHTML(s) {
+  const o = s.over, pulled = o.kind === 'pulled';
+  return `<div class="sf"><div class="sf-main sf-end"><a class="sf-back" href="#">◀ Arcade</a>
+    <div class="sf-frame"><canvas data-scene="st-brief" width="160" height="100" aria-label="The station workroom"></canvas></div>
+    <div class="sf-grade ${pulled ? 'lose' : ''}" style="font-size:clamp(28px,8vw,48px)">${pulled ? 'DETAIL ENDED' : esc(o.rank).toUpperCase()}</div>
+    <p class="sf-lede">${pulled ? `Three failing days in a row. The postmaster ended your detail on day ${o.day}.` : `Two weeks at Riverbend Station. Average score ${o.avg}.`}</p>
+    <div class="sf-card" style="width:100%"><div class="sf-ledger"><div><span>Grievances</span><b>${s.tot.grv}</b></div><div><span>12/60 violations</span><b>${s.tot.viol}</b></div><div><span>Delayed mail</span><b>${s.tot.delayed.toLocaleString('en-US')} pcs</b></div><div><span>Complaints</span><b>${Math.ceil(s.tot.cmp)}</b></div><div><span>CCAs who quit</span><b>${s.ppl.filter(p => p.gone).length}</b></div></div></div>
+    <table class="sf-tbl"><tr><th>Day</th><th>Grade</th><th>Hrs %</th><th>Griev.</th><th>Last back</th></tr>${s.hist.map(h => `<tr><td>${h.day + 1} ${ST_DN[h.dow]}</td><td>${h.grade}</td><td>${h.ratio}%</td><td>${h.grv}</td><td>${sfClock(h.last - 15)}</td></tr>`).join('')}</table>
+    <div class="sf-menu"><button class="btn primary big" data-st="pickdiff">NEW STATION</button><button class="btn" data-st="glos">GLOSSARY</button></div></div></div>`;
+}
+function stDiffHTML() {
+  return `<div class="sf"><div class="sf-main sf-title"><a class="sf-back" href="#" data-st="totitle">◀ Back</a><h1 class="sf-logo" style="font-size:clamp(20px,5.5vw,34px)">THE<span>STATION</span></h1>
+    <p class="sf-lede">Pick your job for the next two weeks.</p>
+    ${Object.keys(ST_DIFF).map(k => { const d = ST_DIFF[k]; return `<div class="sf-card" style="width:100%"><div class="hd"><b>${esc(d.t)}</b><span class="sf-chip">${esc(d.n)}</span></div><div class="sub">${esc(d.d)}</div><div class="sf-acts"><button class="btn primary sm" data-st="newst" data-v="${k}">START</button></div></div>`; }).join('')}</div></div>`;
+}
+function stGlosModal() {
+  const s = SFS.station;
+  modal(`<button class="x" data-act="close">CLOSE</button><h2>WHAT SHE MEANS</h2><p class="hint">Every acronym in the game, in plain English. Words you've run into are marked.</p>
+    ${ST_GLOS.map(g => `<div class="sf-card" style="margin-bottom:6px"><div class="hd"><b style="font-weight:normal;font-size:22px">${esc(g[0])}</b>${s && s.seen[g[0]] ? '<span class="sf-chip ok">SEEN</span>' : ''}</div><div class="sub" style="color:var(--warn)">${esc(g[1])}</div><div class="sub" style="color:var(--ink)">${esc(g[2])}</div></div>`).join('')}
+    <p class="hint">Simplified for play. Contracts, forms and systems change, and every district does things a little differently.</p>`);
+}
+function stMenu() {
+  modal(`<button class="x" data-act="close">CLOSE</button><h2>STATION MENU</h2><div class="sf-acts"><button class="btn sm" data-st="glos">GLOSSARY</button><button class="btn sm" data-st="how">HOW IT WORKS</button><button class="btn sm" data-sf="mute">SOUND: ${S.muted ? 'OFF' : 'ON'}</button><button class="btn sm" data-act="backup">BACK UP SAVES</button><button class="btn sm" data-st="totitle">MAIN MENU</button><button class="btn sm danger" data-st="pickdiff">NEW STATION</button></div>`);
+}
+function stHow() {
+  modal(`<button class="x" data-act="close">CLOSE</button><h2>HOW A STATION DAY WORKS</h2><div class="sf-how">
+    <h4>MORNING</h4><p>The truck from the plant brings DPS letters (already in walk order), letters and flats to case, and parcels. Clerks throw the parcels into route hampers. If they finish (DUT) after carriers start at 7:30, carriers stand around on the clock. Calling a clerk in early costs overtime but can save hours of carrier time.</p>
+    <h4>DOIS</h4><p>Each route has a projected time. Over 8 hours means overtime. Carriers hand you 3996s asking for it, and some pad their numbers. You can let a carrier run their overtime, or <b>pivot</b>: give pieces of a heavy route to carriers with time.</p>
+    <h4>THE RULES THAT BITE</h4><ul><li>Overtime goes to the <b>ODL</b> first. Making a non-ODL carrier work past 8 while ODL carriers or CCAs have room is a grievance (Article 8).</li><li>Nobody past <b>12 hours</b> a day or <b>60</b> a week.</li><li>Past 10 hours is <b>penalty overtime</b> (2x), except in December.</li><li>Regulars get 8 hours of pay no matter what, so an idle regular is wasted money.</li></ul>
+    <h4>STREET AND TACS</h4><p>Calls come in while carriers are out. Then fix the clock rings in TACS: pay what was actually worked, every time.</p>
+    <h4>YOUR GRADE</h4><p>Hours used versus hours earned, delayed mail, Express failures, late collections, grievances and violations. Three F days in a row and the postmaster ends your detail.</p></div><div class="row"><button class="btn primary" data-act="close">GOT IT</button></div>`);
+}
+
+/* ---------- input ---------- */
+document.addEventListener('click', e => {
+  if (UI.view !== 'sf') return; const b = e.target.closest('[data-st]'); if (!b || b.disabled) return; e.preventDefault();
+  const a = b.dataset.st, v = b.dataset.v, s = SFS.station, D = s && s.D, save = () => sfStore();
+  switch (a) {
+    case 'pickdiff': closeModal(); sfStopTimer(); SFU.screen = 'stdiff'; SFX.tap(); sfRender(); break;
+    case 'totitle': closeModal(); SFU.screen = 'title'; sfRender(); break;
+    case 'newst': SFS.station = stNew(v); STU.view = 'routes'; SFU.screen = 'st'; save(); SFX.good(); sfRender(); stHow(); break;
+    case 'stcont': sfStopTimer(); SFU.screen = 'st'; SFX.tap(); sfRender(); break;
+    case 'menu': SFX.tap(); stMenu(); break;
+    case 'glos': stGlosModal(); break;
+    case 'how': stHow(); break;
+    case 'clerk': D.extraClerk = !D.extraClerk; SFX.tap(); save(); stRerender(true); break;
+    case 'toplan': D.phase = 'plan'; STU.view = 'routes'; SFX.paper(); save(); stRerender(); break;
+    case 'view': STU.view = v; SFX.tap(); stRerender(); break;
+    case 'auto': stAuto(s, D); SFX.ok(); save(); toast('Quick plan applied. Check the problems list.'); stRerender(true); break;
+    case 'pick': STU.pivR = b.dataset.r; STU.mode = b.dataset.m; stPicker(s, D, b.dataset.r, b.dataset.m); break;
+    case 'pivh': STU.pivH = Number(v); stPicker(s, D, b.dataset.r, 'piv'); break;
+    case 'pivto': { const err = stAddPivot(s, D, b.dataset.r, b.dataset.id, STU.pivH); if (err) { toast(err); SFX.bad(); break; } closeModal(); SFX.ok(); save(); stRerender(true); break; }
+    case 'pmeto': D.asg[b.dataset.r].pmeRun = b.dataset.id || null; closeModal(); SFX.ok(); save(); stRerender(true); break;
+    case 'unpiv': { const A = D.asg[b.dataset.r]; A.piv = A.piv.filter(x => x.who !== b.dataset.id); SFX.tap(); save(); stRerender(true); break; }
+    case 'curt': D.asg[b.dataset.r].curt += 0.5; SFX.tap(); save(); stRerender(true); break;
+    case 'uncurt': D.asg[b.dataset.r].curt = 0; SFX.tap(); save(); stRerender(true); break;
+    case 'nson': D.ns[b.dataset.id] = true; SFX.tap(); save(); toast('Called in. Every hour they work today is overtime.'); stRerender(true); break;
+    case 'nsoff': delete D.ns[b.dataset.id]; s.routes.forEach(r => { const A = D.asg[r.id]; if (A.who === b.dataset.id) A.who = null; A.piv = A.piv.filter(x => x.who !== b.dataset.id); if (A.pmeRun === b.dataset.id) A.pmeRun = null; }); SFX.tap(); save(); stRerender(true); break;
+    case 'dispatch': { const bad = stIssues(s, D).filter(x => x.sev === 'bad'); if (bad.length && !b.dataset.force) { modal(`<h2>SEND THEM OUT ANYWAY?</h2><p>There ${bad.length === 1 ? 'is 1 problem' : 'are ' + bad.length + ' problems'} on the board. The first: ${esc(bad[0].t)}</p><div class="row"><button class="btn" data-act="close">KEEP PLANNING</button><button class="btn danger" data-st="dispatch" data-force="1">SEND THEM</button></div>`); break; }
+      closeModal(); stDispatch(s, D); SFX.good(); save(); stRerender(); break; }
+    case 'step': stAdvance(s, D, false); break;
+    case 'run': stAdvance(s, D, true); break;
+    case 'evopt': { const { e: ev0, ev } = STU.ev, o = ev.opts[Number(v)]; const out = o.fx(); ev0.done = true; D.log.push({ t: sfClock(ev0.t), title: ev.title, out, sev: /grievance|bitten|escalat|lost about 80/i.test(out) ? 'critical' : 'info' }); closeModal(); save(); stRerender(true); modal(`<h2>${esc(ev.title).toUpperCase()}</h2><p>${esc(out)}</p><div class="row"><button class="btn primary" data-act="close">OK</button></div>`); break; }
+    case 'totacs': stFinishStreet(s, D); SFX.paper(); save(); stRerender(); break;
+    case 'tacs': { const x = D.tacs[Number(b.dataset.i)]; x.done = x.opts[Number(v)]; x.done.ok ? SFX.ok() : SFX.bad(); save(); stRerender(true); break; }
+    case 'payroll': stCloseDay(s, D); D.res.grade === 'F' ? SFX.bad() : SFX.level(); save(); stRerender(); break;
+    case 'nextday': if (s.over) { s.D.phase = 'done'; save(); sfRender(); break; } stNextDay(s); STU.view = 'routes'; save(); SFX.blip(); stRerender(); break;
+  }
+});
+document.addEventListener('change', e => {
+  if (UI.view !== 'sf') return; const el = e.target.closest('[data-stsel]'); if (!el) return; const s = SFS.station, D = s.D;
+  if (el.dataset.stsel === 'main') { stSetMain(s, D, el.dataset.r, el.value); SFX.tap(); sfStore(); stRerender(true); }
+});
+
+/* ---------- art: the station ---------- */
+function stScene(cv, ts) {
+  const c = cv.getContext('2d'), W = cv.width, H = cv.height, t = ts / 1000, R = (x, y, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), w, h); };
+  const s = SFS.station, D = s && s.D, street = cv.dataset.scene === 'st-street';
+  if (street) {
+    R(0, 0, W, 60, '#73eff7'); R(0, 60, W, 40, '#38b764'); R(0, 70, W, 12, '#566c86'); for (let x = -((t * 20) % 16); x < W; x += 16) R(x, 75, 8, 2, '#ffcd75');
+    for (let i = 0; i < 5; i++) { const x = 6 + i * 32; R(x, 34, 24, 26, ['#b13e53', '#ef7d57', '#f4f4f4', '#ffcd75', '#94b0c2'][i]); R(x - 2, 30, 28, 5, '#333c57'); R(x + 9, 48, 6, 12, '#29366f'); R(x + 3, 38, 5, 5, '#73eff7'); R(x + 16, 38, 5, 5, '#73eff7'); R(x + 20, 62, 2, 6, '#566c86'); R(x + 18, 60, 6, 4, '#f4f4f4'); }
+    const lx = (t * 14) % (W + 40) - 30; R(lx, 63, 22, 12, '#f4f4f4'); R(lx, 66, 22, 2, '#3b5dc9'); R(lx + 2, 64, 6, 4, '#73eff7'); R(lx + 3, 74, 4, 4, '#1a1c2c'); R(lx + 15, 74, 4, 4, '#1a1c2c');
+    const wx = (t * 9) % (W + 20) - 10, step = Math.floor(t * 4) % 2; R(wx, 84, 4, 4, '#e8b58c'); R(wx, 88, 4, 6, '#3b5dc9'); R(wx + 4, 89, 3, 4, '#c8873c'); R(wx + step, 94, 1, 3, '#1a1c2c'); R(wx + 3 - step, 94, 1, 3, '#1a1c2c');
+    if (D && D.wx === 'dark' && D.t > ST_DARK - 60) { c.fillStyle = 'rgba(16,18,30,.45)'; c.fillRect(0, 0, W, H); }
+    if (D && D.wx === 'rain') { c.fillStyle = 'rgba(148,176,194,.6)'; for (let i = 0; i < 40; i++) c.fillRect((i * 37 + t * 60) % W, (i * 23 + t * 140) % H, 1, 4); }
+    return;
+  }
+  R(0, 0, W, H, '#333c57'); R(0, 0, W, 10, '#29366f'); R(0, 86, W, 14, '#262b44');
+  for (let i = 0; i < 6; i++) { const x = 4 + i * 20; R(x, 14, 16, 40, '#566c86'); for (let r = 0; r < 6; r++) for (let k = 0; k < 3; k++) R(x + 2 + k * 5, 16 + r * 6, 4, 4, (r * 3 + k + i) % 4 ? '#94b0c2' : '#f4f4f4'); R(x + 6, 54, 4, 8, '#3d4866'); }
+  const pc = D ? Object.values(D.vol).reduce((a, v) => a + v.pc, 0) : 800, fill = Math.min(1, pc / 1400);
+  for (let i = 0; i < 6; i++) { const x = 6 + i * 20, hh = 6 + Math.round(10 * fill * (0.6 + ((i * 7) % 5) / 10)); R(x, 76 - hh, 14, hh, '#ef7d57'); for (let k = 0; k < hh; k += 4) R(x + 1 + (k % 3), 76 - k - 3, 5, 3, ['#ffcd75', '#a7f070', '#c8873c'][(k + i) % 3]); R(x - 1, 76, 16, 6, '#1a1c2c'); R(x, 82, 3, 3, '#94b0c2'); R(x + 11, 82, 3, 3, '#94b0c2'); }
+  R(128, 14, 30, 48, '#10121e'); const tx = D && D.late ? 160 - Math.min(30, ((t % 6) / 6) * 60) : 130; R(tx, 30, 28, 26, '#f4f4f4'); R(tx, 38, 28, 3, '#3b5dc9'); R(tx + 4, 54, 6, 6, '#1a1c2c');
+  for (let i = 0; i < 3; i++) { const px = 10 + i * 38 + Math.round(Math.sin(t * 1.3 + i) * 6), arm = Math.floor(t * 3 + i) % 2; R(px, 60, 4, 4, '#e8b58c'); R(px, 64, 4, 8, '#3b5dc9'); R(px + 4, 64 + arm * 2, 3, 2, '#e8b58c'); R(px, 72, 1, 4, '#1a1c2c'); R(px + 3, 72, 1, 4, '#1a1c2c'); }
+  R(70, 2, 20, 7, '#10121e'); c.fillStyle = '#a7f070'; c.font = '6px monospace'; c.fillText(D && D.phase === 'brief' ? sfClock(Math.min(D.arrive + 40, 449)) : '07:30', 71, 8);
+}
+/* ===== end MAIL CALL: THE STATION UI ===== */
+
 
 </script>
 </body>
