@@ -6881,7 +6881,7 @@ const ST_START = 450, ST_DISPATCH = 1050, ST_DARK = 1020;
 const ST_DIFF = {
   b204: { n: '204-B', t: 'Acting supervisor', d: 'Fewer call-outs and normal volume. The best way to learn the job.', sick: 0.03, vol: 1, par: 1, late: 0.12, ev: 2, dec: false },
   scs: { n: 'SCS', t: 'Supervisor, Customer Services', d: 'A normal station: call-outs, late trucks, carriers who pad their 3996s and grievances waiting to happen.', sick: 0.05, vol: 1.05, par: 1.12, late: 0.22, ev: 3, dec: false },
-  peak: { n: 'PEAK', t: 'December peak', d: 'Parcels nearly double, it is dark by five and everyone is tired. December has no 2x penalty overtime, but the 12-hour limit still stands.', sick: 0.06, vol: 1.08, par: 1.7, late: 0.3, ev: 4, dec: true },
+  peak: { n: 'PEAK', t: 'December peak', d: 'Parcels nearly double, it is dark by five and everyone is tired. December\'s four penalty-exclusion weeks have no 2x penalty overtime, but CCAs and non-ODL carriers still stop at 11:30, and anything past 12 hours still pays 2.5x.', sick: 0.06, vol: 1.08, par: 1.7, late: 0.3, ev: 4, dec: true },
 };
 const ST_DOWV = [1.12, 1.04, 0.95, 0.97, 1.0, 0.88], ST_DOWP = [1.28, 1.08, 0.97, 0.95, 1.0, 0.92];
 const ST_STREETS = ['Oak Hill', 'Riverside', 'Mill Street', 'Cedar Park', 'Old Town', 'Fairview', 'Lakeshore', 'Maple Row', 'Hillcrest', 'Depot Road', 'Westgate', 'Brookside'];
@@ -6893,15 +6893,17 @@ const stR = (s, id) => s.routes.find(r => r.id === id);
 const stQ = m => Math.round(m * 4) / 4;
 const stHM = h => { const m = Math.round(h * 60); return (m < 0 ? '-' : '') + Math.floor(Math.abs(m) / 60) + ':' + String(Math.abs(m) % 60).padStart(2, '0'); };
 const stKind = p => ({ reg: 'Regular', t6: 'Carrier tech (T-6)', cca: 'CCA', clk: 'Clerk' })[p.kind];
-const stOdl = p => (p.kind === 'cca' ? 'CCA' : p.odl === '12' ? 'ODL 12' : p.odl === '10' ? 'ODL 10' : 'Not on ODL');
-/* the most a person should work without breaking a rule: non-ODL regulars 8, 10-hour list 10, 12-hour list and CCAs 12 */
-const stCap = p => (p.kind === 'cca' ? 12 : p.odl === '12' ? 12 : p.odl === '10' ? 10 : 8);
+const stOdl = p => (p.kind === 'cca' ? 'CCA' : p.odl === '12' ? 'ODL' : p.odl === 'ns' ? 'ODL days off only' : 'Not on ODL');
+/* the most a person should be planned for without breaking a rule: non-ODL regulars 8 (beyond that is a mandate), ODL 12, CCAs 11.5 */
+const stCap = p => (p.kind === 'cca' ? 11.5 : p.odl === '12' ? 12 : 8);
+/* hard daily limit: ODL full-timers can be required to 12; CCAs and everyone else stop at 11.5 work hours (12 hours with lunch, ELM 432.32) */
+const stHard = p => (p.kind !== 'cca' && p.odl === '12' ? 12 : 11.5);
 
 function stNew(diff, seed) {
   const s = { v: 1, seed: (seed == null ? (Date.now() & 0x7fffffff) : seed) | 0, diff, day: 0, routes: [], ppl: [], hist: [], seen: {}, over: null, streak: 0, D: null, tot: { grv: 0, viol: 0, cmp: 0, delayed: 0, pay: 0 } };
   const used = new Set(), nm = () => { for (;;) { const n = ST_FN[Math.floor(sfRnd(s) * ST_FN.length)] + ' ' + ST_LN[Math.floor(sfRnd(s) * ST_LN.length)]; if (!used.has(n)) { used.add(n); return n; } } };
   for (let i = 0; i < 12; i++) { const del = 430 + Math.round(sfRnd(s) * 200); s.routes.push({ id: 'C' + String(i + 1).padStart(2, '0'), n: ST_STREETS[i], del, sb: 5.85 + (del - 430) / 200 * 0.45 + sfRnd(s) * 0.25, ns: i % 6, mounted: sfRnd(s) < 0.4 }); }
-  for (let i = 0; i < 11; i++) { const r = sfRnd(s); s.ppl.push({ id: 'R' + (i + 1), n: nm(), kind: 'reg', route: s.routes[i].id, odl: r < 0.27 ? '12' : r < 0.45 ? '10' : 'none', spd: 0.92 + sfRnd(s) * 0.2, rate: 30.5 + sfRnd(s) * 5.5, yrs: 3 + Math.floor(sfRnd(s) * 24), pad: 1 + sfRnd(s) * 0.4, stc: sfRnd(s) < 0.2, mor: 70, wk: 0 }); }
+  for (let i = 0; i < 11; i++) { const r = sfRnd(s); s.ppl.push({ id: 'R' + (i + 1), n: nm(), kind: 'reg', route: s.routes[i].id, odl: r < 0.3 ? '12' : r < 0.45 ? 'ns' : 'none', spd: 0.92 + sfRnd(s) * 0.2, rate: 30.5 + sfRnd(s) * 5.5, yrs: 3 + Math.floor(sfRnd(s) * 24), pad: 1 + sfRnd(s) * 0.4, stc: sfRnd(s) < 0.2, mor: 70, wk: 0 }); }
   s.ppl.push({ id: 'T1', n: nm(), kind: 't6', str: s.routes.slice(0, 5).map(r => r.id), off: 5, odl: '12', spd: 1.02, rate: 36.2, yrs: 14, pad: 1.05, stc: false, mor: 70, wk: 0 });
   s.ppl.push({ id: 'T2', n: nm(), kind: 't6', str: s.routes.slice(5, 10).map(r => r.id), off: 4, odl: 'none', spd: 0.98, rate: 35.4, yrs: 9, pad: 1.1, stc: false, mor: 70, wk: 0 });
   [[2, 'C12'], [3, null], [5, null], [1, null]].forEach(([off, hold], i) => s.ppl.push({ id: 'A' + (i + 1), n: nm(), kind: 'cca', hold, off, spd: 0.86 + sfRnd(s) * 0.16, rate: 20.2 + sfRnd(s) * 1.4, yrs: 0, pad: 1, stc: sfRnd(s) < 0.3, mor: 72, wk: 0 }));
@@ -6928,6 +6930,7 @@ function stMorning(s) {
   }
   D.calls.sort((a, b) => a.t.localeCompare(b.t));
   D.late = sfRnd(s) < dif.late ? 20 + Math.round(sfRnd(s) * 55) : 0; D.arrive = 330 + D.late;
+  if (s.gamed && sfRnd(s) < 0.15 * s.gamed) { D.audit = true; s.gamed = 0; D.calls.unshift({ t: '04:30', p: null, kind: 'audit', txt: 'The Inspector General is coming in today: an audit of your delayed-mail reporting. Expect it on today\'s grade.' }); }
   D.wx = dif.dec ? 'dark' : sfRnd(s) < 0.12 ? 'heat' : sfRnd(s) < 0.12 ? 'rain' : 'clear';
   const v0 = ST_DOWV[dow] * dif.vol, p0 = ST_DOWP[dow] * dif.par;
   for (const r of s.routes) {
@@ -6935,7 +6938,7 @@ function stMorning(s) {
     const dps = Math.round(r.del * 3.1 * v), cl = Math.round(r.del * 0.45 * v), fl = Math.round(r.del * 0.55 * v), pc = Math.round(r.del * 0.13 * pp);
     const off = 33 + cl / 18 + fl / 8 + (cl + fl) / 70 + pc * 0.25;
     const str = r.sb * 60 + (dps - r.del * 3.1) * 0.01 + (fl - r.del * 0.55) * 0.03 + (pc - r.del * 0.13) * 1.2;
-    const pme = sfRnd(s) < (dif.dec ? 0.35 : 0.22) ? [630, 720, 900][Math.floor(sfRnd(s) * 3)] : 0;
+    const pme = sfRnd(s) < (dif.dec ? 0.35 : 0.22) ? 570 + Math.floor(sfRnd(s) * 6) * 30 : 0; /* Express on the late truck: arrival time */
     D.vol[r.id] = { dps, cl, fl, pc, off, str, W: (off + str) / 60, pme, pos: 0.15 + sfRnd(s) * 0.7 };
   }
   s.D = D;
@@ -6963,7 +6966,7 @@ function stDUT(s, D) {
   let m = 0; for (const r of s.routes) { const V = D.vol[r.id]; m += V.pc * 0.15 + V.cl * 0.03 + V.fl * 0.01; }
   const c = stClerks(s, D); return Math.round(D.arrive + (c ? m / c : 400) + (D.extraClerk ? -20 : 0));
 }
-function stWait(s, D) { return Math.max(0, stDUT(s, D) - ST_START); }
+function stWait(s, D) { return Math.max(0, stDUT(s, D) - ST_START) + (D.talk && D.talk !== 'skip' ? 10 : 0); }
 /* planned hours per person */
 function stLoad(s, D) {
   const L = {}, add = (id, h, part) => { if (!L[id]) L[id] = { h: 0, parts: [] }; L[id].h += h; L[id].parts.push(part); };
@@ -6979,30 +6982,30 @@ function stLoad(s, D) {
 function stLeave(s, D, rid) { const a = D.asg[rid]; if (!a.who) return null; return ST_START + stWait(s, D) + D.vol[rid].off * stF(stP(s, a.who), rid); }
 function stPmeAt(s, D, rid) {
   const a = D.asg[rid], V = D.vol[rid]; if (!V.pme || !a.who) return null;
-  const lv = stLeave(s, D, rid), streetLeft = Math.max(0, V.W * 60 - V.off) - (a.piv.reduce((x, y) => x + y.h, 0) + a.curt) * 60;
-  return lv + V.pos * Math.max(60, streetLeft) * stF(stP(s, a.who), rid);
+  return stLeave(s, D, rid); /* when the carrier leaves; Express arriving after that needs its own run */
 }
 function stHelpers(s, D) { return s.ppl.filter(p => p.kind !== 'clk' && stWorking(s, D, p.id)); }
 function stIssues(s, D, L) {
   L = L || stLoad(s, D); const out = [], dif = ST_DIFF[s.diff];
-  const roomies = s.ppl.filter(p => p.kind !== 'clk' && stWorking(s, D, p.id) && (p.kind === 'cca' || p.odl === '12')).map(p => ({ p, r: Math.max(0, 11.75 - ((L[p.id] || { h: 0 }).h)) })).sort((a, b) => b.r - a.r), room = roomies.length ? roomies[0].r : 0;
+  const roomies = s.ppl.filter(p => p.kind !== 'clk' && stWorking(s, D, p.id) && (p.kind === 'cca' || p.odl === '12')).map(p => ({ p, r: Math.max(0, stHard(p) - 0.25 - ((L[p.id] || { h: 0 }).h)) })).sort((a, b) => b.r - a.r), room = roomies.length ? roomies[0].r : 0;
   for (const r of s.routes) if (!D.asg[r.id].who) out.push({ sev: 'bad', r: r.id, t: `${r.id} has no carrier. Open its card and pick someone, or call an ODL regular in on their day off.` });
   for (const p of stHelpers(s, D)) {
     const h = (L[p.id] || { h: 0 }).h, ns = D.ns[p.id];
     if (!L[p.id]) { out.push({ sev: 'warn', p: p.id, t: `${p.n} is on the clock with no route or pivots.${p.kind === 'cca' ? ' Give them a piece of a heavy route.' : ' A regular is paid 8 hours no matter what.'}` }); continue; }
-    if (h > 12.01) out.push({ sev: 'bad', p: p.id, t: `${p.n} is planned for ${stHM(h)}. Nobody may work past 12 hours in a day (ELM 432.32). Pivot some of it away.` });
-    else if (p.kind !== 'cca' && h > stCap(p) + 0.05) {
-      const what = p.odl === '10' ? 'are only on the 10-hour ODL' : 'are not on the overtime desired list';
+    if (h > stHard(p) + 0.01) out.push({ sev: 'bad', p: p.id, t: p.kind !== 'cca' && p.odl === '12' ? `${p.n} is planned for ${stHM(h)}. An ODL carrier can be required to work up to 12 hours; past that only if they volunteer, and every minute past 12 pays 2.5x. Pivot some of it away.` : `${p.n} is planned for ${stHM(h)}. ${p.kind === 'cca' ? 'CCAs' : 'Carriers not on the ODL'} stop at 11:30 of work (12 hours with lunch, ELM 432.32). ${p.kind === 'cca' ? '' : 'They can go home at 11:30 without discipline. '}Pivot some of it away.` });
+    else if (p.kind !== 'cca' && h > stCap(p) + (L[p.id].parts.every(x => x.k === 'main' && (p.route === x.r || p.hold === x.r)) ? 0.25 : 0.05) && !D.ns[p.id]) {
+      const what = p.odl === 'ns' ? 'are only on the ODL for their days off' : 'are not on the overtime desired list';
       const own = L[p.id].parts.every(x => x.k === 'main' && (p.route === x.r || p.hold === x.r));
       out.push(room > 0.5 ? { sev: 'bad', p: p.id, t: own ? `${p.n} (${stOdl(p)}) is planned for ${stHM(h)} on their own route. Before making a carrier who isn't on the list work overtime on their own route, Article 8 says management must seek auxiliary assistance first, and ${roomies[0] && roomies[0].p.n} (${roomies[0] && stOdl(roomies[0].p)}) could still take ${stHM(room)}. Pivot the extra time.` : `Mandating ${p.n}: they ${what} but are planned for ${stHM(h)}, while ${roomies[0] && roomies[0].p.n} (${roomies[0] && stOdl(roomies[0].p)}) could still take ${stHM(room)}. Under Article 8.5.G that is a grievance. Pivot their extra time to someone on the list.` }
-        : { sev: 'warn', p: p.id, t: `${p.n} (${p.odl === '10' ? '10-hour ODL' : 'not on the ODL'}) is planned for ${stHM(h)}. Everyone on the list is maxed, so this mandate is allowed, but it hurts morale.` });
+        : { sev: 'warn', p: p.id, t: `${p.n} (${stOdl(p)}) is planned for ${stHM(h)}. Everyone on the list is maxed, so this mandate is allowed, but it hurts morale.` });
     }
+    if (ns && h > 8.05 && p.odl === 'ns') out.push({ sev: 'bad', p: p.id, t: `${p.n} signed the ODL for days off only, which means up to 8 hours on a non-scheduled day. They're planned for ${stHM(h)}.` });
     if (!dif.dec && h > (ns ? 8 : 10) + 0.05 && h <= 12.01) out.push({ sev: 'warn', p: p.id, t: `${p.n} goes past ${ns ? '8 hours on a day off' : '10 hours'}: penalty overtime at double pay.` });
     if (p.kind !== 'cca' && p.wk + h > 60) out.push({ sev: 'bad', p: p.id, t: `${p.n} would pass 60 hours this service week (${stHM(p.wk + h)}). That is a hard limit.` });
   }
   for (const r of s.routes) {
     const at = stPmeAt(s, D, r.id), V = D.vol[r.id];
-    if (V.pme && !D.asg[r.id].pmeRun && at && at > V.pme) out.push({ sev: 'bad', r: r.id, t: `${r.id} has a Priority Mail Express due by ${sfClock(V.pme)}, but its carrier reaches that stop around ${sfClock(at)}. Assign a PME run (30 minutes of someone's time).` });
+    if (V.pme && !D.asg[r.id].pmeRun && at && at + (D.talk === 'committed' ? 30 : 0) < V.pme) out.push({ sev: 'bad', r: r.id, t: `A Priority Mail Express for ${r.id} comes in on the late truck at ${sfClock(V.pme)}, after its carrier leaves at ${sfClock(at)}. Express is guaranteed by 6 pm, so assign a PME run (30 minutes of someone's time).` });
   }
   for (const r of s.routes) { const a = D.asg[r.id]; if (!a.who || !L[a.who]) continue; const back = ST_START + L[a.who].h * 60 + 15; if (back > ST_DISPATCH) out.push({ sev: 'warn', r: r.id, t: `${r.id}'s carrier gets back around ${sfClock(back)}, after the ${sfClock(ST_DISPATCH)} truck. Their collection mail will miss today's dispatch.` }); }
   const dut = stDUT(s, D); if (dut > ST_START + 5) out.push({ sev: 'warn', t: `DUT is ${sfClock(dut)}. Carriers start at ${sfClock(ST_START)}, so everyone stands around for ${dut - ST_START} minutes on the clock.` });
@@ -7026,18 +7029,19 @@ function stAuto(s, D) {
     if (D.asg[r.id].who) continue;
     const free = s.ppl.find(p => p.kind === 'cca' && stWorking(s, D, p.id) && !s.routes.some(x => D.asg[x.id].who === p.id));
     if (free) { D.asg[r.id].who = free.id; continue; }
-    const odl = s.ppl.find(p => p.kind !== 'clk' && p.kind !== 'cca' && D.st[p.id] === 'off' && p.odl !== 'none' && p.wk < 44 && !D.ns[p.id]);
+    const odl = s.ppl.find(p => p.kind !== 'clk' && p.kind !== 'cca' && D.st[p.id] === 'off' && p.odl !== 'none' && p.odl !== 'wal' && p.wk < 44 && !D.ns[p.id]);
     if (odl) { D.ns[odl.id] = true; D.asg[r.id].who = odl.id; }
   }
   /* move overtime off people who should not carry it */
-  for (let pass = 0; pass < 40; pass++) {
-    const L = stLoad(s, D); let moved = false;
-    const over = stHelpers(s, D).filter(p => (L[p.id] || { h: 0 }).h > Math.min(stCap(p), 12) + 0.1).sort((a, b) => L[b.id].h - L[a.id].h)[0];
+  const skip = new Set();
+  for (let pass = 0; pass < 80; pass++) {
+    const L = stLoad(s, D);
+    const over = stHelpers(s, D).filter(p => !skip.has(p.id) && (L[p.id] || { h: 0 }).h > stCap(p) + 0.25).sort((a, b) => L[b.id].h - L[a.id].h)[0];
     if (!over) break;
-    const rid = s.routes.find(r => D.asg[r.id].who === over.id); if (!rid) break;
-    const cands = stHelpers(s, D).filter(p => p.id !== over.id).map(p => ({ p, h: (L[p.id] || { h: 0 }).h })).filter(x => x.h + 0.7 <= Math.min(stCap(x.p), 11.75)).sort((a, b) => (a.h > 9.9 ? 1 : 0) - (b.h > 9.9 ? 1 : 0) || a.h - b.h);
-    if (cands.length && !stAddPivot(s, D, rid.id, cands[0].p.id, 0.5)) moved = true;
-    if (!moved) break;
+    const rid = s.routes.find(r => D.asg[r.id].who === over.id); if (!rid) { skip.add(over.id); continue; }
+    const chunk = Math.min(0.5, Math.ceil((L[over.id].h - stCap(over)) * 4) / 4);
+    const cands = stHelpers(s, D).filter(p => p.id !== over.id).map(p => ({ p, h: (L[p.id] || { h: 0 }).h })).filter(x => x.h + chunk * 1.15 + 0.2 <= Math.min(stCap(x.p), stHard(x.p) - 0.4)).sort((a, b) => (a.h > 9.9 ? 1 : 0) - (b.h > 9.9 ? 1 : 0) || a.h - b.h);
+    if (!cands.length || stAddPivot(s, D, rid.id, cands[0].p.id, chunk)) skip.add(over.id);
   }
   /* the quick plan leaves Express runs, the extra clerk and fine-tuning to you */
 }
@@ -7045,6 +7049,7 @@ function stAuto(s, D) {
 /* ---------- the street ---------- */
 const ST_EVW = { behind: 5, vehicle: 2, stc: 2, dog: 2, sick: 1.4, steward: 1, weather: 1, pme: 0 };
 function stDispatch(s, D) {
+  if (D.talk === 'scan') s.ppl.forEach(p => { if (p.stc && sfRnd(s) < 0.5) p.stc = false; });
   const dif = ST_DIFF[s.diff], L = stLoad(s, D), wf = D.wx === 'heat' ? 1.05 : D.wx === 'rain' ? 1.06 : 1;
   D.plan = L; D.w = {};
   for (const id in L) {
@@ -7065,7 +7070,7 @@ function stDispatch(s, D) {
 }
 function stET(D, id) { const w = D.w[id]; return ST_START + (w.act + w.extra / 60) * 60 + (w.lunch ? 30 : 0); }
 function stRoom(s, D, exclude) {
-  return Object.keys(D.w).filter(id => id !== exclude).map(id => ({ p: stP(s, id), h: D.w[id].act + D.w[id].extra / 60 })).filter(x => stET(D, x.p.id) > D.t + 30 && x.h < Math.min(stCap(x.p), 11.6) - 0.5).sort((a, b) => a.h - b.h)[0];
+  return Object.keys(D.w).filter(id => id !== exclude).map(id => ({ p: stP(s, id), h: D.w[id].act + D.w[id].extra / 60 })).filter(x => stET(D, x.p.id) > D.t + 30 && x.h < Math.min(stCap(x.p), stHard(x.p) - 0.15) - 0.5).sort((a, b) => a.h - b.h)[0];
 }
 /* each event: text + options; an option's fx changes the day and returns what happened */
 function stEvent(s, D, e) {
@@ -7083,8 +7088,8 @@ function stEvent(s, D, e) {
       { t: 'Hold a PDI (pre-disciplinary interview)', fx: () => { if (p.stc) { p.stc = false; p.mor -= 8; return 'A formal PDI with a steward present. The habit stops, but the carrier is sour.'; } p.mor -= 12; D.grv.push(`${nm}: PDI over a scan that was fine`); return 'The scan was at the address. The union files a grievance over the PDI.'; } },
       { t: 'Tell the customer to wait a day', fx: () => { if (p.stc) { D.cmp += 2; return 'The package was sitting in the carrier\'s truck. The customer escalates to the district.'; } D.cmp += 0.5; return 'It turns up the next day, but the customer is annoyed.'; } }] };
     case 'dog': return { title: `${nm}: loose dog`, text: 'An aggressive dog is loose at an address on the route. The carrier asks what to do.', opts: [
-      { t: 'Skip the stop, leave a dog notice', fx: () => { D.delayed += 6; return 'One stop curtailed; mail held until the owner restrains the dog. Safe call.'; } },
-      { t: 'Tell them to deliver anyway', fx: () => { if (e.roll < 0.45) { D.injury = nm; w.extra += 90; D.cmp += 1; return `${nm} was bitten. Medical, a CA-1 claim for workers' comp, a safety talk, and the district calls. Never push a carrier past a loose dog.`; } return 'They got through, but you got lucky. Dog bites are a top cause of carrier injuries.'; } }] };
+      { t: 'Curtail the stop; you call the customer', fx: () => { D.delayed += 6; return 'Carriers don\'t have to deliver where a dog interferes (M-41). You call the owner, add a dog warning card to the scanner, and hold their mail at the counter until the dog is confined.'; } },
+      { t: 'Tell them to deliver anyway', fx: () => { if (e.roll < (D.talk === 'safety' ? 0.2 : 0.45)) { D.injury = nm; w.extra += 90; D.cmp += 1; return `${nm} was bitten. Medical care, an accident report (PS 1769, entered in EHS within 24 hours), a CA-1 workers' comp claim, and a call from the district. Never push a carrier past a loose dog.`; } return 'They got through, but you got lucky. Dog bites are a top cause of carrier injuries.'; } }] };
     case 'sick': { const left = Math.max(0.5, (stET(D, e.pid) - e.t - 30) / 60); return { title: `${nm} is going home sick`, text: `They feel awful and want to leave at ${sfClock(e.t)}. About ${stHM(left)} of work is left on their route.`, opts: [
       { t: helper ? `Give the rest to ${helper.p.n}` : 'Nobody has room', dis: !helper, fx: () => { D.w[helper.p.id].extra += left * 60 * 1.1 + 15; w.extra -= left * 60; return `${helper.p.n} finishes the route.`; } },
       { t: 'Curtail what is left', fx: () => { const n = Math.round(left * 60 * 4); w.extra -= left * 60; w.curt += n; D.delayed += n; return `${n} pieces go back as delayed mail.`; } }] }; }
@@ -7109,22 +7114,25 @@ function stFinishStreet(s, D) {
   const dif = ST_DIFF[s.diff]; let pay = 0, earned = 0;
   D.rows = [];
   for (const id in D.w) {
-    const p = stP(s, id), w = D.w[id], h = Math.max(0.5, w.act + w.extra / 60), et = stET(D, id), ret = et - 15;
+    const p = stP(s, id), w = D.w[id]; let h = Math.max(0.5, w.act + w.extra / 60);
+    if (h > stHard(p) + 0.01 && stHard(p) < 12) { const back = Math.round((h - stHard(p)) * 60 * 4); w.curt += back; D.delayed += back; w.extra -= (h - stHard(p)) * 60; h = stHard(p); w.capped = true; }
+    const et = stET(D, id), ret = et - 15;
     const pv = stPay(p, h, D.ns[id], dif.dec); pay += pv;
     D.rows.push({ id, h, et, ret, pay: pv, leave: w.leave });
-    if (h > 12.01) D.viol.push(`${p.n} worked ${stHM(h)}, past the 12-hour limit`);
+    if (D.plan[id].h > stHard(p) + 0.01) D.viol.push(`You planned ${p.n} for ${stHM(D.plan[id].h)}, past their ${stHM(stHard(p))} limit`);
+    if (w.capped) D.notes.push(`${p.n} hit ${stHM(stHard(p))} and came back with mail (no discipline: that's the limit).`);
     if (p.kind !== 'cca' && p.wk + h > 60.01) D.viol.push(`${p.n} passed 60 hours this week`);
     if (w.main && ret > ST_DISPATCH) D.lateCol.push(w.main);
   }
   /* mandates that happened in practice */
-  const room = Object.keys(D.w).map(id => ({ p: stP(s, id), h: D.rows.find(r => r.id === id).h })).filter(x => (x.p.kind === 'cca' || x.p.odl === '12') && x.h < 11);
-  for (const r of D.rows) { const p = stP(s, r.id); if (p.kind !== 'cca' && r.h > stCap(p) + 0.25 && D.plan[r.id].h > stCap(p) + 0.1 && room.length && sfRnd(s) < 0.55 + (p.mor < 50 ? 0.2 : 0)) D.grv.push(`${p.n} was mandated (${stHM(r.h)}) while ${room[0].p.n} had room`); }
-  for (const r of s.routes) { const V = D.vol[r.id], a = D.asg[r.id]; if (!V.pme || !a.who) continue; if (a.pmeRun) continue; const w = D.w[a.who]; const at = stPmeAt(s, D, r.id) + (w ? w.extra * V.pos : 0); if (at > V.pme) { D.pmeFail.push(r.id); D.cmp += 1; } }
+  const room = Object.keys(D.w).map(id => ({ p: stP(s, id), h: D.rows.find(r => r.id === id).h })).filter(x => (x.p.kind === 'cca' || x.p.odl === '12') && x.h < stHard(x.p) - 0.5);
+  for (const r of D.rows) { const p = stP(s, r.id); if (p.kind !== 'cca' && !D.ns[r.id] && r.h > stCap(p) + 0.25 && D.plan[r.id].h > stCap(p) + 0.25 && room.length && sfRnd(s) < 0.55 + (p.mor < 50 ? 0.2 : 0)) D.grv.push(`${p.n} was mandated (${stHM(r.h)}) while ${room[0].p.n} had room`); }
+  for (const r of s.routes) { const V = D.vol[r.id], a = D.asg[r.id]; if (!V.pme || !a.who) continue; if (a.pmeRun) continue; const w = D.w[a.who]; const at = (w ? w.leave : stPmeAt(s, D, r.id)) + (D.talk === 'committed' ? 30 : 0); if (at < V.pme) { D.pmeFail.push(r.id); D.cmp += 1; } }
   for (const r of s.routes) { const a = D.asg[r.id]; if (a.curt) D.delayed += Math.round(a.curt * 60 * 4); if (!a.who) D.delayed += Math.round(D.vol[r.id].W * 60 * 4); }
   for (const p of s.ppl) if (p.kind === 'clk' && D.st[p.id] === 'work') pay += p.rate * 8;
   if (D.extraClerk) pay += 28 * 1.5 * 2; if (D.clerkOT) pay += 28 * 1.5 * D.clerkOT;
   for (const r of s.routes) earned += D.vol[r.id].W * 33;
-  earned += 3 * 8 * 30;
+  earned += 3 * 8 * 30; if (dif.dec) earned *= 1.12;
   D.pay = pay; D.earned = earned;
   /* TACS problems to fix */
   const ids = Object.keys(D.w).filter(id => stP(s, id).kind !== 'clk'); const pickId = () => ids[Math.floor(sfRnd(s) * ids.length)];
@@ -7137,27 +7145,35 @@ function stFinishStreet(s, D) {
   }
   const sick = D.calls.find(c => c.kind === 'sick' && stP(s, c.p).kind !== 'cca');
   if (sick) D.tacs.push(stTacsIssue(s, D, 'leave', stP(s, sick.p), null));
+  const curt = Object.values(D.w).reduce((a, w) => a + w.curt, 0) + s.routes.reduce((a, r) => a + (D.asg[r.id].curt ? 1 : 0), 0);
+  const mix = (opts) => { const o = opts.map((x, i) => ({ t: x, ok: i === 0 })); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(sfRnd(s) * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; };
+  if (sfRnd(s) < 0.3) { const who = stP(s, Object.keys(D.w)[Math.floor(sfRnd(s) * Object.keys(D.w).length)]); D.tacs.push({ kind: 'clear', type: 'mdd', p: who.id, title: 'Redline: one scanner missing', ev: `The MDD count is one short. ${who.n} had it last.`, opts: mix([`Call ${who.n.split(' ')[0]} back to check their vehicle now`, 'Mark it checked in so the count matches', 'Deal with it in the morning']), why: 'Scanners are checked back in every day under supervision (M-39). Hundreds of unaccounted-for MDDs turned up in a recent Inspector General audit.', done: null }); }
+  if (sfRnd(s) < 0.15) D.tacs.push({ kind: 'clear', type: 'key', p: null, title: 'Redline: an arrow key is missing', ev: 'The arrow key count is one short. Arrow keys open every collection box and apartment panel on a route.', opts: mix(['Report it to the Postal Inspection Service now and start a search', 'Search tomorrow before reporting it', 'Let it go; it\'ll turn up']), why: 'A supervisor or clerk must verify every arrow key is returned daily, and a missing key is reported to the Postal Inspection Service immediately.', done: null });
+  if (curt) D.tacs.push({ kind: 'clear', type: '1571', p: null, title: 'Redline: mail came back', ev: 'Carriers brought back curtailed mail.', opts: mix(['Get a signed PS 1571 with piece counts and hold it for first thing tomorrow', 'Let them put it back in their cases', 'Skip the paperwork, it\'s late']), why: 'Undelivered mail is reported on a signed PS 1571 with estimated piece counts (M-41), and it doesn\'t quietly go back into the cases.', done: null });
+  if (D.delayed > 0) D.tacs.push({ kind: 'clear', type: 'dcv', p: null, title: 'DCV: report delayed mail', ev: `Your count of delayed mail today is about ${D.delayed.toLocaleString('en-US')} pieces.`, opts: mix([`Report all ${D.delayed.toLocaleString('en-US')} pieces`, 'Report zero; it goes out tomorrow anyway', 'Report a third of it']), why: 'Delayed mail is reported in DCV twice a day. Underreporting looks better today, but Inspector General audits keep finding it.', done: null });
   D.phase = 'tacs';
 }
 function stTacsIssue(s, D, type, p, row) {
   const mix = (opts, ok) => { const o = opts.map((t, i) => ({ t, ok: i === ok })); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(sfRnd(s) * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; };
   switch (type) {
     case 'noET': return { type, p: p.id, title: `${p.n}: no End Tour ring`, ev: `They forgot to swipe out. Last scan ${sfClock(row.ret - 18)}, vehicle back at ${sfClock(row.ret)}, then about 15 minutes of PM office work.`, opts: mix([`Enter ET ${sfClock(row.et)}`, `Enter ET ${sfClock(ST_START + 510)} (scheduled end)`, 'Leave it for tomorrow'], 0), why: 'Pay for the time actually worked: return plus PM office time. A missing ring left open shows up as a pay error and a grievance.', done: null };
-    case 'lunch': { const took = sfRnd(s) < 0.65; return { type, p: p.id, title: `${p.n}: no lunch rings (OL/IL)`, ev: took ? `Their scanner shows no deliveries from 12:10 to 12:40 at a lunch spot. They say they took lunch.` : `Scans run nonstop through midday. They say the route was too heavy to stop and you OK'd it on the phone.`, opts: mix(['Insert a 30-minute lunch 12:10-12:40', 'Pay straight through, no lunch deducted', 'Deduct an hour to be safe'], took ? 0 : 1), why: took ? 'They took lunch, so it is unpaid: insert OL and IL.' : 'If they worked through lunch with your OK, that half hour is worked time and must be paid.', done: null }; }
-    case 'early': return { type, p: p.id, title: `${p.n}: clocked in 07:05, scheduled 07:30`, ev: 'They came in early and started casing flats without asking. DOIS shows the casing was done.', opts: mix(['Pay the 25 minutes, then talk to them about early clock-ins', 'Change the BT to 07:30', 'Mark them AWOL for 25 minutes'], 0), why: 'Time actually worked has to be paid, even if you did not approve it. You fix the behavior with a conversation, never by editing the clock.', done: null };
+    case 'lunch': { const took = sfRnd(s) < 0.65; return { type, p: p.id, title: `${p.n}: no lunch rings`, ev: took ? `Their scanner shows no deliveries from 12:10 to 12:40 at a lunch spot. They say they took lunch.` : `Scans run nonstop through midday. They say the route was too heavy to stop and you OK'd it on the phone.`, opts: mix(['Insert a 30-minute lunch 12:10-12:40', 'Pay straight through, no lunch deducted', 'Deduct an hour to be safe'], took ? 0 : 1), why: took ? 'They took lunch, so it is unpaid: insert OL and IL.' : 'If they worked through lunch with your OK, that half hour is worked time and must be paid.', done: null }; }
+    case 'early': return { type, p: p.id, title: `${p.n}: clocked in 07:05, scheduled 07:30`, ev: 'They came in early and started casing flats without asking. DOIS shows the casing was done.', opts: mix(['Pay the 25 minutes, then talk to them about early clock-ins', 'Change the BT to 07:30', 'Mark them AWOL for 25 minutes'], 0), why: 'ELM 432.71: supervisors should keep people from working off the schedule, but the fix must be something other than not paying for work performed. Pay it, then talk to them.', done: null };
     case 'move': return { type, p: p.id, title: `${p.n}: no move to street`, ev: `Their whole day shows as office time. First delivery scan ${sfClock(row.leave + 18)}; it is about a 15-minute drive to the first stop.`, opts: mix([`Insert MV to street at ${sfClock(row.leave)}`, `Insert MV to street at ${sfClock(ST_START)}`, 'Leave it as office time'], 0), why: 'Office and street time feed DOIS and the route evaluations. A wrong split makes the route look different than it is next time it is inspected.', done: null };
     case 'leave': return { type, p: p.id, title: `${p.n}: called in sick this morning`, ev: 'They called before their start time and have sick leave on the books. You need to code the absence.', opts: mix(['Sick leave (SL), they owe a 3971', 'Annual leave (AL)', 'AWOL'], 0), why: 'They followed call-in procedure and have the balance, so it is sick leave. AWOL is for no-call, no-show.', done: null };
   }
 }
 function stCloseDay(s, D) {
   const dif = ST_DIFF[s.diff];
-  const tacsBad = D.tacs.filter(x => x.done && !x.done.ok);
+  const tacsBad = D.tacs.filter(x => x.done && !x.done.ok && x.kind !== 'clear'), clrBad = D.tacs.filter(x => x.done && !x.done.ok && x.kind === 'clear');
   tacsBad.forEach(x => { if (sfRnd(s) < 0.6) D.grv.push(`${stP(s, x.p).n}: pay/clock-ring error`); });
+  let hidden = 0; clrBad.forEach(x => { if (x.type === 'dcv') { hidden = D.delayed * (/third/.test(x.done.t) ? 0.67 : 1); s.gamed = (s.gamed || 0) + 1; } });
+  if (D.audit) D.notes.push('An Inspector General audit found your station underreporting delayed mail.');
   const ratio = D.pay / D.earned, last = Math.max.apply(null, D.rows.map(r => r.ret));
   let sc = 100;
   sc -= Math.max(0, (ratio - 1)) * 110; sc += Math.max(0, 1 - ratio) * 40;
-  sc -= D.delayed / 40; sc -= D.pmeFail.length * 7; sc -= D.lateCol.length * 3; sc -= D.viol.length * 12; sc -= D.grv.length * 6; sc -= D.cmp * 4; sc -= tacsBad.length * 4;
-  sc -= Math.max(0, last - 1080) / 8; if (D.injury) sc -= 15;
+  sc -= (D.delayed - hidden) / 40; sc -= D.pmeFail.length * 7; sc -= clrBad.filter(x => x.type !== 'dcv').length * 6 + (clrBad.some(x => x.type === 'key') ? 8 : 0); if (D.audit) sc -= 25; sc -= D.lateCol.length * 3; sc -= D.viol.length * 12; sc -= D.grv.length * 6; sc -= D.cmp * 4; sc -= tacsBad.length * 4;
+  sc -= Math.max(0, last - (dif.dec ? 1170 : 1080)) / 8; if (D.injury) sc -= 15;
   sc = Math.round(sfClamp(sc, 0, 100));
   const grade = sc >= 88 ? 'A' : sc >= 76 ? 'B' : sc >= 62 ? 'C' : sc >= 48 ? 'D' : 'F';
   /* people */
@@ -7184,20 +7200,20 @@ const ST_GLOS = [
   ['SCS', 'Supervisor, Customer Services', 'The first-level boss at a post office or delivery station (pay grade EAS-17). Runs the carriers and clerks, the timekeeping and the day\'s plan.'],
   ['204-B', 'Acting supervisor', 'A craft employee (carrier or clerk) filling in as a supervisor. Many supervisors started this way.'],
   ['EAS', 'Executive and Administrative Schedule', 'The pay scale for postal managers and supervisors.'],
-  ['DOIS', 'Delivery Operations Information System', 'The program that takes the day\'s mail volume and projects each route\'s office time, street time and leave time. The supervisor plans the day with it.'],
+  ['DOIS', 'Delivery Operations Information System', 'The program that takes the day\'s mail volume and projects each route\'s office time, street time and leave time. It\'s a planning tool; the union points out it isn\'t the final word on when a carrier must leave or return.'],
   ['TACS', 'Time and Attendance Collection System', 'Where every clock ring lands and where the supervisor fixes them. This is the "payroll" part of the job.'],
-  ['BT / OL / IL / ET', 'Clock rings', 'Begin Tour, Out to Lunch, In from Lunch, End Tour. A missing or wrong ring means someone gets paid wrong.'],
+  ['Clock rings', 'TACS clock rings', 'Begin Tour, Out to Lunch, Return from Lunch, End Tour, plus moves between office and street. A missing or wrong ring means someone gets paid wrong.'],
   ['MV', 'Move ring', 'A swipe that moves a carrier from office time to street time (and back). It splits the day for DOIS and route inspections.'],
-  ['3996', 'PS Form 3996', 'A carrier\'s written request for overtime or auxiliary assistance: "I can\'t do this route in 8 hours, I need 1:15 more."'],
+  ['3996', 'PS Form 3996, Carrier-Auxiliary Control', 'Under the M-41, a carrier who can\'t case, leave on time or finish must tell management, then fill in a 3996 for overtime or help: "I need 1:15 more." They can\'t be denied the form, and "heavy mail" alone isn\'t an accepted reason on it. The supervisor decides.'],
   ['3971', 'PS Form 3971', 'Request for (or notice of) leave: sick, annual, and so on.'],
   ['1571', 'PS Form 1571', 'Undelivered mail report. Mail that comes back gets counted and reported.'],
-  ['DCV', 'Delivery Condition Visualization', 'Where delayed and undelivered mail is reported each day. District watches it.'],
-  ['ODL / OTDL', 'Overtime Desired List', 'Carriers who signed up to work overtime, on a 10-hour or 12-hour list. Overtime goes to them first.'],
+  ['DCV', 'Delivery Condition Visualization', 'Where delayed mail is reported, twice a day. Underreporting it is a common audit finding.'],
+  ['ODL / OTDL', 'Overtime Desired List', 'Carriers who signed up to work overtime, in the two weeks before each quarter. Since July 2025 there are two lists: up to 12 hours on scheduled days, and 8 hours on days off (carriers can sign both). The old 10-hour list is gone. Overtime goes to them first.'],
   ['WAL', 'Work Assignment List', 'Carriers who only want overtime on their own route.'],
   ['Mandate', 'Mandatory overtime', 'Forcing a carrier who is not on the ODL to work overtime. Under Article 8.5.G it is allowed only after everyone on the ODL is used up to 12 hours (60 a week).'],
   ['Article 8', 'Hours of work', 'The part of the union contract covering overtime: who gets it, limits and penalty pay.'],
-  ['12/60', 'The 12- and 60-hour limits', 'No carrier may work more than 12 hours in a day or 60 in a service week. This holds even in December.'],
-  ['Penalty OT', 'Penalty overtime', 'Double pay. For CCAs it starts after 10 hours in a day or 56 in a week. Most of it does not apply in December, but past 12 hours or 60 in a week the pay is 2.5x.'],
+  ['12/60', 'The daily and weekly limits', 'Since July 2025: carriers not on the ODL can stop at 11:30 of work and can\'t be disciplined for it; CCAs stop at 11:30 too (12 hours with lunch, ELM 432.32). ODL carriers can be required up to 12 hours a day and 60 a week, and may volunteer past that. Every hour past 12 in a day or 60 in a week pays 2.5x, automatically, even in December.'],
+  ['Penalty OT', 'Penalty overtime', 'Double pay. Full-time carriers get it past 10 hours on a scheduled day, past 8 on a day off, and in a few other cases; CCAs past 10 hours a day or 56 a week. It doesn\'t apply during the four December exclusion weeks. Past 12 hours or 60 a week is 2.5x, always.'],
   ['CCA', 'City Carrier Assistant', 'A non-career carrier. Cheaper and flexible, but they burn out and quit when the hours are brutal.'],
   ['T-6', 'Carrier technician', 'A regular who runs a "string" of about five routes, covering each one on its carrier\'s day off.'],
   ['NS day', 'Non-scheduled day', 'A carrier\'s day off. Calling someone in on it is all overtime.'],
@@ -7205,19 +7221,25 @@ const ST_GLOS = [
   ['Aux', 'Auxiliary assistance', 'Help given to a route (pivots) instead of letting its carrier run overtime.'],
   ['Curtail', 'Curtailed mail', 'Mail deliberately left undelivered today. It becomes delayed mail and shows up in DCV.'],
   ['DPS', 'Delivery Point Sequence', 'Letters the plant already sorted into the exact order the carrier walks the route. They go straight to the street.'],
-  ['Casing', 'Casing mail', 'Sorting letters and flats that are not in DPS into the carrier\'s case. The standard is about 18 letters or 8 flats a minute.'],
+  ['Casing', 'Casing mail', 'Sorting letters and flats that are not in DPS into the carrier\'s case. The M-39 counts used in route inspections are 18 letters or 8 flats a minute, and 70 pieces a minute to strap out.'],
   ['Throw', 'Throwing parcels', 'Clerks sorting the morning\'s parcels into each route\'s hamper or cage.'],
   ['DUT', 'Distribution up-time', 'When the clerks finish distributing mail to the routes. If it is after carriers start, carriers stand around on the clock.'],
   ['Leave time', 'Leave time', 'When DOIS says a carrier should leave for the street. Supervisors push carriers to make it.'],
   ['STC', 'Stop-the-clock scan', 'The "Delivered" or "Attempted" scan. It must be done at the address; scanning at the station is a big audit finding.'],
   ['C360', 'Customer 360', 'The system where customer complaints and inquiries land and get assigned to the station.'],
-  ['PME', 'Priority Mail Express', 'Guaranteed by a set time (10:30, noon, 3 pm). Missing it means a refund and a failure on the report.'],
-  ['PDI', 'Pre-disciplinary interview', 'A formal meeting, with a steward present, before any discipline.'],
-  ['Grievance', 'Union grievance', 'A formal complaint that management broke the contract. Remedies can mean back pay.'],
+  ['PME', 'Priority Mail Express', 'Guaranteed delivery by 6 pm on its scheduled day (the old 10:30 and noon tiers ended in April 2025). Express that arrives after the carrier has left needs its own run, or it fails and the customer gets a refund.'],
+  ['PDI', 'Pre-disciplinary interview', 'The interview management holds before discipline. The term isn\'t in the contract, but a thorough investigation is one of the just-cause tests, and the carrier can have a steward there.'],
+  ['LMOU', 'Local Memorandum of Understanding', 'The local agreement between the station and the union branch: holiday pecking order, leave rules and more.'],
+  ['Weingarten', 'Weingarten rights', 'A carrier\'s right to a steward in an investigative interview they reasonably believe could lead to discipline.'],
+  ['Opting', 'Opting / hold-down', 'Bidding on a route that\'s open for five days or more (a vacation, say). The carrier holds it, with its hours, until the regular returns.'],
+  ['Grievance', 'Union grievance', 'A formal complaint that management broke the contract. It goes Informal Step A, Formal Step A, Step B, then arbitration. Remedies can mean back pay. The JCAM, the joint manual explaining the contract, is sent to every office with city carriers.'],
   ['NALC', 'National Association of Letter Carriers', 'The city carriers\' union. Clerks are APWU.'],
-  ['LLV', 'Long Life Vehicle', 'The boxy old postal truck. Its replacement is the NGDV.'],
+  ['LLV', 'Long Life Vehicle', 'The boxy old postal truck, now past its service life. It\'s being replaced by the electric NGDV and commercial vans like the Ford E-Transit.'],
   ['Arrow key', 'Arrow key', 'The master key that opens collection boxes and apartment mailboxes. Every one is counted every day.'],
-  ['Dispatch', 'The dispatch', 'The evening truck that takes collected mail to the plant. Miss it and that mail is a day late.'],
+  ['Dispatch', 'The dispatch', 'The evening truck that takes collected mail to the plant. Miss it and that mail is a day late. (Some offices under Local Transportation Optimization now hold collections until the next morning.)'],
+  ['Redline', 'PM clearance', 'The end-of-day check-in: scanners and arrow keys counted, a signed 1571 for any mail brought back, and no mail sneaking back into the cases.'],
+  ['MDD', 'Mobile Delivery Device', 'The carrier\'s scanner. Every one is checked out and checked back in daily; missing devices are a standing audit finding.'],
+  ['Stand-up', 'Stand-up talk', 'The short morning talk to the whole crew: safety, scanning, committed mail. It costs a few minutes of everyone\'s time.'],
   ['Earned hours', 'Earned hours / workhours to plan', 'The hours the volume says you should have needed. Using more than you earned is what the district calls you about.'],
 ];
 /* ===== end MAIL CALL: THE STATION ENGINE ===== */
@@ -7225,7 +7247,7 @@ const ST_GLOS = [
 /* ===================== MAIL CALL: THE STATION — UI ===================== */
 const STU = { view: 'routes', pivH: 0.5, pivR: null, mode: 'piv' };
 const ST_PHASE = { brief: 'Morning', plan: 'DOIS plan', street: 'On the street', tacs: 'TACS close-out', report: 'Day report' };
-const ST_TERMS = { brief: ['SCS', 'DPS', 'Casing', 'Throw', 'DUT', '3971', 'PME'], plan: ['DOIS', '3996', 'ODL / OTDL', 'Mandate', 'Article 8', '12/60', 'Penalty OT', 'CCA', 'T-6', 'NS day', 'Pivot', 'Aux', 'Curtail', 'Leave time', 'Dispatch'], street: ['STC', 'C360', 'LLV', 'PDI', 'Grievance', 'NALC', '1571', 'DCV'], tacs: ['TACS', 'BT / OL / IL / ET', 'MV'], report: ['Earned hours'] };
+const ST_TERMS = { brief: ['SCS', 'DPS', 'Casing', 'Throw', 'DUT', '3971', 'PME'], plan: ['DOIS', '3996', 'ODL / OTDL', 'Mandate', 'Article 8', '12/60', 'Penalty OT', 'CCA', 'T-6', 'NS day', 'Pivot', 'Aux', 'Curtail', 'Leave time', 'Dispatch'], street: ['STC', 'C360', 'LLV', 'PDI', 'Grievance', 'NALC', '1571', 'DCV'], tacs: ['TACS', 'Clock rings', 'MV', 'Redline', 'MDD', 'Arrow key'], report: ['Earned hours'] };
 function stSee(s, ph) { const D = s.D; D.newT = D.newT || []; (ST_TERMS[ph] || []).forEach(k => { if (!s.seen[k]) { s.seen[k] = s.day + 1; D.newT.push(k); } }); }
 const stGl = k => { const g = ST_GLOS.find(x => x[0] === k); return g ? `<abbr title="${esc(g[1])}" data-st="def" data-v="${esc(k)}" role="button" tabindex="0">${esc(k)}</abbr>` : esc(k); };
 
@@ -7265,6 +7287,8 @@ function stBrief(s, D) {
     <div class="sub">${dut > ST_START ? `Clerks won't finish until ${sfClock(dut)}. Every carrier waits ${dut - ST_START} minutes on the clock.` : 'The clerks will finish before carriers start.'}</div>
     <div class="sf-acts"><button class="btn sm ${D.extraClerk ? 'warn' : ''}" data-st="clerk">${D.extraClerk ? 'EXTRA CLERK: ON (2H OT)' : 'CALL A CLERK IN 2H EARLY · $84'}</button></div></div></section>
   ${wx ? `<div class="sf-tip">${esc(wx)}</div>` : ''}
+  <section class="sf-sec"><h3><span>STAND-UP TALK</span><em>costs 10 min of everyone's time</em></h3><div class="sf-chips">${[['safety', 'SAFETY: DOGS & HEAT'], ['scan', 'SCAN AT THE DOOR'], ['committed', 'COMMITTED MAIL'], ['skip', 'SKIP IT']].map(([k, l]) => `<button data-st="talk" data-v="${k}" aria-pressed="${D.talk === k}">${l}</button>`).join('')}</div>
+    <div class="sub" style="color:var(--mute);font-size:18px;margin-top:4px">${{ safety: 'Halves the chance a carrier gets hurt pushing past a dog.', scan: 'Some carriers with a bad stop-the-clock habit drop it.', committed: 'Carriers check for late Express before they pull out: catches Express arriving up to 30 minutes after they leave.', skip: 'Saves the 10 minutes.' }[D.talk] || 'Pick a topic before you open DOIS.'}</div></section>
   <button class="btn primary block big" data-st="toplan">OPEN DOIS ▶</button>`;
 }
 
@@ -7281,12 +7305,12 @@ function stHoursChip(p, h) { const cap = stCap(p), c = h > 12 ? 'bad' : h > cap 
 function stRouteCard(s, D, r, L) {
   const a = D.asg[r.id], V = D.vol[r.id], p = a.who && stP(s, a.who), pivH = a.piv.reduce((x, y) => x + y.h, 0), req = D.req[r.id];
   const opts = stHelpers(s, D).filter(x => x.id === a.who || !s.routes.some(q => D.asg[q.id].who === x.id));
-  const pmeAt = stPmeAt(s, D, r.id), pmeBad = V.pme && !a.pmeRun && pmeAt > V.pme;
+  const pmeAt = stPmeAt(s, D, r.id), pmeBad = V.pme && !a.pmeRun && pmeAt && pmeAt + (D.talk === 'committed' ? 30 : 0) < V.pme;
   const lv = stLeave(s, D, r.id), fx = p ? stF(p, r.id) : 1;
   return `<div class="sf-card ${!p || pmeBad ? 'hot' : p && L[p.id] && L[p.id].h > stCap(p) + 0.05 ? 'amber' : ''}" id="rt-${r.id}">
     <div class="hd"><b>${r.id} · ${esc(r.n)}</b>${p && L[p.id] ? stHoursChip(p, L[p.id].h) : '<span class="sf-chip bad">NO CARRIER</span>'}</div>
     <div class="sub">${r.del} deliveries · ${r.mounted ? 'mounted (curbside boxes)' : 'park & loop'} · regular day off ${ST_DN[r.ns]}</div>
-    <div class="sf-nums"><span>DPS <b>${V.dps}</b></span><span>Case <b>${V.cl}</b></span><span>Flats <b>${V.fl}</b></span><span>Parcels <b>${V.pc}</b></span>${V.pme ? `<span class="${pmeBad ? 'bad' : ''}">PME by <b>${sfClock(V.pme)}</b>${a.pmeRun ? ' ✓' : ''}</span>` : ''}</div>
+    <div class="sf-nums"><span>DPS <b>${V.dps}</b></span><span>Case <b>${V.cl}</b></span><span>Flats <b>${V.fl}</b></span><span>Parcels <b>${V.pc}</b></span>${V.pme ? `<span class="${pmeBad ? 'bad' : ''}">PME arrives <b>${sfClock(V.pme)}</b>${a.pmeRun ? ' ✓' : ''}</span>` : ''}</div>
     <div class="sf-nums"><span>${stGl('DOIS')}${p ? ' for ' + esc(p.n.split(' ')[0]) : ''}: office <b>${stHM(V.off / 60 * fx)}</b></span><span>street <b>${stHM((V.W - V.off / 60) * fx)}</b></span><span>total <b>${stHM(V.W * fx)}</b></span>${lv ? `<span>leave <b>${sfClock(lv)}</b></span>` : ''}</div>
     ${req ? `<div class="sub" style="color:var(--warn)">${stGl('3996')} from ${esc(stP(s, req.who).n)}: asking for ${stHM(req.h)} of overtime. DOIS says about ${stHM(Math.max(0, V.W * stF(stP(s, req.who), r.id) + stWait(s, D) / 60 - 8))}.</div>` : ''}
     <label class="sub">Carrier <select data-stsel="main" data-r="${r.id}" style="width:100%">${!a.who ? '<option value="">— nobody —</option>' : ''}${opts.map(x => `<option value="${x.id}" ${x.id === a.who ? 'selected' : ''}>${esc(x.n)} · ${stKind(x)}${x.kind !== 'cca' ? ' · ' + stOdl(x) : ''}${x.route === r.id || x.hold === r.id ? ' · own route' : ''}</option>`).join('')}${a.who ? '<option value="">— nobody —</option>' : ''}</select></label>
@@ -7308,12 +7332,12 @@ function stPeople(s, D, L) {
       ${ns ? `<div class="sf-acts"><button class="btn sm" data-st="nsoff" data-id="${p.id}">SEND HOME</button></div>` : ''}</div>`;
   };
   const on = stHelpers(s, D), off = s.ppl.filter(p => p.kind !== 'clk' && !stWorking(s, D, p.id) && !p.gone);
-  return on.map(card).join('') + `<section class="sf-sec" style="margin-top:14px"><h3><span>NOT WORKING</span><em>off, sick or gone</em></h3>${off.map(p => `<div class="sf-card"><div class="hd"><b>${esc(p.n)}</b><span class="sf-chip ${D.st[p.id] === 'sick' ? 'bad' : ''}">${D.st[p.id] === 'sick' ? 'SICK' : 'NS DAY'}</span></div><div class="sub">${stKind(p)}${p.kind !== 'cca' ? ' · ' + stOdl(p) : ''} · this week ${stHM(p.wk)}</div>${D.st[p.id] === 'off' && p.kind !== 'cca' && p.odl !== 'none' ? `<div class="sf-acts"><button class="btn sm" data-st="nson" data-id="${p.id}">CALL IN ON NS DAY (ALL OT)</button></div>` : D.st[p.id] === 'off' && p.kind !== 'cca' ? '<div class="sub">Not on the ODL: you can\'t call them in on their day off.</div>' : ''}</div>`).join('') || '<p class="sub">Everyone is working.</p>'}</section>`;
+  return on.map(card).join('') + `<section class="sf-sec" style="margin-top:14px"><h3><span>NOT WORKING</span><em>off, sick or gone</em></h3>${off.map(p => `<div class="sf-card"><div class="hd"><b>${esc(p.n)}</b><span class="sf-chip ${D.st[p.id] === 'sick' ? 'bad' : ''}">${D.st[p.id] === 'sick' ? 'SICK' : 'NS DAY'}</span></div><div class="sub">${stKind(p)}${p.kind !== 'cca' ? ' · ' + stOdl(p) : ''} · this week ${stHM(p.wk)}</div>${D.st[p.id] === 'off' && p.kind !== 'cca' && (p.odl === '12' || p.odl === 'ns') ? `<div class="sf-acts"><button class="btn sm" data-st="nson" data-id="${p.id}">CALL IN ON NS DAY (ALL OT)</button></div>` : D.st[p.id] === 'off' && p.kind !== 'cca' ? '<div class="sub">Not on the ODL: you can\'t call them in on their day off.</div>' : ''}</div>`).join('') || '<p class="sub">Everyone is working.</p>'}</section>`;
 }
 function stPicker(s, D, rid, m) {
   const L = stLoad(s, D), a = D.asg[rid], list = stHelpers(s, D).filter(p => p.id !== a.who).map(p => ({ p, h: L[p.id] ? L[p.id].h : 0 })).sort((x, y) => x.h - y.h);
   modal(`<button class="x" data-act="close">CLOSE</button><h2>${m === 'pme' ? `WHO RUNS ${rid}'S EXPRESS?` : `GIVE PART OF ${rid} TO…`}</h2>
-    ${m === 'piv' ? `<div class="sf-chips" style="margin-bottom:10px">${[0.5, 1, 1.5, 2].map(h => `<button data-st="pivh" data-v="${h}" data-r="${rid}" aria-pressed="${STU.pivH === h}">${stHM(h)}</button>`).join('')}</div>` : '<p>A 30-minute drive to drop the Express off on time.</p>'}
+    ${m === 'piv' ? `<div class="sf-chips" style="margin-bottom:10px">${[0.5, 1, 1.5, 2].map(h => `<button data-st="pivh" data-v="${h}" data-r="${rid}" aria-pressed="${STU.pivH === h}">${stHM(h)}</button>`).join('')}</div>` : '<p>The Express comes in on the late truck after the carrier has left. Someone has to run it out before the 6 pm guarantee.</p>'}
     <div class="st-pick">${list.map(({ p, h }) => { const nh = h + (m === 'pme' ? 0.5 : STU.pivH * stF(p, rid) + 0.15), over = nh > stCap(p) + 0.05, pen = !ST_DIFF[s.diff].dec && nh > 10; return `<button data-st="${m === 'pme' ? 'pmeto' : 'pivto'}" data-r="${rid}" data-id="${p.id}" class="${over ? 'over' : ''}"><b>${esc(p.n)}</b><span>${stKind(p)}${p.kind !== 'cca' ? ' · ' + stOdl(p) : ''}</span><span>${stHM(h)} → <i class="${over ? 'bad' : pen ? 'warn' : 'ok'}">${stHM(nh)}</i>${over ? ' · over their limit' : pen ? ' · penalty OT' : ''}</span></button>`; }).join('')}
     ${m === 'pme' && a.pmeRun ? `<button data-st="pmeto" data-r="${rid}" data-id=""><b>No PME run</b><span>The carrier takes it on the route</span></button>` : ''}</div>`);
 }
@@ -7345,10 +7369,10 @@ function stCall(s, D, e) {
 /* ---------- TACS ---------- */
 function stTacs(s, D) {
   const left = D.tacs.filter(x => !x.done).length;
-  return `<div class="sf-tip"><b>${stGl('TACS')}</b>Every clock ring from today lands here. Fix the problems before the timekeeping deadline, or people get paid wrong and the union finds out first.</div>
+  return `<div class="sf-tip"><b>${stGl('TACS')} AND ${stGl('Redline')}</b>The PM clearance checks and every clock ring from today land here. Fix the problems before the timekeeping deadline, or people get paid wrong and the union finds out first.</div>
   ${D.tacs.map((x, i) => `<div class="sf-card ${x.done ? (x.done.ok ? 'good' : 'hot') : 'amber'}"><div class="hd"><b>${esc(x.title)}</b><span class="sf-chip ${x.done ? (x.done.ok ? 'ok' : 'bad') : 'warn'}">${x.done ? (x.done.ok ? 'FIXED' : 'WRONG') : 'FIX'}</span></div><div class="sub">${esc(x.ev)}</div>
     ${x.done ? `<div class="sub" style="color:var(--ink)">You chose: ${esc(x.done.t)}. ${x.done.ok ? '' : 'Not right. '}${esc(x.why)}</div>` : `<div class="st-pick">${x.opts.map((o, j) => `<button data-st="tacs" data-i="${i}" data-v="${j}"><b>${esc(o.t)}</b></button>`).join('')}</div>`}</div>`).join('')}
-  <section class="sf-sec"><h3><span>CLOCK RINGS</span><em>${stGl('BT / OL / IL / ET')}</em></h3><p class="sub" style="color:var(--mute);font-size:18px;margin:0 0 4px">Everyone's BT is ${sfClock(ST_START)}. MV is the move to street.</p><table class="sf-tbl"><tr><th>Who</th><th>MV</th><th>ET</th><th>Hrs</th><th>Pay</th></tr>${D.rows.map(r => `<tr><td>${esc(stP(s, r.id).n.split(' ')[0])}</td><td>${sfClock(r.leave)}</td><td>${sfClock(r.et)}</td><td class="${r.h > 10 ? 'warn' : ''}">${stHM(r.h)}</td><td>${sfMoney(r.pay)}</td></tr>`).join('')}</table></section>
+  <section class="sf-sec"><h3><span>CLOCK RINGS</span><em>${stGl('Clock rings')}</em></h3><p class="sub" style="color:var(--mute);font-size:18px;margin:0 0 4px">Everyone's BT is ${sfClock(ST_START)}. MV is the move to street.</p><table class="sf-tbl"><tr><th>Who</th><th>MV</th><th>ET</th><th>Hrs</th><th>Pay</th></tr>${D.rows.map(r => `<tr><td>${esc(stP(s, r.id).n.split(' ')[0])}</td><td>${sfClock(r.leave)}</td><td>${sfClock(r.et)}</td><td class="${r.h > 10 ? 'warn' : ''}">${stHM(r.h)}</td><td>${sfMoney(r.pay)}</td></tr>`).join('')}</table></section>
   <button class="btn primary block big" data-st="payroll" ${left ? 'disabled' : ''}>${left ? `${left} TO FIX` : 'SUBMIT TO PAYROLL ▶'}</button>`;
 }
 
@@ -7414,7 +7438,7 @@ function stHow() {
   modal(`<button class="x" data-act="close">CLOSE</button><h2>HOW A STATION DAY WORKS</h2><div class="sf-how">
     <h4>MORNING</h4><p>The truck from the plant brings DPS letters (already in walk order), letters and flats to case, and parcels. Clerks throw the parcels into route hampers. If they finish (DUT) after carriers start at 7:30, carriers stand around on the clock. Calling a clerk in early costs overtime but can save hours of carrier time.</p>
     <h4>DOIS</h4><p>Each route has a projected time. Over 8 hours means overtime. Carriers hand you 3996s asking for it, and some pad their numbers. You can let a carrier run their overtime, or <b>pivot</b>: give pieces of a heavy route to carriers with time.</p>
-    <h4>THE RULES THAT BITE</h4><ul><li>Overtime goes to the <b>ODL</b> first. Making a non-ODL carrier work past 8 while ODL carriers or CCAs have room is a grievance (Article 8).</li><li>Nobody past <b>12 hours</b> a day or <b>60</b> a week.</li><li>Past 10 hours is <b>penalty overtime</b> (2x), except in December.</li><li>Regulars get 8 hours of pay no matter what, so an idle regular is wasted money.</li></ul>
+    <h4>THE RULES THAT BITE</h4><ul><li>Overtime goes to the <b>ODL</b> first. Making a non-ODL carrier work past 8 while ODL carriers or CCAs have room is a grievance (Article 8).</li><li>CCAs and carriers not on the list stop at <b>11:30</b> of work; ODL carriers can be required up to <b>12</b>. Past 12 hours (or 60 a week) pays <b>2.5x</b>, automatically.</li><li>Past 10 hours is <b>penalty overtime</b> (2x), except in December.</li><li>Regulars get 8 hours of pay no matter what, so an idle regular is wasted money.</li></ul>
     <h4>STREET AND TACS</h4><p>Calls come in while carriers are out. Then fix the clock rings in TACS: pay what was actually worked, every time.</p>
     <h4>YOUR GRADE</h4><p>Hours used versus hours earned, delayed mail, Express failures, late collections, grievances and violations. Three F days in a row and the postmaster ends your detail.</p></div><div class="row"><button class="btn primary" data-act="close">GOT IT</button></div>`);
 }
@@ -7432,6 +7456,7 @@ document.addEventListener('click', e => {
     case 'glos': stGlosModal(); break;
     case 'def': { const g = ST_GLOS.find(x => x[0] === v); if (g) modal(`<button class="x" data-act="close">CLOSE</button><h2>${esc(g[0])}</h2><p style="color:var(--warn)">${esc(g[1])}</p><p>${esc(g[2])}</p><div class="row"><button class="btn" data-st="glos">FULL GLOSSARY</button><button class="btn primary" data-act="close">OK</button></div>`); break; }
     case 'how': stHow(); break;
+    case 'talk': D.talk = v; SFX.tap(); save(); stRerender(true); break;
     case 'clerk': D.extraClerk = !D.extraClerk; SFX.tap(); save(); stRerender(true); break;
     case 'toplan': D.phase = 'plan'; STU.view = 'routes'; SFX.paper(); save(); stRerender(); break;
     case 'view': STU.view = v; SFX.tap(); stRerender(); break;
@@ -7487,20 +7512,21 @@ function stScene(cv, ts) {
 const SW_CASES_PER_DOCKET = 8;
 /* the binder: articles of the National Agreement and the handbooks it pulls in */
 const SW_BINDER = [
-  ['1.6', 'Art. 1.6', 'Supervisors doing our work', 'Supervisors, including 204-Bs on detail, are barred from doing bargaining-unit work except in narrow cases such as a real emergency or training. The PS Form 1723 shows when a 204-B detail starts and ends.'],
-  ['3', 'Art. 3', 'Management rights', 'Management directs the work, hires, assigns and decides methods, but only "subject to the provisions of this Agreement." Management cites it in almost every meeting.'],
-  ['8.5C', 'Art. 8.5.C', 'Sharing out the overtime', 'Overtime goes to carriers on the Overtime Desired List, and over the quarter it must be distributed equitably among them. A carrier on their own route on a regular day can be given its overtime first.'],
-  ['8.5G', 'Art. 8.5.G', 'Mandates and the 12/60 limits', 'Carriers not on the ODL may be required to work overtime only after everyone available on the list has been used to their limit. Nobody works more than 12 hours a day or 60 a week (outside December for the ODL). Timely grievances over hours past 12/60 get an extra 50% of base pay.'],
-  ['10', 'Art. 10', 'Leave', 'Annual and sick leave rules. The details live in the ELM, which Article 19 makes part of the contract.'],
+  ['1.6', 'Art. 1.6', 'Supervisors doing our work', 'Supervisors, including 204-Bs on detail, are barred from bargaining-unit work except for five things: emergencies, training employees, keeping equipment running, protecting employee safety, and protecting Postal Service property. The PS Form 1723 shows when a 204-B detail starts and ends. The usual remedy pays the carrier who should have done the work.'],
+  ['3', 'Art. 3', 'Management rights', 'Management directs the work, hires, assigns and decides methods, but only "subject to the provisions of this Agreement and consistent with applicable laws and regulations." Management cites it in almost every meeting.'],
+  ['8.5C', 'Art. 8.5.C', 'Sharing out the overtime', 'Carriers sign the Overtime Desired List in the two weeks before each quarter. Overtime goes to the list and must be shared equitably among them over the quarter. A carrier on their own route on a regular day can be given its overtime without going to the list. The usual fix for uneven overtime is make-up chances next quarter, unless management willfully ignored the list.'],
+  ['8.5G', 'Art. 8.5.G', 'Mandates and the limits', 'Carriers not on the ODL may be required to work overtime only after everyone available on the list has been used to 12 hours a day / 60 a week. Since July 2025, non-ODL carriers can stop at 11:30 a day; ODL carriers can be required up to 12 and may volunteer past it. Every hour past 12 or 60 pays 2.5x automatically (Art. 8.4.G). The JCAM remedy for bypassing the ODL: pay the bypassed ODL carrier at the overtime rate.'],
+  ['10', 'Art. 10', 'Leave', 'Annual and sick leave. The details live in the ELM. ELM 513.36: for absences of 3 days or less, medical documentation can be required only if the carrier is on restricted sick leave, or when the supervisor decides, case by case, that it is needed to protect the Postal Service.'],
+  ['11', 'Art. 11', 'Holidays', 'Holiday pay and the order for who works a holiday. Volunteers come before full-time regulars who didn\'t volunteer; the local agreement (LMOU) can set the details. A regular forced out of order gets an extra 50% of base pay.'],
   ['14', 'Art. 14', 'Safety and health', 'Management is responsible for safe working conditions; carriers can report hazards and grieve unsafe conditions. Vehicle defects get tagged out for repair.'],
-  ['15', 'Art. 15', 'The grievance procedure', 'Informal Step A within 14 days of when the member learned of the problem; Formal Step A within 7 days after that; Step B (a two-person Dispute Resolution Team) within 7 more; arbitration if Step B impasses. Miss a deadline and the case can be thrown out.'],
-  ['16.1', 'Art. 16.1', 'Just cause', 'No discipline without just cause. The supervisor must investigate first (usually a PDI with a steward), the rule must be known and reasonable, the penalty must fit, and it must be applied the same to everyone. Discipline is meant to correct, not punish.'],
-  ['16.7', 'Art. 16.7', 'Emergency placement', 'A carrier can be put off the clock right away only for things like intoxication, theft, failing safety rules, or when keeping them on could cause injury or damage. Being argumentative is not one of them.'],
+  ['15', 'Art. 15', 'The grievance procedure', 'Informal Step A within 14 days of when the member learned (or should have learned) of the problem; appeal to Formal Step A within 7 days; Step B (a two-person team, one union, one management) within 7 more; arbitration within 14 days of an impasse. A missed deadline can waive the grievance, but management must raise timeliness in writing at Formal Step A or it loses the objection. Settlements at Informal Step A set no precedent.'],
+  ['16.1', 'Art. 16.1', 'Just cause', 'No discipline without just cause, and discipline must be corrective, not punitive. The JCAM\'s just-cause tests ask whether the rule was known and reasonable, whether a thorough investigation was done (usually an interview called a PDI, though that term isn\'t in the contract), whether the penalty fits, and whether it was applied the same to everyone. Suspensions of 14 days or less are served with no time off, but still count as discipline.'],
+  ['16.7', 'Art. 16.7', 'Emergency placement', 'A carrier can be put off duty without pay right away only for intoxication, pilferage, failing to observe safety rules, or when keeping them on could damage property, lose mail or funds, or injure themselves or others. The placement can be grieved on its own; back pay isn\'t automatic but is the usual ask when it was improper.'],
   ['16.10', 'Art. 16.10', 'The two-year rule', 'Discipline older than two years (with no further discipline since) cannot be cited or considered in a new disciplinary action.'],
-  ['17', 'Art. 17', 'Steward rights', 'Stewards get paid time to investigate and to meet with members and management, and that time may not be unreasonably denied or delayed.'],
-  ['19', 'Art. 19', 'Handbooks and manuals', 'Handbooks like the ELM (including the 12-hour limit in ELM 432.32) and the M-41 carrier rules are part of the contract when they cover wages, hours or working conditions.'],
-  ['31', 'Art. 31', 'Right to information', 'Management must give the union the documents it needs to investigate a grievance: clock rings, DOIS reports, discipline files, forms.'],
-  ['41', 'Art. 41', 'Letter carrier rules', 'Bidding on routes, seniority, hold-downs and other carrier-craft rules.'],
+  ['17', 'Art. 17', 'Steward rights', 'Stewards ask their supervisor for paid time to investigate and meet, and the request "shall not be unreasonably denied." Stewards can also review the documents and records they need. Carriers have the right to a steward in an investigative interview they reasonably believe could lead to discipline (the Weingarten right).'],
+  ['19', 'Art. 19', 'Handbooks and manuals', 'Handbooks like the ELM (including the 12-hour limit in ELM 432.32), the M-39 and the M-41 are enforceable through the contract where they directly relate to wages, hours or working conditions.'],
+  ['31', 'Art. 31', 'Right to information', 'Management must give the union all relevant information it needs to enforce the contract: clock rings, DOIS reports, discipline files, forms. Requests should say why the information is relevant.'],
+  ['41', 'Art. 41', 'Letter carrier rules', 'Bidding on routes and seniority (41.1), and opting (41.2.B): a carrier who properly opts on a vacancy of five days or more holds that assignment, with its days and hours, until the regular returns.'],
 ];
 const swArt = k => SW_BINDER.find(a => a[0] === k);
 /* cases: {G} grievant, {S} supervisor, {O} other carrier, {W} witness. Each source reveals facts; key facts build the case. */
@@ -7510,28 +7536,28 @@ const SW_CASES = [
     src: [['odl', 'ODL sign-up sheet', 'doc', 0.5, ['a']], ['tacs', 'TACS clock rings for that day', 'doc', 0.5, ['b', 'c']], ['g', 'Interview {G}', 'int', 1, ['d']], ['o', 'Interview {O} (ODL carrier)', 'int', 1, ['e']], ['s', 'Interview {S}', 'int', 1, ['f']], ['dois', 'DOIS workload report', 'doc', 0.5, ['g']]],
     facts: { a: ['{G} is not on the ODL. {O} is on the 12-hour list.', 1], b: ['{G} worked 10:05 that day, 2:05 of it on someone else\'s route.', 1], c: ['{O} clocked out at 8:15 the same afternoon.', 1], d: ['{G} told {S} they couldn\'t stay and was told "it\'s not optional."', 0], e: ['{O} says they asked {S} for overtime that afternoon and were sent home.', 1], f: ['{S} says {O} "had a doctor\'s appointment."', 0], g: ['DOIS shows the station was about 14 hours short that day.', 0] },
     args: [['"{O} had a doctor\'s appointment, so the list wasn\'t available."', 'e'], ['"It was an operational need. The mail had to go out."', 'c']],
-    rem: [['Pay {G} an extra 50% of base rate for the 2:05 of forced overtime, plus a cease and desist', 'ok', 0.5 * 2.08], ['Double time for {G}\'s entire day plus $500', 'over', 0], ['An apology and a promise it won\'t happen again', 'under', 0]],
-    lesson: 'Under Article 8.5.G, a carrier not on the ODL can be made to work overtime only after everyone on the list has been used up to their limit. {O} went home at 8:15, so the list wasn\'t used up. The usual remedy is an extra 50% of base pay for the forced hours.' },
+    rem: [['Pay {O}, the ODL carrier sent home, for the 2:05 at the overtime rate, plus a cease and desist', 'ok', 1.5 * 2.08], ['Double time for {G}\'s entire day plus $500', 'over', 0], ['An apology and a promise it won\'t happen again', 'under', 0]],
+    lesson: 'Under Article 8.5.G, a carrier not on the ODL can be made to work overtime only after everyone on the list has been used up to their limit. {O} went home at 8:15, so the list wasn\'t used up. The JCAM\'s remedy for an ODL carrier passed over is pay for the lost opportunity at the overtime rate. Stewards often also ask for a premium for {G}, the carrier who was forced.' },
   { id: 'twelve', t: 'Past twelve hours', occ: [2, 6], viol: true, art: '8.5G', ok: ['19'],
-    intake: '{G}, who is on the 12-hour ODL, worked a brutal day last week. "My feet were done. I think I went over twelve. Is there anything for that?"',
-    src: [['tacs', 'TACS clock rings', 'doc', 0.5, ['a', 'b']], ['cal', 'Check the date', 'doc', 0.25, ['c']], ['s', 'Interview {S}', 'int', 1, ['d']], ['g', 'Interview {G}', 'int', 1, ['e']], ['3996', '{G}\'s 3996 for that day', 'doc', 0.5, ['f']]],
-    facts: { a: ['TACS shows {G} worked 12:40, not counting lunch.', 1], b: ['The rings show {G} was told to finish two pivots after 18:00.', 1], c: ['It happened in October, not December.', 1], d: ['{S}: "{G} volunteered. They\'re on the list."', 0], e: ['{G} says {S} radioed at 6 pm: "finish them or bring me a reason."', 0], f: ['The 3996 asked for 1:30 of overtime; {S} approved all of it and more.', 0] },
-    args: [['"{G} volunteered. They signed the ODL."', 'a'], ['"It was peak season. The limits are relaxed."', 'c']],
-    rem: [['An extra 50% of base rate for the 0:40 worked past 12 hours', 'ok', 0.5 * 0.67], ['Removal of {S} from supervision', 'over', 0], ['Nothing, just a reminder to management', 'under', 0]],
-    lesson: 'Signing the ODL caps you at 12 hours a day and 60 a week. Volunteering doesn\'t waive that, and outside December it\'s a hard limit. A timely grievance gets an extra 50% of base pay for each hour past the limit.' },
+    intake: '{G}, who is on the ODL, worked a brutal day last week. "My feet were done. I went past twelve, and my check looks short."',
+    src: [['tacs', 'TACS clock rings', 'doc', 0.5, ['a']], ['stub', '{G}\'s pay stub', 'doc', 0.5, ['b']], ['g', 'Interview {G}', 'int', 1, ['c']], ['s', 'Interview {S}', 'int', 1, ['d']], ['3996', '{G}\'s 3996 for that day', 'doc', 0.5, ['e']]],
+    facts: { a: ['TACS shows {G} worked 12:40, not counting lunch.', 1], b: ['The pay stub paid those last 40 minutes at the regular 1.5x overtime rate.', 1], c: ['{G} says {S} radioed at 6 pm: "Finish both pivots or bring me a reason."', 1], d: ['{S}: "{G} volunteered. They\'re on the list."', 0], e: ['The 3996 asked for 1:30 of overtime; {S} approved it and then added pivots.', 0] },
+    args: [['"{G} volunteered. They signed the ODL."', 'c'], ['"Overtime is overtime. It was paid."', 'b']],
+    rem: [['Pay the 0:40 past 12 hours at 2.5x as Article 8.4.G requires (the 1.0x difference), plus a cease and desist on requiring work past 12', 'ok', 0.67], ['Pay the whole day at 2.5x', 'over', 0], ['Nothing, just a reminder to management', 'under', 0]],
+    lesson: 'Since July 2025 (Article 8.4.G), every hour past 12 in a day or 60 in a week pays 2.5x, automatically, even in December. An ODL carrier can be required to work up to 12 hours; past that only if they volunteer, and an order over the radio isn\'t volunteering. Here payroll also paid the wrong rate.' },
   { id: 'low', t: 'Letter of warning for running late', occ: [1, 5], viol: true, art: '16.1', ok: ['19'],
     intake: '{G} hands you a Letter of Warning for "failure to follow instructions": {S} approved 30 minutes of overtime and {G} came back 50 minutes late. "I called for help. Nobody answered."',
-    src: [['low', 'The Letter of Warning', 'doc', 0.25, ['a']], ['3996', '{G}\'s 3996', 'doc', 0.5, ['b']], ['phone', 'Station phone log', 'doc', 0.5, ['c']], ['pdi', 'Ask {S} for the PDI notes', 'doc', 0.5, ['d']], ['s', 'Interview {S}', 'int', 1, ['e']], ['w', 'Interview {W} (clerk)', 'int', 1, ['f']]],
-    facts: { a: ['The LOW cites "failure to follow instructions" and nothing else.', 0], b: ['{G}\'s 3996 asked for 1:00; {S} approved 0:30 without saying why.', 1], c: ['The phone log shows two calls from {G} at 14:10 and 14:40. Neither was returned.', 1], d: ['There are no PDI notes. {S} never interviewed {G} before issuing the letter.', 1], e: ['{S}: "I don\'t need to interview anyone. The clock says what happened."', 0], f: ['{W} heard the desk phone ring twice and {S} say "let it go."', 1] },
+    src: [['low', 'The Letter of Warning', 'doc', 0.25, ['a']], ['3996', '{G}\'s 3996', 'doc', 0.5, ['b']], ['phone', 'Station phone log', 'doc', 0.5, ['c']], ['pdi', 'Ask {S} for the investigation (PDI) notes', 'doc', 0.5, ['d']], ['s', 'Interview {S}', 'int', 1, ['e']], ['w', 'Interview {W} (clerk)', 'int', 1, ['f']]],
+    facts: { a: ['The LOW cites "failure to follow instructions" and nothing else.', 0], b: ['{G}\'s 3996 asked for 1:00; {S} approved 0:30 without saying why.', 1], c: ['The phone log shows two calls from {G} at 14:10 and 14:40. Neither was returned.', 1], d: ['There are no investigation notes. {S} never asked {G} for their side before issuing the letter.', 1], e: ['{S}: "I don\'t need to interview anyone. The clock says what happened."', 0], f: ['{W} heard the desk phone ring twice and {S} say "let it go."', 1] },
     args: [['"The instruction was clear: 30 minutes, period."', 'c'], ['"The clock rings are all the investigation I needed."', 'd']],
     rem: [['Rescind the Letter of Warning and remove it from {G}\'s file', 'ok', 0], ['Rescind it and discipline {S}', 'over', 0], ['Reduce it to an official discussion', 'under', 0]],
-    lesson: 'Article 16 requires just cause, and a fair investigation is part of it: no PDI means the supervisor never heard {G}\'s side. {G} also asked for help, which is what a carrier who can\'t finish is supposed to do. Rescind and remove.' },
+    lesson: 'Article 16 requires just cause, and one of the JCAM\'s just-cause tests is a thorough investigation: {S} never heard {G}\'s side. And under the M-41 a carrier who can\'t finish is supposed to tell management, which {G} tried to do twice. Rescind and remove.' },
   { id: 'old', t: 'Suspension built on old history', occ: [2, 6], viol: true, art: '16.10', ok: ['16.1'],
-    intake: '{G} got a 7-day suspension for a scanning mistake. "Seven days? For one bad scan? They\'re saying I have a record."',
+    intake: '{G} got a 7-day suspension for a scanning mistake. It\'s a no-time-off suspension, so {G} keeps working and gets paid, but it sits in the file as serious discipline. "For one bad scan? They\'re saying I have a record."',
     src: [['susp', 'The suspension letter', 'doc', 0.25, ['a']], ['file', 'Request {G}\'s discipline file', 'doc', 1, ['b', 'c']], ['g', 'Interview {G}', 'int', 1, ['d']], ['s', 'Interview {S}', 'int', 1, ['e']], ['scan', 'Scan data for the day', 'doc', 0.5, ['f']]],
     facts: { a: ['The suspension cites a Letter of Warning as "prior discipline."', 1], b: ['That Letter of Warning is three years old.', 1], c: ['{G} has had no other discipline since then.', 1], d: ['{G} says the scanner froze and they rescanned at the next stop.', 0], e: ['{S}: "Progressive discipline. The LOW was step one, so this is step two."', 0], f: ['The scan data shows one missed scan, then the rescan 4 minutes later.', 0] },
     args: [['"It\'s progressive discipline. The LOW was step one."', 'b'], ['"{G} has a pattern of scanning problems."', 'c']],
-    rem: [['Rescind the suspension and expunge it; the old LOW cannot be cited', 'ok', 0], ['Rescind it and pay {G} a week of overtime', 'over', 0], ['Cut it to a 3-day suspension', 'under', 0]],
+    rem: [['Rescind the suspension and expunge it; the old LOW cannot be cited', 'ok', 0], ['Rescind it and pay {G} a week of overtime', 'over', 0], ['Cut it to a Letter of Warning', 'under', 0]],
     lesson: 'Article 16.10: discipline older than two years, with nothing since, cannot be cited or considered. Strip the old LOW and a 7-day suspension for one scan has no foundation.' },
   { id: '204b', t: 'The 204-B cased a route', occ: [1, 3], viol: true, art: '1.6', ok: ['3'],
     intake: '{W} tells you that Monday morning the acting supervisor, {S}, spent over an hour casing Route C05 while {G}, a CCA, was sent home early "for lack of work."',
@@ -7546,7 +7572,7 @@ const SW_CASES = [
     facts: { a: ['You have five dated written requests, one each day.', 1], b: ['{S} won\'t put a reason in writing.', 1], c: ['TACS shows {S} gave 6 hours of overtime to the office those same days, so it wasn\'t too busy.', 1], d: ['The member is losing faith in the union.', 0] },
     args: [['"Operational needs come first. I\'ll give you time when I can."', 'c'], ['"You never asked properly."', 'a']],
     rem: [['Grant the steward time now, extend the member\'s deadline, and a cease and desist', 'ok', 0], ['Pay you 40 hours of steward time as damages', 'over', 0], ['Just schedule the time next week', 'under', 0]],
-    lesson: 'Article 17 gives stewards paid time to investigate and says it may not be unreasonably denied or delayed. Delaying it is also a way to run out the clock on someone else\'s grievance, which is why you document every request.' },
+    lesson: 'Article 17.3 says a steward\'s request for time "shall not be unreasonably denied," and management can\'t decide in advance how much time a steward needs. "Maybe tomorrow" every day for a week is a denial. It also runs out the clock on the member\'s grievance, which is why you document every request. The usual remedy is a cease and desist.' },
   { id: 'aux', t: 'Made to stay on my own route', occ: [1, 4], viol: false, art: null, ok: [],
     intake: '{G}, not on the ODL, is furious: {S} made them carry 30 minutes of overtime on their own route on a regular day. "I\'m not on the list! File on them!"',
     src: [['odl', 'ODL sign-up sheet', 'doc', 0.5, ['a']], ['tacs', 'TACS clock rings', 'doc', 0.5, ['b', 'c']], ['s', 'Interview {S}', 'int', 1, ['d']], ['g', 'Interview {G}', 'int', 1, ['e']]],
@@ -7557,8 +7583,8 @@ const SW_CASES = [
     src: [['odl', 'ODL sign-up sheet', 'doc', 0.5, ['a']], ['ot', 'Quarterly overtime report for ODL carriers', 'doc', 1, ['b']], ['avail', '{G}\'s availability (leave records)', 'doc', 0.5, ['c']], ['s', 'Interview {S}', 'int', 1, ['d']], ['o', 'Interview {O}', 'int', 1, ['e']]],
     facts: { a: ['{G} and {O} both signed the 12-hour list at the start of the quarter.', 1], b: ['{O} got 71 overtime hours this quarter; {G} got 19. The list averaged 58.', 1], c: ['{G} had no leave and was available every day.', 1], d: ['{S}: "{G} is slow. I give overtime to people who get it done."', 1], e: ['{O} says {S} "takes care of" them.', 0] },
     args: [['"I gave overtime to the carriers who work fastest. That\'s my right."', 'b'], ['"Maybe {G} wasn\'t available."', 'c']],
-    rem: [['Pay {G} for the overtime hours they were short of the list average, at the overtime rate', 'ok', 1.5 * 39], ['Pay {G} {O}\'s entire overtime total', 'over', 0], ['Promise {G} more overtime next quarter', 'under', 0]],
-    lesson: 'Article 8.5.C requires overtime to be distributed equitably among carriers on the list over the quarter. "They\'re faster" isn\'t an exception. When the gap is big and unexplained, the usual remedy pays the carrier for the opportunities they missed.' },
+    rem: [['Pay {G} for the overtime hours they were short of the list average, at the overtime rate, because the skipping was deliberate', 'ok', 1.5 * 39], ['Pay {G} {O}\'s entire overtime total', 'over', 0], ['Give {G} first call on overtime next quarter', 'under', 0]],
+    lesson: 'Article 8.5.C requires overtime to be shared equitably among carriers on the list over the quarter. Usually the fix is make-up chances next quarter. But {S} admitted skipping {G} on purpose, and when management willfully ignores the list, arbitrators have awarded pay for the hours missed.' },
   { id: 'llv', t: 'Bad brakes', occ: [0, 2], viol: true, art: '14', ok: ['19'],
     intake: '{G} reported soft brakes on their LLV yesterday. {S} said "drive it, there\'s no spare," and {G} rolled through a stop sign on the route. Nobody was hurt.',
     src: [['4565', 'Vehicle repair tag (PS 4565)', 'doc', 0.5, ['a']], ['g', 'Interview {G}', 'int', 1, ['b']], ['vmf', 'Call the vehicle maintenance shop', 'int', 1, ['c']], ['s', 'Interview {S}', 'int', 1, ['d']], ['spare', 'Check the spare-vehicle log', 'doc', 0.5, ['e']]],
@@ -7572,7 +7598,35 @@ const SW_CASES = [
     facts: { a: ['The notice says "argumentative and insubordinate" and cites Article 16.7.', 1], b: ['{W} says both of them raised their voices, but there were no threats.', 1], c: ['{S}: "I felt disrespected."', 0], d: ['{G} admits they got loud about being told to "make it work."', 0], e: ['{G} has been off the clock and unpaid for 3 days.', 1] },
     args: [['"{G} was insubordinate. I had to remove them."', 'b'], ['"Emergency placement is my call."', 'a']],
     rem: [['Back pay for the 3 days and remove the placement from {G}\'s record', 'ok', 24], ['Back pay plus damages for stress', 'over', 0], ['Return {G} to work starting tomorrow', 'under', 0]],
-    lesson: 'Article 16.7 is for real emergencies: intoxication, theft, safety failures, or when keeping someone on could cause injury or damage. A loud argument with no threats isn\'t one. The fix is back pay and clearing the record.' },
+    lesson: 'Article 16.7 is for real emergencies: intoxication, pilferage, safety failures, or when keeping someone on could cause injury or damage. A loud argument with no threats isn\'t one. The placement can be grieved on its own and judged for just cause; back pay isn\'t automatic, but it is what you ask for and usually what an improper placement gets.' },
+  { id: 'sickdoc', t: 'A doctor\'s note for one day', occ: [1, 5], viol: true, art: '10', ok: ['19'],
+    intake: '{G} called in sick for one day with a stomach bug. {S} says bring a doctor\'s note or it\'s AWOL. "I wasn\'t sick enough to see a doctor!"',
+    src: [['memo', '{S}\'s notice on the board', 'doc', 0.25, ['a']], ['rsl', 'Is {G} on restricted sick leave?', 'doc', 0.5, ['b']], ['3971', '{G}\'s PS 3971', 'doc', 0.25, ['c']], ['o', 'Interview {O}', 'int', 1, ['d']], ['s', 'Interview {S}', 'int', 1, ['e']]],
+    facts: { a: ['A notice on the board says: "Medical documentation required for ALL sick leave, any length."', 1], b: ['{G} is not on restricted sick leave.', 1], c: ['{G} called in before the shift and asked for 8 hours of sick leave, and has the balance.', 0], d: ['{O} had to bring a note for a one-day absence too.', 1], e: ['{S}: "I can ask for documentation whenever I want. It protects the Postal Service."', 0] },
+    args: [['"The ELM lets me require documentation when I think it\'s needed."', 'a'], ['"{G} calls out a lot."', 'b']],
+    rem: [['Approve the sick leave, cancel the AWOL, repay any doctor bill, and take the blanket notice down', 'ok', 8], ['Discipline {S} and pay {G} damages', 'over', 0], ['Let {G} turn in a note late', 'under', 0]],
+    lesson: 'For absences of three days or less, ELM 513.36 lets a supervisor require documentation if the carrier is on restricted sick leave, or when the supervisor decides it is needed to protect the Postal Service. That decision must be made case by case; the union has to show it was arbitrary. A notice demanding notes from everyone for any absence is the textbook arbitrary rule.' },
+  { id: 'opt', t: 'Bumped off a hold-down', occ: [1, 4], viol: true, art: '41', ok: [],
+    intake: '{G}, a CCA, opted on Route C09 while its regular is on vacation for two weeks. On day three {S} moved {G} to scattered pivots and put someone else on C09. {G} is getting fewer hours.',
+    src: [['optf', '{G}\'s opting request', 'doc', 0.25, ['a']], ['vac', 'The leave calendar for C09\'s regular', 'doc', 0.5, ['b']], ['tacs', 'TACS for the week', 'doc', 0.5, ['c']], ['s', 'Interview {S}', 'int', 1, ['d']], ['lmou', 'The local agreement (LMOU)', 'doc', 0.5, ['e']]],
+    facts: { a: ['{G} properly opted on C09 and was the senior carrier who asked.', 1], b: ['The regular is out 10 working days, well past the 5-day minimum for opting.', 1], c: ['Since being moved, {G} has worked about 6 hours a day instead of C09\'s 8.', 1], d: ['{S}: "Operational needs. And CCAs aren\'t guaranteed 8 hours anyway."', 0], e: ['The LMOU has nothing that changes the opting rules.', 0] },
+    args: [['"CCAs aren\'t guaranteed 8 hours a day."', 'c'], ['"I can put people where I need them."', 'a']],
+    rem: [['Put {G} back on C09 and pay the difference between the hours worked and C09\'s 8-hour days', 'ok', 14], ['Give {G} the route permanently', 'over', 0], ['Put {G} back on C09 from tomorrow, no pay', 'under', 0]],
+    lesson: 'Article 41.2.B: a carrier who properly opts on a vacancy of five days or more works that assignment for its whole duration, with its scheduled days and hours, until the regular returns. Opting alone doesn\'t guarantee 8 hours, but it does entitle {G} to that route\'s hours, so the remedy pays the difference.' },
+  { id: 'holiday', t: 'Forced to work the holiday', occ: [1, 6], viol: true, art: '11', ok: [],
+    intake: '{G}, a full-time regular who didn\'t volunteer, was scheduled to work the Fourth of July. "{O} and two others volunteered and didn\'t get picked!"',
+    src: [['list', 'Holiday volunteer list', 'doc', 0.5, ['a']], ['sched', 'The posted holiday schedule', 'doc', 0.25, ['b']], ['lmou', 'The LMOU holiday pecking order', 'doc', 0.5, ['c']], ['o', 'Interview {O}', 'int', 1, ['d']], ['s', 'Interview {S}', 'int', 1, ['e']]],
+    facts: { a: ['{O} and two others signed up to work the holiday.', 1], b: ['The schedule has {G} working and the volunteers off.', 1], c: ['The local pecking order follows the national one: volunteers before regulars who didn\'t volunteer.', 1], d: ['{O} says they wanted the holiday pay.', 0], e: ['{S}: "{G} knows that route best. I needed coverage."', 0] },
+    args: [['"I needed coverage. Who works is my call."', 'c'], ['"Nobody volunteered for that route."', 'a']],
+    rem: [['An extra 50% of base pay for {G}\'s 8 holiday hours, and pay {O} for the work they lost', 'ok', 4 + 8], ['Double pay for everyone who worked', 'over', 0], ['Promise the volunteers the next holiday', 'under', 0]],
+    lesson: 'Article 11.6 and the local agreement set a pecking order for holiday work, with volunteers ahead of regulars who didn\'t volunteer. "Coverage" doesn\'t change the order. A regular forced out of order gets an extra 50% of base pay for those hours, and a volunteer passed over can be paid for the work they lost.' },
+  { id: 'weing', t: '"You don\'t need a steward"', occ: [1, 6], viol: true, art: '17', ok: ['16.1'],
+    intake: '{S} called {G} into the office about a minor vehicle accident and started asking questions. {G} asked for a steward and was told "it\'s just a talk." A week later {G} got a Letter of Warning built on those answers.',
+    src: [['low', 'The Letter of Warning', 'doc', 0.25, ['a']], ['g', 'Interview {G}', 'int', 1, ['b']], ['w', 'Interview {W}, who was in the office', 'int', 1, ['c']], ['1769', 'The accident report', 'doc', 0.5, ['d']], ['s', 'Interview {S}', 'int', 1, ['e']]],
+    facts: { a: ['The LOW quotes {G}\'s answers from that office meeting.', 1], b: ['{G} says they asked for a steward before answering anything.', 1], c: ['{W} heard {G} ask "Can I get my steward?" and {S} answer "You don\'t need one."', 1], d: ['The accident report shows a bumped mirror and no injuries.', 0], e: ['{S}: "It was a discussion, not an interview."', 0] },
+    args: [['"It was just a discussion, not an investigation."', 'a'], ['"{G} never asked for a steward."', 'c']],
+    rem: [['Rescind the Letter of Warning and remove it from the file', 'ok', 0], ['Rescind it and discipline {S}', 'over', 0], ['Reduce it to an official discussion', 'under', 0]],
+    lesson: 'A carrier has the right to a steward in an investigative interview they reasonably believe could lead to discipline: the Weingarten right, covered in the JCAM under Article 17. Questioning someone, refusing the steward, then disciplining them with the answers also fails the just-cause test of a fair investigation.' },
 ];
 
 function swNew(seed) {
@@ -7623,7 +7677,7 @@ function swClose(s, kind, note) {
   if (kind === 'full' || kind === 'partial') {
     const mult = kind === 'full' ? 1 : 0.5;
     if (r && r[2]) money = Math.round(r[2] * C.rate * mult * (r[1] === 'ok' ? 1 : 0.6));
-    if (['low', 'old', 'place'].includes(C.id)) rescind = kind === 'full' ? 1 : 0.5;
+    if (['low', 'old', 'place', 'weing'].includes(C.id)) rescind = kind === 'full' ? 1 : 0.5;
     s.wins++; s.trust += kind === 'full' ? 8 : 4; s.cred += r && r[1] === 'over' ? -6 : 3;
   } else if (kind === 'explained') { s.cred += 8; s.trust -= 2; }
   else if (kind === 'missed') { s.trust -= 12; s.losses++; }
@@ -7669,7 +7723,7 @@ function swFacts(s, C, def, pick) {
 }
 function swIntake(s, C, def) {
   return `<div class="sf-frame"><canvas data-scene="st-brief" width="160" height="100" aria-label="The station workroom"></canvas></div>
-  ${s.i === 0 ? `<div class="sf-tip"><b>YOU'RE THE STEWARD</b>Carriers bring you problems. You investigate, find the article in the binder (the National Agreement and the JCAM that explains it), ask for a fair remedy and argue it step by step. A grievance has to reach Informal Step A within 14 days of when the member learned of the problem, or it can be thrown out. Some complaints aren't violations at all; the good steward says so.</div>` : ''}
+  ${s.i === 0 ? `<div class="sf-tip"><b>YOU'RE THE STEWARD</b>Carriers bring you problems. You investigate, find the article in the binder (the National Agreement and the JCAM that explains it), ask for a fair remedy and argue it step by step. A grievance has to reach Informal Step A within 14 days of when the member learned of the problem, or management can get it thrown out at Formal Step A. Some complaints aren't violations at all; the good steward says so.</div>` : ''}
   <section class="sf-sec"><h3><span>THE COMPLAINT</span><em>${Math.floor(C.day)} day${Math.floor(C.day) === 1 ? '' : 's'} ago${C.day > 7 ? ' · they waited to tell you' : ''}</em></h3><div class="sf-card"><b style="font-weight:normal;font-size:22px;line-height:1.1">${esc(swFill(s, def.intake))}</b></div></section>
   <div class="sf-card"><div class="sf-nums"><span>Grievant <b>${esc(C.names.G)}</b></span><span>Supervisor <b>${esc(C.names.S)}</b></span><span>Steward time for this case <b>${stHM(C.hrs)}</b></span></div><div class="sub">Every document or interview costs steward time and pushes the calendar toward the 14-day deadline.</div></div>
   <button class="btn primary block big" data-sw="go" data-v="inv">START INVESTIGATING ▶</button>`;
@@ -7693,7 +7747,7 @@ function swRemedy(s, C, def) {
   <div class="st-pick">${opts.map((r, i) => `<button data-sw="rem" data-v="${i}"><b>${esc(swFill(s, r[0]))}</b>${r[2] ? `<span>About ${sfMoney(r[2] * C.rate)} at ${esc(C.names.G.split(' ')[0])}'s $${C.rate.toFixed(2)}/hr</span>` : ''}</button>`).join('')}</div>`;
 }
 function swMeet(s, C, def) {
-  const who = { infA: `${C.names.S}, the supervisor`, formA: 'the postmaster (your branch president argues it from your file)', stepB: 'the Dispute Resolution Team (one union rep, one manager)', arb: 'an arbitrator' }[C.phase];
+  const who = { infA: `${C.names.S}, the supervisor`, formA: 'the postmaster or their designee; your branch president (or their designee) argues it from your file', stepB: 'the Step B team (one NALC rep, one management rep)', arb: 'an arbitrator' }[C.phase];
   const arg = C.step && C.step.arg != null ? def.args[C.step.arg] : null;
   if (C.step && C.step.offer) {
     const o = C.step.offer;
@@ -7713,7 +7767,7 @@ function swMeet(s, C, def) {
 function swClosed(s, C, def) {
   const R = C.result, good = ['full', 'partial', 'explained'].includes(R.kind);
   const title = { full: 'WON', partial: 'SETTLED', deny: 'LOST', explained: 'GOOD CALL', missed: 'MISSED IT', untimely: 'UNTIMELY' }[R.kind];
-  const say = { full: `${C.names.G} gets the full remedy.`, partial: `${C.names.G} gets part of it.`, deny: def.viol ? 'Management\'s answer stands. With a stronger file this one was winnable.' : 'Denied, as it should have been. There was no violation, and management noticed you filed anyway.', explained: def.viol ? '' : `You walked ${C.names.G} through why it wasn't a violation. They're not happy, but management respects that you don't file junk.`, missed: `This was a real violation, and you told ${C.names.G} it wasn't. Word gets around the swing room.`, untimely: 'Management raised timeliness: the Informal Step A meeting came after the 14 days. The case died on procedure.' }[R.kind];
+  const say = { full: `${C.names.G} gets the full remedy.`, partial: `${C.names.G} gets part of it.`, deny: def.viol ? 'Management\'s answer stands. With a stronger file this one was winnable.' : 'Denied, as it should have been. There was no violation, and management noticed you filed anyway.', explained: def.viol ? '' : `You walked ${C.names.G} through why it wasn't a violation. They're not happy, but management respects that you don't file junk.`, missed: `This was a real violation, and you told ${C.names.G} it wasn't. Word gets around the swing room.`, untimely: 'At Formal Step A, management raised timeliness in writing: Informal Step A came after the 14 days. The case died on procedure. (If management forgets to raise it in writing at Formal Step A, they lose the objection, so late cases sometimes survive.)' }[R.kind];
   return `<div class="sf-card" style="text-align:center"><div class="sf-grade ${good ? '' : 'lose'}" style="font-size:40px">${title}</div><div class="sub">${esc(say)}${R.money ? ` Recovered ${sfMoney(R.money)}.` : ''}</div><div class="sub">Case strength ${R.strength}/100</div></div>
   <div class="sf-tip"><b>WHAT THE BINDER SAYS</b>${esc(swFill(s, def.lesson))}${def.art ? ` (${esc(swArt(def.art)[1])}${swMast(def.art) ? ', now ★ memorized' : ''})` : ''}</div>
   <section class="sf-sec"><h3><span>THE FILE</span><em>${C.found.length} of ${Object.keys(def.facts).length} facts found</em></h3>${Object.keys(def.facts).map(k => `<div class="sf-card ${def.facts[k][1] ? (C.found.includes(k) ? 'good' : 'hot') : ''}"><div class="sub" style="color:${C.found.includes(k) ? 'var(--ink)' : 'var(--mute)'}">${C.found.includes(k) ? '' : 'MISSED: '}${esc(swFill(s, def.facts[k][0]))}${def.facts[k][1] ? ' · key' : ''}</div></div>`).join('')}</section>
@@ -7737,11 +7791,12 @@ function swMenu() {
   modal(`<button class="x" data-act="close">CLOSE</button><h2>STEWARD MENU</h2><div class="sf-acts"><button class="btn sm" data-sw="binder">THE BINDER</button><button class="btn sm" data-st="glos">GLOSSARY</button><button class="btn sm" data-sf="mute">SOUND: ${S.muted ? 'OFF' : 'ON'}</button><button class="btn sm" data-act="backup">BACK UP SAVES</button><button class="btn sm" data-st="totitle">MAIN MENU</button><button class="btn sm danger" data-sw="newsw">NEW DOCKET</button></div>`);
 }
 function swDecideStep(s, C) {
+  if (C.phase === 'formA' && C.late && sfRnd(s) < 0.85) { swClose(s, 'untimely'); return; }
   const o = swDecide(s, C.phase), S = C.names.S;
   const say = {
     infA: { full: `${S} reads the file twice and signs: "Fine. Grievance resolved."`, partial: `${S}: "I'll meet you halfway." They offer part of the remedy.`, deny: `${S}: "Denied. Take it up the chain."` },
     formA: { full: 'The postmaster resolves it in full at Formal Step A.', partial: 'The postmaster offers to settle for part of the remedy.', deny: 'Formal Step A: denied. Both sides write up their facts and contentions.' },
-    stepB: { full: 'The Dispute Resolution Team resolves it in the union\'s favor and writes a decision explaining why.', impasse: 'The Dispute Resolution Team can\'t agree. Impasse.', deny: 'The Dispute Resolution Team resolves it against the grievance: the file didn\'t prove the violation.' },
+    stepB: { full: 'The Step B team resolves it in the union\'s favor and writes a decision explaining why.', impasse: 'The Step B team can\'t agree. Impasse: the National Business Agent can appeal to arbitration within 14 days.', deny: 'The Step B team resolves it against the grievance: the file didn\'t prove the violation.' },
     arb: { full: 'The arbitrator sustains the grievance.', deny: 'The arbitrator denies the grievance.' },
   }[C.phase][o];
   C.step = { arg: C.step ? C.step.arg : null, offer: o, say };
@@ -7759,11 +7814,11 @@ document.addEventListener('click', e => {
     case 'art': { const i = C.arts.indexOf(v); if (i >= 0) C.arts.splice(i, 1); else if (C.arts.length < 3) C.arts.push(v); else { toast('Three articles at most.'); break; } SFX.tap(); re(true); break; }
     case 'noviol': swClose(s, def.viol ? 'missed' : 'explained'); def.viol ? SFX.bad() : SFX.level(); re(); break;
     case 'rem': C.rem = Number(v); C.phase = 'infA'; C.day += sfRnd(s) < (s.cred < 45 ? 0.5 : 0.25) ? 2 : 1;
-      if (C.day > 14) { swClose(s, 'untimely'); SFX.bad(); re(); break; }
+      if (C.day > 14) C.late = true;
       C.step = def.args[0] ? { arg: 0 } : null; SFX.paper(); re(); break;
-    case 'reb': { const want = def.args[C.step.arg][1]; if (v) { C.reb.push(v === want); v === want ? SFX.ok() : SFX.bad(); toast(v === want ? 'That lands.' : 'That doesn\'t answer what they said.'); } else C.reb.push(null);
+    case 'reb': { const want = def.args[C.step.arg][1]; if (C.phase === 'formA' && C.late && sfRnd(s) < 0.85) { swClose(s, 'untimely'); SFX.bad(); re(); break; } if (v) { C.reb.push(v === want); v === want ? SFX.ok() : SFX.bad(); toast(v === want ? 'That lands.' : 'That doesn\'t answer what they said.'); } else C.reb.push(null);
       swDecideStep(s, C); re(); break; }
-    case 'decide': swDecideStep(s, C); SFX.blip(); re(); break;
+    case 'decide': swDecideStep(s, C); C.phase === 'closed' ? SFX.bad() : SFX.blip(); re(); break;
     case 'appeal': { const nx = { infA: 'formA', formA: 'stepB', stepB: 'arb' }[C.phase]; C.phase = nx; C.day += nx === 'arb' ? 120 : 7; C.step = nx === 'formA' && def.args[1] ? { arg: 1 } : null; SFX.paper(); re(); break; }
     case 'settle': swClose(s, v); v === 'deny' ? SFX.bad() : SFX.level(); re(); break;
     case 'next': swNext(s); SFX.blip(); re(); break;
