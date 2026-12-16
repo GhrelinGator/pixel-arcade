@@ -6540,7 +6540,7 @@ function sfSetSpeed(n) {
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden && UI.view === 'sf' && SFS.run && SFS.run.speed) { sfSetSpeed(0); sfStore(); } });
 function sfStep() {
-  const R = SFS.run; if (UI.view !== 'sf' || !R || R.over) { sfStopTimer(); return; }
+  const R = SFS.run; if (UI.view !== 'sf' || SFU.screen !== 'run' || !R || R.over) { sfStopTimer(); return; }
   const n0 = R.evN; sfTick(R); SFU.tick++;
   if (R.evN > n0) {
     const fresh = R.ev.slice(0, R.evN - n0);
@@ -6978,16 +6978,16 @@ function stPmeAt(s, D, rid) {
 function stHelpers(s, D) { return s.ppl.filter(p => p.kind !== 'clk' && stWorking(s, D, p.id)); }
 function stIssues(s, D, L) {
   L = L || stLoad(s, D); const out = [], dif = ST_DIFF[s.diff];
-  const room = s.ppl.filter(p => p.kind !== 'clk' && stWorking(s, D, p.id) && (p.kind === 'cca' || p.odl === '12')).reduce((a, p) => a + Math.max(0, 11.75 - ((L[p.id] || { h: 0 }).h)), 0);
+  const roomies = s.ppl.filter(p => p.kind !== 'clk' && stWorking(s, D, p.id) && (p.kind === 'cca' || p.odl === '12')).map(p => ({ p, r: Math.max(0, 11.75 - ((L[p.id] || { h: 0 }).h)) })).sort((a, b) => b.r - a.r), room = roomies.length ? roomies[0].r : 0;
   for (const r of s.routes) if (!D.asg[r.id].who) out.push({ sev: 'bad', r: r.id, t: `${r.id} has no carrier. Open its card and pick someone, or call an ODL regular in on their day off.` });
   for (const p of stHelpers(s, D)) {
     const h = (L[p.id] || { h: 0 }).h, ns = D.ns[p.id];
     if (!L[p.id]) { out.push({ sev: 'warn', p: p.id, t: `${p.n} is on the clock with no route or pivots.${p.kind === 'cca' ? ' Give them a piece of a heavy route.' : ' A regular is paid 8 hours no matter what.'}` }); continue; }
     if (h > 12.01) out.push({ sev: 'bad', p: p.id, t: `${p.n} is planned for ${stHM(h)}. Nobody may work past 12 hours in a day (ELM 432.32). Pivot some of it away.` });
     else if (p.kind !== 'cca' && h > stCap(p) + 0.05) {
-      const what = p.odl === '10' ? 'is only on the 10-hour ODL' : 'is not on the overtime desired list';
-      out.push(room > 0.5 ? { sev: 'bad', p: p.id, t: `Mandating ${p.n}: they ${what} but are planned for ${stHM(h)}, while ODL carriers and CCAs still have ${stHM(room)} of room. Under Article 8.5.G that is a grievance. Pivot their extra time to someone on the list.` }
-        : { sev: 'warn', p: p.id, t: `${p.n} ${what} and is planned for ${stHM(h)}. Everyone on the list is maxed, so this mandate is allowed, but it hurts morale.` });
+      const what = p.odl === '10' ? 'are only on the 10-hour ODL' : 'are not on the overtime desired list';
+      out.push(room > 0.5 ? { sev: 'bad', p: p.id, t: `Mandating ${p.n}: they ${what} but are planned for ${stHM(h)}, while ${roomies[0] && roomies[0].p.n} (${roomies[0] && stOdl(roomies[0].p)}) could still take ${stHM(room)}. Under Article 8.5.G that is a grievance. Pivot their extra time to someone on the list.` }
+        : { sev: 'warn', p: p.id, t: `${p.n} (${p.odl === '10' ? '10-hour ODL' : 'not on the ODL'}) is planned for ${stHM(h)}. Everyone on the list is maxed, so this mandate is allowed, but it hurts morale.` });
     }
     if (!dif.dec && h > (ns ? 8 : 10) + 0.05 && h <= 12.01) out.push({ sev: 'warn', p: p.id, t: `${p.n} goes past ${ns ? '8 hours on a day off' : '10 hours'}: penalty overtime at double pay.` });
     if (p.kind !== 'cca' && p.wk + h > 60) out.push({ sev: 'bad', p: p.id, t: `${p.n} would pass 60 hours this service week (${stHM(p.wk + h)}). That is a hard limit.` });
@@ -7219,7 +7219,7 @@ const STU = { view: 'routes', pivH: 0.5, pivR: null, mode: 'piv' };
 const ST_PHASE = { brief: 'Morning', plan: 'DOIS plan', street: 'On the street', tacs: 'TACS close-out', report: 'Day report' };
 const ST_TERMS = { brief: ['SCS', 'DPS', 'Casing', 'Throw', 'DUT', '3971', 'PME'], plan: ['DOIS', '3996', 'ODL / OTDL', 'Mandate', 'Article 8', '12/60', 'Penalty OT', 'CCA', 'T-6', 'NS day', 'Pivot', 'Aux', 'Curtail', 'Leave time', 'Dispatch'], street: ['STC', 'C360', 'LLV', 'PDI', 'Grievance', 'NALC', '1571', 'DCV'], tacs: ['TACS', 'BT / OL / IL / ET', 'MV'], report: ['Earned hours'] };
 function stSee(s, ph) { const D = s.D; D.newT = D.newT || []; (ST_TERMS[ph] || []).forEach(k => { if (!s.seen[k]) { s.seen[k] = s.day + 1; D.newT.push(k); } }); }
-const stGl = k => { const g = ST_GLOS.find(x => x[0] === k); return g ? `<abbr title="${esc(g[1])}">${esc(k)}</abbr>` : esc(k); };
+const stGl = k => { const g = ST_GLOS.find(x => x[0] === k); return g ? `<abbr title="${esc(g[1])}" data-st="def" data-v="${esc(k)}" role="button" tabindex="0">${esc(k)}</abbr>` : esc(k); };
 
 function stHTML() {
   const s = SFS.station; if (!s) return sfTitleHTML();
@@ -7246,7 +7246,7 @@ function stBrief(s, D) {
   const by = st => s.ppl.filter(p => p.kind !== 'clk' && D.st[p.id] === st), dut = stDUT(s, D), clk = stClerks(s, D);
   const wx = { dark: 'December: dark by 5 pm. Carriers slow down after dark.', heat: 'Heat advisory today. Street time runs long.', rain: 'Rain all day. Street time runs long.', clear: '' }[D.wx];
   return `<div class="sf-frame"><canvas data-scene="st-brief" width="160" height="100" aria-label="The station workroom: carrier cases, parcel hampers and the plant truck at the dock"></canvas></div>
-  ${s.day === 0 ? `<div class="sf-tip"><b>YOUR FIRST DAY</b>You're the ${esc(ST_DIFF[s.diff].t.toLowerCase())} at Riverbend Station: 12 city routes. Every morning you read the mail and the call-outs, plan the day in DOIS, handle calls while carriers are out, then fix payroll in TACS. Tap any underlined acronym or open ☰ → Glossary.</div>` : ''}
+  ${s.day === 0 ? `<div class="sf-tip"><b>YOUR FIRST DAY</b>You're the ${esc(ST_DIFF[s.diff].t.toLowerCase())} at Riverbend Station: 12 city routes. Every morning you read the mail and the call-outs, plan the day in DOIS, handle calls while carriers are out, then fix payroll in TACS. Tap any dotted-underlined word for what it means, or open ☰ → Glossary.</div>` : ''}
   <section class="sf-sec"><h3><span>THE TRUCK</span><em>from the plant</em></h3><div class="sf-card ${D.late ? 'amber' : ''}"><div class="hd"><b>Arrived ${sfClock(D.arrive)}</b><span class="sf-chip ${D.late ? 'warn' : 'ok'}">${D.late ? D.late + ' MIN LATE' : 'ON TIME'}</span></div>
     <div class="sf-nums"><span>${stGl('DPS')} letters <b>${tot.dps.toLocaleString('en-US')}</b></span><span>Letters to case <b>${tot.cl.toLocaleString('en-US')}</b></span><span>Flats <b>${tot.fl.toLocaleString('en-US')}</b></span><span>Parcels <b>${tot.pc.toLocaleString('en-US')}</b></span><span>${stGl('PME')} Express <b>${tot.pme}</b></span></div>
     <div class="sub">${ST_DN[D.dow]}s run ${Math.round((ST_DOWV[D.dow] - 1) * 100) >= 0 ? '+' : ''}${Math.round((ST_DOWV[D.dow] - 1) * 100)}% letters and ${Math.round((ST_DOWP[D.dow] - 1) * 100) >= 0 ? '+' : ''}${Math.round((ST_DOWP[D.dow] - 1) * 100)}% parcels against an average day.</div></div></section>
@@ -7274,12 +7274,12 @@ function stRouteCard(s, D, r, L) {
   const a = D.asg[r.id], V = D.vol[r.id], p = a.who && stP(s, a.who), pivH = a.piv.reduce((x, y) => x + y.h, 0), req = D.req[r.id];
   const opts = stHelpers(s, D).filter(x => x.id === a.who || !s.routes.some(q => D.asg[q.id].who === x.id));
   const pmeAt = stPmeAt(s, D, r.id), pmeBad = V.pme && !a.pmeRun && pmeAt > V.pme;
-  const lv = stLeave(s, D, r.id);
+  const lv = stLeave(s, D, r.id), fx = p ? stF(p, r.id) : 1;
   return `<div class="sf-card ${!p || pmeBad ? 'hot' : p && L[p.id] && L[p.id].h > stCap(p) + 0.05 ? 'amber' : ''}" id="rt-${r.id}">
     <div class="hd"><b>${r.id} · ${esc(r.n)}</b>${p && L[p.id] ? stHoursChip(p, L[p.id].h) : '<span class="sf-chip bad">NO CARRIER</span>'}</div>
     <div class="sub">${r.del} deliveries · ${r.mounted ? 'mounted (curbside boxes)' : 'park & loop'} · regular day off ${ST_DN[r.ns]}</div>
     <div class="sf-nums"><span>DPS <b>${V.dps}</b></span><span>Case <b>${V.cl}</b></span><span>Flats <b>${V.fl}</b></span><span>Parcels <b>${V.pc}</b></span>${V.pme ? `<span class="${pmeBad ? 'bad' : ''}">PME by <b>${sfClock(V.pme)}</b>${a.pmeRun ? ' ✓' : ''}</span>` : ''}</div>
-    <div class="sf-nums"><span>${stGl('DOIS')}: office <b>${stHM(V.off / 60)}</b></span><span>street <b>${stHM(V.W - V.off / 60)}</b></span><span>total <b>${stHM(V.W)}</b></span>${lv ? `<span>leave <b>${sfClock(lv)}</b></span>` : ''}</div>
+    <div class="sf-nums"><span>${stGl('DOIS')}${p ? ' for ' + esc(p.n.split(' ')[0]) : ''}: office <b>${stHM(V.off / 60 * fx)}</b></span><span>street <b>${stHM((V.W - V.off / 60) * fx)}</b></span><span>total <b>${stHM(V.W * fx)}</b></span>${lv ? `<span>leave <b>${sfClock(lv)}</b></span>` : ''}</div>
     ${req ? `<div class="sub" style="color:var(--warn)">${stGl('3996')} from ${esc(stP(s, req.who).n)}: asking for ${stHM(req.h)} of overtime. DOIS says about ${stHM(Math.max(0, V.W * stF(stP(s, req.who), r.id) + stWait(s, D) / 60 - 8))}.</div>` : ''}
     <label class="sub">Carrier <select data-stsel="main" data-r="${r.id}" style="width:100%">${!a.who ? '<option value="">— nobody —</option>' : ''}${opts.map(x => `<option value="${x.id}" ${x.id === a.who ? 'selected' : ''}>${esc(x.n)} · ${stKind(x)}${x.kind !== 'cca' ? ' · ' + stOdl(x) : ''}${x.route === r.id || x.hold === r.id ? ' · own route' : ''}</option>`).join('')}${a.who ? '<option value="">— nobody —</option>' : ''}</select></label>
     ${a.piv.length || a.curt ? `<div class="sf-chips">${a.piv.map(x => `<button data-st="unpiv" data-r="${r.id}" data-id="${x.who}" title="Remove">${stHM(x.h)} → ${esc(stP(s, x.who).n.split(' ')[0])} ✕</button>`).join('')}${a.curt ? `<button data-st="uncurt" data-r="${r.id}">CURTAIL ${stHM(a.curt)} ✕</button>` : ''}</div>` : ''}
@@ -7323,9 +7323,9 @@ function stStreet(s, D) {
 }
 function stAdvance(s, D, toCall) {
   for (let g = 0; g < 60; g++) {
-    const e = stNextEvent(D); if (e) { stCall(s, D, e); return; }
+    const e = stNextEvent(D); if (e && (!D.w[e.pid] || stET(D, e.pid) - 30 <= e.t)) { e.done = true; continue; } if (e) { stCall(s, D, e); return; }
     if (stStreetDone(D)) { stRerender(true); return; }
-    D.t += 30; if (!toCall) { const e2 = stNextEvent(D); if (e2) { stCall(s, D, e2); return; } break; }
+    D.t += 30; if (!toCall) { const e2 = stNextEvent(D); if (e2 && D.w[e2.pid] && stET(D, e2.pid) - 30 > e2.t) { stCall(s, D, e2); return; } if (e2) e2.done = true; break; }
   }
   sfStore(); stRerender(true);
 }
@@ -7417,11 +7417,12 @@ document.addEventListener('click', e => {
   const a = b.dataset.st, v = b.dataset.v, s = SFS.station, D = s && s.D, save = () => sfStore();
   switch (a) {
     case 'pickdiff': closeModal(); sfStopTimer(); SFU.screen = 'stdiff'; SFX.tap(); sfRender(); break;
-    case 'totitle': closeModal(); SFU.screen = 'title'; sfRender(); break;
+    case 'totitle': closeModal(); sfStopTimer(); sfStore(); SFU.screen = 'title'; sfRender(); break;
     case 'newst': SFS.station = stNew(v); STU.view = 'routes'; SFU.screen = 'st'; save(); SFX.good(); sfRender(); stHow(); break;
     case 'stcont': sfStopTimer(); SFU.screen = 'st'; SFX.tap(); sfRender(); break;
     case 'menu': SFX.tap(); stMenu(); break;
     case 'glos': stGlosModal(); break;
+    case 'def': { const g = ST_GLOS.find(x => x[0] === v); if (g) modal(`<button class="x" data-act="close">CLOSE</button><h2>${esc(g[0])}</h2><p style="color:var(--warn)">${esc(g[1])}</p><p>${esc(g[2])}</p><div class="row"><button class="btn" data-st="glos">FULL GLOSSARY</button><button class="btn primary" data-act="close">OK</button></div>`); break; }
     case 'how': stHow(); break;
     case 'clerk': D.extraClerk = !D.extraClerk; SFX.tap(); save(); stRerender(true); break;
     case 'toplan': D.phase = 'plan'; STU.view = 'routes'; SFX.paper(); save(); stRerender(); break;
