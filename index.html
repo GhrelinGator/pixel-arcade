@@ -734,6 +734,17 @@ textarea.code { width: 100%; height: 84px; font: inherit; font-size: 16px; backg
 /* MAIL CALL: steward */
 .st-pick button.on { box-shadow: inset 3px 0 0 var(--good); background: #1d3b2a; }
 .sw .st-pick button b { line-height: 1.1; }
+/* MAIL CALL: career */
+.cr-msg, .cr-row { display: grid; gap: 3px; width: 100%; text-align: left; background: var(--panel2); padding: 9px 11px; margin-bottom: 6px; box-shadow: inset 3px 0 0 var(--line); color: var(--ink); }
+.cr-msg small, .cr-from { font-family: var(--font-d); font-size: 6.5px; color: var(--mute); }
+.cr-msg b { font-weight: normal; font-size: 21px; line-height: 1.05; color: var(--mute); }
+.cr-msg.new b { color: var(--ink); } .cr-msg.new { box-shadow: inset 3px 0 0 var(--accent); } .cr-msg.new.warn { box-shadow: inset 3px 0 0 var(--bad); } .cr-msg.good { box-shadow: inset 3px 0 0 var(--good); }
+.cr-row .hd b { font-weight: normal; font-size: 22px; }
+.cr-body { white-space: pre-line; font-size: 20px; line-height: 1.12; color: var(--ink); margin-top: 6px; }
+.cr-attr { display: grid; grid-template-columns: 9.5em 1fr 2em; align-items: center; gap: 6px; font-size: 18px; color: var(--mute); margin: 2px 0; }
+.cr-attr i { display: block; height: 9px; } .cr-attr b { font-weight: normal; color: var(--ink); text-align: right; } .cr-attr em { font-style: normal; color: var(--line); grid-column: 2 / 4; }
+.cr-mini { display: flex; gap: 12px; font-size: 17px; color: var(--mute); } .cr-mini b { font-weight: normal; }
+.cr .sf-tabs button { font-size: 6.5px; }
 </style>
 </head>
 <body>
@@ -4109,10 +4120,10 @@ function openHub() {
       <div class="ftext">
         <span class="tag">CARTRIDGE 04 · NEW</span>
         <h2 id="g4">MAIL CALL</h2>
-        <p>Supervise a post office: sick calls, DOIS projections, 3996s, the overtime list and TACS payroll. Switch sides as the union steward and fight grievances through the contract. Or run the sorting plant that feeds it all.</p>
-        <ul class="chips"><li>Management sim</li><li>Delivery station</li><li>Sorting plant</li><li>Union steward mode</li><li>Real postal rules</li><li>Glossary of every acronym</li><li>3 difficulty levels</li></ul>
-        <div><a class="btn primary big" href="#sorting-floor">${(SFS.run && !SFS.run.over) || (SFS.station && !SFS.station.over) ? 'CONTINUE' : 'PLAY FREE'}</a></div>
-        <p class="save-note">${SFS.station && !SFS.station.over ? esc(`Your station: day ${SFS.station.day + 1} of ${ST_DAYS} · ${ST_DIFF[SFS.station.diff].t}`) : SFS.run && !SFS.run.over ? esc(`Your plant: day ${SFS.run.day} of ${SF_QDAYS} · ${sfMoney(SFS.run.cash)}`) : 'Progress saves in this browser.'}</p>
+        <p>Run a post office for years: every carrier a person, from 204-B to postmaster. Sick calls, DOIS, 3996s, the overtime list and TACS payroll. Switch sides as the union steward and fight grievances through the contract. Or run the sorting plant that feeds it all.</p>
+        <ul class="chips"><li>Management sim</li><li>Delivery station</li><li>Sorting plant</li><li>Multi-year career</li><li>Union steward mode</li><li>Real postal rules</li><li>Glossary of every acronym</li><li>3 difficulty levels</li></ul>
+        <div><a class="btn primary big" href="#sorting-floor">${(SFS.run && !SFS.run.over) || (SFS.station && !SFS.station.over) || (SFS.career && !SFS.career.over) ? 'CONTINUE' : 'PLAY FREE'}</a></div>
+        <p class="save-note">${SFS.career && !SFS.career.over ? esc(`Your career: ${CR_RANKS[SFS.career.you.rank].t} at ${SFS.career.station.name}, ${crFmt(SFS.career.date)} ${crYear(SFS.career.date)}`) : SFS.station && !SFS.station.over ? esc(`Your station: day ${SFS.station.day + 1} of ${ST_DAYS} · ${ST_DIFF[SFS.station.diff].t}`) : SFS.run && !SFS.run.over ? esc(`Your plant: day ${SFS.run.day} of ${SF_QDAYS} · ${sfMoney(SFS.run.cash)}`) : 'Progress saves in this browser.'}</p>
       </div>
     </section>
     <h3 class="shelf-h">MORE CARTRIDGES</h3>
@@ -4649,7 +4660,7 @@ function arcadeLoad(code) {
     if (o.clinic && o.clinic.v === 1) { S = Object.assign(newSave(), o.clinic, { cur: null }); P = null; CS = null; persist(); got.push('Pixel Clinic'); }
     if (o.deep && o.deep.v === 1) { DRS = Object.assign(drNewState(), o.deep); drSave(); got.push('The Deep Rear'); }
     if (o.turnover && o.turnover.v === 1) { const t = tnNewSave(); t.meta = Object.assign(t.meta, o.turnover.meta || {}); t.run = o.turnover.run && o.turnover.run.v === 2 ? o.turnover.run : null; TNS = t; tnSave(); got.push('TURNOVER'); }
-    if (o.sorting && o.sorting.v === 1) { sfStopTimer(); const x = sfNewSave(); x.meta = Object.assign(x.meta, o.sorting.meta || {}); x.run = o.sorting.run && o.sorting.run.v === 1 && Array.isArray(o.sorting.run.emps) ? Object.assign(o.sorting.run, { speed: 0 }) : null; x.station = o.sorting.station && o.sorting.station.v === 1 && o.sorting.station.D ? o.sorting.station : null; x.steward = o.sorting.steward && o.sorting.steward.v === 1 && Array.isArray(o.sorting.steward.docket) ? o.sorting.steward : null; SFS = x; sfStore(); got.push('Mail Call'); }
+    if (o.sorting && o.sorting.v === 1) { sfStopTimer(); const x = sfNewSave(); x.meta = Object.assign(x.meta, o.sorting.meta || {}); x.run = o.sorting.run && o.sorting.run.v === 1 && Array.isArray(o.sorting.run.emps) ? Object.assign(o.sorting.run, { speed: 0 }) : null; x.station = o.sorting.station && o.sorting.station.v === 1 && o.sorting.station.D ? o.sorting.station : null; x.steward = o.sorting.steward && o.sorting.steward.v === 1 && Array.isArray(o.sorting.steward.docket) ? o.sorting.steward : null; x.career = o.sorting.career && o.sorting.career.v === 1 && o.sorting.career.D ? o.sorting.career : null; SFS = x; sfStore(); got.push('Mail Call'); }
   } else if (o && o.v === 1 && 'lvl' in o) { S = Object.assign(newSave(), o, { cur: null }); P = null; CS = null; persist(); got.push('Pixel Clinic'); }
   else if (o && o.v === 1 && 'cycle' in o) { DRS = Object.assign(drNewState(), o); drSave(); got.push('The Deep Rear'); }
   if (!got.length) throw new Error('empty');
@@ -6519,11 +6530,11 @@ const sfMoney = x => (x < 0 ? '-$' : '$') + Math.abs(Math.round(x)).toLocaleStri
 const sfK = n => (n >= 10000 ? Math.round(n / 1000) + 'k' : n >= 1000 ? (n / 1000).toFixed(1) + 'k' : String(Math.round(n)));
 const sfDur = m => (m >= 60 ? Math.floor(m / 60) + 'h ' + String(m % 60).padStart(2, '0') + 'm' : m + 'm');
 const sfTone = (v, good, mid) => (v >= good ? 'ok' : v >= mid ? 'warn' : 'bad');
-function sfNewSave() { return { v: 1, meta: { quarters: 0, best: '' }, run: null, station: null, steward: null }; }
+function sfNewSave() { return { v: 1, meta: { quarters: 0, best: '' }, run: null, station: null, steward: null, career: null }; }
 function sfLoad() {
   try {
     const o = JSON.parse(localStorage.getItem(SF_KEY) || 'null');
-    if (o && o.v === 1) { const x = sfNewSave(); x.meta = Object.assign(x.meta, o.meta || {}); x.run = o.run && o.run.v === 1 && Array.isArray(o.run.emps) && o.run.st ? o.run : null; if (x.run) x.run.speed = 0; x.station = o.station && o.station.v === 1 && o.station.D && Array.isArray(o.station.ppl) ? o.station : null; x.steward = o.steward && o.steward.v === 1 && Array.isArray(o.steward.docket) ? o.steward : null; return x; }
+    if (o && o.v === 1) { const x = sfNewSave(); x.meta = Object.assign(x.meta, o.meta || {}); x.run = o.run && o.run.v === 1 && Array.isArray(o.run.emps) && o.run.st ? o.run : null; if (x.run) x.run.speed = 0; x.station = o.station && o.station.v === 1 && o.station.D && Array.isArray(o.station.ppl) ? o.station : null; x.steward = o.steward && o.steward.v === 1 && Array.isArray(o.steward.docket) ? o.steward : null; x.career = o.career && o.career.v === 1 && o.career.career && o.career.D ? o.career : null; return x; }
   } catch (e) {}
   return sfNewSave();
 }
@@ -6567,7 +6578,8 @@ function sfRender(keep) {
   if (UI.view !== 'sf') return;
   const prev = document.querySelector('.sf-main'), top = keep && prev ? prev.scrollTop : 0, R = SFS.run;
   let html;
-  if (SFU.screen === 'st') html = stHTML();
+  if (SFU.screen === 'cr') html = crHTML();
+  else if (SFU.screen === 'st') html = stHTML();
   else if (SFU.screen === 'sw') html = swHTML();
   else if (SFU.screen === 'stdiff') html = stDiffHTML();
   else if (SFU.screen === 'end' && R && R.over) html = sfEndHTML(R);
@@ -6746,8 +6758,10 @@ function sfTitleHTML() {
   return `<div class="sf"><div class="sf-main sf-title"><a class="sf-back" href="#">◀ Arcade</a>
     <div class="sf-frame"><canvas data-scene="st-brief" width="160" height="100" aria-label="A post office workroom with carrier cases and parcel hampers"></canvas></div>
     <h1 class="sf-logo">MAIL<span>CALL</span></h1>
-    <p class="sf-lede">Three jobs in the mail: supervise a delivery station, fight grievances as the union steward, or run the processing plant that feeds them.</p>
+    <p class="sf-lede">Run a post office for years in the Career, or play the quick modes: a two-week station detail, the union steward, or the processing plant.</p>
     <div class="sf-mode">
+      <div class="sf-card" style="box-shadow: inset 3px 0 0 var(--warn)"><div class="hd"><b>THE CAREER</b><span class="sf-chip warn">NEW · DEEP</span></div><div class="sub">The full simulation: years at one station. Every carrier is a person with ratings, leave, seniority and a life. Holidays, peak season, hiring, retirements, bids, grievances, discipline, inspections, vehicles, the inbox and the quarterly reviews, from 204-B to postmaster. Play any day yourself or let your standing orders run it.</div>
+        <div class="sf-acts">${SFS.career && !SFS.career.over ? `<button class="btn primary sm" data-cr="crcont">CONTINUE · ${esc(crFmt(SFS.career.date))} ${crYear(SFS.career.date)}</button>` : ''}<button class="btn sm ${SFS.career && !SFS.career.over ? '' : 'primary'}" data-cr="${SFS.career && !SFS.career.over ? 'newask' : 'new'}">NEW CAREER</button></div></div>
       <div class="sf-card"><div class="hd"><b>THE STATION</b><span class="sf-chip in">DELIVERY UNIT</span></div><div class="sub">You're the supervisor at a 12-route post office: sick calls, DOIS, 3996s, the overtime list, pivots, Express, the union and TACS payroll. Two weeks, graded daily.</div>
         <div class="sf-acts">${tl ? `<button class="btn primary sm" data-st="stcont">CONTINUE · DAY ${T.day + 1}</button>` : ''}<button class="btn sm ${tl ? '' : 'primary'}" data-st="pickdiff">NEW STATION</button><button class="btn sm" data-st="glos">GLOSSARY</button></div></div>
       <div class="sf-card"><div class="hd"><b>THE STEWARD</b><span class="sf-chip warn">UNION</span></div><div class="sub">Be the shop steward. Investigate complaints, find the article in the binder, ask for the right remedy and fight it from Informal Step A to arbitration, all inside the 14-day clock.</div>
@@ -6892,7 +6906,8 @@ const stP = (s, id) => s.ppl.find(p => p.id === id);
 const stR = (s, id) => s.routes.find(r => r.id === id);
 const stQ = m => Math.round(m * 4) / 4;
 const stHM = h => { const m = Math.round(h * 60); return (m < 0 ? '-' : '') + Math.floor(Math.abs(m) / 60) + ':' + String(Math.abs(m) % 60).padStart(2, '0'); };
-const stKind = p => ({ reg: 'Regular', t6: 'Carrier tech (T-6)', cca: 'CCA', clk: 'Clerk' })[p.kind];
+const stKind = p => (p.ptf ? 'PTF' : p.unas ? 'Unassigned regular' : ({ reg: 'Regular', t6: 'Carrier tech (T-6)', cca: 'CCA', clk: 'Clerk' })[p.kind]);
+const stS = () => (SFU.screen === 'cr' ? SFS.career : SFS.station);
 const stOdl = p => (p.kind === 'cca' ? 'CCA' : p.odl === '12' ? 'ODL' : p.odl === 'ns' ? 'ODL days off only' : 'Not on ODL');
 /* the most a person should be planned for without breaking a rule: non-ODL regulars 8 (beyond that is a mandate), ODL 12, CCAs 11.5 */
 const stCap = p => (p.kind === 'cca' ? 11.5 : p.odl === '12' ? 12 : 8);
@@ -6960,7 +6975,7 @@ function stDefaultPlan(s, D) {
     D.asg[r.id] = { who, piv: [], curt: 0, pmeRun: null };
   }
 }
-function stF(p, rid) { const own = p.route === rid || p.hold === rid, str = p.str && p.str.includes(rid); return (1 / (p.spd || 1)) * (own ? 1 : str ? 1.03 : 1.12); }
+function stF(p, rid) { if (p.fam) { const f = p.fam[rid] || 0; return (1 / (p.spd || 1)) * (1 + 0.16 * (1 - f)) * (p.train ? 1.25 : 1); } const own = p.route === rid || p.hold === rid, str = p.str && p.str.includes(rid); return (1 / (p.spd || 1)) * (own ? 1 : str ? 1.03 : 1.12); }
 function stClerks(s, D) { return s.ppl.filter(p => p.kind === 'clk' && D.st[p.id] === 'work').length + (D.extraClerk ? 1 : 0); }
 function stDUT(s, D) {
   let m = 0; for (const r of s.routes) { const V = D.vol[r.id]; m += V.pc * 0.15 + V.cl * 0.03 + V.fl * 0.01; }
@@ -6998,9 +7013,9 @@ function stIssues(s, D, L) {
     const h = (L[p.id] || { h: 0 }).h, ns = D.ns[p.id];
     if (!L[p.id]) { out.push({ sev: 'warn', p: p.id, t: `${p.n} is on the clock with no route or pivots.${p.kind === 'cca' ? ' Give them a piece of a heavy route.' : ' A regular is paid 8 hours no matter what.'}` }); continue; }
     if (h > stHard(p) + 0.01) out.push({ sev: 'bad', p: p.id, t: p.kind !== 'cca' && p.odl === '12' ? `${p.n} is planned for ${stHM(h)}. An ODL carrier can be required to work up to 12 hours; past that only if they volunteer, and every minute past 12 pays 2.5x. Pivot some of it away.` : `${p.n} is planned for ${stHM(h)}. ${p.kind === 'cca' ? 'CCAs' : 'Carriers not on the ODL'} stop at 11:30 of work (12 hours with lunch, ELM 432.32). ${p.kind === 'cca' ? '' : 'They can go home at 11:30 without discipline. '}Pivot some of it away.` });
-    else if (p.kind !== 'cca' && h > stCap(p) + (L[p.id].parts.every(x => x.k === 'main' && (p.route === x.r || p.hold === x.r)) ? 0.25 : 0.05) && !D.ns[p.id]) {
+    else if (p.kind !== 'cca' && h > stCap(p) + (L[p.id].parts.every(x => x.k === 'main' && (p.route === x.r || p.hold === x.r || (p.str && p.str.includes(x.r)))) ? 0.25 : 0.05) && !D.ns[p.id]) {
       const what = p.odl === 'ns' ? 'are only on the ODL for their days off' : 'are not on the overtime desired list';
-      const own = L[p.id].parts.every(x => x.k === 'main' && (p.route === x.r || p.hold === x.r));
+      const own = L[p.id].parts.every(x => x.k === 'main' && (p.route === x.r || p.hold === x.r || (p.str && p.str.includes(x.r))));
       const R0 = own ? auxRoom : room, who0 = own ? auxies[0] : roomies[0];
       out.push(R0 > 0.5 ? { sev: 'bad', p: p.id, t: own ? `${p.n} (${stOdl(p)}) is planned for ${stHM(h)} on their own route. Before making a carrier who isn't on the list work overtime on their own route, Article 8 says management must seek auxiliary assistance first, and ${who0 && who0.p.n} (${who0 && stOdl(who0.p)}) could still take ${stHM(R0)} without going into penalty overtime. Pivot the extra time.` : `Mandating ${p.n}: they ${what} but are planned for ${stHM(h)}, while ${roomies[0] && roomies[0].p.n} (${roomies[0] && stOdl(roomies[0].p)}) could still take ${stHM(room)}. Under Article 8.5.G that is a grievance. Pivot their extra time to someone on the list.` }
         : { sev: 'warn', p: p.id, t: `${p.n} (${stOdl(p)}) is planned for ${stHM(h)}. Everyone on the list is maxed, so this mandate is allowed, but it hurts morale. Under Article 8.5.D, mandates rotate starting with the junior carrier${junior ? ` (here, ${junior.n}, ${junior.yrs} years)` : ''}.` });
@@ -7020,7 +7035,8 @@ function stIssues(s, D, L) {
 function stAddPivot(s, D, rid, who, h) {
   const a = D.asg[rid], V = D.vol[rid], pivH = a.piv.reduce((x, y) => x + y.h, 0);
   if (a.who === who) return 'That is already their route.';
-  if (V.W - pivH - a.curt - h < 1) return 'Leave the main carrier at least an hour of the route.';
+  if (a.who && V.W - pivH - a.curt - h < 1) return 'Leave the main carrier at least an hour of the route.';
+  if (!a.who && V.W - pivH - a.curt - h < -0.01) return 'That\'s more than is left on the route.';
   const ex = a.piv.find(x => x.who === who); if (ex) ex.h += h; else a.piv.push({ who, h }); return '';
 }
 function stSetMain(s, D, rid, who) {
@@ -7033,7 +7049,7 @@ function stAuto(s, D) {
   const L0 = stLoad(s, D);
   for (const r of s.routes) {
     if (D.asg[r.id].who) continue;
-    const free = s.ppl.find(p => p.kind === 'cca' && stWorking(s, D, p.id) && !s.routes.some(x => D.asg[x.id].who === p.id));
+    const free = s.ppl.find(p => (p.kind === 'cca' || p.unas) && stWorking(s, D, p.id) && !s.routes.some(x => D.asg[x.id].who === p.id));
     if (free) { D.asg[r.id].who = free.id; continue; }
     const odl = s.ppl.find(p => p.kind !== 'clk' && p.kind !== 'cca' && D.st[p.id] === 'off' && p.odl !== 'none' && p.odl !== 'wal' && p.wk < 44 && !D.ns[p.id]);
     if (odl) { D.ns[odl.id] = true; D.asg[r.id].who = odl.id; }
@@ -7048,6 +7064,15 @@ function stAuto(s, D) {
     const chunk = Math.min(0.5, Math.ceil((L[over.id].h - stCap(over)) * 4) / 4);
     const cands = stHelpers(s, D).filter(p => p.id !== over.id).map(p => ({ p, h: (L[p.id] || { h: 0 }).h })).filter(x => x.h + chunk * 1.15 + 0.2 <= Math.min(stCap(x.p), stHard(x.p) - 0.4)).sort((a, b) => (a.h > 9.9 ? 1 : 0) - (b.h > 9.9 ? 1 : 0) || a.h - b.h);
     if (!cands.length || stAddPivot(s, D, rid.id, cands[0].p.id, chunk)) skip.add(over.id);
+  }
+  /* any route still uncovered gets busted into pivots across whoever has room */
+  for (const r of s.routes) {
+    const a = D.asg[r.id]; if (a.who) continue;
+    for (let g = 0; g < 20; g++) {
+      const left = D.vol[r.id].W - a.piv.reduce((x, y) => x + y.h, 0) - a.curt; if (left < 0.25) break;
+      const L = stLoad(s, D), c = stHelpers(s, D).map(p => ({ p, h: (L[p.id] || { h: 0 }).h })).filter(x => x.h + 1.3 <= Math.min(stCap(x.p), stHard(x.p) - 0.3)).sort((x, y) => x.h - y.h)[0];
+      if (!c) break; stAddPivot(s, D, r.id, c.p.id, Math.min(1, Math.ceil(left * 4) / 4));
+    }
   }
   /* the quick plan leaves Express runs, the extra clerk and fine-tuning to you */
 }
@@ -7131,10 +7156,16 @@ function stFinishStreet(s, D) {
     if (w.main && ret > ST_DISPATCH) D.lateCol.push(w.main);
   }
   /* mandates that happened in practice */
-  const room = Object.keys(D.w).map(id => ({ p: stP(s, id), h: D.rows.find(r => r.id === id).h })).filter(x => (x.p.kind === 'cca' || x.p.odl === '12') && x.h < stHard(x.p) - 0.5);
-  for (const r of D.rows) { const p = stP(s, r.id); if (p.kind !== 'cca' && !D.ns[r.id] && r.h > stCap(p) + 0.25 && D.plan[r.id].h > stCap(p) + 0.25 && room.length && sfRnd(s) < 0.55 + (p.mor < 50 ? 0.2 : 0)) D.grv.push(`${p.n} was mandated (${stHM(r.h)}) while ${room[0].p.n} had room`); }
+  /* a real mandate grievance: planned past their cap while someone on the list (or a CCA) had room; on a carrier's own route, only help that wouldn't put the helper in penalty overtime counts */
+  const helpers = Object.keys(D.w).map(id => ({ p: stP(s, id), h: D.rows.find(r => r.id === id).h })).filter(x => x.p.kind === 'cca' || x.p.odl === '12');
+  for (const r of D.rows) {
+    const p = stP(s, r.id); if (p.kind === 'cca' || D.ns[r.id] || r.h <= stCap(p) + 0.25 || D.plan[r.id].h <= stCap(p) + 0.25) continue;
+    const own = D.plan[r.id].parts.every(x => x.k === 'main' && (p.route === x.r || p.hold === x.r || (p.str && p.str.includes(x.r)))), lim = x => (own && !dif.dec ? 10 : stHard(x.p)) - 0.5;
+    const free = helpers.find(x => x.h < lim(x) - 0.25); if (!free) continue;
+    if (sfRnd(s) < (own ? 0.3 : 0.55) + (p.mor < 50 ? 0.15 : 0) + (p.a ? (p.a.union - 10) / 60 : 0)) D.grv.push(`${p.n} was mandated (${stHM(r.h)}) while ${free.p.n} had room`);
+  }
   for (const r of s.routes) { const V = D.vol[r.id], a = D.asg[r.id]; if (!V.pme || !a.who) continue; if (a.pmeRun) continue; const w = D.w[a.who]; const at = (w ? w.leave : stPmeAt(s, D, r.id)) + (D.talk === 'committed' ? 30 : 0); if (at < V.pme) { D.pmeFail.push(r.id); D.cmp += 1; } }
-  for (const r of s.routes) { const a = D.asg[r.id]; if (a.curt) D.delayed += Math.round(a.curt * 60 * 4); if (!a.who) D.delayed += Math.round(D.vol[r.id].W * 60 * 4); }
+  for (const r of s.routes) { const a = D.asg[r.id]; if (a.curt) D.delayed += Math.round(a.curt * 60 * 4); if (!a.who) D.delayed += Math.round(Math.max(0, D.vol[r.id].W - a.piv.reduce((x, y) => x + y.h, 0) - a.curt) * 60 * 4); }
   for (const p of s.ppl) if (p.kind === 'clk' && D.st[p.id] === 'work') pay += p.rate * 8;
   if (D.extraClerk) pay += 28 * 1.5 * 2; if (D.clerkOT) pay += 28 * 1.5 * D.clerkOT;
   for (const r of s.routes) earned += D.vol[r.id].W * 33;
@@ -7172,7 +7203,7 @@ function stTacsIssue(s, D, type, p, row) {
 function stCloseDay(s, D) {
   const dif = ST_DIFF[s.diff];
   const tacsBad = D.tacs.filter(x => x.done && !x.done.ok && x.kind !== 'clear'), clrBad = D.tacs.filter(x => x.done && !x.done.ok && x.kind === 'clear');
-  tacsBad.forEach(x => { if (sfRnd(s) < 0.6) D.grv.push(`${stP(s, x.p).n}: pay/clock-ring error`); });
+  tacsBad.forEach(x => { if (s.career && sfRnd(s) < 0.6) { D.pay += 40; D.notes.push(`${stP(s, x.p).n}'s pay was wrong; a PS 2240 pay adjustment fixes it next pay period.`); return; } if (sfRnd(s) < 0.6) D.grv.push(`${stP(s, x.p).n}: pay/clock-ring error`); });
   let hidden = 0; clrBad.forEach(x => { if (x.type === 'dcv') { hidden = D.delayed * (/third/.test(x.done.t) ? 0.67 : 1); s.gamed = (s.gamed || 0) + 1; } });
   if (D.audit) D.notes.push('An Inspector General audit found your station underreporting delayed mail.');
   const ratio = D.pay / D.earned, last = Math.max.apply(null, D.rows.map(r => r.ret));
@@ -7190,13 +7221,14 @@ function stCloseDay(s, D) {
     p.mor = sfClamp(p.mor, 0, 100);
   }
   for (const p of s.ppl) if (!D.w || !D.w[p.id]) p.mor = sfClamp(p.mor + 3, 0, 100);
-  if (D.dow === 5) s.ppl.forEach(p => { p.wk = 0; });
+  if (!s.career && D.dow === 4) s.ppl.forEach(p => { p.wk = 0; });
   D.res = { sc, grade, ratio, last, ot: D.rows.reduce((a, r) => a + Math.max(0, r.h - 8), 0), pay: D.pay, earned: D.earned, grv: D.grv.slice(), viol: D.viol.slice() };
   s.tot.grv += D.grv.length; s.tot.viol += D.viol.length; s.tot.cmp += D.cmp; s.tot.delayed += D.delayed; s.tot.pay += D.pay;
   s.hist.push({ day: s.day, dow: D.dow, sc, grade, ratio: Math.round(ratio * 100), grv: D.grv.length, delayed: D.delayed, last });
-  s.streak = grade === 'F' ? s.streak + 1 : 0;
+  s.streak = grade === 'F' ? (s.streak || 0) + 1 : 0;
   D.phase = 'report';
-  if (s.streak >= 3) s.over = { kind: 'pulled', day: s.day + 1 };
+  if (s.career) { /* careers judge you on weeks and quarters, not single days */ }
+  else if (s.streak >= 3) s.over = { kind: 'pulled', day: s.day + 1 };
   else if (s.day + 1 >= ST_DAYS) { const avg = s.hist.reduce((a, h) => a + h.sc, 0) / s.hist.length; s.over = { kind: 'done', avg: Math.round(avg), rank: avg >= 86 ? 'Postmaster material' : avg >= 74 ? 'Permanent SCS' : avg >= 60 ? 'Detail extended' : 'Back to the craft' }; }
 }
 function stNextDay(s) { s.day++; stMorning(s); }
@@ -7258,20 +7290,20 @@ function stSee(s, ph) { const D = s.D; D.newT = D.newT || []; (ST_TERMS[ph] || [
 const stGl = k => { const g = ST_GLOS.find(x => x[0] === k); return g ? `<abbr title="${esc(g[1])}" data-st="def" data-v="${esc(k)}" role="button" tabindex="0">${esc(k)}</abbr>` : esc(k); };
 
 function stHTML() {
-  const s = SFS.station; if (!s) return sfTitleHTML();
+  const s = stS(); if (!s) return sfTitleHTML();
   if (s.over && (!s.D || s.D.phase !== 'report')) return stEndHTML(s);
   const D = s.D; stSee(s, D.phase);
   return `<div class="sf st"><div class="sf-top">${stTop(s, D)}</div><div class="sf-main" id="sf-main">${({ brief: stBrief, plan: stPlan, street: stStreet, tacs: stTacs, report: stReport })[D.phase](s, D)}</div></div>`;
 }
-function stRerender(keep) { if (UI.view !== 'sf' || SFU.screen !== 'st') return; sfRender(keep); }
+function stRerender(keep) { if (UI.view !== 'sf' || (SFU.screen !== 'st' && SFU.screen !== 'cr')) return; sfRender(keep); }
 function stTop(s, D) {
   const L = D.phase === 'plan' ? stLoad(s, D) : null, iss = L ? stIssues(s, D, L) : null;
   let k = [];
   if (D.phase === 'plan') { const ot = Object.values(L).reduce((a, x) => a + Math.max(0, x.h - 8), 0), bad = iss.filter(x => x.sev === 'bad').length; k = [['PROJ. OT', stHM(ot), ot > 12 ? 'warn' : 'ok'], ['PROBLEMS', String(bad), bad ? 'bad' : 'ok'], ['DUT', sfClock(stDUT(s, D)), stDUT(s, D) > ST_START ? 'warn' : 'ok'], ['ON CLOCK', String(stHelpers(s, D).length), '']]; }
   else if (D.phase === 'street') { const ids = Object.keys(D.w), back = ids.filter(id => stET(D, id) <= D.t).length; k = [['TIME', sfClock(D.t), ''], ['OUT', String(ids.length - back), 'warn'], ['BACK', String(back), 'ok'], ['CALLS', String(D.ev.filter(e => e.done).length), '']]; }
   else { const h = s.hist; k = [['DAY', `${s.day + 1}/${ST_DAYS}`, ''], ['GRIEV.', String(s.tot.grv), s.tot.grv ? 'warn' : 'ok'], ['AVG GRADE', h.length ? String(Math.round(h.reduce((a, x) => a + x.sc, 0) / h.length)) : '-', ''], ['LEVEL', ST_DIFF[s.diff].n, '']]; }
-  return `<div class="sf-row"><a class="ib" href="#" aria-label="Back to the arcade">◀</a>
-    <div class="sf-clock"><b>DAY ${s.day + 1} OF ${ST_DAYS} · ${ST_DN[D.dow].toUpperCase()}</b><span>${ST_PHASE[D.phase]}</span></div>
+  return `<div class="sf-row">${s.career ? '<button class="ib" data-cr="tab" data-v="home" aria-label="Back to the office">◀</button>' : '<a class="ib" href="#" aria-label="Back to the arcade">◀</a>'}
+    <div class="sf-clock"><b>${s.career ? crDayLabel(s, D) : `DAY ${s.day + 1} OF ${ST_DAYS} · ${ST_DN[D.dow].toUpperCase()}`}</b><span>${ST_PHASE[D.phase]}</span></div>
     <button class="ib" data-st="menu" aria-label="Station menu">☰</button></div>
     <div class="sf-kpi">${k.map(x => `<div><span>${x[0]}</span><b class="${x[2]}">${x[1]}</b></div>`).join('')}</div>`;
 }
@@ -7282,7 +7314,7 @@ function stBrief(s, D) {
   const by = st => s.ppl.filter(p => p.kind !== 'clk' && D.st[p.id] === st), dut = stDUT(s, D), clk = stClerks(s, D);
   const wx = { dark: 'December: dark by 5 pm. Carriers slow down after dark.', heat: 'Heat advisory today. Street time runs long.', rain: 'Rain all day. Street time runs long.', clear: '' }[D.wx];
   return `<div class="sf-frame"><canvas data-scene="st-brief" width="160" height="100" aria-label="The station workroom: carrier cases, parcel hampers and the plant truck at the dock"></canvas></div>
-  ${s.day === 0 ? `<div class="sf-tip"><b>YOUR FIRST DAY</b>You're the ${esc(ST_DIFF[s.diff].t.toLowerCase())} at Riverbend Station: 12 city routes. Every morning you read the mail and the call-outs, plan the day in DOIS, handle calls while carriers are out, then fix payroll in TACS. Tap any dotted-underlined word for what it means, or open ☰ → Glossary.</div>` : ''}
+  ${s.day === 0 && !s.career ? `<div class="sf-tip"><b>YOUR FIRST DAY</b>You're the ${esc(ST_DIFF[s.diff].t.toLowerCase())} at Riverbend Station: 12 city routes. Every morning you read the mail and the call-outs, plan the day in DOIS, handle calls while carriers are out, then fix payroll in TACS. Tap any dotted-underlined word for what it means, or open ☰ → Glossary.</div>` : ''}
   <section class="sf-sec"><h3><span>THE TRUCK</span><em>from the plant</em></h3><div class="sf-card ${D.late ? 'amber' : ''}"><div class="hd"><b>Arrived ${sfClock(D.arrive)}</b><span class="sf-chip ${D.late ? 'warn' : 'ok'}">${D.late ? D.late + ' MIN LATE' : 'ON TIME'}</span></div>
     <div class="sf-nums"><span>${stGl('DPS')} letters <b>${tot.dps.toLocaleString('en-US')}</b></span><span>Letters to case <b>${tot.cl.toLocaleString('en-US')}</b></span><span>Flats <b>${tot.fl.toLocaleString('en-US')}</b></span><span>Parcels <b>${tot.pc.toLocaleString('en-US')}</b></span><span>${stGl('PME')} Express <b>${tot.pme}</b></span></div>
     <div class="sub">${ST_DN[D.dow]}s run ${Math.round((ST_DOWV[D.dow] - 1) * 100) >= 0 ? '+' : ''}${Math.round((ST_DOWV[D.dow] - 1) * 100)}% letters and ${Math.round((ST_DOWP[D.dow] - 1) * 100) >= 0 ? '+' : ''}${Math.round((ST_DOWP[D.dow] - 1) * 100)}% parcels against an average day.</div></div></section>
@@ -7321,7 +7353,7 @@ function stRouteCard(s, D, r, L) {
     ${req ? `<div class="sub" style="color:var(--warn)">${stGl('3996')} from ${esc(stP(s, req.who).n)}: asking for ${stHM(req.h)} of overtime. DOIS says about ${stHM(Math.max(0, V.W * stF(stP(s, req.who), r.id) + stWait(s, D) / 60 - 8))}.</div>` : ''}
     <label class="sub">Carrier <select data-stsel="main" data-r="${r.id}" style="width:100%">${!a.who ? '<option value="">— nobody —</option>' : ''}${opts.map(x => `<option value="${x.id}" ${x.id === a.who ? 'selected' : ''}>${esc(x.n)} · ${stKind(x)}${x.kind !== 'cca' ? ' · ' + stOdl(x) : ''}${x.route === r.id || x.hold === r.id ? ' · own route' : ''}</option>`).join('')}${a.who ? '<option value="">— nobody —</option>' : ''}</select></label>
     ${a.piv.length || a.curt ? `<div class="sf-chips">${a.piv.map(x => `<button data-st="unpiv" data-r="${r.id}" data-id="${x.who}" title="Remove">${stHM(x.h)} → ${esc(stP(s, x.who).n.split(' ')[0])} ✕</button>`).join('')}${a.curt ? `<button data-st="uncurt" data-r="${r.id}">CURTAIL ${stHM(a.curt)} ✕</button>` : ''}</div>` : ''}
-    <div class="sf-acts"><button class="btn sm" data-st="pick" data-r="${r.id}" data-m="piv" ${!a.who || V.W - pivH - a.curt < 1.5 ? 'disabled' : ''}>+ PIVOT</button><button class="btn sm" data-st="curt" data-r="${r.id}" ${!a.who || V.W - pivH - a.curt < 1.5 ? 'disabled' : ''}>CURTAIL 30M</button>${V.pme ? `<button class="btn sm ${pmeBad ? 'warn' : ''}" data-st="pick" data-r="${r.id}" data-m="pme">${a.pmeRun ? 'PME: ' + esc(stP(s, a.pmeRun).n.split(' ')[0]) : 'PME RUN'}</button>` : ''}</div>
+    <div class="sf-acts"><button class="btn sm" data-st="pick" data-r="${r.id}" data-m="piv" ${(a.who ? V.W - pivH - a.curt < 1.5 : V.W - pivH - a.curt < 0.25) ? 'disabled' : ''}>+ PIVOT</button><button class="btn sm" data-st="curt" data-r="${r.id}" ${!a.who || V.W - pivH - a.curt < 1.5 ? 'disabled' : ''}>CURTAIL 30M</button>${V.pme ? `<button class="btn sm ${pmeBad ? 'warn' : ''}" data-st="pick" data-r="${r.id}" data-m="pme">${a.pmeRun ? 'PME: ' + esc(stP(s, a.pmeRun).n.split(' ')[0]) : 'PME RUN'}</button>` : ''}</div>
   </div>`;
 }
 function stBar(p, h) {
@@ -7337,8 +7369,8 @@ function stPeople(s, D, L) {
       <div class="sub">Planned ${stHM(h)} · this week ${stHM(p.wk)} · morale ${Math.round(p.mor)}${parts.length ? ' · ' + parts.map(x => x.k === 'main' ? x.r : x.k === 'pme' ? 'PME ' + x.r : stHM(x.h) + ' of ' + x.r).join(', ') : ' · nothing assigned'}</div>
       ${ns ? `<div class="sf-acts"><button class="btn sm" data-st="nsoff" data-id="${p.id}">SEND HOME</button></div>` : ''}</div>`;
   };
-  const on = stHelpers(s, D), off = s.ppl.filter(p => p.kind !== 'clk' && !stWorking(s, D, p.id) && !p.gone);
-  return on.map(card).join('') + `<section class="sf-sec" style="margin-top:14px"><h3><span>NOT WORKING</span><em>off, sick or gone</em></h3>${off.map(p => `<div class="sf-card"><div class="hd"><b>${esc(p.n)}</b><span class="sf-chip ${D.st[p.id] === 'sick' ? 'bad' : ''}">${D.st[p.id] === 'sick' ? 'SICK' : 'NS DAY'}</span></div><div class="sub">${stKind(p)}${p.kind !== 'cca' ? ' · ' + stOdl(p) : ''} · this week ${stHM(p.wk)}</div>${D.st[p.id] === 'off' && p.kind !== 'cca' && (p.odl === '12' || p.odl === 'ns') ? `<div class="sf-acts"><button class="btn sm" data-st="nson" data-id="${p.id}">CALL IN ON NS DAY (ALL OT)</button></div>` : D.st[p.id] === 'off' && p.kind !== 'cca' ? '<div class="sub">Not on the ODL: you can\'t call them in on their day off.</div>' : ''}</div>`).join('') || '<p class="sub">Everyone is working.</p>'}</section>`;
+  const on = stHelpers(s, D), off = s.ppl.filter(p => p.kind !== 'clk' && !stWorking(s, D, p.id) && !p.gone && D.st[p.id]);
+  return on.map(card).join('') + `<section class="sf-sec" style="margin-top:14px"><h3><span>NOT WORKING</span><em>off, sick or gone</em></h3>${off.map(p => `<div class="sf-card"><div class="hd"><b>${esc(p.n)}</b><span class="sf-chip ${D.st[p.id] === 'sick' || D.st[p.id] === 'inj' ? 'bad' : ''}">${({ sick: 'SICK', al: 'ANNUAL LEAVE', inj: 'INJURED', train: 'AT ACADEMY', off: 'NS DAY' })[D.st[p.id]] || 'OFF'}</span></div><div class="sub">${stKind(p)}${p.kind !== 'cca' ? ' · ' + stOdl(p) : ''} · this week ${stHM(p.wk)}</div>${D.st[p.id] === 'off' && p.kind !== 'cca' && (p.odl === '12' || p.odl === 'ns') ? `<div class="sf-acts"><button class="btn sm" data-st="nson" data-id="${p.id}">CALL IN ON NS DAY (ALL OT)</button></div>` : D.st[p.id] === 'off' && p.kind !== 'cca' ? '<div class="sub">Not on the ODL: you can\'t call them in on their day off.</div>' : ''}</div>`).join('') || '<p class="sub">Everyone is working.</p>'}</section>`;
 }
 function stPicker(s, D, rid, m) {
   const L = stLoad(s, D), a = D.asg[rid], list = stHelpers(s, D).filter(p => p.id !== a.who).map(p => ({ p, h: L[p.id] ? L[p.id].h : 0 })).sort((x, y) => x.h - y.h);
@@ -7414,7 +7446,7 @@ function stReport(s, D) {
     ${R.grv.concat(R.viol).length ? `<div class="sub" style="margin-top:6px">${R.grv.concat(R.viol).map(esc).join('<br>')}</div>` : ''}${D.injury ? `<div class="sub" style="color:var(--bad)">Injury: ${esc(D.injury)}. That's an accident report and a safety stand-up tomorrow.</div>` : ''}</div></section>
   <div class="sf-tip"><b>SHOP TALK · ASK A SUPERVISOR</b>${esc(stShopTalk(s, D))}</div>
   ${D.newT && D.newT.length ? `<section class="sf-sec"><h3><span>NEW WORDS TODAY</span><em>${D.newT.length}</em></h3>${D.newT.map(k => { const g2 = ST_GLOS.find(x => x[0] === k); return g2 ? `<div class="sf-card"><div class="hd"><b>${esc(g2[0])}</b><span class="sf-chip">${esc(g2[1])}</span></div><div class="sub">${esc(g2[2])}</div></div>` : ''; }).join('')}</section>` : ''}
-  <button class="btn primary block big" data-st="nextday">${s.over ? 'SEE HOW THE DETAIL WENT ▶' : `START ${ST_DN[(D.dow + 1) % 6].toUpperCase()} ▶`}</button>`;
+  <button class="btn primary block big" data-st="nextday">${s.career ? 'BACK TO THE OFFICE ▶' : s.over ? 'SEE HOW THE DETAIL WENT ▶' : `START ${ST_DN[(D.dow + 1) % 6].toUpperCase()} ▶`}</button>`;
 }
 function stEndHTML(s) {
   const o = s.over, pulled = o.kind === 'pulled';
@@ -7432,7 +7464,7 @@ function stDiffHTML() {
     ${Object.keys(ST_DIFF).map(k => { const d = ST_DIFF[k]; return `<div class="sf-card" style="width:100%"><div class="hd"><b>${esc(d.t)}</b><span class="sf-chip">${esc(d.n)}</span></div><div class="sub">${esc(d.d)}</div><div class="sf-acts"><button class="btn primary sm" data-st="newst" data-v="${k}">START</button></div></div>`; }).join('')}</div></div>`;
 }
 function stGlosModal() {
-  const s = SFS.station;
+  const s = stS();
   modal(`<button class="x" data-act="close">CLOSE</button><h2>WHAT IT MEANS</h2><p class="hint">Every acronym in the game, in plain English. Words you've run into are marked.</p>
     ${ST_GLOS.map(g => `<div class="sf-card" style="margin-bottom:6px"><div class="hd"><b style="font-weight:normal;font-size:22px">${esc(g[0])}</b>${s && s.seen[g[0]] ? '<span class="sf-chip ok">SEEN</span>' : ''}</div><div class="sub" style="color:var(--warn)">${esc(g[1])}</div><div class="sub" style="color:var(--ink)">${esc(g[2])}</div></div>`).join('')}
     <p class="hint">Simplified for play. Contracts, forms and systems change, and every district does things a little differently.</p>`);
@@ -7452,7 +7484,7 @@ function stHow() {
 /* ---------- input ---------- */
 document.addEventListener('click', e => {
   if (UI.view !== 'sf') return; const b = e.target.closest('[data-st]'); if (!b || b.disabled) return; e.preventDefault();
-  const a = b.dataset.st, v = b.dataset.v, s = SFS.station, D = s && s.D, save = () => sfStore();
+  const a = b.dataset.st, v = b.dataset.v, s = stS(), D = s && s.D, save = () => sfStore();
   switch (a) {
     case 'pickdiff': closeModal(); sfStopTimer(); SFU.screen = 'stdiff'; SFX.tap(); sfRender(); break;
     case 'totitle': closeModal(); sfStopTimer(); sfStore(); SFU.screen = 'title'; sfRender(); break;
@@ -7484,18 +7516,18 @@ document.addEventListener('click', e => {
     case 'totacs': stFinishStreet(s, D); SFX.paper(); save(); stRerender(); break;
     case 'tacs': { const x = D.tacs[Number(b.dataset.i)]; x.done = x.opts[Number(v)]; x.done.ok ? SFX.ok() : SFX.bad(); save(); stRerender(true); break; }
     case 'payroll': stCloseDay(s, D); D.res.grade === 'F' ? SFX.bad() : SFX.level(); save(); stRerender(); break;
-    case 'nextday': if (s.over) { s.D.phase = 'done'; save(); sfRender(); break; } stNextDay(s); STU.view = 'routes'; save(); SFX.blip(); stRerender(); break;
+    case 'nextday': if (s.career) { crSnap(s, false); crAfterDay(s); save(); SFX.blip(); CRU.view = 'home'; sfRender(); break; } if (s.over) { s.D.phase = 'done'; save(); sfRender(); break; } stNextDay(s); STU.view = 'routes'; save(); SFX.blip(); stRerender(); break;
   }
 });
 document.addEventListener('change', e => {
-  if (UI.view !== 'sf') return; const el = e.target.closest('[data-stsel]'); if (!el) return; const s = SFS.station, D = s.D;
+  if (UI.view !== 'sf') return; const el = e.target.closest('[data-stsel]'); if (!el) return; const s = stS(), D = s.D;
   if (el.dataset.stsel === 'main') { stSetMain(s, D, el.dataset.r, el.value); SFX.tap(); sfStore(); stRerender(true); }
 });
 
 /* ---------- art: the station ---------- */
 function stScene(cv, ts) {
   const c = cv.getContext('2d'), W = cv.width, H = cv.height, t = ts / 1000, R = (x, y, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), w, h); };
-  const s = SFS.station, D = s && s.D, street = cv.dataset.scene === 'st-street';
+  const s = stS(), D = s && s.D, street = cv.dataset.scene === 'st-street';
   if (street) {
     R(0, 0, W, 60, '#73eff7'); R(0, 60, W, 40, '#38b764'); R(0, 70, W, 12, '#566c86'); for (let x = -((t * 20) % 16); x < W; x += 16) R(x, 75, 8, 2, '#ffcd75');
     for (let i = 0; i < 5; i++) { const x = 6 + i * 32; R(x, 34, 24, 26, ['#b13e53', '#ef7d57', '#f4f4f4', '#ffcd75', '#94b0c2'][i]); R(x - 2, 30, 28, 5, '#333c57'); R(x + 9, 48, 6, 12, '#29366f'); R(x + 3, 38, 5, 5, '#73eff7'); R(x + 16, 38, 5, 5, '#73eff7'); R(x + 20, 62, 2, 6, '#566c86'); R(x + 18, 60, 6, 4, '#f4f4f4'); }
@@ -7831,6 +7863,710 @@ document.addEventListener('click', e => {
   }
 });
 /* ===== end MAIL CALL: THE STEWARD UI ===== */
+/* ===== MAIL CALL: CAREER — ENGINE ===== */
+/* Day numbers count from Monday, January 4, 2027. Mon-Sat are delivery days; Sundays and postal holidays are skipped. */
+const CR_EPOCH = Date.UTC(2027, 0, 4);
+const CR_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const CR_WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const CR_RANKS = [
+  { t: '204-B', n: 'Acting supervisor (204-B)', pay: 0 },
+  { t: 'SCS', n: 'Supervisor, Customer Services (EAS-17)', pay: 1 },
+  { t: 'MCS', n: 'Manager, Customer Services', pay: 2 },
+  { t: 'PM', n: 'Postmaster', pay: 3 },
+];
+const CR_ATTR = [['case', 'Casing'], ['street', 'Street pace'], ['stamina', 'Stamina'], ['rel', 'Attendance'], ['integ', 'Scan honesty'], ['safety', 'Safety'], ['attitude', 'Attitude'], ['union', 'Union activity']];
+const crD = n => new Date(CR_EPOCH + n * 86400000);
+const crFmt = (n, long) => { const d = crD(n); return `${long ? CR_WD[d.getUTCDay()] + ' ' : ''}${CR_MON[d.getUTCMonth()]} ${d.getUTCDate()}${long ? ', ' + d.getUTCFullYear() : ''}`; };
+const crYear = n => crD(n).getUTCFullYear();
+const crDayN = (y, m, d) => Math.round((Date.UTC(y, m, d) - CR_EPOCH) / 86400000);
+function crNthDow(y, m, dow, nth) { /* nth weekday of month; nth=-1 for last */
+  if (nth > 0) { const first = new Date(Date.UTC(y, m, 1)).getUTCDay(); return crDayN(y, m, 1 + ((dow - first + 7) % 7) + (nth - 1) * 7); }
+  const last = new Date(Date.UTC(y, m + 1, 0)); return crDayN(y, m, last.getUTCDate() - ((last.getUTCDay() - dow + 7) % 7));
+}
+const crHolCache = {};
+function crHolidays(y) {
+  if (crHolCache[y]) return crHolCache[y];
+  const fixed = (m, d, n) => { let x = crDayN(y, m, d); const wd = crD(x).getUTCDay(); if (wd === 0) x += 1; return [x, n]; }; /* a Sunday holiday is observed Monday */
+  const h = [fixed(0, 1, "New Year's Day"), [crNthDow(y, 0, 1, 3), 'Martin Luther King Jr. Day'], [crNthDow(y, 1, 1, 3), 'Presidents Day'], [crNthDow(y, 4, 1, -1), 'Memorial Day'],
+    fixed(5, 19, 'Juneteenth'), fixed(6, 4, 'Independence Day'), [crNthDow(y, 8, 1, 1), 'Labor Day'], [crNthDow(y, 9, 1, 2), 'Columbus Day'], fixed(10, 11, "Veterans Day"),
+    [crNthDow(y, 10, 4, 4), 'Thanksgiving'], fixed(11, 25, 'Christmas Day')];
+  return (crHolCache[y] = h);
+}
+const crHoliday = n => { const h = crHolidays(crYear(n)).find(x => x[0] === n); return h ? h[1] : null; };
+const crWorkday = n => crD(n).getUTCDay() !== 0 && !crHoliday(n);
+const crNextWork = n => { do n++; while (!crWorkday(n)); return n; };
+/* December penalty-overtime exclusion: the service week (Sat-Fri) holding Christmas and the three before it */
+function crExcl(n) { const y = crYear(n), xmas = crDayN(y, 11, 25), wd = crD(xmas).getUTCDay(), fri = xmas + ((5 - wd + 7) % 7); return n > fri - 28 && n <= fri; }
+/* seasons: letters, flats and parcels multipliers */
+function crSeason(n) {
+  const d = crD(n), m = d.getUTCMonth(), day = d.getUTCDate(), y = d.getUTCFullYear(), tg = crNthDow(y, 10, 4, 4);
+  let L = [0.92, 1.0, 1.05, 1.04, 1.0, 0.94, 0.9, 0.92, 1.0, 1.04, 1.06, 1.1][m], F = 1, P = [0.94, 0.9, 0.95, 0.95, 1.0, 0.96, 0.95, 0.97, 1.0, 1.02, 1.08, 1.2][m];
+  const notes = [];
+  if (m >= 1 && m <= 3) notes.push('Tax season');
+  if (y % 2 === 0 && ((m === 8 && day >= 20) || m === 9 || (m === 10 && day <= 5))) { F *= 1.3; notes.push('Election mail'); }
+  if (n >= tg && m === 10) { P *= 1.35; notes.push('Holiday parcels building'); }
+  if (m === 11 && day <= 24) { P *= 1.25 + day * 0.012; L *= 1.06; notes.push('Peak season'); }
+  if (m === 11 && day > 25) { P *= 1.25; notes.push('Returns season'); }
+  const prev = n - 1, prev2 = n - 2; if (crHoliday(prev) || (crD(prev).getUTCDay() === 0 && crHoliday(prev2))) { L *= 1.3; P *= 1.3; notes.push('Day after a holiday'); }
+  return { L, F, P, notes, dark: m >= 10 || m <= 1, summer: m >= 5 && m <= 7, winter: m === 11 || m <= 1, flu: m <= 1 };
+}
+const crAttr = (s) => Math.max(1, Math.min(20, Math.round(10 + (sfRnd(s) + sfRnd(s) + sfRnd(s) - 1.5) * 9)));
+function crDerive(p) { /* attributes drive the numbers the day engine uses */
+  if (p.kind === 'clk') return;
+  const a = p.a; p.spd = 0.8 + (a.case * 0.45 + a.street * 0.55) / 20 * 0.42; p.att = 0.86 + a.rel / 20 * 0.13; p.stc = p.stc && a.integ < 14; p.pad = 1 + (20 - a.attitude) / 20 * 0.45;
+}
+function crPayRate(p) { if (p.kind === 'clk') return 27 + Math.min(p.yrs, 12) * 0.4; if (p.kind === 'cca' && !p.ptf) return 20.6 + Math.min(p.yrs, 2) * 0.6; return Math.min(37, 24.6 + p.yrs * 1.0); }
+function crPerson(s, kind, o) {
+  const used = s._names || (s._names = new Set()), nm = () => { for (;;) { const n = ST_FN[Math.floor(sfRnd(s) * ST_FN.length)] + ' ' + ST_LN[Math.floor(sfRnd(s) * ST_LN.length)]; if (!used.has(n)) { used.add(n); return n; } } };
+  const a = {}; CR_ATTR.forEach(([k]) => { a[k] = crAttr(s); });
+  const yrs = o.yrs != null ? o.yrs : kind === 'cca' ? sfRnd(s) * 1.8 : 1 + Math.floor(sfRnd(s) * 26);
+  const p = Object.assign({ id: 'P' + (++s.nid), n: nm(), kind, a, yrs, age: Math.round(Math.max(21, Math.min(64, 23 + yrs + sfRnd(s) * 14))), hire: s.date - Math.round(yrs * 365),
+    mor: 62 + Math.round(sfRnd(s) * 20), wk: 0, odl: 'none', fam: {}, al: 0, sl: 0, disc: [], sicks: [], leave: [], fmla: sfRnd(s) < 0.1, inj: 0, stc: sfRnd(s) < 0.25, hist: [], days: 0, otd: 0 }, o);
+  if (kind === 'cca') { p.al = Math.round(sfRnd(s) * 40); }
+  else if (kind !== 'clk') { p.al = Math.round(40 + sfRnd(s) * 200); p.sl = Math.round(Math.min(yrs * 50, 100 + sfRnd(s) * 900)); }
+  p.rate = crPayRate(p); crDerive(p); return p;
+}
+function crNew(seed) {
+  const s = { v: 1, career: true, seed: (seed == null ? (Date.now() & 0x7fffffff) : seed) | 0, nid: 0, date: 0, day: 0, diff: 'scs', routes: [], ppl: [], veh: [], inbox: [], grv: [], hist: [], weeks: [], seen: {}, streak: 0, tot: { grv: 0, viol: 0, cmp: 0, delayed: 0, pay: 0, settled: 0 },
+    station: { name: 'Riverbend Station', town: 'Riverbend' }, you: { rank: 0, since: 0, evals: [], trust: 55, lm: 55, warn: 0 }, steward: null, orders: { clerk: 'auto', pme: 'always', talk: 'rotate', calls: 'help', dcv: 'honest', ns: 'callin', grv: 'judge', detailMon: false },
+    wk: null, q: { scores: [] }, hiring: [], cand: [], bids: [], log: [], over: null, msgN: 0, plant: { rel: 0.8 }, insp: null, quarter: 0, lastPP: 0 };
+  /* 14 routes; regular days off rotate across the week */
+  const streets = ['Oak Hill', 'Riverside', 'Mill Street', 'Cedar Park', 'Old Town', 'Fairview', 'Lakeshore', 'Maple Row', 'Hillcrest', 'Depot Road', 'Westgate', 'Brookside', 'Pine Hollow', 'Sutton Farms'];
+  for (let i = 0; i < 14; i++) { const del = 430 + Math.round(sfRnd(s) * 210); s.routes.push({ id: 'C' + String(i + 1).padStart(2, '0'), n: streets[i], del, sb: 5.85 + (del - 430) / 210 * 0.45 + sfRnd(s) * 0.25, ns: i % 6, mounted: sfRnd(s) < 0.45, ev: 0, veh: null, ot: [], streak: 0, req: false, growth: i === 13 ? 1 : 0 }); }
+  /* vehicles: mostly old LLVs, a few new ones, two spares */
+  const vtypes = () => (sfRnd(s) < 0.7 ? 'LLV' : sfRnd(s) < 0.6 ? 'FFV' : 'NGDV');
+  for (let i = 0; i < 16; i++) { const t = i < 14 ? vtypes() : 'LLV'; s.veh.push({ id: 'V' + (100 + i), t, cond: t === 'NGDV' ? 95 : 45 + Math.round(sfRnd(s) * 40), shop: 0, route: i < 14 ? s.routes[i].id : null }); }
+  s.routes.forEach((r, i) => { r.veh = s.veh[i].id; });
+  /* regulars hold routes 1-13; route 14 is vacant and held down by an opting PTF */
+  for (let i = 0; i < 13; i++) { const r = sfRnd(s); const p = crPerson(s, 'reg', { route: s.routes[i].id, odl: r < 0.3 ? '12' : r < 0.42 ? 'ns' : 'none' }); p.fam[s.routes[i].id] = 1; s.routes.forEach(x => { if (x.id !== p.route) p.fam[x.id] = Math.round(sfRnd(s) * 30) / 100; }); s.ppl.push(p); }
+  [[0, 5, 5, '12'], [5, 10, 4, 'none']].forEach(([a, b, off, odl]) => { const p = crPerson(s, 't6', { str: s.routes.slice(a, b).map(r => r.id), off, odl, yrs: 8 + Math.floor(sfRnd(s) * 12) }); s.routes.forEach(x => { p.fam[x.id] = p.str.includes(x.id) ? 0.85 : Math.round(sfRnd(s) * 30) / 100; }); s.ppl.push(p); });
+  const unas = crPerson(s, 'reg', { route: null, unas: true, off: 3, odl: '12', yrs: 2 }); s.routes.forEach(x => { unas.fam[x.id] = 0.2 + Math.round(sfRnd(s) * 40) / 100; }); s.ppl.push(unas);
+  const ptf = crPerson(s, 'cca', { ptf: true, hold: 'C14', off: 2, yrs: 2.4 }); ptf.rate = crPayRate(ptf); s.routes.forEach(x => { ptf.fam[x.id] = x.id === 'C14' ? 0.9 : 0.15 + Math.round(sfRnd(s) * 25) / 100; }); s.ppl.push(ptf);
+  [5, 0, 1].forEach(off => { const p = crPerson(s, 'cca', { off }); s.routes.forEach(x => { p.fam[x.id] = Math.round(sfRnd(s) * 45) / 100; }); s.ppl.push(p); });
+  [6, 2, 5].forEach(off => s.ppl.push(crPerson(s, 'clk', { off })));
+  s.ppl.forEach(p => { p.rate = crPayRate(p); });
+  const stw = s.ppl.filter(p => p.kind === 'reg' && !p.unas).sort((a, b) => b.a.union - a.a.union)[0]; stw.steward = true; s.steward = stw.id; stw.a.union = Math.max(stw.a.union, 15);
+  s.routes.forEach(r => { r.ev = Math.round((r.sb + (33 + r.del * 0.45 / 18 + r.del * 0.55 / 8 + r.del / 70 + r.del * 0.13 * 0.25) / 60) * 100) / 100; });
+  crChoiceVacation(s, 2027);
+  s.wk = crNewWeek(s);
+  crMsg(s, 'pm', 'Welcome to Riverbend', `You're on a 204-B detail as acting supervisor at Riverbend Station: 14 city routes, ${s.ppl.filter(p => p.kind !== 'clk').length} carriers and 3 clerks. I'll review you every quarter. Keep the workhours near what the mail earns, the mail delivered, and the grievances down, and the permanent supervisor job is yours.\n\nPress CONTINUE to let your standing orders run a day, or PLAY TODAY to run it yourself.`, 'info');
+  crMsg(s, 'union', `Your steward: ${stw.n}`, `${stw.n} (${stw.yrs} years, ${stw.route}) is the NALC steward. Grievances over your decisions come through them, starting at Informal Step A with you.`, 'info');
+  if (!crWorkday(s.date)) s.date = crNextWork(s.date);
+  crMorning(s);
+  return s;
+}
+function crChoiceVacation(s, y) {
+  /* choice vacation: regulars pick weeks by seniority; LMOU here allows 2 carriers off a week (3 in summer) */
+  const per = {}, regs = s.ppl.filter(p => (p.kind === 'reg' || p.kind === 't6') && !p.gone).sort((a, b) => a.hire - b.hire);
+  for (const p of regs) {
+    p.leave = p.leave.filter(d => crYear(d) !== y);
+    let want = p.yrs < 3 ? 1 : 2, tries = 0;
+    while (want > 0 && tries++ < 30) {
+      const summer = sfRnd(s) < 0.6, wkStart = summer ? crDayN(y, 5, 1) + Math.floor(sfRnd(s) * 12) * 7 : crDayN(y, 0, 11) + Math.floor(sfRnd(s) * 48) * 7;
+      const sat = wkStart - ((crD(wkStart).getUTCDay() + 1) % 7), cap = summer ? 3 : 2;
+      if ((per[sat] || 0) >= cap || crExcl(sat + 3)) continue;
+      per[sat] = (per[sat] || 0) + 1; for (let d = 0; d < 7; d++) p.leave.push(sat + d); want--;
+    }
+  }
+}
+function crMsg(s, from, subj, body, pri, act, data) {
+  const m = { id: 'M' + (++s.msgN), date: s.date, from, subj, body, pri: pri || 'info', act: act || null, data: data || null, done: !act, read: false };
+  s.inbox.unshift(m); if (s.inbox.length > 120) s.inbox = s.inbox.filter((x, i) => i < 90 || !x.done);
+  return m;
+}
+const CR_FROM = { pm: 'Postmaster', district: 'District office', union: 'NALC steward', hr: 'HR / hiring', carrier: 'Carrier', vmf: 'Vehicle maintenance', oig: 'Inspector General', plant: 'The plant', customer: 'C360', safety: 'Safety', you: 'Your 204-B notes' };
+
+/* ---------- the morning: who's here, what came in ---------- */
+function crMorning(s) {
+  const n = s.date, wd = crD(n).getUTCDay(), dow = wd - 1, sea = crSeason(n), excl = crExcl(n);
+  s.diff = excl ? 'peak' : 'scs';
+  const D = { day: s.day, dow, date: n, phase: 'brief', calls: [], vol: {}, asg: {}, st: {}, ns: {}, req: {}, ev: [], t: 480, w: null, tacs: [], extraClerk: false, delayed: 0, pmeFail: [], lateCol: [], viol: [], grv: [], cmp: 0, log: [], res: null, notes: [], sea: sea.notes, excl };
+  if (s.gamed && sfRnd(s) < 0.12 * s.gamed) { D.audit = true; s.gamed = 0; D.calls.push({ t: '04:30', p: null, kind: 'audit', txt: 'The Inspector General is auditing your delayed-mail reporting today.' }); }
+  for (const p of s.ppl) {
+    p.sickToday = false;
+    if (p.gone) { D.st[p.id] = 'gone'; continue; }
+    if (p.academy > 0) { D.st[p.id] = 'train'; continue; }
+    if (p.inj > 0) { D.st[p.id] = 'inj'; continue; }
+    const off = p.kind === 'reg' && p.route ? stR(s, p.route).ns === dow : p.off === dow;
+    if (off) { D.st[p.id] = 'off'; continue; }
+    if (p.leave.includes(n)) { D.st[p.id] = 'al'; continue; }
+    if (p.kind === 'clk') { D.st[p.id] = sfRnd(s) < 0.03 ? 'sick' : 'work'; continue; }
+    const chance = (1 - p.att) * 0.55 + (sea.flu ? 0.012 : 0) + (p.wk > 48 ? 0.02 : 0) + (p.mor < 40 ? 0.03 : 0) + (s.day && crPrevLong(s, p) ? 0.015 : 0);
+    if (sfRnd(s) < chance) {
+      D.st[p.id] = 'sick'; p.sickToday = true; const fm = p.fmla && sfRnd(s) < 0.5; p.sicks.push({ d: n, fmla: fm });
+      D.calls.push({ t: sfClock(255 + Math.floor(sfRnd(s) * 80)), p: p.id, kind: 'sick', fmla: fm, txt: `${p.n} (${stKind(p)}${p.route ? ', ' + p.route : p.hold ? ', holding ' + p.hold : ''}) called in sick${fm ? ', FMLA-protected' : ''}. They owe you a PS 3971.` });
+    } else D.st[p.id] = 'work';
+  }
+  D.calls.sort((a, b) => a.t.localeCompare(b.t));
+  /* the plant: late trucks, and the odd day DPS doesn't run */
+  const rel = s.plant.rel - (sea.notes.includes('Peak season') ? 0.12 : 0) - (sea.winter ? 0.05 : 0);
+  D.late = sfRnd(s) > rel ? 20 + Math.round(sfRnd(s) * 60) : 0; D.arrive = 330 + D.late;
+  D.dpsFail = sfRnd(s) < 0.025;
+  if (D.dpsFail) D.calls.push({ t: '05:10', p: null, kind: 'plant', txt: 'The plant didn\'t run DPS for the station last night. Letters came in unsorted, and carriers will have to case them.' });
+  if (D.late) D.calls.push({ t: sfClock(D.arrive), p: null, kind: 'plant', txt: `The truck from the plant was ${D.late} minutes late.` });
+  D.wx = sea.summer && sfRnd(s) < 0.28 ? 'heat' : sea.winter && sfRnd(s) < 0.16 ? 'snow' : sfRnd(s) < 0.1 ? 'rain' : sea.dark ? 'dark' : 'clear';
+  const dowV = [1.12, 1.04, 0.95, 0.97, 1.0, 0.88][dow], dowP = [1.25, 1.07, 0.97, 0.95, 1.0, 0.94][dow];
+  for (const r of s.routes) {
+    const v = sea.L * dowV * (0.93 + sfRnd(s) * 0.14), pp = sea.P * dowP * (0.86 + sfRnd(s) * 0.28);
+    let dps = Math.round(r.del * 3.1 * v), cl = Math.round(r.del * 0.45 * v), fl = Math.round(r.del * 0.55 * v * sea.F), pc = Math.round(r.del * 0.13 * pp);
+    if (D.dpsFail) { cl += Math.round(dps * 0.6); dps = Math.round(dps * 0.4); }
+    const off = 33 + cl / 18 + fl / 8 + (cl + fl) / 70 + pc * 0.25;
+    let str = r.sb * 60 + (dps - r.del * 3.1) * 0.01 + (fl - r.del * 0.55) * 0.03 + (pc - r.del * 0.13) * 1.2;
+    if (D.wx === 'snow') str *= 1.12;
+    const pme = sfRnd(s) < (excl ? 0.35 : 0.2) ? 570 + Math.floor(sfRnd(s) * 6) * 30 : 0;
+    D.vol[r.id] = { dps, cl, fl, pc, off, str, W: (off + str) / 60, pme, pos: 0.5 };
+  }
+  /* vehicles: wear, breakdowns, the repair shop and the spare line */
+  const spares = s.veh.filter(v => !v.route && !v.shop);
+  for (const r of s.routes) {
+    const v = s.veh.find(x => x.id === r.veh); if (!v) continue;
+    v.cond = Math.max(5, v.cond - (v.t === 'LLV' ? 0.06 : 0.03));
+    if (!v.shop && sfRnd(s) < (100 - v.cond) / 2600) { v.shop = 2 + Math.floor(sfRnd(s) * 6); v.cond = Math.min(100, v.cond + 12); crMsg(s, 'vmf', `${v.id} (${r.id}) is in the shop`, `The ${v.t} on ${r.id} failed its morning check: a PS 4565 repair tag went in and the vehicle maintenance facility needs about ${v.shop} days.`, 'info'); }
+    if (v.shop) { const sp = spares.shift(); if (sp) D.notes.push(`${r.id} is running spare ${sp.id} while ${v.id} is in the shop.`); else { D.vol[r.id].str += 25; D.vol[r.id].W += 25 / 60; D.notes.push(`${r.id} has no vehicle and no spare left; the carrier waits for a swap.`); } }
+    if (D.wx === 'heat' && v.t === 'LLV' && sfRnd(s) < 0.02) D.notes.push(`Heat: the carrier on ${r.id} has an LLV with no air conditioning. Watch for heat illness.`);
+  }
+  s.D = D;
+  stDefaultPlan(s, D);
+  for (const r of s.routes) {
+    const a = D.asg[r.id]; if (!a.who) continue; const p = stP(s, a.who); if (p.kind === 'cca') continue;
+    const h = D.vol[r.id].W * stF(p, r.id) + stWait(s, D) / 60;
+    if (h > 8.1) D.req[r.id] = { who: p.id, h: Math.max(0.25, stQ((h - 8) * p.pad)) };
+  }
+}
+function crPrevLong(s, p) { return p.otd > 2; }
+function crDayLabel(s, D) { return `${crFmt(D.date, true).toUpperCase()}${D.excl ? ' · PEAK' : ''}`; }
+
+/* ---------- delegated days: your standing orders run it ---------- */
+function crAutoDay(s) {
+  const D = s.D, o = s.orders; D.auto = true;
+  D.talk = o.talk === 'rotate' ? ['safety', 'scan', 'committed'][s.day % 3] : o.talk;
+  stAuto(s, D);
+  if (o.ns === 'never') { Object.keys(D.ns).forEach(id => { delete D.ns[id]; s.routes.forEach(r => { if (D.asg[r.id].who === id) D.asg[r.id].who = null; }); }); }
+  if (o.clerk === 'auto' && stDUT(s, D) > ST_START + 5) D.extraClerk = true;
+  if (o.pme === 'always') { const L = stLoad(s, D); s.routes.forEach(r => { const V = D.vol[r.id], a = D.asg[r.id]; if (V.pme && !a.pmeRun) { const at = stPmeAt(s, D, r.id); if (at && at < V.pme) { const c = Object.keys(L).filter(id => id !== a.who && L[id].h + 0.5 <= stCap(stP(s, id)) - 0.25).sort((x, y) => L[x].h - L[y].h)[0]; if (c) { a.pmeRun = c; L[c].h += 0.5; } } } }); }
+  /* empty routes nobody covered get curtailed by the stand-in */
+  stDispatch(s, D);
+  while (!stStreetDone(D)) {
+    let e; while ((e = stNextEvent(D))) {
+      if (!D.w[e.pid] || stET(D, e.pid) - 30 <= e.t) { e.done = true; continue; }
+      const ev = stEvent(s, D, e), pick = crPick(ev, e.type, o);
+      const out = pick.fx(); e.done = true; D.log.push({ t: sfClock(e.t), title: ev.title, out, sev: 'info' });
+    }
+    D.t += 30;
+  }
+  stFinishStreet(s, D);
+  const skill = 0.88 + (s.you.rank ? 0.05 : 0);
+  D.tacs.forEach(x => {
+    if (x.type === 'dcv') { x.done = x.opts.find(op => (o.dcv === 'honest') === /^Report all/.test(op.t)) || x.opts[0]; return; }
+    x.done = sfRnd(s) < skill ? x.opts.find(op => op.ok) : x.opts[Math.floor(sfRnd(s) * x.opts.length)];
+  });
+  stCloseDay(s, D);
+}
+function crPick(ev, type, o) {
+  const ok = ev.opts.filter(x => !x.dis), byT = re => ok.find(x => re.test(x.t));
+  if (type === 'behind') return (o.calls === 'help' && byT(/^Send /)) || (o.calls === 'curtail' && byT(/curtail/i)) || byT(/^Authorize/) || ok[0];
+  if (type === 'dog') return byT(/^Curtail/) || ok[0];
+  if (type === 'stc') return byT(/^Pull the scan/) || ok[0];
+  if (type === 'vehicle') return byT(/spare/) || ok[0];
+  if (type === 'sick') return byT(/^Give/) || ok[0];
+  if (type === 'steward') return byT(/^Approve/) || ok[0];
+  return ok[0];
+}
+
+/* ---------- after every day: the long game ---------- */
+function crAfterDay(s) {
+  const D = s.D, R = D.res, n = s.date;
+  /* people: familiarity, fatigue streaks, leave balances, injuries */
+  for (const p of s.ppl) {
+    if (p.gone) continue;
+    const row = D.rows && D.rows.find(r => r.id === p.id);
+    if (row) {
+      p.days++; p.otd = row.h > 9 ? p.otd + 1 : Math.max(0, p.otd - 1);
+      const parts = (D.plan[p.id] || { parts: [] }).parts; parts.forEach(x => { p.fam[x.r] = Math.min(1, (p.fam[x.r] || 0) + (x.k === 'main' ? 0.06 : 0.03)); });
+      if (p.train) { p.train--; if (!p.train) delete p.train; }
+      if (p.kind === 'cca' && !p.ptf) p.al += row.h / 20; /* CCAs earn annual leave by hours worked */
+    }
+    if (D.st[p.id] === 'sick' && p.kind !== 'cca') { if (p.sl >= 8) p.sl -= 8; else p.lwop = (p.lwop || 0) + 8; }
+    if (D.st[p.id] === 'al') p.al = Math.max(0, p.al - 8);
+    if (p.kind !== 'clk') { const base = 42 + p.a.attitude * 1.6 - (p.otd > 3 ? 8 : 0); p.mor = sfClamp(p.mor + (base - p.mor) * 0.06, 0, 100); }
+    if (p.inj > 0) p.inj--;
+    if (p.academy > 0) { p.academy--; if (!p.academy) { p.train = 10; crMsg(s, 'hr', `${p.n} starts on the floor`, `${p.n} finished the academy and driver training. Expect them to be slow for about two weeks of on-the-job instruction. Their 90-day probation runs to ${crFmt(p.probEnd)}.`, 'info'); } }
+  }
+  if (D.injury) { const p = s.ppl.find(x => x.n === D.injury); if (p) { p.inj = 8 + Math.floor(sfRnd(s) * 25); crMsg(s, 'safety', `Injury: ${p.n}`, `${p.n} was bitten by a dog. The accident is in EHS (PS 1769) and a CA-1 claim is filed. They're out about ${p.inj} workdays. The district safety office wants to know why the carrier was sent back in.`, 'warn'); s.you.trust -= 4; } }
+  /* grievances born today land at Informal Step A */
+  D.grv.forEach(g => crNewGrievance(s, g, true));
+  if (D.viol.length) D.viol.forEach(v => crNewGrievance(s, v, true, 'viol'));
+  /* special-inspection tracking (M-39 271.g): more than 30 minutes of overtime or help on the regular's route */
+  for (const r of s.routes) {
+    const reg = s.ppl.find(p => p.route === r.id && !p.gone); if (!reg || !D.w || !D.w[reg.id] || D.asg[r.id].who !== reg.id) continue;
+    const row = D.rows.find(x => x.id === reg.id), aux = D.asg[r.id].piv.reduce((a, x) => a + x.h, 0);
+    if ((row && row.h > 8.5) || aux > 0.5) r.ot.push(n);
+  }
+  /* week accounting */
+  const w = s.wk; w.days++; w.pay += R.pay; w.earned += R.earned; w.ot += R.ot; w.delayed += D.delayed; w.pme += D.pmeFail.length; w.grv += R.grv.length; w.viol += R.viol.length; w.cmp += D.cmp; w.late += D.lateCol.length; w.last += R.last; w.sc += R.sc; w.dut += stDUT(s, D);
+  s.day++;
+  /* move the calendar */
+  const prev = n; s.date = crNextWork(n);
+  crBetween(s, prev, s.date);
+  crMorning(s);
+}
+function crNewWeek(s) { return { start: s.date, days: 0, pay: 0, earned: 0, ot: 0, delayed: 0, pme: 0, grv: 0, viol: 0, cmp: 0, late: 0, last: 0, sc: 0, dut: 0 }; }
+/* everything that happens on the days between two workdays: week ends, pay periods, months, quarters, years */
+function crBetween(s, a, b) {
+  for (let d = a + 1; d <= b; d++) {
+    const dt = crD(d), wd = dt.getUTCDay(), md = dt.getUTCDate(), m = dt.getUTCMonth();
+    if (wd === 6) crWeekEnd(s, d);                  /* a new service week starts Saturday */
+    if (wd === 6 && (d - s.lastPP) >= 14) { s.lastPP = d; crPayPeriod(s); }
+    if (md === 1) crMonth(s, d, m);
+    if (md === 1 && m % 3 === 0) crQuarter(s, d, m);
+    if (m === 11 && md === 15) crMsg(s, 'pm', 'ODL sign-ups for January', 'Carriers sign the Overtime Desired Lists in the two weeks before the quarter. Check the staff list on the 1st to see who changed.', 'info');
+    if (md === 1 && m === 0) crYearTurn(s, dt.getUTCFullYear());
+  }
+  crDaily(s);
+}
+function crWeekEnd(s, d) {
+  const w = s.wk; if (w.days) {
+    const ratio = w.pay / w.earned, sc = Math.round(w.sc / w.days), g = sc >= 88 ? 'A' : sc >= 76 ? 'B' : sc >= 62 ? 'C' : sc >= 48 ? 'D' : 'F';
+    const row = { start: w.start, days: w.days, ratio: Math.round(ratio * 100), ot: Math.round(w.ot), otPct: Math.round(w.ot / Math.max(1, w.days * 13 * 8) * 1000) / 10, delayed: w.delayed, pme: w.pme, grv: w.grv, viol: w.viol, cmp: Math.ceil(w.cmp), late: w.late, last: Math.round(w.last / w.days), dut: Math.round(w.dut / w.days), sc, g, pay: Math.round(w.pay) };
+    s.weeks.push(row); if (s.weeks.length > 160) s.weeks.shift(); s.q.scores.push(sc);
+    s.you.trust = sfClamp(s.you.trust + (sc - 66) / 14 + (55 - s.you.trust) * 0.03, 0, 100);
+    const praise = sc >= 85 ? 'Nice week. Keep it there.' : sc >= 70 ? 'Acceptable. Watch the overtime.' : sc >= 55 ? 'Not good. I need a plan for your workhours and your late carriers.' : 'This is a problem week. The district manager asked about Riverbend by name.';
+    crMsg(s, 'district', `Weekly telecon: grade ${g}`, `Week of ${crFmt(w.start)}: ${w.days} delivery days.\n\nWorkhours vs earned: ${row.ratio}%\nOvertime: ${row.ot} hours (${row.otPct}% of hours)\nDelayed mail: ${row.delayed.toLocaleString('en-US')} pieces\nExpress failures: ${row.pme}\nLast carrier back (avg): ${sfClock(row.last - 15)}\nGrievances filed: ${row.grv}\n\n${praise}`, sc < 55 ? 'warn' : 'info');
+  }
+  s.ppl.forEach(p => { p.wk = 0; });
+  s.wk = crNewWeek(s); s.wk.start = d;
+  /* the 271.g check runs on full weeks */
+  for (const r of s.routes) {
+    const days = r.ot.filter(x => x > d - 7 && x <= d).length; r.ot = r.ot.filter(x => x > d - 7);
+    if (crExcl(d - 3) && crD(d).getUTCMonth() === 11) continue; /* December doesn't count either way */
+    r.streak = days >= 3 ? r.streak + 1 : 0;
+    const reg = s.ppl.find(p => p.route === r.id && !p.gone);
+    if (r.streak >= 6 && !r.req && reg && sfRnd(s) < 0.6) {
+      r.req = true;
+      crMsg(s, 'carrier', `${reg.n} requests a special inspection`, `${reg.n} says ${r.id} has needed more than 30 minutes of overtime or help on 3+ days a week for 6 straight weeks, and is asking for a special mail count and inspection under M-39 271.g. Once requested, it has to be completed within 4 weeks.`, 'act', 'insp', { r: r.id, due: d + 28 });
+    }
+  }
+}
+function crPayPeriod(s) {
+  for (const p of s.ppl) {
+    if (p.gone || p.kind === 'cca' && !p.ptf) continue;
+    p.al += p.yrs < 3 ? 4 : p.yrs < 15 ? 6 : 8; p.sl += 4; /* ELM 512.311 / 513.21 */
+  }
+}
+function crMonth(s, d, m) {
+  /* new construction grows a route; a new vehicle may arrive; the plant has a good or bad month */
+  if (sfRnd(s) < 0.35) { const r = s.routes[Math.floor(sfRnd(s) * s.routes.length)], add = 6 + Math.floor(sfRnd(s) * 22); r.del += add; r.sb += add / 210 * 0.45 * 0.9; crMsg(s, 'district', `New deliveries on ${r.id}`, `Address management added ${add} new deliveries to ${r.id} (${r.n}): new construction. Its workload goes up from here.`, 'info'); }
+  s.plant.rel = sfClamp(0.8 + (sfRnd(s) - 0.5) * 0.2, 0.62, 0.93);
+  if (sfRnd(s) < 0.22) {
+    const old = s.veh.filter(v => v.t === 'LLV' && v.route).sort((a, b) => a.cond - b.cond)[0];
+    if (old) crMsg(s, 'vmf', 'A new vehicle is here', `The district delivered a new ${sfRnd(s) < 0.6 ? 'NGDV (electric, with air conditioning)' : 'Ford E-Transit'}. The worst LLV on the lot is ${old.id} on ${old.route} at ${old.cond}% condition. Assign the new one to that route?`, 'act', 'newveh', { old: old.id });
+  }
+  /* the monthly look from your postmaster */
+  const last4 = s.weeks.slice(-4); if (last4.length) { const avg = Math.round(last4.reduce((a, w) => a + w.sc, 0) / last4.length); crMsg(s, 'pm', `${CR_MON[(m + 11) % 12]} review`, `Your last four weeks averaged ${avg}. ${avg >= 80 ? 'The district is noticing. Good.' : avg >= 65 ? 'Steady. Push the workhours down and get your last carrier in earlier.' : 'I need to see improvement before the quarterly review.'}`, avg < 60 ? 'warn' : 'info'); }
+}
+function crQuarter(s, d, m) {
+  const sc = s.q.scores, wavg = sc.length ? sc.reduce((a, b) => a + b, 0) / sc.length : 70, avg = Math.round(wavg * 0.65 + s.you.trust * 0.35); s.q.scores = [];
+  if (s.quarter++ === 0 && sc.length < 6) return;
+  const grvPend = s.grv.filter(g => !g.done).length, R = s.you, rk = CR_RANKS[R.rank];
+  R.evals.push({ d, avg, rank: R.rank });
+  let note;
+  if (avg >= 78 && R.rank < 3) {
+    const next = CR_RANKS[R.rank + 1], waited = R.evals.filter(e => e.rank === R.rank).length;
+    if (R.rank === 0 || waited >= (R.rank === 1 ? 3 : 4)) { R.rank++; R.since = d; R.warn = 0; note = `Quarter average ${avg}. Congratulations: you're promoted to ${next.n}.`; crMsg(s, 'pm', `Promotion: ${next.t}`, note + (R.rank === 3 ? ' Riverbend is yours to run.' : ''), 'good'); return; }
+    note = `Quarter average ${avg}. Strong. Keep it up and the ${next.t} job is next.`;
+  } else if (avg < 55) { R.warn++; note = R.warn >= 2 ? `Quarter average ${avg}, the second bad quarter in a row.` : `Quarter average ${avg}. This is your warning: one more quarter like this and I make a change.`; }
+  else { R.warn = 0; note = `Quarter average ${avg}. You're holding the station. ${grvPend ? grvPend + ' grievances are still open.' : ''}`; }
+  if (R.warn >= 2) { s.over = { kind: R.rank === 0 ? 'detail' : 'removed', d, avg }; crMsg(s, 'pm', R.rank === 0 ? 'Your detail is over' : 'You\'re being reassigned', R.rank === 0 ? 'I\'m ending your 204-B detail. You\'re back to carrying mail on Monday.' : 'The district is moving you out of Riverbend.', 'warn'); return; }
+  crMsg(s, 'pm', 'Quarterly review', note, avg < 55 ? 'warn' : 'info');
+  /* quarterly ODL sign-up changes */
+  s.ppl.filter(p => (p.kind === 'reg' || p.kind === 't6') && !p.gone).forEach(p => { if (sfRnd(s) < 0.12) { const o = p.odl; p.odl = p.mor < 45 ? 'none' : sfRnd(s) < 0.5 ? '12' : sfRnd(s) < 0.5 ? 'ns' : 'none'; if (o !== p.odl) crLog(s, `${p.n} switched lists: ${stOdl(Object.assign({}, p, { odl: o }))} to ${stOdl(p)}.`); } });
+}
+function crYearTurn(s, y) {
+  s.ppl.forEach(p => { p.leave = p.leave.filter(d => d >= s.date - 7); p.sicks = p.sicks.filter(k => k.d > s.date - 400); p.hist = []; if (p.gone) return; p.age++; p.yrs++; p.rate = crPayRate(p); p.al = Math.min(p.al, p.kind === 'cca' ? p.al : 440); });
+  s.ppl = s.ppl.filter(p => !p.gone || p.gone > s.date - 400 || true).filter((p, i, arr) => !p.gone || arr.length < 60);
+  s.grv = s.grv.filter(g => !g.done || g.filed > s.date - 400);
+  crChoiceVacation(s, y);
+  crMsg(s, 'pm', `Happy New Year, ${y}`, 'Choice vacation picks are in for the year (by seniority, two carriers a week, three in summer). Step increases took effect.', 'info');
+}
+function crLog(s, t) { s.log.unshift({ d: s.date, t }); if (s.log.length > 80) s.log.length = 80; }
+/* small daily churn: leave requests, quits, retirements, discipline flags, hiring arrivals, grievance clocks */
+function crDaily(s) {
+  const n = s.date;
+  /* annual leave requests (PS 3971) for a day 1-6 weeks out */
+  if (sfRnd(s) < 0.12) {
+    const p = s.ppl.filter(x => (x.kind === 'reg' || x.kind === 't6') && !x.gone && x.al >= 8)[Math.floor(sfRnd(s) * 12)];
+    if (p) { let d = n + 7 + Math.floor(sfRnd(s) * 35); while (!crWorkday(d)) d++; const off = s.ppl.filter(x => x.leave.includes(d)).length;
+      crMsg(s, 'carrier', `Leave request: ${p.n}`, `${p.n} asks for annual leave on ${crFmt(d, true)} (${p.al} hours on the books). ${off} carrier${off === 1 ? ' is' : 's are'} already off that day. Your LMOU guarantees at most 2 carriers off a day outside choice vacation.`, 'act', 'leave', { p: p.id, d }); }
+  }
+  /* CCAs burn out and quit; career carriers retire */
+  for (const p of s.ppl) {
+    if (p.gone) continue;
+    if (p.kind === 'cca' && !p.ptf && p.mor < 35 && sfRnd(s) < 0.025) { crGone(s, p, `${p.n} (CCA) resigned. Exit note: "${p.otd > 3 ? 'Twelve-hour days every day.' : 'Too much, for too little.'}"`); continue; }
+    if (p.kind === 'cca' && !p.ptf && !p.probEnd && n - p.hire >= 730) { p.ptf = true; p.rate = crPayRate(p); p.al = 0; crMsg(s, 'hr', `${p.n} converted to career`, `${p.n} reached 24 months of relative standing and converted to part-time flexible (PTF) career status, per the CCA conversion memo. Their annual leave was paid out; they now earn sick and annual leave like any career carrier.`, 'good'); }
+    if (p.probEnd && n >= p.probEnd) { delete p.probEnd; crLog(s, `${p.n} finished probation.`); }
+    if ((p.kind === 'reg' || p.kind === 't6') && !p.retire && ((p.age >= 57 && p.yrs >= 30) || (p.age >= 60 && p.yrs >= 20) || (p.age >= 62 && p.yrs >= 5)) && sfRnd(s) < 0.0025) {
+      p.retire = n + 60; crMsg(s, 'hr', `${p.n} is retiring`, `${p.n} (${p.age}, ${p.yrs} years) put in retirement papers, effective ${crFmt(p.retire)}.${p.route ? ` ${p.route} will be posted for bid.` : ''}`, 'info');
+    }
+    if (p.retire && n >= p.retire) crRetire(s, p);
+  }
+  /* bids close after 10 days: senior bidder wins (Art. 41.1) */
+  s.bids = s.bids.filter(b => { if (n < b.close) return true; crAwardBid(s, b); return false; });
+  /* hires arrive */
+  s.hiring = s.hiring.filter(h => { if (n < h.due) return true; crCandidates(s); return false; });
+  /* discipline flags: attendance patterns and scan integrity */
+  if (sfRnd(s) < 0.08) {
+    const p = s.ppl.find(x => !x.gone && x.kind !== 'clk' && !x.flagged && x.sicks.filter(k => k.d > n - 90 && !k.fmla).length >= 4);
+    if (p) { p.flagged = n; crMsg(s, 'you', `Attendance: ${p.n}`, `${p.n} has ${p.sicks.filter(k => k.d > n - 90 && !k.fmla).length} unscheduled sick days in the last 90 days (FMLA-protected days not counted). ${p.fmla ? 'They do have FMLA certification on file for some absences.' : ''}`, 'act', 'disc', { p: p.id, why: 'attendance' }); }
+  }
+  if (sfRnd(s) < 0.05) {
+    const p = s.ppl.find(x => !x.gone && x.stc && !x.flaggedStc && x.kind !== 'clk');
+    if (p) { p.flaggedStc = n; crMsg(s, 'oig', `Scan integrity report: ${p.n}`, `The scan data integrity report shows ${p.n} making stop-the-clock scans at the station instead of at the delivery address, ${2 + Math.floor(sfRnd(s) * 9)} times this month.`, 'act', 'disc', { p: p.id, why: 'scans' }); }
+  }
+  /* grievance clocks: if you never met, it moves up without you */
+  const go = (s.orders && s.orders.grv) || 'judge';
+  for (const g of s.grv) if (!g.done && g.step === 'infA' && n === g.due && go !== 'wait') {
+    const how = go === 'settle' ? 'settle' : go === 'deny' ? 'deny' : g.merit > 0.65 ? 'settle' : g.merit > 0.4 ? 'half' : 'deny';
+    const r = crGrvAct(s, g, how); crLog(s, `${g.id}: your stand-in held Informal Step A on the last day. ${r || ''}`);
+    s.inbox.forEach(m => { if (m.act === 'grv' && m.data && m.data.g === g.id) m.done = true; });
+  }
+  for (const g of s.grv) if (!g.done && g.step === 'infA' && n > g.due) crEscalate(s, g, 'You never held the Informal Step A meeting, so the union appealed to Formal Step A.');
+  for (const g of s.grv) if (!g.done && g.step === 'up' && n >= g.decide) crDecideUp(s, g);
+  /* decisions you sat on resolve themselves, usually badly */
+  for (const m of s.inbox) {
+    if (m.done || !m.act) continue; const d = m.data || {};
+    if (m.act === 'leave' && d.d <= n) { const p = stP(s, d.p); if (p) p.mor -= 6; m.done = true; m.result = 'You never answered the 3971 before the day came. The carrier came to work angry.'; }
+    else if (m.act === 'disc' && n - m.date > 30) { m.done = true; m.result = 'Too much time passed. Discipline has to be timely to hold up, so this one is gone.'; const p = stP(s, d.p); if (p) { delete p.flagged; } }
+    else if (m.act === 'hire' && n - m.date > 21) { m.done = true; s.cand = []; m.result = 'The candidates took other jobs while you waited.'; }
+    else if (m.act === 'insp' && n > d.due) { m.done = true; m.result = 'The 4-week window passed without the inspection.'; crNewGrievance(s, `special inspection on ${d.r} not done within 4 weeks of request (M-39 271.g)`, true); }
+    else if ((m.act === 'adjust' || m.act === 'newveh') && n - m.date > 30) { m.done = true; m.result = 'You let it sit; nothing changed.'; }
+  }
+  /* special inspections due */
+  if (s.insp && n >= s.insp.end) crInspDone(s);
+  /* repairs */
+  s.veh.forEach(v => { if (v.shop > 0) v.shop--; });
+  crDailyExtra(s);
+}
+function crGone(s, p, why) {
+  p.gone = true; crMsg(s, 'hr', why.split('.')[0], why, 'warn');
+  s.routes.forEach(r => { if (p.route === r.id) { p.route = null; crPost(s, r.id); } });
+  if (p.hold) delete p.hold;
+}
+function crRetire(s, p) { const r = p.route; crGone(s, p, `${p.n} retired after ${p.yrs} years.`); if (r) crLog(s, `${r} is vacant and posted for bid.`); }
+function crPost(s, rid) { s.bids.push({ r: rid, close: s.date + 10 }); crMsg(s, 'hr', `${rid} posted for bid`, `${rid} is posted for 10 days. The senior qualified bidder gets it (Article 41.1). Until then someone can opt on it as a hold-down.`, 'info'); }
+function crAwardBid(s, b) {
+  const pool = s.ppl.filter(p => !p.gone && p.kind === 'reg' && (p.unas || sfRnd(s) < 0.15) && p.route !== b.r).sort((a, x) => a.hire - x.hire);
+  let w = pool[0];
+  if (!w) { w = s.ppl.filter(p => !p.gone && p.ptf).sort((a, x) => a.hire - x.hire)[0]; if (w) { w.kind = 'reg'; w.ptf = false; delete w.hold; w.rate = crPayRate(w); crMsg(s, 'hr', `${w.n} goes full-time`, `Nobody bid on ${b.r}. ${w.n}, the senior PTF, is converted to full-time regular and assigned to it.`, 'good'); } }
+  if (!w) { crMsg(s, 'hr', `No bidders for ${b.r}`, `${b.r} drew no bids and there's no PTF to convert. It stays vacant: cover it daily, or request a hire.`, 'warn'); return; }
+  const oldR = w.route; if (w.kind === 't6') { w.str = null; w.kind = 'reg'; } w.unas = false; w.route = b.r; w.off = undefined; delete w.hold;
+  s.ppl.forEach(p => { if (p.hold === b.r) delete p.hold; });
+  crMsg(s, 'hr', `${b.r} awarded to ${w.n}`, `${w.n} (${Math.floor(w.yrs)} years) is the senior bidder and takes ${b.r}.${oldR ? ' ' + oldR + ' opens up behind them.' : ''}`, 'info');
+  if (oldR) crPost(s, oldR);
+}
+function crRequestHire(s) {
+  if (s.hiring.length) return 'A hiring request is already in with HR.';
+  const crew = s.ppl.filter(p => !p.gone && p.kind !== 'clk').length, cap = s.routes.length + 6;
+  if (crew >= cap) return `District says no: ${crew} carriers for ${s.routes.length} routes is already a full complement.`;
+  const wks = 4 + Math.floor(sfRnd(s) * 4); s.hiring.push({ due: s.date + wks * 7 }); crLog(s, 'You requested a CCA hire.');
+  return `HR says about ${wks} weeks: posting, the entrance exam, background and drug checks.`;
+}
+function crCandidates(s) {
+  s.cand = [0, 1, 2].map(() => { const p = crPerson(s, 'cca', { yrs: 0, age: 21 + Math.floor(sfRnd(s) * 25) }); p.scout = CR_ATTR.map(([k]) => k).filter(() => sfRnd(s) < 0.45); return p; });
+  crMsg(s, 'hr', 'CCA candidates are ready', 'HR has three candidates who passed the exam and background check. Interviews only tell you so much: you can see a few of each one\'s ratings. Pick one to hire.', 'act', 'hire', {});
+}
+function crHire(s, i) {
+  const p = s.cand[i]; if (!p) return; s.cand = [];
+  p.hire = s.date; p.academy = 10; p.probEnd = s.date + 90; p.off = [0, 1, 2, 3, 4, 5][Math.floor(sfRnd(s) * 6)]; delete p.scout; p.mor = 75;
+  s.routes.forEach(r => { p.fam[r.id] = 0; }); s.ppl.push(p);
+  crMsg(s, 'hr', `${p.n} hired`, `${p.n} is hired as a CCA and goes to the carrier academy and driver training first (about two weeks). They're on 90-day probation.`, 'good');
+}
+
+/* ---------- grievances on your desk ---------- */
+const CR_GRV_KIND = [
+  [/mandated/, '8.5.G', 'Mandated off the list', 0.85, 1.5 * 2],
+  [/pay\/clock-ring/, '8 / ELM 432', 'Pay error', 0.8, 1.5],
+  [/steward time/, '17.3', 'Steward time denied', 0.75, 0],
+  [/PDI over a scan/, '16.1', 'Discipline without cause', 0.85, 0],
+  [/past their|limit/, '8.5.G / 8.4.G', 'Hours limit', 0.95, 1],
+];
+function crNewGrievance(s, txt, merit, kind) {
+  const k = CR_GRV_KIND.find(x => x[0].test(txt)) || [null, '8', 'Contract violation', 0.7, 1];
+  const rate = 34, rem = Math.round(k[4] * rate * (0.8 + sfRnd(s) * 0.6));
+  const g = { id: 'G' + (s.grv.length + 1), filed: s.date, due: s.date + 14, step: 'infA', art: k[1], t: k[2], txt, merit: k[3], rem, done: false, out: null };
+  s.grv.push(g);
+  crMsg(s, 'union', `Grievance ${g.id}: ${g.t}`, `${stP(s, s.steward) ? stP(s, s.steward).n : 'The steward'} wants an Informal Step A meeting on: ${txt}.\n\nArticle ${g.art}. Requested remedy: ${rem ? sfMoney(rem) : 'cease and desist'}. You have until ${crFmt(g.due)} to meet.`, 'act', 'grv', { g: g.id });
+}
+function crFrivolous(s) {
+  const g = { id: 'G' + (s.grv.length + 1), filed: s.date, due: s.date + 14, step: 'infA', art: '8.5.C', t: 'Overtime equitability', txt: 'an ODL carrier says overtime wasn\'t shared equitably this quarter (the posted overtime sheets show it was)', merit: 0.15, rem: Math.round(6 * 51), done: false, out: null };
+  s.grv.push(g);
+  crMsg(s, 'union', `Grievance ${g.id}: ${g.t}`, `The steward files on behalf of a carrier: ${g.txt}. Requested remedy: ${sfMoney(g.rem)}.`, 'act', 'grv', { g: g.id });
+}
+function crGrvAct(s, g, how) {
+  const stw = stP(s, s.steward);
+  if (how === 'settle') { g.done = true; g.out = 'settled'; s.tot.pay += g.rem; s.tot.settled += g.rem; s.wk.pay += g.rem; s.you.lm = sfClamp(s.you.lm + 4, 0, 100); if (g.merit < 0.4) s.you.trust -= 3; return `Settled at Informal Step A for ${g.rem ? sfMoney(g.rem) : 'a cease and desist'}. ${g.merit < 0.4 ? 'Your postmaster asks why you paid on a weak grievance.' : 'The steward appreciates not having to take it up.'}`; }
+  if (how === 'half') { if (sfRnd(s) < 1 - g.merit * 0.6) { g.done = true; g.out = 'half'; s.tot.pay += g.rem / 2; s.tot.settled += g.rem / 2; s.wk.pay += g.rem / 2; return `${stw ? stw.n : 'The steward'} takes half: ${sfMoney(g.rem / 2)}.`; } crEscalate(s, g, 'The steward turned down half and appealed to Formal Step A.'); return 'The steward turned down your offer and appealed.'; }
+  crEscalate(s, g, 'You denied it at Informal Step A. The union appealed to Formal Step A.'); s.you.lm = sfClamp(s.you.lm - 3, 0, 100);
+  return 'Denied. It goes to Formal Step A between the branch president and your postmaster, then Step B if needed.';
+}
+function crEscalate(s, g, why) { g.step = 'up'; g.decide = s.date + 21 + Math.floor(sfRnd(s) * 21); crLog(s, `${g.id}: ${why}`); }
+function crDecideUp(s, g) {
+  g.done = true;
+  if (sfRnd(s) < g.merit) { const cost = Math.round(g.rem * 1.25); g.out = 'lost'; s.tot.pay += cost; s.wk.pay += cost; s.you.trust -= 4 + Math.min(6, cost / 400); crMsg(s, 'pm', `${g.id} lost at Step B`, `The Step B team sustained grievance ${g.id} (${g.t}) and awarded ${cost ? sfMoney(cost) : 'a cease and desist'}. That's ${g.rem ? 'more than it would have cost to settle' : 'on your record now'}.`, 'warn'); }
+  else { g.out = 'won'; s.you.trust += 2; crMsg(s, 'pm', `${g.id} denied at Step B`, `The Step B team denied grievance ${g.id} (${g.t}). Good call holding firm on that one.`, 'good'); }
+}
+
+/* ---------- discipline: just cause ---------- */
+function crDiscipline(s, pid, why, interview, level) {
+  const p = stP(s, pid); if (!p) return '';
+  const active = p.disc.filter(x => x.d > s.date - 730), steps = ['discussion', 'LOW', '7-day', '14-day', 'removal'], top = active.reduce((a, x) => Math.max(a, steps.indexOf(x.lv)), -1), li = steps.indexOf(level);
+  const fmlaCounted = why === 'attendance' && p.sicks.some(k => k.d > s.date - 90 && k.fmla);
+  let risk = 0.15; if (!interview) risk += 0.45; if (li > top + 1) risk += 0.3; if (level === 'removal' && li > top + 1) risk += 0.2; if (fmlaCounted && li > 0) risk += 0.15;
+  p.mor = sfClamp(p.mor - (li + 1) * 5, 0, 100);
+  if (level !== 'none') p.disc.push({ d: s.date, lv: level, why });
+  if (why === 'scans' && (interview || li >= 1)) p.stc = false;
+  if (why === 'attendance' && li >= 1) p.a.rel = Math.min(20, p.a.rel + 2);
+  crDerive(p); delete p.flagged;
+  if (level === 'removal') { if (li > top + 1 || !interview) { crNewGrievance(s, `${p.n} removed without progressive discipline or a proper investigation (Article 16)`, true); s.grv[s.grv.length - 1].merit = 0.92; s.grv[s.grv.length - 1].rem = Math.round(p.rate * 80); return `${p.n} gets a notice of removal. The union grieves it immediately; under the Step B memo they generally stay on the clock until Step B decides.`; } crGone(s, p, `${p.n} was removed from the Postal Service.`); return 'The removal is upheld through review. They\'re gone.'; }
+  if (level !== 'none' && level !== 'discussion' && sfRnd(s) < risk) { crNewGrievance(s, `discipline of ${p.n} lacks just cause (${!interview ? 'no investigative interview' : li > top + 1 ? 'skipped progressive steps' : 'disputed facts'})`, true); s.grv[s.grv.length - 1].merit = Math.min(0.95, 0.35 + risk); s.grv[s.grv.length - 1].rem = 0; }
+  return { none: 'You let it go for now.', discussion: `You held an official discussion with ${p.n} (Article 16.2). It isn't discipline and isn't grievable.`, LOW: `${p.n} gets a Letter of Warning.`, '7-day': `${p.n} gets a 7-day no-time-off suspension: they keep working and get paid, but it's serious discipline on the record.`, '14-day': `${p.n} gets a 14-day no-time-off suspension.` }[level];
+}
+
+/* ---------- special inspections and route adjustments ---------- */
+function crInspStart(s, rid) { if (s.insp) return 'You\'re already running a count on another route.'; s.insp = { r: rid, end: crNextWork(crNextWork(crNextWork(crNextWork(crNextWork(s.date))))) }; crLog(s, `Mail count and inspection started on ${rid}.`); return `The count week on ${rid} runs through ${crFmt(s.insp.end)}. You'll walk with the carrier one day (PS 3999 street time) and the office time gets counted on PS 1838.`; }
+function crInspDone(s) {
+  const r = stR(s, s.insp.r); s.insp = null;
+  const ev = Math.round((r.sb + (33 + r.del * 0.45 / 18 + r.del * 0.55 / 8 + r.del / 70 + r.del * 0.13 * 0.25) / 60) * 100) / 100; r.ev = ev; r.req = false; r.streak = 0;
+  const light = s.routes.filter(x => x.id !== r.id).map(x => ({ x, ev: x.ev })).sort((a, b) => a.ev - b.ev)[0];
+  crMsg(s, 'district', `Inspection result: ${r.id}`, `${r.id} evaluates at ${stHM(ev)} a day (${r.del} deliveries). ${ev > 8.2 ? `That's over 8 hours, so the route needs an adjustment. ${light.x.id} is the lightest nearby route at about ${stHM(light.ev)}.` : 'It\'s within 8 hours; no adjustment needed.'}`, ev > 8.2 ? 'act' : 'info', ev > 8.2 ? 'adjust' : null, ev > 8.2 ? { r: r.id, to: light.x.id } : null);
+}
+function crAdjust(s, rid, to, n) {
+  const a = stR(s, rid), b = stR(s, to); a.del -= n; b.del += n; const dh = n / 210 * 0.45 * 0.9; a.sb -= dh; b.sb += dh;
+  [a, b].forEach(r => { r.ev = Math.round((r.sb + (33 + r.del * 0.45 / 18 + r.del * 0.55 / 8 + r.del / 70 + r.del * 0.13 * 0.25) / 60) * 100) / 100; });
+  s.ppl.forEach(p => { if (p.route === to) p.mor -= 3; if (p.route === rid) p.mor += 6; });
+  return `Moved ${n} deliveries from ${rid} to ${to}. ${rid} now evaluates at ${stHM(a.ev)}, ${to} at ${stHM(b.ev)}. The carrier on ${to} isn't thrilled.`;
+}
+
+/* ---------- inbox actions ---------- */
+function crAct(s, mid, key) {
+  const m = s.inbox.find(x => x.id === mid); if (!m || m.done) return '';
+  const d = m.data || {}; let out = '';
+  switch (m.act) {
+    case 'leave': { const p = stP(s, d.p); if (key === 'yes') { if (!p.leave.includes(d.d)) p.leave.push(d.d); p.mor += 3; out = `Approved. ${p.n} is off ${crFmt(d.d)}.`; } else { p.mor -= 8; out = `Denied. ${p.n} is unhappy${s.ppl.filter(x => x.leave.includes(d.d)).length < 2 ? ', and with fewer than two carriers off that day, the steward says the LMOU says you should have approved it' : ''}.`; if (s.ppl.filter(x => x.leave.includes(d.d)).length < 2 && sfRnd(s) < 0.4) crNewGrievance(s, `annual leave for ${p.n} denied inside the LMOU quota`, true); } break; }
+    case 'grv': { const g = s.grv.find(x => x.id === d.g); if (!g || g.done || g.step !== 'infA') { out = 'That grievance has already moved on.'; break; } out = crGrvAct(s, g, key); break; }
+    case 'disc': { out = crDiscipline(s, d.p, d.why, key.startsWith('i'), key.replace(/^i-?/, '') || 'none'); break; }
+    case 'hire': { if (key === 'pass') { s.cand = []; out = 'You passed on all three.'; } else { crHire(s, Number(key)); out = 'Hired.'; } break; }
+    case 'insp': { if (key === 'go') out = crInspStart(s, d.r); else { out = 'You put it off. The steward notes the 4-week clock.'; if (sfRnd(s) < 0.7) crNewGrievance(s, `special inspection on ${d.r} not done within 4 weeks of request (M-39 271.g)`, true); } break; }
+    case 'adjust': { const n = Number(key); out = n ? crAdjust(s, d.r, d.to, n) : 'You left the route as is for now.'; break; }
+    case 'newveh': { const v = s.veh.find(x => x.id === d.old); if (key === 'yes' && v) { v.t = sfRnd(s) < 0.6 ? 'NGDV' : 'E-Transit'; v.cond = 100; out = `${v.id} on ${v.route} is now a new ${v.t}. Its carrier is grinning.`; s.ppl.forEach(p => { if (p.route === v.route) p.mor += 8; }); } else out = 'It goes to the spare line.'; break; }
+  }
+  m.done = true; m.read = true; m.result = out; return out;
+}
+/* every few days, things beyond your control */
+function crDailyExtra(s) { if (sfRnd(s) < 0.02) crFrivolous(s); }
+/* ===== end MAIL CALL: CAREER ENGINE ===== */
+
+/* ===================== MAIL CALL: CAREER — UI ===================== */
+const CRU = { view: 'home', id: null, sort: 'route', filter: 'all', mid: null };
+const CR_TABS = [['home', 'HOME'], ['inbox', 'INBOX'], ['staff', 'STAFF'], ['routes', 'ROUTES'], ['reports', 'REPORTS'], ['office', 'OFFICE']];
+function crHTML() {
+  const s = SFS.career; if (!s) return sfTitleHTML();
+  if (s.over) return crEndHTML(s);
+  if (CRU.view === 'day') return stHTML();
+  const body = { home: crHome, inbox: crInbox, msg: crMsgView, staff: crStaff, person: crPersonView, routes: crRoutes, route: crRouteView, reports: crReports, office: crOffice }[CRU.view] || crHome;
+  return `<div class="sf st cr"><div class="sf-top">${crTop(s)}</div><nav class="sf-tabs">${CR_TABS.map(([k, l]) => { const on = CRU.view === k || (k === 'inbox' && CRU.view === 'msg') || (k === 'staff' && CRU.view === 'person') || (k === 'routes' && CRU.view === 'route'), b = k === 'inbox' ? s.inbox.filter(m => !m.done).length : 0; return `<button data-cr="tab" data-v="${k}" aria-selected="${on}">${l}${b ? `<span class="badge">${b}</span>` : ''}</button>`; }).join('')}</nav><div class="sf-main" id="sf-main">${body(s)}</div></div>`;
+}
+function crTop(s) {
+  const w = s.wk, wsc = w.days ? Math.round(w.sc / w.days) : null, ratio = w.days ? Math.round(w.pay / w.earned * 100) : null, open = s.grv.filter(g => !g.done).length, R = CR_RANKS[s.you.rank];
+  return `<div class="sf-row"><a class="ib" href="#" aria-label="Back to the arcade">◀</a>
+    <div class="sf-clock"><b>${crFmt(s.date, true).toUpperCase()} · ${esc(R.t)}</b><span>${esc(s.station.name)}</span></div>
+    <button class="ib" data-cr="tab" data-v="office" aria-label="Office">☰</button></div>
+    <div class="sf-kpi"><div><span>WEEK SCORE</span><b class="${wsc == null ? '' : sfTone(wsc, 80, 62)}">${wsc == null ? '-' : wsc}</b></div><div><span>HOURS VS EARNED</span><b class="${ratio == null ? '' : ratio > 108 ? 'bad' : ratio > 100 ? 'warn' : 'ok'}">${ratio == null ? '-' : ratio + '%'}</b></div><div><span>GRIEVANCES</span><b class="${open > 4 ? 'bad' : open ? 'warn' : 'ok'}">${open}</b></div><div><span>POSTMASTER</span><b class="${sfTone(s.you.trust, 60, 40)}">${Math.round(s.you.trust)}</b></div></div>`;
+}
+const crRole = p => `${stKind(p)}${p.route ? ' · ' + p.route : p.hold ? ' · holding ' + p.hold : p.str ? ' · ' + p.str[0] + '–' + p.str[p.str.length - 1] : ''}`;
+function crFlags(s, p) {
+  const f = [];
+  if (p.steward) f.push(['STEWARD', 'in']); if (p.inj) f.push([`INJURED ${p.inj}D`, 'bad']); if (p.academy) f.push(['ACADEMY', 'in']); if (p.train) f.push(['TRAINING', 'in']);
+  if (p.probEnd) f.push(['PROBATION', 'warn']); if (p.retire) f.push(['RETIRING', 'warn']); if (p.fmla) f.push(['FMLA', '']); if (p.disc.some(x => x.d > s.date - 730)) f.push(['DISCIPLINE', 'bad']);
+  if (p.mor < 35) f.push(['UNHAPPY', 'bad']); return f;
+}
+const crChips = f => f.map(([t, c]) => `<span class="sf-chip ${c}">${t}</span>`).join('');
+
+/* ---------- HOME ---------- */
+function crHome(s) {
+  const D = s.D, n = s.date, by = st => s.ppl.filter(p => p.kind !== 'clk' && D.st[p.id] === st), mid = D.phase !== 'brief';
+  const att = s.inbox.filter(m => !m.done && m.act).slice(0, 4), last = s.last;
+  const up = []; for (let d = n + 1; d <= n + 21; d++) { const h = crHoliday(d); if (h) up.push(`${crFmt(d)}: ${h}, no delivery`); }
+  s.bids.forEach(b => up.push(`${crFmt(b.close)}: bid closes on ${b.r}`)); s.ppl.filter(p => p.retire && !p.gone).forEach(p => up.push(`${crFmt(p.retire)}: ${p.n} retires`));
+  if (s.insp) up.push(`${crFmt(s.insp.end)}: count and inspection on ${s.insp.r} ends`); if (s.hiring.length) up.push(`${crFmt(s.hiring[0].due)}: CCA candidates due from HR`);
+  return `<div class="sf-frame"><canvas data-scene="st-brief" width="160" height="100" aria-label="The station workroom"></canvas></div>
+  <section class="sf-sec"><h3><span>TODAY</span><em>${esc(crFmt(n, true))}</em></h3><div class="sf-card">
+    <div class="sf-nums"><span>Working <b class="ok">${by('work').length}</b></span><span>Off <b>${by('off').length}</b></span><span>Annual leave <b>${by('al').length}</b></span><span>Sick <b class="${by('sick').length ? 'bad' : ''}">${by('sick').length}</b></span>${by('inj').length ? `<span>Injured <b class="bad">${by('inj').length}</b></span>` : ''}</div>
+    <div class="sub">${D.sea.length ? esc(D.sea.join(' · ')) + '. ' : ''}${{ heat: 'Heat advisory.', snow: 'Snow and ice on the routes.', rain: 'Rain all day.', dark: 'Dark by five.', clear: '' }[D.wx]}${D.excl ? ' December penalty-overtime exclusion is on.' : ''}${D.late ? ` The plant truck was ${D.late} minutes late.` : ''}${D.dpsFail ? ' DPS didn\'t run last night.' : ''}</div>
+    ${mid ? `<button class="btn primary block big" data-cr="tab" data-v="day">FINISH TODAY ▶</button>` : `<div class="sf-acts"><button class="btn primary sm" data-cr="play">PLAY TODAY</button><button class="btn sm" data-cr="cont">CONTINUE ▶</button><button class="btn sm" data-cr="week">SIM TO NEXT WEEK ▶▶</button></div><div class="sub" style="color:var(--mute);font-size:17px">CONTINUE hands today to your acting supervisor, who follows your standing orders (OFFICE tab).</div>`}</div></section>
+  ${att.length ? `<section class="sf-sec"><h3><span>NEEDS YOU</span><em>${s.inbox.filter(m => !m.done && m.act).length} open</em></h3>${att.map(m => crMsgRow(s, m)).join('')}</section>` : ''}
+  ${last ? `<section class="sf-sec"><h3><span>LAST DAY</span><em>${esc(crFmt(last.date, true))}</em></h3><div class="sf-card ${last.grade === 'F' || last.grade === 'D' ? 'hot' : last.grade === 'A' ? 'good' : ''}"><div class="hd"><b>Grade ${last.grade} · ${last.sc}/100</b><span class="sf-chip">${last.auto ? 'YOUR 204-B RAN IT' : 'YOU RAN IT'}</span></div>
+    <div class="sf-nums"><span>Hours vs earned <b>${last.ratio}%</b></span><span>OT <b>${stHM(last.ot)}</b></span><span>Last back <b>${sfClock(last.lastBack)}</b></span><span>Delayed <b class="${last.delayed ? 'bad' : ''}">${last.delayed}</b></span><span>Grievances <b class="${last.grv ? 'bad' : ''}">${last.grv}</b></span></div>
+    ${last.notes.length ? `<div class="sub">${last.notes.slice(0, 4).map(esc).join('<br>')}</div>` : ''}${last.log.length ? `<div class="sub">Calls: ${last.log.map(x => esc(x.title)).join(' · ')}</div>` : ''}</div></section>` : ''}
+  <section class="sf-sec"><h3><span>COMING UP</span><em>next 3 weeks</em></h3><div class="sf-card"><div class="sub" style="color:var(--ink)">${up.length ? up.map(esc).join('<br>') : 'Nothing on the calendar.'}</div></div></section>`;
+}
+
+/* ---------- INBOX ---------- */
+function crMsgRow(s, m) { return `<button class="cr-msg ${m.done ? '' : 'new'} ${m.pri}" data-cr="msg" data-v="${m.id}"><small>${esc(crFmt(m.date))} · ${esc(CR_FROM[m.from] || m.from)}${m.act && !m.done ? ' · NEEDS A DECISION' : ''}</small><b>${esc(m.subj)}</b></button>`; }
+function crInbox(s) {
+  const open = s.inbox.filter(m => !m.done), rest = s.inbox.filter(m => m.done).slice(0, 40);
+  return `${open.length ? `<section class="sf-sec"><h3><span>OPEN</span><em>${open.length}</em></h3>${open.map(m => crMsgRow(s, m)).join('')}</section>` : '<div class="sf-card good"><div class="sub" style="color:var(--ink)">Inbox zero. Enjoy it.</div></div>'}
+  <section class="sf-sec"><h3><span>RECENT</span><em>handled or for your information</em></h3>${rest.map(m => crMsgRow(s, m)).join('')}</section>`;
+}
+function crActions(s, m) {
+  const d = m.data || {};
+  switch (m.act) {
+    case 'leave': return [['yes', 'APPROVE THE 3971', 'primary'], ['no', 'DENY IT', '']];
+    case 'grv': { const g = s.grv.find(x => x.id === d.g); if (!g) return []; return [['settle', `SETTLE: ${g.rem ? 'PAY ' + sfMoney(g.rem) : 'CEASE AND DESIST'}`, ''], ['half', 'OFFER HALF', ''], ['deny', 'DENY IT', '']]; }
+    case 'disc': return [['i-discussion', 'INTERVIEW, THEN OFFICIAL DISCUSSION', ''], ['i-LOW', 'INTERVIEW, THEN LETTER OF WARNING', ''], ['i-7-day', 'INTERVIEW, THEN 7-DAY SUSPENSION', ''], ['i-14-day', 'INTERVIEW, THEN 14-DAY SUSPENSION', ''], ['i-removal', 'INTERVIEW, THEN REMOVAL', 'danger'], ['LOW', 'LETTER OF WARNING, NO INTERVIEW', ''], ['none', 'LET IT GO', '']];
+    case 'hire': return s.cand.map((p, i) => [String(i), `HIRE ${p.n.toUpperCase()}`, '']).concat([['pass', 'PASS ON ALL THREE', '']]);
+    case 'insp': return [['go', 'SCHEDULE THE COUNT WEEK', 'primary'], ['later', 'PUT IT OFF', '']];
+    case 'adjust': return [['30', 'MOVE 30 DELIVERIES', ''], ['60', 'MOVE 60 DELIVERIES', 'primary'], ['90', 'MOVE 90 DELIVERIES', ''], ['0', 'LEAVE IT', '']];
+    case 'newveh': return [['yes', 'ASSIGN IT', 'primary'], ['no', 'SEND IT TO THE SPARE LINE', '']];
+  }
+  return [];
+}
+function crMsgExtra(s, m) {
+  const d = m.data || {};
+  if (m.act === 'grv') { const g = s.grv.find(x => x.id === d.g); if (!g) return ''; const look = g.merit > 0.75 ? 'Looking at the facts, the union has a strong case.' : g.merit > 0.45 ? 'The facts cut both ways.' : 'The union\'s facts look thin.'; return `<div class="sf-tip"><b>YOUR READ</b>${look} Settling now costs the remedy; denying sends it up, and losing at Step B usually costs more.</div>`; }
+  if (m.act === 'disc') { const p = stP(s, d.p); if (!p) return ''; const act = p.disc.filter(x => x.d > s.date - 730); return `<div class="sf-tip"><b>JUST CAUSE CHECK</b>Active discipline (last 2 years): ${act.length ? act.map(x => `${x.lv} (${crFmt(x.d)})`).join(', ') : 'none'}. Progressive discipline means the next step up, not a jump. An investigative interview (with a steward if they ask) is part of a fair investigation.${p.fmla ? ' FMLA-protected absences can\'t be counted against them.' : ''}</div>`; }
+  if (m.act === 'hire') return s.cand.map(p => `<div class="sf-card"><div class="hd"><b>${esc(p.n)}</b><span class="sf-chip">AGE ${p.age}</span></div>${CR_ATTR.map(([k, l]) => `<div class="cr-attr"><span>${l}</span>${p.scout.includes(k) ? `<i style="width:${p.a[k] * 5}%;background:${crAttrCol(p.a[k])}"></i><b>${p.a[k]}</b>` : '<em>?</em>'}</div>`).join('')}</div>`).join('');
+  return '';
+}
+function crMsgView(s) {
+  const m = s.inbox.find(x => x.id === CRU.mid); if (!m) return crInbox(s); m.read = true;
+  const acts = !m.done ? crActions(s, m) : [];
+  return `<button class="sf-back" data-cr="tab" data-v="inbox">◀ Inbox</button>
+  <div class="sf-card ${m.pri === 'warn' ? 'hot' : m.pri === 'good' ? 'good' : ''}"><small class="cr-from">${esc(crFmt(m.date, true))} · ${esc(CR_FROM[m.from] || m.from)}</small><div class="hd"><b>${esc(m.subj)}</b></div><div class="cr-body">${esc(m.body)}</div></div>
+  ${!m.done ? crMsgExtra(s, m) : ''}
+  ${acts.length ? `<div class="st-pick">${acts.map(([k, l, c]) => `<button data-cr="act" data-v="${k}" class="${c === 'danger' ? 'over' : c === 'primary' ? 'on' : ''}"><b>${l}</b></button>`).join('')}</div>` : ''}
+  ${m.result ? `<div class="sf-tip"><b>WHAT HAPPENED</b>${esc(m.result)}</div>` : ''}`;
+}
+
+/* ---------- STAFF ---------- */
+const crAttrCol = v => (v >= 15 ? 'var(--good)' : v >= 10 ? 'var(--accent)' : v >= 6 ? 'var(--warn)' : 'var(--bad)');
+function crStaff(s) {
+  const D = s.D, sorters = { route: (a, b) => (a.route || a.hold || (a.str && a.str[0]) || 'Z').localeCompare(b.route || b.hold || (b.str && b.str[0]) || 'Z'), sen: (a, b) => a.hire - b.hire, mor: (a, b) => a.mor - b.mor, case: (a, b) => b.a.case - a.a.case, street: (a, b) => b.a.street - a.a.street, rel: (a, b) => b.a.rel - a.a.rel };
+  let list = s.ppl.filter(p => !p.gone);
+  if (CRU.filter === 'reg') list = list.filter(p => p.kind === 'reg' || p.kind === 't6'); else if (CRU.filter === 'cca') list = list.filter(p => p.kind === 'cca'); else if (CRU.filter === 'clk') list = list.filter(p => p.kind === 'clk'); else if (CRU.filter === 'out') list = list.filter(p => D.st[p.id] && D.st[p.id] !== 'work');
+  list.sort(sorters[CRU.sort] || sorters.route);
+  return `<div class="sf-chips">${[['all', 'ALL'], ['reg', 'REGULARS'], ['cca', 'CCA / PTF'], ['clk', 'CLERKS'], ['out', 'OUT TODAY']].map(([k, l]) => `<button data-cr="filter" data-v="${k}" aria-pressed="${CRU.filter === k}">${l}</button>`).join('')}</div>
+  <div class="sf-chips" style="margin-top:4px">${[['route', 'ROUTE'], ['sen', 'SENIORITY'], ['mor', 'MORALE'], ['case', 'CASING'], ['street', 'STREET'], ['rel', 'ATTENDANCE']].map(([k, l]) => `<button data-cr="sort" data-v="${k}" aria-pressed="${CRU.sort === k}">${l}</button>`).join('')}</div>
+  <div class="sub" style="color:var(--mute);font-size:17px;margin:4px 0">${list.length} people. Tap anyone for their full file.</div>
+  ${list.map(p => `<button class="cr-row" data-cr="person" data-v="${p.id}"><div class="hd"><b>${esc(p.n)}</b><span class="sf-chip ${D.st[p.id] === 'work' ? 'ok' : D.st[p.id] === 'sick' || D.st[p.id] === 'inj' ? 'bad' : ''}">${({ work: 'WORKING', off: 'OFF', al: 'LEAVE', sick: 'SICK', inj: 'INJURED', train: 'ACADEMY' })[D.st[p.id]] || ''}</span></div>
+    <div class="sub">${esc(crRole(p))}${p.kind !== 'clk' && p.kind !== 'cca' ? ' · ' + stOdl(p) : ''} · ${Math.floor(p.yrs)} yrs</div>
+    ${p.kind !== 'clk' ? `<div class="cr-mini"><span>CAS <b style="color:${crAttrCol(p.a.case)}">${p.a.case}</b></span><span>STR <b style="color:${crAttrCol(p.a.street)}">${p.a.street}</b></span><span>ATT <b style="color:${crAttrCol(p.a.rel)}">${p.a.rel}</b></span><span>MOR <b class="${sfTone(p.mor, 60, 40)}">${Math.round(p.mor)}</b></span></div>` : ''}
+    ${crFlags(s, p).length ? `<div class="sf-chips">${crChips(crFlags(s, p))}</div>` : ''}</button>`).join('')}`;
+}
+function crPersonView(s) {
+  const p = stP(s, CRU.id); if (!p) return crStaff(s);
+  const n = s.date, sick90 = p.sicks.filter(k => k.d > n - 90), fam = Object.entries(p.fam).sort((a, b) => b[1] - a[1]).slice(0, 6), up = p.leave.filter(d => d >= n).sort((a, b) => a - b).slice(0, 8);
+  return `<button class="sf-back" data-cr="tab" data-v="staff">◀ Staff</button>
+  <div class="sf-card"><div class="hd"><b style="font-size:26px">${esc(p.n)}</b><span class="sf-chip">${esc(stKind(p))}</span></div>
+    <div class="sub">${esc(crRole(p))} · age ${p.age} · ${Math.floor(p.yrs)} years (hired ${crFmt(p.hire, true)}) · $${p.rate.toFixed(2)}/hr${p.kind !== 'clk' && p.kind !== 'cca' ? ' · ' + stOdl(p) : ''}</div>
+    ${crFlags(s, p).length ? `<div class="sf-chips">${crChips(crFlags(s, p))}</div>` : ''}
+    <div class="sf-meter" title="Morale"><i style="width:${p.mor}%;background:${p.mor > 60 ? 'var(--good)' : p.mor > 40 ? 'var(--warn)' : 'var(--bad)'}"></i></div><div class="sub">Morale ${Math.round(p.mor)} · this week ${stHM(p.wk)} worked${p.otd > 2 ? ' · has had a string of long days' : ''}</div></div>
+  ${p.kind !== 'clk' ? `<section class="sf-sec"><h3><span>RATINGS</span><em>1 to 20</em></h3><div class="sf-card">${CR_ATTR.map(([k, l]) => `<div class="cr-attr"><span>${l}</span><i style="width:${p.a[k] * 5}%;background:${crAttrCol(p.a[k])}"></i><b>${p.a[k]}</b></div>`).join('')}</div></section>` : ''}
+  ${p.kind !== 'clk' ? `<section class="sf-sec"><h3><span>LEAVE</span><em>${p.kind === 'cca' && !p.ptf ? 'CCAs earn annual leave by hours worked' : 'accrues every pay period'}</em></h3><div class="sf-card"><div class="sf-nums"><span>Annual <b>${Math.round(p.al)} h</b></span>${p.kind === 'cca' && !p.ptf ? '' : `<span>Sick <b>${Math.round(p.sl)} h</b></span>`}${p.lwop ? `<span>LWOP <b class="warn">${p.lwop} h</b></span>` : ''}<span>Sick days, last 90 <b class="${sick90.length >= 4 ? 'bad' : ''}">${sick90.length}</b>${sick90.some(k => k.fmla) ? ' (some FMLA)' : ''}</span></div><div class="sub">Upcoming leave: ${up.length ? up.map(d => crFmt(d)).join(', ') : 'none scheduled'}</div></div></section>` : ''}
+  ${p.kind !== 'clk' ? `<section class="sf-sec"><h3><span>ROUTES THEY KNOW</span></h3><div class="sf-card">${fam.map(([r, f]) => `<div class="cr-attr"><span>${r} ${esc((stR(s, r) || {}).n || '')}</span><i style="width:${f * 100}%;background:${f > 0.7 ? 'var(--good)' : f > 0.35 ? 'var(--warn)' : 'var(--bad)'}"></i><b>${Math.round(f * 100)}</b></div>`).join('')}<div class="sub">A carrier on a route they don't know runs about 15% slower. Familiarity grows each time they carry it.</div></div></section>` : ''}
+  <section class="sf-sec"><h3><span>DISCIPLINE FILE</span><em>older than 2 years can't be cited</em></h3><div class="sf-card"><div class="sub" style="color:var(--ink)">${p.disc.length ? p.disc.slice().reverse().map(x => `${crFmt(x.d, true)}: ${x.lv} (${x.why})${x.d <= n - 730 ? ' · expired' : ''}`).join('<br>') : 'Clean.'}</div></div></section>
+  <div class="sf-acts"><button class="btn sm" data-cr="talk" data-v="${p.id}" ${p.talked && p.talked > n - 7 ? 'disabled' : ''}>TALK WITH THEM</button>${p.kind !== 'clk' ? `<button class="btn sm" data-cr="discstart" data-v="${p.id}">START DISCIPLINE</button>` : ''}</div>`;
+}
+
+/* ---------- ROUTES & FLEET ---------- */
+function crRoutes(s) {
+  return `<section class="sf-sec"><h3><span>ROUTES</span><em>evaluated time from the last inspection</em></h3>${s.routes.map(r => { const reg = s.ppl.find(p => p.route === r.id && !p.gone), hold = s.ppl.find(p => p.hold === r.id && !p.gone), v = s.veh.find(x => x.id === r.veh);
+    return `<button class="cr-row" data-cr="route" data-v="${r.id}"><div class="hd"><b>${r.id} · ${esc(r.n)}</b><span class="sf-chip ${r.ev > 8.2 ? 'bad' : r.ev > 8 ? 'warn' : 'ok'}">${stHM(r.ev)}</span></div>
+      <div class="sub">${reg ? esc(reg.n) : hold ? 'Vacant · ' + esc(hold.n) + ' holding' : 'VACANT'} · ${r.del} deliveries · ${r.mounted ? 'mounted' : 'park & loop'} · ${v ? v.t + (v.shop ? ' (IN SHOP)' : '') : 'no vehicle'}${r.streak >= 3 ? ` · ${r.streak} heavy weeks running` : ''}</div></button>`; }).join('')}</section>
+  <section class="sf-sec"><h3><span>FLEET</span><em>${s.veh.filter(v => !v.route).length} spare</em></h3>${s.veh.map(v => `<div class="sf-card ${v.shop ? 'amber' : v.cond < 35 ? 'hot' : ''}"><div class="hd"><b>${v.id} · ${v.t}</b><span class="sf-chip ${v.shop ? 'warn' : ''}">${v.shop ? 'SHOP ' + v.shop + 'D' : v.route || 'SPARE'}</span></div><div class="sf-meter"><i style="width:${v.cond}%;background:${v.cond > 60 ? 'var(--good)' : v.cond > 35 ? 'var(--warn)' : 'var(--bad)'}"></i></div><div class="sub">Condition ${Math.round(v.cond)}%${v.t === 'LLV' ? ' · no air conditioning, past its service life' : ''}</div></div>`).join('')}</section>`;
+}
+function crRouteView(s) {
+  const r = stR(s, CRU.id); if (!r) return crRoutes(s);
+  const reg = s.ppl.find(p => p.route === r.id && !p.gone), knows = s.ppl.filter(p => !p.gone && p.kind !== 'clk').map(p => [p, p.fam[r.id] || 0]).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  return `<button class="sf-back" data-cr="tab" data-v="routes">◀ Routes</button>
+  <div class="sf-card"><div class="hd"><b style="font-size:26px">${r.id} · ${esc(r.n)}</b><span class="sf-chip">${stHM(r.ev)}</span></div><div class="sub">${r.del} possible deliveries · ${r.mounted ? 'mounted (curbside boxes)' : 'park & loop'} · regular's day off ${ST_DN[r.ns]} · held by ${reg ? esc(reg.n) : 'nobody (vacant)'}</div>
+    <div class="sf-nums"><span>Heavy days this week <b>${r.ot.length}</b></span><span>Heavy weeks running <b class="${r.streak >= 4 ? 'bad' : ''}">${r.streak} of 6</b></span></div>
+    <div class="sub">M-39 271.g: if a route needs more than 30 minutes of overtime or help on 3+ days a week for 6 straight weeks (December excluded), its regular can request a special count and inspection, done within 4 weeks.</div></div>
+  <section class="sf-sec"><h3><span>WHO KNOWS IT</span></h3><div class="sf-card">${knows.map(([p, f]) => `<div class="cr-attr"><span>${esc(p.n)}</span><i style="width:${f * 100}%;background:${f > 0.7 ? 'var(--good)' : f > 0.35 ? 'var(--warn)' : 'var(--bad)'}"></i><b>${Math.round(f * 100)}</b></div>`).join('')}</div></section>
+  <div class="sf-acts"><button class="btn sm" data-cr="insp" data-v="${r.id}" ${s.insp ? 'disabled' : ''}>${s.insp ? 'COUNT RUNNING ON ' + s.insp.r : 'START A COUNT & INSPECTION'}</button></div>`;
+}
+
+/* ---------- REPORTS ---------- */
+function crReports(s) {
+  const W = s.weeks.slice(-12).reverse(), ytd = s.weeks.filter(w => crYear(w.start) === crYear(s.date)), avg = (a, f) => a.length ? Math.round(a.reduce((x, y) => x + f(y), 0) / a.length) : 0;
+  return `<section class="sf-sec"><h3><span>SCORE TREND</span><em>weekly</em></h3>${sfSpark(s.weeks.slice(-26).map(w => w.sc), '#a7f070')}</section>
+  <section class="sf-sec"><h3><span>THIS YEAR</span><em>${crYear(s.date)}</em></h3><div class="sf-card"><div class="sf-ledger"><div><span>Average weekly score</span><b>${avg(ytd, w => w.sc) || '-'}</b></div><div><span>Workhours vs earned</span><b>${avg(ytd, w => w.ratio) || '-'}%</b></div><div><span>Overtime hours</span><b>${ytd.reduce((a, w) => a + w.ot, 0)}</b></div><div><span>Delayed mail</span><b>${ytd.reduce((a, w) => a + w.delayed, 0).toLocaleString('en-US')} pcs</b></div><div><span>Grievances filed</span><b>${s.grv.filter(g => crYear(g.filed) === crYear(s.date)).length}</b></div><div><span>Paid out on grievances (career)</span><b>${sfMoney(s.tot.settled + s.grv.filter(g => g.out === 'lost').reduce((a, g) => a + g.rem * 1.25, 0))}</b></div></div></div></section>
+  <section class="sf-sec"><h3><span>WEEKS</span><em>newest first</em></h3>${W.length ? `<table class="sf-tbl"><tr><th>Week</th><th>Gr</th><th>Hrs%</th><th>OT%</th><th>Late</th><th>Back</th></tr>${W.map(w => `<tr><td>${crFmt(w.start)}</td><td class="${w.g === 'A' ? 'ok' : w.g === 'F' || w.g === 'D' ? 'bad' : ''}">${w.g}</td><td>${w.ratio}</td><td>${w.otPct}</td><td>${sfK(w.delayed)}</td><td>${sfClock(w.last - 15)}</td></tr>`).join('')}</table>` : '<p class="sub">Your first weekly telecon comes after Friday.</p>'}</section>`;
+}
+
+/* ---------- OFFICE ---------- */
+function crOffice(s) {
+  const R = s.you, o = s.orders, chip = (k, v, l) => `<button data-cr="order" data-k="${k}" data-v="${v}" aria-pressed="${o[k] === v}">${l}</button>`;
+  return `<section class="sf-sec"><h3><span>YOUR CAREER</span><em>${esc(CR_RANKS[R.rank].n)}</em></h3><div class="sf-card"><div class="sf-nums"><span>In the job since <b>${crFmt(R.since, true)}</b></span><span>Postmaster's trust <b class="${sfTone(R.trust, 60, 40)}">${Math.round(R.trust)}</b></span><span>Labor relations <b class="${sfTone(R.lm, 55, 35)}">${Math.round(R.lm)}</b></span></div>
+    <div class="sub">Quarterly reviews: ${R.evals.length ? R.evals.map(e => `${crFmt(e.d)} ${e.avg}`).join(' · ') : 'the first is on April 1'}. Your review blends the weekly scores with your postmaster's trust, which rises and falls with how you handle grievances, injuries and people. A strong quarter (78+) gets you promoted; two bad ones (under 55) in a row end it.</div></div></section>
+  <section class="sf-sec"><h3><span>STANDING ORDERS</span><em>what your stand-in does on days you don't play</em></h3><div class="sf-card">
+    <div class="sub">Carrier running behind</div><div class="sf-chips">${chip('calls', 'help', 'SEND HELP')}${chip('calls', 'ot', 'AUTHORIZE OT')}${chip('calls', 'curtail', 'CURTAIL')}</div>
+    <div class="sub">Late DUT</div><div class="sf-chips">${chip('clerk', 'auto', 'CALL A CLERK IN EARLY')}${chip('clerk', 'never', 'NEVER')}</div>
+    <div class="sub">Late Express</div><div class="sf-chips">${chip('pme', 'always', 'ALWAYS RUN IT')}${chip('pme', 'never', 'LET IT RIDE')}</div>
+    <div class="sub">Vacant routes</div><div class="sf-chips">${chip('ns', 'callin', 'CALL ODL IN ON DAYS OFF')}${chip('ns', 'never', 'NEVER CALL IN')}</div>
+    <div class="sub">Stand-up talk</div><div class="sf-chips">${chip('talk', 'rotate', 'ROTATE')}${chip('talk', 'safety', 'SAFETY')}${chip('talk', 'scan', 'SCANNING')}${chip('talk', 'skip', 'SKIP')}</div>
+    <div class="sub">Informal A meeting on its last day</div><div class="sf-chips">${chip('grv', 'judge', 'JUDGE EACH ONE')}${chip('grv', 'settle', 'SETTLE')}${chip('grv', 'deny', 'DENY')}${chip('grv', 'wait', 'LEAVE IT TO ME')}</div>
+    <div class="sub">Delayed mail in DCV</div><div class="sf-chips">${chip('dcv', 'honest', 'REPORT IT ALL')}${chip('dcv', 'low', 'SHAVE IT')}</div></div></section>
+  <section class="sf-sec"><h3><span>STAFFING</span></h3><div class="sf-card"><div class="sf-nums"><span>Carriers <b>${s.ppl.filter(p => !p.gone && p.kind !== 'clk').length}</b></span><span>Routes <b>${s.routes.length}</b></span><span>Vacant <b>${s.routes.filter(r => !s.ppl.some(p => p.route === r.id && !p.gone)).length}</b></span></div>
+    <div class="sub">${s.hiring.length ? `A CCA hire is in process; candidates due ${crFmt(s.hiring[0].due)}.` : s.cand.length ? 'Candidates are waiting in your inbox.' : 'Hiring takes 4 to 7 weeks, then two weeks of academy and slow on-the-job weeks.'}</div>
+    <div class="sf-acts"><button class="btn sm" data-cr="hire" ${s.hiring.length || s.cand.length ? 'disabled' : ''}>REQUEST A CCA HIRE</button></div></div></section>
+  <section class="sf-sec"><h3><span>GRIEVANCES</span><em>${s.grv.filter(g => !g.done).length} open</em></h3>${s.grv.slice(-12).reverse().map(g => `<div class="sf-card ${g.done ? (g.out === 'lost' ? 'hot' : 'good') : 'amber'}"><div class="hd"><b>${g.id} · ${esc(g.t)}</b><span class="sf-chip">${g.done ? g.out.toUpperCase() : g.step === 'infA' ? 'INFORMAL A' : 'STEP B'}</span></div><div class="sub">Art. ${esc(g.art)} · filed ${crFmt(g.filed)} · ${esc(g.txt)}</div></div>`).join('') || '<p class="sub">None yet.</p>'}</section>
+  <section class="sf-sec"><h3><span>STATION LOG</span></h3><div class="sf-card"><div class="sub" style="color:var(--ink)">${s.log.slice(0, 15).map(l => `${crFmt(l.d)}: ${esc(l.t)}`).join('<br>') || 'Quiet so far.'}</div></div></section>
+  <div class="sf-acts"><button class="btn sm" data-st="glos">GLOSSARY</button><button class="btn sm" data-sw="binder">THE BINDER</button><button class="btn sm" data-act="backup">BACK UP SAVES</button><button class="btn sm" data-st="totitle">MAIN MENU</button><button class="btn sm danger" data-cr="newask">NEW CAREER</button></div>`;
+}
+function crEndHTML(s) {
+  const o = s.over;
+  return `<div class="sf"><div class="sf-main sf-end"><a class="sf-back" href="#">◀ Arcade</a><div class="sf-grade lose" style="font-size:clamp(26px,7vw,42px)">${o.kind === 'detail' ? 'BACK TO THE CRAFT' : 'REASSIGNED'}</div>
+    <p class="sf-lede">${esc(crFmt(o.d, true))}: two failing quarters in a row (last one ${o.avg}). You lasted ${s.weeks.length} weeks and reached ${esc(CR_RANKS[s.you.rank].n)}.</p>
+    <div class="sf-card" style="width:100%"><div class="sf-ledger"><div><span>Grievances</span><b>${s.grv.length}</b></div><div><span>Delivery days run</span><b>${s.day}</b></div><div><span>People who left</span><b>${s.ppl.filter(p => p.gone).length}</b></div></div></div>
+    <div class="sf-menu"><button class="btn primary big" data-cr="new">NEW CAREER</button></div></div></div>`;
+}
+
+/* ---------- running days ---------- */
+function crSnap(s, auto) { const D = s.D, R = D.res; s.last = { date: D.date, grade: R.grade, sc: R.sc, ratio: Math.round(R.ratio * 100), ot: R.ot, lastBack: R.last, delayed: D.delayed, grv: R.grv.length + R.viol.length, notes: D.notes.slice(0, 6), log: D.log.slice(0, 5), auto }; }
+function crContinue(s, days) {
+  const before = s.inbox.filter(m => !m.done && m.act).length;
+  for (let i = 0; i < days && !s.over; i++) {
+    if (s.D.phase !== 'brief') break;
+    crAutoDay(s); crSnap(s, true); crAfterDay(s);
+    if (days > 1 && (crD(s.date).getUTCDay() === 1 || s.inbox.filter(m => !m.done && m.act).length > before)) break;
+  }
+}
+document.addEventListener('click', e => {
+  if (UI.view !== 'sf') return; const b = e.target.closest('[data-cr]'); if (!b || b.disabled) return; e.preventDefault();
+  const a = b.dataset.cr, v = b.dataset.v, s = SFS.career, re = keep => { sfStore(); sfRender(keep); };
+  switch (a) {
+    case 'new': closeModal(); sfStopTimer(); SFS.career = crNew(); CRU.view = 'home'; SFU.screen = 'cr'; SFX.good(); re(); break;
+    case 'newask': modal(`<h2>START A NEW CAREER?</h2><p>This erases your current career in this browser.</p><div class="row"><button class="btn" data-act="close">CANCEL</button><button class="btn danger" data-cr="new">ERASE &amp; START</button></div>`); break;
+    case 'crcont': sfStopTimer(); SFU.screen = 'cr'; CRU.view = 'home'; SFX.tap(); sfRender(); break;
+    case 'tab': closeModal(); CRU.view = v; SFX.tap(); re(); break;
+    case 'msg': CRU.mid = v; CRU.view = 'msg'; SFX.tap(); re(); break;
+    case 'act': { const out = crAct(s, CRU.mid, v); SFX.ok(); re(true); if (out) toast(out.length > 90 ? out.slice(0, 88) + '…' : out); break; }
+    case 'person': CRU.id = v; CRU.view = 'person'; SFX.tap(); re(); break;
+    case 'route': CRU.id = v; CRU.view = 'route'; SFX.tap(); re(); break;
+    case 'filter': CRU.filter = v; SFX.tap(); re(); break;
+    case 'sort': CRU.sort = v; SFX.tap(); re(); break;
+    case 'order': s.orders[b.dataset.k] = v; SFX.tap(); re(true); break;
+    case 'play': CRU.view = 'day'; STU.view = 'routes'; SFX.paper(); re(); break;
+    case 'cont': crContinue(s, 1); SFX.blip(); re(); break;
+    case 'week': crContinue(s, 6); SFX.blip(); re(); break;
+    case 'hire': toast(crRequestHire(s)); SFX.ok(); re(true); break;
+    case 'insp': toast(crInspStart(s, v)); SFX.ok(); re(true); break;
+    case 'talk': { const p = stP(s, v); p.talked = s.date; const gain = p.a.attitude >= 10 ? 6 : 3; p.mor = sfClamp(p.mor + gain, 0, 100); toast(`You talked with ${p.n.split(' ')[0]}. ${p.mor < 45 ? 'They vented; it helped a little.' : 'It went well.'}`); SFX.ok(); re(true); break; }
+    case 'discstart': { const m = crMsg(s, 'you', `Discipline: ${stP(s, v).n}`, `You're considering discipline for ${stP(s, v).n} for failure to follow instructions.`, 'act', 'disc', { p: v, why: 'conduct' }); CRU.mid = m.id; CRU.view = 'msg'; re(); break; }
+  }
+});
+/* ===== end MAIL CALL: CAREER UI ===== */
+
 
 
 
