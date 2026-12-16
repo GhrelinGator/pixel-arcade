@@ -7171,7 +7171,7 @@ function stCloseDay(s, D) {
 }
 function stNextDay(s) { s.day++; stMorning(s); }
 
-/* ---------- glossary: what she means ---------- */
+/* ---------- glossary ---------- */
 const ST_GLOS = [
   ['SCS', 'Supervisor, Customer Services', 'The first-level boss at a post office or delivery station (pay grade EAS-17). Runs the carriers and clerks, the timekeeping and the day\'s plan.'],
   ['204-B', 'Acting supervisor', 'A craft employee (carrier or clerk) filling in as a supervisor. Many supervisors started this way.'],
@@ -7345,18 +7345,18 @@ function stTacs(s, D) {
 }
 
 /* ---------- report ---------- */
-function stAskMom(s, D) {
+function stShopTalk(s, D) {
   const q = [];
-  if (D.calls.some(c => c.kind === 'sick')) q.push(`How many people usually call out on a ${ST_DN[D.dow]}, and who does she call first to cover a route?`);
-  if (Object.keys(D.req).length) q.push(`How many 3996s did she get today, and how does she decide how much overtime to approve?`);
-  if (D.late) q.push('What time did the truck from the plant get in today, and what happens to her morning when it is late?');
-  if (D.res.grv.length) q.push('How many grievances does her station have open right now, and what step are they at?');
-  if (D.tacs.length) q.push('What is the clock-ring mistake she fixes most often in TACS?');
-  if (D.log.some(x => /C360/.test(x.title))) q.push('How often does she find stop-the-clock scans done at the station instead of at the door?');
-  if (Object.values(D.vol).some(v => v.pme)) q.push('Has she ever had to send someone out on a special run for an Express?');
-  if (Object.keys(D.ns).length) q.push('When does she call someone in on their day off instead of pivoting the route?');
-  if (ST_DIFF[s.diff].dec) q.push('What was last December like at her station?');
-  q.push('What time does her last carrier usually get back?', 'Does she use DOIS leave times, and do carriers actually make them?', 'Who is on her ODL, and does anyone ever get mandated?');
+  if (D.calls.some(c => c.kind === 'sick')) q.push(`How many people usually call out on a ${ST_DN[D.dow]}, and who do you call first to cover a route?`);
+  if (Object.keys(D.req).length) q.push('How many 3996s do you get on a normal day, and how do you decide how much overtime to approve?');
+  if (D.late) q.push('What time does the truck from the plant get in, and what happens to your morning when it is late?');
+  if (D.res.grv.length) q.push('How many grievances does your station have open right now, and what step are they at?');
+  if (D.tacs.length) q.push('What clock-ring mistake do you fix most often in TACS?');
+  if (D.log.some(x => /C360/.test(x.title))) q.push('How often do you find stop-the-clock scans done at the station instead of at the door?');
+  if (Object.values(D.vol).some(v => v.pme)) q.push('Have you ever had to send someone out on a special run for an Express?');
+  if (Object.keys(D.ns).length) q.push('When do you call someone in on their day off instead of pivoting the route?');
+  if (ST_DIFF[s.diff].dec) q.push('What was last December like at your station?');
+  q.push('What time does your last carrier usually get back?', 'Do you use DOIS leave times, and do carriers actually make them?', 'Who is on your ODL, and does anyone ever get mandated?');
   return q[(s.day * 7 + q.length) % q.length];
 }
 function stReport(s, D) {
@@ -7374,7 +7374,7 @@ function stReport(s, D) {
     <div><span>Grievances filed</span><b class="${R.grv.length ? 'bad' : 'ok'}">${R.grv.length}</b></div>
     <div><span>12/60 violations</span><b class="${R.viol.length ? 'bad' : 'ok'}">${R.viol.length}</b></div></div>
     ${R.grv.concat(R.viol).length ? `<div class="sub" style="margin-top:6px">${R.grv.concat(R.viol).map(esc).join('<br>')}</div>` : ''}${D.injury ? `<div class="sub" style="color:var(--bad)">Injury: ${esc(D.injury)}. That's an accident report and a safety stand-up tomorrow.</div>` : ''}</div></section>
-  <div class="sf-tip"><b>ASK MOM</b>${esc(stAskMom(s, D))}</div>
+  <div class="sf-tip"><b>SHOP TALK · ASK A SUPERVISOR</b>${esc(stShopTalk(s, D))}</div>
   ${D.newT && D.newT.length ? `<section class="sf-sec"><h3><span>NEW WORDS TODAY</span><em>${D.newT.length}</em></h3>${D.newT.map(k => { const g2 = ST_GLOS.find(x => x[0] === k); return g2 ? `<div class="sf-card"><div class="hd"><b>${esc(g2[0])}</b><span class="sf-chip">${esc(g2[1])}</span></div><div class="sub">${esc(g2[2])}</div></div>` : ''; }).join('')}</section>` : ''}
   <button class="btn primary block big" data-st="nextday">${s.over ? 'SEE HOW THE DETAIL WENT ▶' : `START ${ST_DN[(D.dow + 1) % 6].toUpperCase()} ▶`}</button>`;
 }
@@ -7395,7 +7395,7 @@ function stDiffHTML() {
 }
 function stGlosModal() {
   const s = SFS.station;
-  modal(`<button class="x" data-act="close">CLOSE</button><h2>WHAT SHE MEANS</h2><p class="hint">Every acronym in the game, in plain English. Words you've run into are marked.</p>
+  modal(`<button class="x" data-act="close">CLOSE</button><h2>WHAT IT MEANS</h2><p class="hint">Every acronym in the game, in plain English. Words you've run into are marked.</p>
     ${ST_GLOS.map(g => `<div class="sf-card" style="margin-bottom:6px"><div class="hd"><b style="font-weight:normal;font-size:22px">${esc(g[0])}</b>${s && s.seen[g[0]] ? '<span class="sf-chip ok">SEEN</span>' : ''}</div><div class="sub" style="color:var(--warn)">${esc(g[1])}</div><div class="sub" style="color:var(--ink)">${esc(g[2])}</div></div>`).join('')}
     <p class="hint">Simplified for play. Contracts, forms and systems change, and every district does things a little differently.</p>`);
 }
