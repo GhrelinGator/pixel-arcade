@@ -7136,6 +7136,8 @@ function stDefaultPlan(s, D) {
   }
 }
 function stF(p, rid) { if (p.fam) { const f = p.fam[rid] || 0; return (1 / (p.spd || 1)) * (1 + 0.16 * (1 - f)) * (p.train ? 1.25 : 1); } const own = p.route === rid || p.hold === rid, str = p.str && p.str.includes(rid); return (1 / (p.spd || 1)) * (own ? 1 : str ? 1.03 : 1.12); }
+/* the lead clerk is the timekeeper: they fix clock rings in TACS and bring the supervisor only what needs a supervisor's call */
+function stLead(s) { const c = s.ppl.filter(p => p.kind === 'clk' && !p.gone); return c.find(p => p.lead) || c[0] || null; }
 function stClerks(s, D) { return s.ppl.filter(p => p.kind === 'clk' && D.st[p.id] === 'work').length + (D.extraClerk ? 1 : 0); }
 function stDUT(s, D) {
   let m = 0; for (const r of s.routes) { const V = D.vol[r.id]; m += V.pc * 0.15 + V.cl * 0.03 + V.fl * 0.01; }
@@ -7342,6 +7344,14 @@ function stFinishStreet(s, D) {
   }
   const sick = D.calls.find(c => c.kind === 'sick' && stP(s, c.p).kind !== 'cca');
   if (sick) D.tacs.push(stTacsIssue(s, D, 'leave', stP(s, sick.p), null));
+  const lc = stLead(s); D.lead = lc && D.st[lc.id] === 'work' ? lc.id : null;
+  if (D.lead) {
+    const acc = lc.acc || 0.94;
+    for (const x of D.tacs) {
+      if (x.type === 'noET' || x.type === 'move') { x.by = lc.id; x.done = sfRnd(s) < acc ? x.opts.find(o => o.ok) : x.opts.find(o => !o.ok); }
+      else x.ask = lc.id;
+    }
+  }
   const curt = Object.values(D.w).reduce((a, w) => a + w.curt, 0) + s.routes.reduce((a, r) => a + (D.asg[r.id].curt ? 1 : 0), 0);
   const mix = (opts) => { const o = opts.map((x, i) => ({ t: x, ok: i === 0 })); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(sfRnd(s) * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; };
   if (sfRnd(s) < 0.3) { const who = stP(s, Object.keys(D.w)[Math.floor(sfRnd(s) * Object.keys(D.w).length)]); D.tacs.push({ kind: 'clear', type: 'mdd', p: who.id, title: 'Redline: one scanner missing', ev: `The MDD count is one short. ${who.n} had it last.`, opts: mix([`Call ${who.n.split(' ')[0]} back to check their vehicle now`, 'Mark it checked in so the count matches', 'Deal with it in the morning']), why: 'Scanners are checked back in every day under supervision (M-39). Hundreds of unaccounted-for MDDs turned up in a recent Inspector General audit.', done: null }); }
@@ -7357,7 +7367,7 @@ function stTacsIssue(s, D, type, p, row) {
     case 'lunch': { const took = sfRnd(s) < 0.65; return { type, p: p.id, title: `${p.n}: no lunch rings`, ev: took ? `Their scanner shows no deliveries from 12:10 to 12:40 at a lunch spot. They say they took lunch.` : `Scans run nonstop through midday. They say the route was too heavy to stop and you OK'd it on the phone.`, opts: mix(['Insert a 30-minute lunch 12:10-12:40', 'Pay straight through, no lunch deducted', 'Deduct an hour to be safe'], took ? 0 : 1), why: took ? 'They took lunch, so it is unpaid: insert OL and IL.' : 'If they worked through lunch with your OK, that half hour is worked time and must be paid.', done: null }; }
     case 'early': return { type, p: p.id, title: `${p.n}: clocked in 07:05, scheduled 07:30`, ev: 'They came in early and started casing flats without asking. DOIS shows the casing was done.', opts: mix(['Pay the 25 minutes, then talk to them about early clock-ins', 'Change the BT to 07:30', 'Mark them AWOL for 25 minutes'], 0), why: 'ELM 432.71: supervisors should keep people from working off the schedule, but the fix must be something other than not paying for work performed. Pay it, then talk to them.', done: null };
     case 'move': return { type, p: p.id, title: `${p.n}: no move to street`, ev: `Their whole day shows as office time. First delivery scan ${sfClock(row.leave + 18)}; it is about a 15-minute drive to the first stop.`, opts: mix([`Insert MV to street at ${sfClock(row.leave)}`, `Insert MV to street at ${sfClock(ST_START)}`, 'Leave it as office time'], 0), why: 'Office and street time feed DOIS and the route evaluations. A wrong split makes the route look different than it is next time it is inspected.', done: null };
-    case 'leave': return { type, p: p.id, title: `${p.n}: called in sick this morning`, ev: 'They called before their start time and have sick leave on the books. You need to code the absence.', opts: mix(['Sick leave (SL), they owe a 3971', 'Annual leave (AL)', 'AWOL'], 0), why: 'They followed call-in procedure and have the balance, so it is sick leave. AWOL is for no-call, no-show.', done: null };
+    case 'leave': return { type, p: p.id, title: `${p.n}: called in sick this morning`, ev: 'They called before their start time and have sick leave on the books. The timekeeper needs to know how you are approving the absence.', opts: mix(['Sick leave (SL), they owe a 3971', 'Annual leave (AL)', 'AWOL'], 0), why: 'They followed call-in procedure and have the balance, so it is sick leave. AWOL is for no-call, no-show.', done: null };
   }
 }
 function stCloseDay(s, D) {
@@ -7399,7 +7409,8 @@ const ST_GLOS = [
   ['204-B', 'Acting supervisor', 'A craft employee (carrier or clerk) filling in as a supervisor. Many supervisors started this way.'],
   ['EAS', 'Executive and Administrative Schedule', 'The pay scale for postal managers and supervisors.'],
   ['DOIS', 'Delivery Operations Information System', 'The program that takes the day\'s mail volume and projects each route\'s office time, street time and leave time. It\'s a planning tool; the union points out it isn\'t the final word on when a carrier must leave or return.'],
-  ['TACS', 'Time and Attendance Collection System', 'Where every clock ring lands and where the supervisor fixes them. This is the "payroll" part of the job.'],
+  ['TACS', 'Time and Attendance Collection System', 'Where every clock ring lands. The lead clerk, as timekeeper, fixes the rings; the supervisor answers the clerk\'s questions, approves overtime and leave, and signs off. This is the "payroll" part of the job.'],
+  ['Lead clerk', 'Lead clerk (timekeeper)', 'The senior clerk who runs the window and the clerks, and keeps time: fixes missing or wrong clock rings in TACS and brings the supervisor whatever needs a decision.'],
   ['Clock rings', 'TACS clock rings', 'Begin Tour, Out to Lunch, Return from Lunch, End Tour, plus moves between office and street. A missing or wrong ring means someone gets paid wrong.'],
   ['MV', 'Move ring', 'A swipe that moves a carrier from office time to street time (and back). It splits the day for DOIS and route inspections.'],
   ['3996', 'PS Form 3996, Carrier-Auxiliary Control', 'Under the M-41, a carrier who can\'t case, leave on time or finish must tell management, then fill in a 3996 for overtime or help: "I need 1:15 more." They can\'t be denied the form, and "heavy mail" alone isn\'t an accepted reason on it. The supervisor decides.'],
@@ -7588,10 +7599,13 @@ function stCall(s, D, e) {
 
 /* ---------- TACS ---------- */
 function stTacs(s, D) {
-  const left = D.tacs.filter(x => !x.done).length;
-  return `<div class="sf-tip"><b>${stGl('TACS')} AND ${stGl('Redline')}</b>The PM clearance checks and every clock ring from today land here. Fix the problems before the timekeeping deadline, or people get paid wrong and the union finds out first.</div>
-  ${D.tacs.map((x, i) => `<div class="sf-card ${x.done ? (x.done.ok ? 'good' : 'hot') : 'amber'}"><div class="hd"><b>${esc(x.title)}</b><span class="sf-chip ${x.done ? (x.done.ok ? 'ok' : 'bad') : 'warn'}">${x.done ? (x.done.ok ? 'FIXED' : 'WRONG') : 'FIX'}</span></div><div class="sub">${esc(x.ev)}</div>
-    ${x.done ? `<div class="sub" style="color:var(--ink)">You chose: ${esc(x.done.t)}. ${x.done.ok ? '' : 'Not right. '}${esc(x.why)}</div>` : `<div class="st-pick">${x.opts.map((o, j) => `<button data-st="tacs" data-i="${i}" data-v="${j}"><b>${esc(o.t)}</b></button>`).join('')}</div>`}</div>`).join('')}
+  const left = D.tacs.filter(x => !x.done || (x.by && !x.chk)).length;
+  const lc = D.lead ? stP(s, D.lead) : stLead(s), ln = lc ? lc.n : 'Your lead clerk';
+  return `<div class="sf-tip"><b>${stGl('TACS')} AND ${stGl('Redline')}</b>${D.lead ? `${esc(ln)}, your lead clerk, keeps time: they fix the routine clock rings and bring you only what needs a supervisor's call (lunches you OK'd, early clock-ins, how a 3971 gets coded). Check their entries before you sign off; anything wrong is still on you. The PM clearance checks are yours.` : `${esc(ln)}, your lead clerk and timekeeper, is out today, so you're fixing every clock ring yourself on top of the PM clearance checks.`} Finish before the timekeeping deadline, or people get paid wrong and the union finds out first.</div>
+  ${D.tacs.map((x, i) => { const cl = x.by ? stP(s, x.by) : null, ask = x.ask ? stP(s, x.ask) : null;
+    return `<div class="sf-card ${x.done ? (x.done.ok ? 'good' : 'hot') : 'amber'}"><div class="hd"><b>${esc(x.title)}</b><span class="sf-chip ${cl ? 'in' : x.done ? (x.done.ok ? 'ok' : 'bad') : 'warn'}">${cl ? 'CLERK FIXED' : x.done ? (x.done.ok ? 'DONE' : 'WRONG') : ask ? 'CLERK ASKS' : 'FIX'}</span></div><div class="sub">${ask && !x.done ? `<b>${esc(ask.n.split(' ')[0])} asks:</b> ` : ''}${esc(x.ev)}</div>
+    ${cl ? `<div class="sub" style="color:var(--ink)">${esc(cl.n.split(' ')[0])} entered: ${esc(x.done.t)}.${x.chk ? ` ${x.done.ok ? 'Correct.' : 'Not right. ' + esc(x.why)}` : ''}</div>${x.chk ? '' : `<div class="sf-acts"><button class="btn sm" data-st="tacsok" data-i="${i}">LOOKS RIGHT</button><button class="btn sm" data-st="tacsback" data-i="${i}">SEND IT BACK</button></div>`}`
+    : x.done ? `<div class="sub" style="color:var(--ink)">${ask ? `You told ${esc(ask.n.split(' ')[0])}` : 'You chose'}: ${esc(x.done.t)}. ${x.done.ok ? '' : 'Not right. '}${esc(x.why)}</div>` : `<div class="st-pick">${x.opts.map((o, j) => `<button data-st="tacs" data-i="${i}" data-v="${j}"><b>${esc(o.t)}</b></button>`).join('')}</div>`}</div>`; }).join('')}
   <section class="sf-sec"><h3><span>CLOCK RINGS</span><em>${stGl('Clock rings')}</em></h3><p class="sub" style="color:var(--mute);font-size:18px;margin:0 0 4px">Everyone's BT is ${sfClock(ST_START)}. MV is the move to street.</p><table class="sf-tbl"><tr><th>Who</th><th>MV</th><th>ET</th><th>Hrs</th><th>Pay</th></tr>${D.rows.map(r => `<tr><td>${esc(stP(s, r.id).n.split(' ')[0])}</td><td>${sfClock(r.leave)}</td><td>${sfClock(r.et)}</td><td class="${r.h > 10 ? 'warn' : ''}">${stHM(r.h)}</td><td>${sfMoney(r.pay)}</td></tr>`).join('')}</table></section>
   <button class="btn primary block big" data-st="payroll" ${left ? 'disabled' : ''}>${left ? `${left} TO FIX` : 'SUBMIT TO PAYROLL ▶'}</button>`;
 }
@@ -7603,7 +7617,7 @@ function stShopTalk(s, D) {
   if (Object.keys(D.req).length) q.push('How many 3996s do you get on a normal day, and how do you decide how much overtime to approve?');
   if (D.late) q.push('What time does the truck from the plant get in, and what happens to your morning when it is late?');
   if (D.res.grv.length) q.push('How many grievances does your station have open right now, and what step are they at?');
-  if (D.tacs.length) q.push('What clock-ring mistake do you fix most often in TACS?');
+  if (D.tacs.length) q.push('What does your lead clerk come to you about most in TACS?');
   if (D.log.some(x => /C360/.test(x.title))) q.push('How often do you find stop-the-clock scans done at the station instead of at the door?');
   if (Object.values(D.vol).some(v => v.pme)) q.push('Have you ever had to send someone out on a special run for an Express?');
   if (Object.keys(D.ns).length) q.push('When do you call someone in on their day off instead of pivoting the route?');
@@ -7659,7 +7673,7 @@ function stHow() {
     <h4>MORNING</h4><p>The truck from the plant brings DPS letters (already in walk order), letters and flats to case, and parcels. Clerks throw the parcels into route hampers. If they finish (DUT) after carriers start at 7:30, carriers stand around on the clock. Calling a clerk in early costs overtime but can save hours of carrier time.</p>
     <h4>DOIS</h4><p>Each route has a projected time. Over 8 hours means overtime. Carriers hand you 3996s asking for it, and some pad their numbers. You can let a carrier run their overtime, or <b>pivot</b>: give pieces of a heavy route to carriers with time.</p>
     <h4>THE RULES THAT BITE</h4><ul><li>Overtime goes to the <b>ODL</b> first. Making a non-ODL carrier work past 8 while ODL carriers or CCAs have room is a grievance (Article 8).</li><li>CCAs and carriers not on the list stop at <b>11:30</b> of work; ODL carriers can be required up to <b>12</b>. Past 12 hours (or 60 a week) pays <b>2.5x</b>, automatically.</li><li>Past 10 hours is <b>penalty overtime</b> (2x), except in December.</li><li>Regulars get 8 hours of pay no matter what, so an idle regular is wasted money.</li></ul>
-    <h4>STREET AND TACS</h4><p>Calls come in while carriers are out. Then fix the clock rings in TACS: pay what was actually worked, every time.</p>
+    <h4>STREET AND TACS</h4><p>Calls come in while carriers are out. Then close out in TACS: your lead clerk fixes the routine clock rings and asks you about the rest. Check their work and pay what was actually worked, every time.</p>
     <h4>YOUR GRADE</h4><p>Hours used versus hours earned, delayed mail, Express failures, late collections, grievances and violations. Three F days in a row and the postmaster ends your detail.</p></div><div class="row"><button class="btn primary" data-act="close">GOT IT</button></div>`);
 }
 
@@ -7697,6 +7711,8 @@ document.addEventListener('click', e => {
     case 'evopt': { const { e: ev0, ev } = STU.ev, o = ev.opts[Number(v)]; const out = o.fx(); ev0.done = true; D.log.push({ t: sfClock(ev0.t), title: ev.title, out, sev: /grievance|bitten|escalat|lost about 80/i.test(out) ? 'critical' : 'info' }); closeModal(); save(); stRerender(true); modal(`<h2>${esc(ev.title).toUpperCase()}</h2><p>${esc(out)}</p><div class="row"><button class="btn primary" data-act="close">OK</button></div>`); break; }
     case 'totacs': stFinishStreet(s, D); SFX.paper(); save(); stRerender(); break;
     case 'tacs': { const x = D.tacs[Number(b.dataset.i)]; x.done = x.opts[Number(v)]; x.done.ok ? SFX.ok() : SFX.bad(); save(); stRerender(true); break; }
+    case 'tacsok': { const x = D.tacs[Number(b.dataset.i)]; x.chk = true; x.done.ok ? SFX.ok() : SFX.bad(); save(); stRerender(true); break; }
+    case 'tacsback': { const x = D.tacs[Number(b.dataset.i)]; x.ask = x.by; x.by = null; x.done = null; x.chk = false; SFX.paper(); save(); stRerender(true); break; }
     case 'payroll': stCloseDay(s, D); D.res.grade === 'F' ? SFX.bad() : SFX.level(); save(); stRerender(); break;
     case 'nextday': if (s.career) { crSnap(s, false); crAfterDay(s); save(); SFX.blip(); CRU.view = 'home'; sfRender(); break; } if (s.over) { s.D.phase = 'done'; save(); sfRender(); break; } stNextDay(s); STU.view = 'routes'; save(); SFX.blip(); stRerender(); break;
   }
@@ -8374,6 +8390,7 @@ function crAutoDay(s) {
   stFinishStreet(s, D);
   const skill = 0.88 + (s.you.rank ? 0.05 : 0);
   D.tacs.forEach(x => {
+    if (x.by) return;
     if (x.type === 'dcv') { x.done = x.opts.find(op => (o.dcv === 'honest') === /^Report all/.test(op.t)) || x.opts[0]; return; }
     x.done = sfRnd(s) < skill ? x.opts.find(op => op.ok) : x.opts[Math.floor(sfRnd(s) * x.opts.length)];
   });
