@@ -8483,7 +8483,7 @@ function crMonth(s, d, m) {
   s.plant.rel = sfClamp(0.8 + (sfRnd(s) - 0.5) * 0.2, 0.62, 0.93);
   if (sfRnd(s) < 0.22) {
     const old = s.veh.filter(v => v.t === 'LLV' && v.route).sort((a, b) => a.cond - b.cond)[0];
-    if (old) crMsg(s, 'vmf', 'A new vehicle is here', `The district delivered a new ${sfRnd(s) < 0.6 ? 'NGDV (electric, with air conditioning)' : 'Ford E-Transit'}. The worst LLV on the lot is ${old.id} on ${old.route} at ${old.cond}% condition. Assign the new one to that route?`, 'act', 'newveh', { old: old.id });
+    if (old) crMsg(s, 'vmf', 'A new vehicle is here', `The district delivered a new ${sfRnd(s) < 0.6 ? 'NGDV (electric, with air conditioning)' : 'Ford E-Transit'}. The worst LLV on the lot is ${old.id} on ${old.route} at ${Math.round(old.cond)}% condition (the shop's 0-100 wear rating). Assign the new one to that route?`, 'act', 'newveh', { old: old.id });
   }
   /* the monthly look from your postmaster */
   const last4 = s.weeks.slice(-4); if (last4.length) { const avg = Math.round(last4.reduce((a, w) => a + w.sc, 0) / last4.length); crMsg(s, 'pm', `${CR_MON[(m + 11) % 12]} review`, `Your last four weeks averaged ${avg}. ${avg >= 80 ? 'The district is noticing. Good.' : avg >= 65 ? 'Steady. Push the workhours down and get your last carrier in earlier.' : 'I need to see improvement before the quarterly review.'}`, avg < 60 ? 'warn' : 'info'); }
