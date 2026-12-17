@@ -6910,9 +6910,14 @@ const stKind = p => (p.ptf ? 'PTF' : p.unas ? 'Unassigned regular' : ({ reg: 'Re
 const stS = () => (SFU.screen === 'cr' ? SFS.career : SFS.station);
 const stOdl = p => (p.kind === 'cca' ? 'CCA' : p.odl === '12' ? 'ODL' : p.odl === 'ns' ? 'ODL days off only' : 'Not on ODL');
 /* the most a person should be planned for without breaking a rule: non-ODL regulars 8 (beyond that is a mandate), ODL 12, CCAs 11.5 */
-const stCap = p => (p.kind === 'cca' ? 11.5 : p.odl === '12' ? 12 : 8);
+/* pieces per possible delivery per day, FY2025-26 national averages (about 1,540 pieces and 85-95 parcels on a 676-stop route) */
+const ST_VOL = { dps: 1.33, cl: 0.13, fl: 0.24, pc: 0.15, sat: 0.44 };
+/* office minutes: 43 fixed (OIG), M-39 casing standards (18 letters / 8 flats a minute), pull-down, parcels, saturation bundles */
+const stOffice = (cl, fl, pc, sat) => 43 + cl / 18 + fl / 8 + (cl + fl) / 70 + pc * 0.25 + sat / 200;
+/* new carriers: 8 h/day for 4 weeks after the academy, 10 h for weeks 5-8 (retention and mentoring program, July 2025) */
+const stCap = p => (p.nhCap ? Math.min(p.nhCap, p.kind === 'cca' ? 11.5 : 12) : p.kind === 'cca' ? 11.5 : p.odl === '12' ? 12 : 8);
 /* hard daily limit: ODL full-timers can be required to 12; CCAs and everyone else stop at 11.5 work hours (12 hours with lunch, ELM 432.32) */
-const stHard = p => (p.kind !== 'cca' && p.odl === '12' ? 12 : 11.5);
+const stHard = p => (p.nhCap ? p.nhCap : p.kind !== 'cca' && p.odl === '12' ? 12 : 11.5);
 
 function stNew(diff, seed) {
   const s = { v: 1, seed: (seed == null ? (Date.now() & 0x7fffffff) : seed) | 0, diff, day: 0, routes: [], ppl: [], hist: [], seen: {}, over: null, streak: 0, D: null, tot: { grv: 0, viol: 0, cmp: 0, delayed: 0, pay: 0 } };
@@ -6950,11 +6955,11 @@ function stMorning(s) {
   const v0 = ST_DOWV[dow] * dif.vol, p0 = ST_DOWP[dow] * dif.par;
   for (const r of s.routes) {
     const v = v0 * (0.93 + sfRnd(s) * 0.14), pp = p0 * (0.86 + sfRnd(s) * 0.28);
-    const dps = Math.round(r.del * 3.1 * v), cl = Math.round(r.del * 0.45 * v), fl = Math.round(r.del * 0.55 * v), pc = Math.round(r.del * 0.13 * pp);
-    const off = 33 + cl / 18 + fl / 8 + (cl + fl) / 70 + pc * 0.25;
-    const str = r.sb * 60 + (dps - r.del * 3.1) * 0.01 + (fl - r.del * 0.55) * 0.03 + (pc - r.del * 0.13) * 1.2;
+    const dps = Math.round(r.del * ST_VOL.dps * v), cl = Math.round(r.del * ST_VOL.cl * v), fl = Math.round(r.del * ST_VOL.fl * v), pc = Math.round(r.del * ST_VOL.pc * pp), sat = Math.round(r.del * ST_VOL.sat * v);
+    const off = stOffice(cl, fl, pc, sat);
+    const str = r.sb * 60 + (dps - r.del * ST_VOL.dps) * 0.02 + (fl - r.del * ST_VOL.fl) * 0.05 + (pc - r.del * ST_VOL.pc) * 1.2;
     const pme = sfRnd(s) < (dif.dec ? 0.35 : 0.22) ? 570 + Math.floor(sfRnd(s) * 6) * 30 : 0; /* Express on the late truck: arrival time */
-    D.vol[r.id] = { dps, cl, fl, pc, off, str, W: (off + str) / 60, pme, pos: 0.15 + sfRnd(s) * 0.7 };
+    D.vol[r.id] = { dps, cl, fl, pc, sat, off, str, W: (off + str) / 60, pme, pos: 0.15 + sfRnd(s) * 0.7 };
   }
   s.D = D;
   stDefaultPlan(s, D);
@@ -7162,7 +7167,7 @@ function stFinishStreet(s, D) {
     const p = stP(s, r.id); if (p.kind === 'cca' || D.ns[r.id] || r.h <= stCap(p) + 0.25 || D.plan[r.id].h <= stCap(p) + 0.25) continue;
     const own = D.plan[r.id].parts.every(x => x.k === 'main' && (p.route === x.r || p.hold === x.r || (p.str && p.str.includes(x.r)))), lim = x => (own && !dif.dec ? 10 : stHard(x.p)) - 0.5;
     const free = helpers.find(x => x.h < lim(x) - 0.25); if (!free) continue;
-    if (sfRnd(s) < (own ? 0.3 : 0.55) + (p.mor < 50 ? 0.15 : 0) + (p.a ? (p.a.union - 10) / 60 : 0)) D.grv.push(`${p.n} was mandated (${stHM(r.h)}) while ${free.p.n} had room`);
+    if (sfRnd(s) < (s.career ? (own ? 0.1 : 0.24) + (p.mor < 50 ? 0.1 : 0) + (p.a ? (p.a.union - 10) / 90 : 0) : (own ? 0.3 : 0.55) + (p.mor < 50 ? 0.15 : 0))) D.grv.push(`${p.n} was mandated (${stHM(r.h)}) while ${free.p.n} had room`);
   }
   for (const r of s.routes) { const V = D.vol[r.id], a = D.asg[r.id]; if (!V.pme || !a.who) continue; if (a.pmeRun) continue; const w = D.w[a.who]; const at = (w ? w.leave : stPmeAt(s, D, r.id)) + (D.talk === 'committed' ? 30 : 0); if (at < V.pme) { D.pmeFail.push(r.id); D.cmp += 1; } }
   for (const r of s.routes) { const a = D.asg[r.id]; if (a.curt) D.delayed += Math.round(a.curt * 60 * 4); if (!a.who) D.delayed += Math.round(Math.max(0, D.vol[r.id].W - a.piv.reduce((x, y) => x + y.h, 0) - a.curt) * 60 * 4); }
@@ -7203,7 +7208,7 @@ function stTacsIssue(s, D, type, p, row) {
 function stCloseDay(s, D) {
   const dif = ST_DIFF[s.diff];
   const tacsBad = D.tacs.filter(x => x.done && !x.done.ok && x.kind !== 'clear'), clrBad = D.tacs.filter(x => x.done && !x.done.ok && x.kind === 'clear');
-  tacsBad.forEach(x => { if (s.career && sfRnd(s) < 0.6) { D.pay += 40; D.notes.push(`${stP(s, x.p).n}'s pay was wrong; a PS 2240 pay adjustment fixes it next pay period.`); return; } if (sfRnd(s) < 0.6) D.grv.push(`${stP(s, x.p).n}: pay/clock-ring error`); });
+  tacsBad.forEach(x => { if (s.career && sfRnd(s) < 0.6) { D.pay += 40; D.notes.push(`${stP(s, x.p).n}'s pay was wrong; a PS 2240 pay adjustment fixes it next pay period.`); return; } if (sfRnd(s) < (s.career ? 0.35 : 0.6)) D.grv.push(`${stP(s, x.p).n}: pay/clock-ring error`); });
   let hidden = 0; clrBad.forEach(x => { if (x.type === 'dcv') { hidden = D.delayed * (/third/.test(x.done.t) ? 0.67 : 1); s.gamed = (s.gamed || 0) + 1; } });
   if (D.audit) D.notes.push('An Inspector General audit found your station underreporting delayed mail.');
   const ratio = D.pay / D.earned, last = Math.max.apply(null, D.rows.map(r => r.ret));
@@ -7278,6 +7283,28 @@ const ST_GLOS = [
   ['Redline', 'PM clearance', 'The end-of-day check-in: scanners and arrow keys counted, a signed 1571 for any mail brought back, and no mail sneaking back into the cases.'],
   ['MDD', 'Mobile Delivery Device', 'The carrier\'s scanner. Every one is checked out and checked back in daily; missing devices are a standing audit finding.'],
   ['Stand-up', 'Stand-up talk', 'The short morning talk to the whole crew: safety, scanning, committed mail. It costs a few minutes of everyone\'s time.'],
+  ['SPLY', 'Same period last year', 'The yardstick for almost every number: hours, overtime, penalty overtime. "Beat SPLY" is the standing order.'],
+  ['MPOO', 'Manager, Post Office Operations', 'The postmaster\'s boss, who oversees a group of offices and runs a lot of the telecons.'],
+  ['NPA', 'National Performance Assessment', 'The scorecard managers are rated on; pay-for-performance (PFP) raises are tied to it.'],
+  ['Scorecard', 'The delivery scorecard', 'Published goals include: carriers start after 8:00, mail distributed by 8:30, nobody on the street after 7 pm, under 8 hours per route, over 95% of letters in DPS. The average unit misses most of them.'],
+  ['S&DC', 'Sorting & Delivery Center', 'A big building that took in the carriers of several post offices. 182 were open by October 2026; carriers there start later and run longer routes than at ordinary stations.'],
+  ['RTO', 'Regional Transportation Optimization', 'Cutting truck trips: offices far from a regional plant get one truck a day, so the day\'s collections sit overnight.'],
+  ['eRMS', 'Enterprise Resource Management System', 'Where sick calls land. The phone line creates an electronic 3971 and emails the supervisor.'],
+  ['DMS', 'Daily management system', 'The day\'s task list with pop-up notices, and the Sunday parcel completion check.'],
+  ['RADAR', 'Arrow key inventory system', 'Where every arrow key is tracked. Missing keys get reported to the Inspection Service.'],
+  ['Hold-down', 'Hold-down', 'An open route a CCA or PTF opts on and keeps as a steady assignment.'],
+  ['Surprise pie', 'Floor slang', 'A piece of someone else\'s route handed to you when you expected to finish in eight.'],
+  ['Gravy route', 'Floor slang', 'An easy route. Also "cake route" or "retirement route."'],
+  ['Peach puppy', 'Floor slang', 'The pink or peach notice left for a customer when a parcel couldn\'t be delivered.'],
+  ['Spurs', 'Floor slang', 'Small parcels. Also "chunks" or "lumpies."'],
+  ['Red Plums', 'Floor slang', 'Saturation ads that go to every address. Also "shoppers."'],
+  ['Body bag', 'Floor slang', 'A bag of mail the machines chewed up.'],
+  ['Runner', 'Floor slang', 'A carrier who rushes and beats the route time. A put-down from other carriers.'],
+  ['Dark side', 'Floor slang', 'Management. Said by carriers, half joking, about anyone who takes a 204-B detail.'],
+  ['Telecon trap', 'Supervisor slang', 'Getting caught on a call without an answer. The punishment is the silence after "Why don\'t you know?"'],
+  ['Free CCA', 'Supervisor slang', 'A CCA not tied to any route that day, free to send wherever the holes are.'],
+  ['AWOL', 'Absent without leave', 'A no-call, no-show. Unpaid, and one of the most common discipline charges.'],
+  ['Retention rules', 'New-employee retention and mentoring program (July 2025)', 'A new carrier works at most 8 hours a day for 4 weeks after the academy, 10 a day through week 8, and isn\'t loaned out to other offices. About 4 in 10 new hires still quit in their first year.'],
   ['Earned hours', 'Earned hours / workhours to plan', 'The hours the volume says you should have needed. Using more than you earned is what the district calls you about.'],
 ];
 /* ===== end MAIL CALL: THE STATION ENGINE ===== */
@@ -7370,7 +7397,7 @@ function stPeople(s, D, L) {
       ${ns ? `<div class="sf-acts"><button class="btn sm" data-st="nsoff" data-id="${p.id}">SEND HOME</button></div>` : ''}</div>`;
   };
   const on = stHelpers(s, D), off = s.ppl.filter(p => p.kind !== 'clk' && !stWorking(s, D, p.id) && !p.gone && D.st[p.id]);
-  return on.map(card).join('') + `<section class="sf-sec" style="margin-top:14px"><h3><span>NOT WORKING</span><em>off, sick or gone</em></h3>${off.map(p => `<div class="sf-card"><div class="hd"><b>${esc(p.n)}</b><span class="sf-chip ${D.st[p.id] === 'sick' || D.st[p.id] === 'inj' ? 'bad' : ''}">${({ sick: 'SICK', al: 'ANNUAL LEAVE', inj: 'INJURED', train: 'AT ACADEMY', off: 'NS DAY' })[D.st[p.id]] || 'OFF'}</span></div><div class="sub">${stKind(p)}${p.kind !== 'cca' ? ' · ' + stOdl(p) : ''} · this week ${stHM(p.wk)}</div>${D.st[p.id] === 'off' && p.kind !== 'cca' && (p.odl === '12' || p.odl === 'ns') ? `<div class="sf-acts"><button class="btn sm" data-st="nson" data-id="${p.id}">CALL IN ON NS DAY (ALL OT)</button></div>` : D.st[p.id] === 'off' && p.kind !== 'cca' ? '<div class="sub">Not on the ODL: you can\'t call them in on their day off.</div>' : ''}</div>`).join('') || '<p class="sub">Everyone is working.</p>'}</section>`;
+  return on.map(card).join('') + `<section class="sf-sec" style="margin-top:14px"><h3><span>NOT WORKING</span><em>off, sick or gone</em></h3>${off.map(p => `<div class="sf-card"><div class="hd"><b>${esc(p.n)}</b><span class="sf-chip ${D.st[p.id] === 'sick' || D.st[p.id] === 'inj' || D.st[p.id] === 'awol' ? 'bad' : ''}">${({ sick: 'SICK', al: 'ANNUAL LEAVE', inj: 'INJURED', train: 'AT ACADEMY', off: 'NS DAY', awol: 'AWOL', lt: 'EXTENDED LEAVE' })[D.st[p.id]] || 'OFF'}</span></div><div class="sub">${stKind(p)}${p.kind !== 'cca' ? ' · ' + stOdl(p) : ''} · this week ${stHM(p.wk)}</div>${D.st[p.id] === 'off' && p.kind !== 'cca' && (p.odl === '12' || p.odl === 'ns') ? `<div class="sf-acts"><button class="btn sm" data-st="nson" data-id="${p.id}">CALL IN ON NS DAY (ALL OT)</button></div>` : D.st[p.id] === 'off' && p.kind !== 'cca' ? '<div class="sub">Not on the ODL: you can\'t call them in on their day off.</div>' : ''}</div>`).join('') || '<p class="sub">Everyone is working.</p>'}</section>`;
 }
 function stPicker(s, D, rid, m) {
   const L = stLoad(s, D), a = D.asg[rid], list = stHelpers(s, D).filter(p => p.id !== a.who).map(p => ({ p, h: L[p.id] ? L[p.id].h : 0 })).sort((x, y) => x.h - y.h);
@@ -7869,10 +7896,10 @@ const CR_EPOCH = Date.UTC(2027, 0, 4);
 const CR_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const CR_WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const CR_RANKS = [
-  { t: '204-B', n: 'Acting supervisor (204-B)', pay: 0 },
-  { t: 'SCS', n: 'Supervisor, Customer Services (EAS-17)', pay: 1 },
-  { t: 'MCS', n: 'Manager, Customer Services', pay: 2 },
-  { t: 'PM', n: 'Postmaster', pay: 3 },
+  { t: '204-B', n: 'Acting supervisor (204-B)', pay: 0, sal: 'Your carrier pay, raised to supervisor rate while on the detail' },
+  { t: 'SCS', n: 'Supervisor, Customer Services (EAS-17)', pay: 1, sal: 'EAS-17: $69,140-$99,840. Plenty of your senior carriers out-earn you' },
+  { t: 'MCS', n: 'Manager, Customer Services (EAS-20)', pay: 2, sal: 'EAS-20: $89,730-$115,100' },
+  { t: 'PM', n: 'Postmaster (EAS-21)', pay: 3, sal: 'EAS-21: $91,030-$120,640' },
 ];
 const CR_ATTR = [['case', 'Casing'], ['street', 'Street pace'], ['stamina', 'Stamina'], ['rel', 'Attendance'], ['integ', 'Scan honesty'], ['safety', 'Safety'], ['attitude', 'Attitude'], ['union', 'Union activity']];
 const crD = n => new Date(CR_EPOCH + n * 86400000);
@@ -7900,14 +7927,16 @@ function crExcl(n) { const y = crYear(n), xmas = crDayN(y, 11, 25), wd = crD(xma
 /* seasons: letters, flats and parcels multipliers */
 function crSeason(n) {
   const d = crD(n), m = d.getUTCMonth(), day = d.getUTCDate(), y = d.getUTCFullYear(), tg = crNthDow(y, 10, 4, 4);
-  let L = [0.92, 1.0, 1.05, 1.04, 1.0, 0.94, 0.9, 0.92, 1.0, 1.04, 1.06, 1.1][m], F = 1, P = [0.94, 0.9, 0.95, 0.95, 1.0, 0.96, 0.95, 0.97, 1.0, 1.02, 1.08, 1.2][m];
+  /* monthly multiples of an average day (national, FY2025-26): Oct-Dec is the one busy quarter, spring and summer run 4-6% light */
+  let L = [1.0, 1.0, 1.0, 0.94, 0.94, 0.94, 0.96, 0.96, 0.96, 1.1, 1.1, 1.1][m], F = 1, P = [0.99, 0.99, 0.99, 0.96, 0.96, 0.96, 0.96, 0.96, 0.96, 0.97, 1.07, 1.0][m];
   const notes = [];
-  if (m >= 1 && m <= 3) notes.push('Tax season');
-  if (y % 2 === 0 && ((m === 8 && day >= 20) || m === 9 || (m === 10 && day <= 5))) { F *= 1.3; notes.push('Election mail'); }
-  if (n >= tg && m === 10) { P *= 1.35; notes.push('Holiday parcels building'); }
-  if (m === 11 && day <= 24) { P *= 1.25 + day * 0.012; L *= 1.06; notes.push('Peak season'); }
-  if (m === 11 && day > 25) { P *= 1.25; notes.push('Returns season'); }
-  const prev = n - 1, prev2 = n - 2; if (crHoliday(prev) || (crD(prev).getUTCDay() === 0 && crHoliday(prev2))) { L *= 1.3; P *= 1.3; notes.push('Day after a holiday'); }
+  if (m <= 2) notes.push('Tax season');
+  if (y % 2 === 0 && m >= 1 && m <= 4) { F *= 1.08; notes.push('Primary election mail'); }
+  if (y % 2 === 0 && ((m === 8 && day >= 20) || m === 9 || (m === 10 && day <= 5))) { const pres = y % 4 === 0; F *= pres ? 1.6 : 1.3; L *= pres ? 1.05 : 1.02; notes.push(pres ? 'Presidential election mail' : 'Midterm election mail'); if ((m === 9 && day >= 24) || m === 10) notes.push('Ballot rush: two all-clears a day'); }
+  if (n >= tg && m === 10) { P *= 1.08; notes.push('Holiday parcels building'); }
+  if (m === 11 && day <= 24) { P = day >= 14 && day <= 20 ? 1.4 : day > 20 ? 1.3 : 1.15 + day * 0.008; notes.push(day >= 14 && day <= 20 ? 'Peak week' : 'Peak season'); }
+  if (m === 11 && day > 25) { P = 1.15; notes.push('Returns season'); }
+  const prev = n - 1, prev2 = n - 2; if (crHoliday(prev) || (crD(prev).getUTCDay() === 0 && crHoliday(prev2))) { L *= 1.25; P *= 1.25; notes.push('Day after a holiday'); }
   return { L, F, P, notes, dark: m >= 10 || m <= 1, summer: m >= 5 && m <= 7, winter: m === 11 || m <= 1, flu: m <= 1 };
 }
 const crAttr = (s) => Math.max(1, Math.min(20, Math.round(10 + (sfRnd(s) + sfRnd(s) + sfRnd(s) - 1.5) * 9)));
@@ -7915,7 +7944,15 @@ function crDerive(p) { /* attributes drive the numbers the day engine uses */
   if (p.kind === 'clk') return;
   const a = p.a; p.spd = 0.8 + (a.case * 0.45 + a.street * 0.55) / 20 * 0.42; p.att = 0.86 + a.rel / 20 * 0.13; p.stc = p.stc && a.integ < 14; p.pad = 1 + (20 - a.attitude) / 20 * 0.45;
 }
-function crPayRate(p) { if (p.kind === 'clk') return 27 + Math.min(p.yrs, 12) * 0.4; if (p.kind === 'cca' && !p.ptf) return 20.6 + Math.min(p.yrs, 2) * 0.6; return Math.min(37, 24.6 + p.yrs * 1.0); }
+/* city carrier Table 2 (career date after Jan 12, 2013): Step B to Step P, one step every 46 weeks; older hires sit at Step P */
+const CR_STEPS = [25.25, 26.33, 27.41, 28.49, 29.57, 30.65, 31.73, 32.81, 33.89, 34.97, 36.05, 37.13, 38.21, 39.29, 40.01];
+const crStep = p => (p.yrs >= 14 ? 14 : Math.min(14, Math.floor(p.yrs / 0.885)));
+function crPayRate(p, s) {
+  const k = (s && s.payMult) || 1;
+  if (p.kind === 'clk') return 27 + Math.min(p.yrs, 12) * 0.4;
+  if (p.kind === 'cca' && !p.ptf) return Math.round((p.yrs < 1 ? 21.21 : 21.71) * k * 100) / 100;
+  const b = CR_STEPS[crStep(p)]; return Math.round(b * k * (p.ptf ? 1.044 : p.kind === 't6' ? 1.021 : 1) * 100) / 100;
+}
 function crPerson(s, kind, o) {
   const used = s._names || (s._names = new Set()), nm = () => { for (;;) { const n = ST_FN[Math.floor(sfRnd(s) * ST_FN.length)] + ' ' + ST_LN[Math.floor(sfRnd(s) * ST_LN.length)]; if (!used.has(n)) { used.add(n); return n; } } };
   const a = {}; CR_ATTR.forEach(([k]) => { a[k] = crAttr(s); });
@@ -7924,7 +7961,7 @@ function crPerson(s, kind, o) {
     mor: 62 + Math.round(sfRnd(s) * 20), wk: 0, odl: 'none', fam: {}, al: 0, sl: 0, disc: [], sicks: [], leave: [], fmla: sfRnd(s) < 0.1, inj: 0, stc: sfRnd(s) < 0.25, hist: [], days: 0, otd: 0 }, o);
   if (kind === 'cca') { p.al = Math.round(sfRnd(s) * 40); }
   else if (kind !== 'clk') { p.al = Math.round(40 + sfRnd(s) * 200); p.sl = Math.round(Math.min(yrs * 50, 100 + sfRnd(s) * 900)); }
-  p.rate = crPayRate(p); crDerive(p); return p;
+  p.rate = crPayRate(p, s); crDerive(p); return p;
 }
 function crNew(seed) {
   const s = { v: 1, career: true, seed: (seed == null ? (Date.now() & 0x7fffffff) : seed) | 0, nid: 0, date: 0, day: 0, diff: 'scs', routes: [], ppl: [], veh: [], inbox: [], grv: [], hist: [], weeks: [], seen: {}, streak: 0, tot: { grv: 0, viol: 0, cmp: 0, delayed: 0, pay: 0, settled: 0 },
@@ -7941,29 +7978,31 @@ function crNew(seed) {
   for (let i = 0; i < 13; i++) { const r = sfRnd(s); const p = crPerson(s, 'reg', { route: s.routes[i].id, odl: r < 0.3 ? '12' : r < 0.42 ? 'ns' : 'none' }); p.fam[s.routes[i].id] = 1; s.routes.forEach(x => { if (x.id !== p.route) p.fam[x.id] = Math.round(sfRnd(s) * 30) / 100; }); s.ppl.push(p); }
   [[0, 5, 5, '12'], [5, 10, 4, 'none']].forEach(([a, b, off, odl]) => { const p = crPerson(s, 't6', { str: s.routes.slice(a, b).map(r => r.id), off, odl, yrs: 8 + Math.floor(sfRnd(s) * 12) }); s.routes.forEach(x => { p.fam[x.id] = p.str.includes(x.id) ? 0.85 : Math.round(sfRnd(s) * 30) / 100; }); s.ppl.push(p); });
   const unas = crPerson(s, 'reg', { route: null, unas: true, off: 3, odl: '12', yrs: 2 }); s.routes.forEach(x => { unas.fam[x.id] = 0.2 + Math.round(sfRnd(s) * 40) / 100; }); s.ppl.push(unas);
-  const ptf = crPerson(s, 'cca', { ptf: true, hold: 'C14', off: 2, yrs: 2.4 }); ptf.rate = crPayRate(ptf); s.routes.forEach(x => { ptf.fam[x.id] = x.id === 'C14' ? 0.9 : 0.15 + Math.round(sfRnd(s) * 25) / 100; }); s.ppl.push(ptf);
+  const ptf = crPerson(s, 'cca', { ptf: true, hold: 'C14', off: 2, yrs: 2.4 }); ptf.rate = crPayRate(ptf, s); s.routes.forEach(x => { ptf.fam[x.id] = x.id === 'C14' ? 0.9 : 0.15 + Math.round(sfRnd(s) * 25) / 100; }); s.ppl.push(ptf);
   [5, 0, 1].forEach(off => { const p = crPerson(s, 'cca', { off }); s.routes.forEach(x => { p.fam[x.id] = Math.round(sfRnd(s) * 45) / 100; }); s.ppl.push(p); });
   [6, 2, 5].forEach(off => s.ppl.push(crPerson(s, 'clk', { off })));
-  s.ppl.forEach(p => { p.rate = crPayRate(p); });
+  s.ppl.forEach(p => { p.rate = crPayRate(p, s); });
   const stw = s.ppl.filter(p => p.kind === 'reg' && !p.unas).sort((a, b) => b.a.union - a.a.union)[0]; stw.steward = true; s.steward = stw.id; stw.a.union = Math.max(stw.a.union, 15);
-  s.routes.forEach(r => { r.ev = Math.round((r.sb + (33 + r.del * 0.45 / 18 + r.del * 0.55 / 8 + r.del / 70 + r.del * 0.13 * 0.25) / 60) * 100) / 100; });
+  s.routes.forEach(r => { r.ev = Math.round((r.sb + stOffice(r.del * ST_VOL.cl, r.del * ST_VOL.fl, r.del * ST_VOL.pc, r.del * ST_VOL.sat) / 60) * 100) / 100; });
   crChoiceVacation(s, 2027);
   s.wk = crNewWeek(s);
   crMsg(s, 'pm', 'Welcome to Riverbend', `You're on a 204-B detail as acting supervisor at Riverbend Station: 14 city routes, ${s.ppl.filter(p => p.kind !== 'clk').length} carriers and 3 clerks. I'll review you every quarter. Keep the workhours near what the mail earns, the mail delivered, and the grievances down, and the permanent supervisor job is yours.\n\nPress CONTINUE to let your standing orders run a day, or PLAY TODAY to run it yourself.`, 'info');
+  crMsg(s, 'union', 'Where the contract stands', 'The 2023-2026 National Agreement expired on May 22, 2026. Its terms carry on until a new agreement or an arbitration award replaces them, so every rule in the binder still applies. NALC rejected management\'s offer of a two-year extension with 1.4% and 1.5% raises and is headed to interest arbitration. Until then pay stays on the March 7, 2026 chart: a CCA starts at $21.21 an hour and a top-step regular makes $40.01.', 'info');
+  s.award = 90 + Math.floor(sfRnd(s) * 150);
   crMsg(s, 'union', `Your steward: ${stw.n}`, `${stw.n} (${stw.yrs} years, ${stw.route}) is the NALC steward. Grievances over your decisions come through them, starting at Informal Step A with you.`, 'info');
   if (!crWorkday(s.date)) s.date = crNextWork(s.date);
   crMorning(s);
   return s;
 }
 function crChoiceVacation(s, y) {
-  /* choice vacation: regulars pick weeks by seniority; LMOU here allows 2 carriers off a week (3 in summer) */
+  /* choice vacation: regulars pick weeks by seniority; this LMOU allows 2 carriers off a week (about 12%, in the 7-15% range of real LMOUs) */
   const per = {}, regs = s.ppl.filter(p => (p.kind === 'reg' || p.kind === 't6') && !p.gone).sort((a, b) => a.hire - b.hire);
   for (const p of regs) {
     p.leave = p.leave.filter(d => crYear(d) !== y);
-    let want = p.yrs < 3 ? 1 : 2, tries = 0;
+    let want = p.yrs < 3 ? 1 : p.yrs < 15 ? 2 : 3, tries = 0;
     while (want > 0 && tries++ < 30) {
       const summer = sfRnd(s) < 0.6, wkStart = summer ? crDayN(y, 5, 1) + Math.floor(sfRnd(s) * 12) * 7 : crDayN(y, 0, 11) + Math.floor(sfRnd(s) * 48) * 7;
-      const sat = wkStart - ((crD(wkStart).getUTCDay() + 1) % 7), cap = summer ? 3 : 2;
+      const sat = wkStart - ((crD(wkStart).getUTCDay() + 1) % 7), cap = 2;
       if ((per[sat] || 0) >= cap || crExcl(sat + 3)) continue;
       per[sat] = (per[sat] || 0) + 1; for (let d = 0; d < 7; d++) p.leave.push(sat + d); want--;
     }
@@ -7987,13 +8026,22 @@ function crMorning(s) {
     if (p.gone) { D.st[p.id] = 'gone'; continue; }
     if (p.academy > 0) { D.st[p.id] = 'train'; continue; }
     if (p.inj > 0) { D.st[p.id] = 'inj'; continue; }
+    if (p.lt > 0) { D.st[p.id] = 'lt'; continue; }
     const off = p.kind === 'reg' && p.route ? stR(s, p.route).ns === dow : p.off === dow;
     if (off) { D.st[p.id] = 'off'; continue; }
     if (p.leave.includes(n)) { D.st[p.id] = 'al'; continue; }
-    if (p.kind === 'clk') { D.st[p.id] = sfRnd(s) < 0.03 ? 'sick' : 'work'; continue; }
-    const chance = (1 - p.att) * 0.55 + (sea.flu ? 0.012 : 0) + (p.wk > 48 ? 0.02 : 0) + (p.mor < 40 ? 0.03 : 0) + (s.day && crPrevLong(s, p) ? 0.015 : 0);
+    if (p.kind === 'clk') { D.st[p.id] = sfRnd(s) < 0.05 ? 'sick' : 'work'; continue; }
+    p.nhCap = p.nhStart != null && n - p.nhStart < 56 ? (n - p.nhStart < 28 ? 8 : 10) : 0;
+    if (p.sickRun > 0) { p.sickRun--; D.st[p.id] = 'sick'; p.sickToday = true; p.sicks.push({ d: n, fmla: !!p.runFmla, cont: true }); D.calls.push({ t: '05:00', p: p.id, kind: 'sick', cont: true, txt: `${p.n} is still out sick${p.runFmla ? ' (FMLA)' : ''}.` }); continue; }
+    if (sfRnd(s) < 0.0007 * (p.age > 50 ? 1.4 : 1)) { crLongLeave(s, p); D.st[p.id] = 'lt'; continue; }
+    if (sfRnd(s) < (1 - p.att) * 0.12 + (p.a.attitude < 6 ? 0.004 : 0) + (p.mor < 30 ? 0.006 : 0)) {
+      D.st[p.id] = 'awol'; p.awol = (p.awol || []).concat(n);
+      D.calls.push({ t: '08:00', p: p.id, kind: 'awol', txt: `${p.n} (${stKind(p)}${p.route ? ', ' + p.route : ''}) didn't show up and didn't call. That's AWOL until they explain it.` }); continue;
+    }
+    const chance = (1 - p.att) * 0.62 + (sea.flu ? 0.012 : 0) + (p.wk > 48 ? 0.02 : 0) + (p.mor < 40 ? 0.03 : 0) + (s.day && crPrevLong(s, p) ? 0.015 : 0) + (wd === 1 || wd === 6 ? 0.008 : 0);
     if (sfRnd(s) < chance) {
       D.st[p.id] = 'sick'; p.sickToday = true; const fm = p.fmla && sfRnd(s) < 0.5; p.sicks.push({ d: n, fmla: fm });
+      if (sfRnd(s) < 0.22) { p.sickRun = 1 + Math.floor(sfRnd(s) * 3); p.runFmla = fm; }
       D.calls.push({ t: sfClock(255 + Math.floor(sfRnd(s) * 80)), p: p.id, kind: 'sick', fmla: fm, txt: `${p.n} (${stKind(p)}${p.route ? ', ' + p.route : p.hold ? ', holding ' + p.hold : ''}) called in sick${fm ? ', FMLA-protected' : ''}. They owe you a PS 3971.` });
     } else D.st[p.id] = 'work';
   }
@@ -8008,13 +8056,13 @@ function crMorning(s) {
   const dowV = [1.12, 1.04, 0.95, 0.97, 1.0, 0.88][dow], dowP = [1.25, 1.07, 0.97, 0.95, 1.0, 0.94][dow];
   for (const r of s.routes) {
     const v = sea.L * dowV * (0.93 + sfRnd(s) * 0.14), pp = sea.P * dowP * (0.86 + sfRnd(s) * 0.28);
-    let dps = Math.round(r.del * 3.1 * v), cl = Math.round(r.del * 0.45 * v), fl = Math.round(r.del * 0.55 * v * sea.F), pc = Math.round(r.del * 0.13 * pp);
+    let dps = Math.round(r.del * ST_VOL.dps * v), cl = Math.round(r.del * ST_VOL.cl * v), fl = Math.round(r.del * ST_VOL.fl * v * sea.F), pc = Math.round(r.del * ST_VOL.pc * pp), sat = Math.round(r.del * ST_VOL.sat * v);
     if (D.dpsFail) { cl += Math.round(dps * 0.6); dps = Math.round(dps * 0.4); }
-    const off = 33 + cl / 18 + fl / 8 + (cl + fl) / 70 + pc * 0.25;
-    let str = r.sb * 60 + (dps - r.del * 3.1) * 0.01 + (fl - r.del * 0.55) * 0.03 + (pc - r.del * 0.13) * 1.2;
+    const off = stOffice(cl, fl, pc, sat);
+    let str = r.sb * 60 + (dps - r.del * ST_VOL.dps) * 0.02 + (fl - r.del * ST_VOL.fl) * 0.05 + (pc - r.del * ST_VOL.pc) * 1.2;
     if (D.wx === 'snow') str *= 1.12;
     const pme = sfRnd(s) < (excl ? 0.35 : 0.2) ? 570 + Math.floor(sfRnd(s) * 6) * 30 : 0;
-    D.vol[r.id] = { dps, cl, fl, pc, off, str, W: (off + str) / 60, pme, pos: 0.5 };
+    D.vol[r.id] = { dps, cl, fl, pc, sat, off, str, W: (off + str) / 60, pme, pos: 0.5 };
   }
   /* vehicles: wear, breakdowns, the repair shop and the spare line */
   const spares = s.veh.filter(v => !v.route && !v.shop);
@@ -8034,6 +8082,34 @@ function crMorning(s) {
   }
 }
 function crPrevLong(s, p) { return p.otd > 2; }
+/* extended absences: surgery, family FMLA, military orders. About 6% of scheduled staff are on leave without pay on a given day (FY2025) */
+function crLongLeave(s, p) {
+  const k = [['surgery', 'is having surgery and will be out on sick leave, then leave without pay once it runs out', 20, 45], ['fmla', 'starts a block of FMLA leave to care for a family member', 15, 40], ['mil', 'got military orders: two weeks of annual training (military leave)', 10, 10], ['personal', 'asked for leave without pay for a family emergency out of state', 8, 20]][Math.floor(sfRnd(s) * 4)];
+  p.lt = k[2] + Math.floor(sfRnd(s) * (k[3] - k[2] + 1)); p.ltKind = k[0];
+  crMsg(s, 'hr', `Extended leave: ${p.n}`, `${p.n} ${k[1]}. Expect about ${p.lt} workdays.${p.route ? ` ${p.route} needs coverage the whole time.` : ''}`, 'warn');
+}
+/* injuries on the job beyond dog bites: a station of about 20 carriers sees 1-2 recordable injuries and 1-2 vehicle accidents a year */
+const CR_INJ = [['strained a back lifting a heavy parcel', 5, 25, 'parcel'], ['slipped on a wet step and twisted an ankle', 4, 15, 'slip'], ['tripped on a curb and hurt a knee', 4, 20, 'slip'], ['has wrist and shoulder strain from repetitive casing and lifting', 5, 20, 'rep']];
+function crInjuryRoll(s, D) {
+  for (const p of s.ppl) {
+    if (p.gone || p.kind === 'clk' || D.st[p.id] !== 'work') continue;
+    const row = D.rows && D.rows.find(r => r.id === p.id); if (!row || row.h < 4) continue;
+    const newb = p.nhStart != null && s.date - p.nhStart < 90, sea = D.sea || [];
+    let r = 0.00022 * (newb ? 1.6 : 1) * (1 + (10 - p.a.safety) / 25) * (row.h > 10 ? 1.4 : 1) * (sea.some(x => /Peak/.test(x)) ? 1.3 : 1) * (D.wx === 'snow' ? 1.8 : 1) * (D.talk === 'safety' ? 0.85 : 1);
+    if (D.wx === 'heat' && sfRnd(s) < 0.0006) { p.inj = 2 + Math.floor(sfRnd(s) * 4); crMsg(s, 'safety', `Heat illness: ${p.n}`, `${p.n} got dizzy and nauseous on the street and was taken in for treatment. Heat season runs April through October; it's on the safety talk list, and the district will ask whether the vehicle had air conditioning and whether they took their breaks.`, 'warn'); s.you.trust -= 3; continue; }
+    if (sfRnd(s) < r) { const k = CR_INJ[Math.floor(sfRnd(s) * CR_INJ.length)]; p.inj = k[1] + Math.floor(sfRnd(s) * (k[2] - k[1])); s.tot.inj = (s.tot.inj || 0) + 1;
+      crMsg(s, 'safety', `Injury: ${p.n}`, `${p.n} ${k[0]}. You filed the accident report (PS 1769) and they filed a CA-1. They're out about ${p.inj} workdays${p.inj > 10 ? ', then likely back on limited duty' : ''}.`, 'warn'); s.you.trust -= 2; }
+  }
+  for (const r of s.routes) {
+    const a = D.asg[r.id]; if (!a || !a.who) continue; const p = stP(s, a.who); if (!p || !p.a) continue;
+    if (sfRnd(s) < 0.0005 * (1 + (10 - p.a.safety) / 20) * (D.wx === 'snow' ? 2 : 1)) {
+      const v = s.veh.find(x => x.id === r.veh), bad = sfRnd(s) < 0.6;
+      if (v) { v.shop = Math.max(v.shop, 2 + Math.floor(sfRnd(s) * 8)); v.cond = Math.max(5, v.cond - 10); }
+      s.tot.mva = (s.tot.mva || 0) + 1;
+      crMsg(s, 'safety', `Vehicle accident: ${r.id}`, `${p.n} ${bad ? 'backed into a parked car leaving a cluster box' : 'was rear-ended at a stop sign'} on ${r.id}. You went to the scene, took pictures and filed the PS 1700 accident report.${v ? ` ${v.id} is at the shop.` : ''}${bad ? ' The district wants to know if you plan an investigative interview.' : ' Not their fault.'}`, bad ? 'act' : 'info', bad ? 'disc' : null, bad ? { p: p.id, why: 'accident' } : null);
+    }
+  }
+}
 function crDayLabel(s, D) { return `${crFmt(D.date, true).toUpperCase()}${D.excl ? ' · PEAK' : ''}`; }
 
 /* ---------- delegated days: your standing orders run it ---------- */
@@ -8090,8 +8166,11 @@ function crAfterDay(s) {
     if (D.st[p.id] === 'al') p.al = Math.max(0, p.al - 8);
     if (p.kind !== 'clk') { const base = 42 + p.a.attitude * 1.6 - (p.otd > 3 ? 8 : 0); p.mor = sfClamp(p.mor + (base - p.mor) * 0.06, 0, 100); }
     if (p.inj > 0) p.inj--;
-    if (p.academy > 0) { p.academy--; if (!p.academy) { p.train = 10; crMsg(s, 'hr', `${p.n} starts on the floor`, `${p.n} finished the academy and driver training. Expect them to be slow for about two weeks of on-the-job instruction. Their 90-day probation runs to ${crFmt(p.probEnd)}.`, 'info'); } }
+    if (p.lt > 0) { p.lt--; if (p.kind !== 'cca') { if (p.ltKind !== 'mil' && p.sl >= 8) p.sl -= 8; else p.lwop = (p.lwop || 0) + 8; } if (!p.lt) crLog(s, `${p.n} is back from extended leave.`); }
+    if (D.st[p.id] === 'awol') { p.mor -= 1; if ((p.awol || []).filter(d => d > n - 90).length >= 2 && !p.flagged) { p.flagged = n; crMsg(s, 'you', `AWOL: ${p.n}`, `${p.n} has ${(p.awol || []).filter(d => d > n - 90).length} no-call, no-show days in the last 90. AWOL is unpaid and is one of the most common charges carriers get disciplined on.`, 'act', 'disc', { p: p.id, why: 'awol' }); } }
+    if (p.academy > 0) { p.academy--; if (!p.academy) { p.train = 10; p.nhStart = n; crMsg(s, 'hr', `${p.n} starts on the floor`, `${p.n} finished the academy and driver training. Expect them to be slow for about two weeks of on-the-job instruction. Under the 2025 retention and mentoring rules they can work at most 8 hours a day (40 a week) for four weeks, then 10 a day (56 a week) through week 8, and they stay in this office. Their 90-day probation runs to ${crFmt(p.probEnd)}, with check-ins at 30, 60 and 80 days.`, 'info'); } }
   }
+  crInjuryRoll(s, D);
   if (D.injury) { const p = s.ppl.find(x => x.n === D.injury); if (p) { p.inj = 8 + Math.floor(sfRnd(s) * 25); crMsg(s, 'safety', `Injury: ${p.n}`, `${p.n} was bitten by a dog. The accident is in EHS (PS 1769) and a CA-1 claim is filed. They're out about ${p.inj} workdays. The district safety office wants to know why the carrier was sent back in.`, 'warn'); s.you.trust -= 4; } }
   /* grievances born today land at Informal Step A */
   D.grv.forEach(g => crNewGrievance(s, g, true));
@@ -8102,6 +8181,7 @@ function crAfterDay(s) {
     const row = D.rows.find(x => x.id === reg.id), aux = D.asg[r.id].piv.reduce((a, x) => a + x.h, 0);
     if ((row && row.h > 8.5) || aux > 0.5) r.ot.push(n);
   }
+  if (R.last - 15 > 1140) { s.you.trust -= 0.6; if (!s.wk.late7) { s.wk.late7 = 1; crMsg(s, 'district', 'Carriers out after 7 pm', `Your last carrier got back at ${sfClock(R.last - 15)}. The scorecard goal is no city carrier on the street after 7 pm. Be on the 6 pm call tomorrow with a plan: who was out, why, and what you're changing.`, 'warn'); } }
   /* week accounting */
   const w = s.wk; w.days++; w.pay += R.pay; w.earned += R.earned; w.ot += R.ot; w.delayed += D.delayed; w.pme += D.pmeFail.length; w.grv += R.grv.length; w.viol += R.viol.length; w.cmp += D.cmp; w.late += D.lateCol.length; w.last += R.last; w.sc += R.sc; w.dut += stDUT(s, D);
   s.day++;
@@ -8154,6 +8234,8 @@ function crPayPeriod(s) {
   }
 }
 function crMonth(s, d, m) {
+  if (s.award && d >= s.award) { s.award = 0; const g = Math.round((1.3 + sfRnd(s) * 0.7) * 10) / 10; s.payMult = (s.payMult || 1) * (1 + g / 100); s.ppl.forEach(p => { p.rate = crPayRate(p, s); });
+    crMsg(s, 'union', 'The arbitration award is in', `(Game event.) The interest arbitration panel issued the new National Agreement: a ${g}% general increase, retroactive to November 2026, with cost-of-living adjustments resuming. Article 8 and the CCA rules stay as they were. Retroactive pay goes out over the next pay periods. Your steward says the membership is "relieved, not thrilled."`, 'info'); }
   /* new construction grows a route; a new vehicle may arrive; the plant has a good or bad month */
   if (sfRnd(s) < 0.35) { const r = s.routes[Math.floor(sfRnd(s) * s.routes.length)], add = 6 + Math.floor(sfRnd(s) * 22); r.del += add; r.sb += add / 210 * 0.45 * 0.9; crMsg(s, 'district', `New deliveries on ${r.id}`, `Address management added ${add} new deliveries to ${r.id} (${r.n}): new construction. Its workload goes up from here.`, 'info'); }
   s.plant.rel = sfClamp(0.8 + (sfRnd(s) - 0.5) * 0.2, 0.62, 0.93);
@@ -8170,7 +8252,7 @@ function crQuarter(s, d, m) {
   const grvPend = s.grv.filter(g => !g.done).length, R = s.you, rk = CR_RANKS[R.rank];
   R.evals.push({ d, avg, rank: R.rank });
   let note;
-  if (avg >= 78 && R.rank < 3) {
+  if (avg >= (R.rank === 0 ? 70 : 75) && R.rank < 3) {
     const next = CR_RANKS[R.rank + 1], waited = R.evals.filter(e => e.rank === R.rank).length;
     if (R.rank === 0 || waited >= (R.rank === 1 ? 3 : 4)) { R.rank++; R.since = d; R.warn = 0; note = `Quarter average ${avg}. Congratulations: you're promoted to ${next.n}.`; crMsg(s, 'pm', `Promotion: ${next.t}`, note + (R.rank === 3 ? ' Riverbend is yours to run.' : ''), 'good'); return; }
     note = `Quarter average ${avg}. Strong. Keep it up and the ${next.t} job is next.`;
@@ -8182,7 +8264,7 @@ function crQuarter(s, d, m) {
   s.ppl.filter(p => (p.kind === 'reg' || p.kind === 't6') && !p.gone).forEach(p => { if (sfRnd(s) < 0.12) { const o = p.odl; p.odl = p.mor < 45 ? 'none' : sfRnd(s) < 0.5 ? '12' : sfRnd(s) < 0.5 ? 'ns' : 'none'; if (o !== p.odl) crLog(s, `${p.n} switched lists: ${stOdl(Object.assign({}, p, { odl: o }))} to ${stOdl(p)}.`); } });
 }
 function crYearTurn(s, y) {
-  s.ppl.forEach(p => { p.leave = p.leave.filter(d => d >= s.date - 7); p.sicks = p.sicks.filter(k => k.d > s.date - 400); p.hist = []; if (p.gone) return; p.age++; p.yrs++; p.rate = crPayRate(p); p.al = Math.min(p.al, p.kind === 'cca' ? p.al : 440); });
+  s.ppl.forEach(p => { p.leave = p.leave.filter(d => d >= s.date - 7); p.sicks = p.sicks.filter(k => k.d > s.date - 400); p.hist = []; if (p.gone) return; p.age++; p.yrs++; p.rate = crPayRate(p, s); p.al = Math.min(p.al, p.kind === 'cca' ? p.al : 440); });
   s.ppl = s.ppl.filter(p => !p.gone || p.gone > s.date - 400 || true).filter((p, i, arr) => !p.gone || arr.length < 60);
   s.grv = s.grv.filter(g => !g.done || g.filed > s.date - 400);
   crChoiceVacation(s, y);
@@ -8193,16 +8275,19 @@ function crLog(s, t) { s.log.unshift({ d: s.date, t }); if (s.log.length > 80) s
 function crDaily(s) {
   const n = s.date;
   /* annual leave requests (PS 3971) for a day 1-6 weeks out */
-  if (sfRnd(s) < 0.12) {
-    const p = s.ppl.filter(x => (x.kind === 'reg' || x.kind === 't6') && !x.gone && x.al >= 8)[Math.floor(sfRnd(s) * 12)];
+  if (sfRnd(s) < 0.22) {
+    const pool = s.ppl.filter(x => (x.kind === 'reg' || x.kind === 't6' || x.ptf) && !x.gone && x.al >= 8), p = pool[Math.floor(sfRnd(s) * pool.length)];
     if (p) { let d = n + 7 + Math.floor(sfRnd(s) * 35); while (!crWorkday(d)) d++; const off = s.ppl.filter(x => x.leave.includes(d)).length;
-      crMsg(s, 'carrier', `Leave request: ${p.n}`, `${p.n} asks for annual leave on ${crFmt(d, true)} (${p.al} hours on the books). ${off} carrier${off === 1 ? ' is' : 's are'} already off that day. Your LMOU guarantees at most 2 carriers off a day outside choice vacation.`, 'act', 'leave', { p: p.id, d }); }
+      crMsg(s, 'carrier', `Leave request: ${p.n}`, `${p.n} asks for annual leave on ${crFmt(d, true)} (${p.al} hours on the books). ${off} carrier${off === 1 ? ' is' : 's are'} already off that day. Your LMOU allows 2 carriers off a day outside choice vacation, and gives you 3 days to answer: if you don't, the leave is approved.`, 'act', 'leave', { p: p.id, d }); }
   }
   /* CCAs burn out and quit; career carriers retire */
   for (const p of s.ppl) {
     if (p.gone) continue;
-    if (p.kind === 'cca' && !p.ptf && p.mor < 35 && sfRnd(s) < 0.025) { crGone(s, p, `${p.n} (CCA) resigned. Exit note: "${p.otd > 3 ? 'Twelve-hour days every day.' : 'Too much, for too little.'}"`); continue; }
-    if (p.kind === 'cca' && !p.ptf && !p.probEnd && n - p.hire >= 730) { p.ptf = true; p.rate = crPayRate(p); p.al = 0; crMsg(s, 'hr', `${p.n} converted to career`, `${p.n} reached 24 months of relative standing and converted to part-time flexible (PTF) career status, per the CCA conversion memo. Their annual leave was paid out; they now earn sick and annual leave like any career carrier.`, 'good'); }
+    if (p.kind === 'cca' && !p.ptf && !p.academy) {
+      const yr1 = n - p.hire < 365, q = 0.0016 * (yr1 ? 1.6 : 1) * (p.mor < 40 ? 2.5 : p.mor < 55 ? 1.4 : 0.8) * (p.otd > 3 ? 1.5 : 1) * (1 + (10 - p.a.attitude) / 30);
+      if (sfRnd(s) < q) { const why = p.otd > 3 ? 'Too many hours. Twelve-hour days, then Sundays too.' : p.mor < 45 ? 'My supervisor.' : sfRnd(s) < 0.5 ? 'I never knew my schedule more than a week out.' : 'Found a job with weekends off.'; crGone(s, p, `${p.n} (CCA) resigned. Exit note: "${why}"`); continue; }
+    }
+    if (p.kind === 'cca' && !p.ptf && !p.probEnd && n - p.hire >= 730) { p.ptf = true; p.rate = crPayRate(p, s); p.al = 0; crMsg(s, 'hr', `${p.n} converted to career`, `${p.n} reached 24 months of relative standing and converted to part-time flexible (PTF) career status, per the CCA conversion memo. Their annual leave was paid out; they now earn sick and annual leave like any career carrier.`, 'good'); }
     if (p.probEnd && n >= p.probEnd) { delete p.probEnd; crLog(s, `${p.n} finished probation.`); }
     if ((p.kind === 'reg' || p.kind === 't6') && !p.retire && ((p.age >= 57 && p.yrs >= 30) || (p.age >= 60 && p.yrs >= 20) || (p.age >= 62 && p.yrs >= 5)) && sfRnd(s) < 0.0025) {
       p.retire = n + 60; crMsg(s, 'hr', `${p.n} is retiring`, `${p.n} (${p.age}, ${p.yrs} years) put in retirement papers, effective ${crFmt(p.retire)}.${p.route ? ` ${p.route} will be posted for bid.` : ''}`, 'info');
@@ -8212,11 +8297,11 @@ function crDaily(s) {
   /* bids close after 10 days: senior bidder wins (Art. 41.1) */
   s.bids = s.bids.filter(b => { if (n < b.close) return true; crAwardBid(s, b); return false; });
   /* hires arrive */
-  s.hiring = s.hiring.filter(h => { if (n < h.due) return true; crCandidates(s); return false; });
+  const rep = []; s.hiring = s.hiring.filter(h => { if (n < h.due) return true; if (h.dry) { crMsg(s, 'hr', 'The CCA posting drew nobody', 'Nobody who applied passed the exam, the background check and the drug screen. HR reposted it; expect about four more weeks.', 'warn'); rep.push({ due: n + 28, dry: false }); return false; } crCandidates(s); return false; }).concat(rep);
   /* discipline flags: attendance patterns and scan integrity */
   if (sfRnd(s) < 0.08) {
-    const p = s.ppl.find(x => !x.gone && x.kind !== 'clk' && !x.flagged && x.sicks.filter(k => k.d > n - 90 && !k.fmla).length >= 4);
-    if (p) { p.flagged = n; crMsg(s, 'you', `Attendance: ${p.n}`, `${p.n} has ${p.sicks.filter(k => k.d > n - 90 && !k.fmla).length} unscheduled sick days in the last 90 days (FMLA-protected days not counted). ${p.fmla ? 'They do have FMLA certification on file for some absences.' : ''}`, 'act', 'disc', { p: p.id, why: 'attendance' }); }
+    const p = s.ppl.find(x => !x.gone && x.kind !== 'clk' && !x.flagged && x.sicks.filter(k => k.d > n - 90 && !k.fmla && !k.cont).length >= 3);
+    if (p) { p.flagged = n; crMsg(s, 'you', `Attendance: ${p.n}`, `${p.n} has ${p.sicks.filter(k => k.d > n - 90 && !k.fmla && !k.cont).length} unscheduled absences in the last 90 days (FMLA-protected ones not counted). Three in 90 days is the usual trigger for an attendance review. Elsewhere, about 4 in 10 such reviews end in a Letter of Warning and 2 in 10 in a suspension. ${p.fmla ? 'They do have FMLA certification on file for some absences.' : ''}`, 'act', 'disc', { p: p.id, why: 'attendance' }); }
   }
   if (sfRnd(s) < 0.05) {
     const p = s.ppl.find(x => !x.gone && x.stc && !x.flaggedStc && x.kind !== 'clk');
@@ -8234,7 +8319,7 @@ function crDaily(s) {
   /* decisions you sat on resolve themselves, usually badly */
   for (const m of s.inbox) {
     if (m.done || !m.act) continue; const d = m.data || {};
-    if (m.act === 'leave' && d.d <= n) { const p = stP(s, d.p); if (p) p.mor -= 6; m.done = true; m.result = 'You never answered the 3971 before the day came. The carrier came to work angry.'; }
+    if (m.act === 'leave' && n - m.date > 3) { const p = stP(s, d.p); if (p && !p.leave.includes(d.d)) p.leave.push(d.d); m.done = true; m.result = 'You didn\'t answer within the LMOU\'s 3 days, so the leave was approved automatically.'; }
     else if (m.act === 'disc' && n - m.date > 30) { m.done = true; m.result = 'Too much time passed. Discipline has to be timely to hold up, so this one is gone.'; const p = stP(s, d.p); if (p) { delete p.flagged; } }
     else if (m.act === 'hire' && n - m.date > 21) { m.done = true; s.cand = []; m.result = 'The candidates took other jobs while you waited.'; }
     else if (m.act === 'insp' && n > d.due) { m.done = true; m.result = 'The 4-week window passed without the inspection.'; crNewGrievance(s, `special inspection on ${d.r} not done within 4 weeks of request (M-39 271.g)`, true); }
@@ -8256,7 +8341,7 @@ function crPost(s, rid) { s.bids.push({ r: rid, close: s.date + 10 }); crMsg(s, 
 function crAwardBid(s, b) {
   const pool = s.ppl.filter(p => !p.gone && p.kind === 'reg' && (p.unas || sfRnd(s) < 0.15) && p.route !== b.r).sort((a, x) => a.hire - x.hire);
   let w = pool[0];
-  if (!w) { w = s.ppl.filter(p => !p.gone && p.ptf).sort((a, x) => a.hire - x.hire)[0]; if (w) { w.kind = 'reg'; w.ptf = false; delete w.hold; w.rate = crPayRate(w); crMsg(s, 'hr', `${w.n} goes full-time`, `Nobody bid on ${b.r}. ${w.n}, the senior PTF, is converted to full-time regular and assigned to it.`, 'good'); } }
+  if (!w) { w = s.ppl.filter(p => !p.gone && p.ptf).sort((a, x) => a.hire - x.hire)[0]; if (w) { w.kind = 'reg'; w.ptf = false; delete w.hold; w.rate = crPayRate(w, s); crMsg(s, 'hr', `${w.n} goes full-time`, `Nobody bid on ${b.r}. ${w.n}, the senior PTF, is converted to full-time regular and assigned to it.`, 'good'); } }
   if (!w) { crMsg(s, 'hr', `No bidders for ${b.r}`, `${b.r} drew no bids and there's no PTF to convert. It stays vacant: cover it daily, or request a hire.`, 'warn'); return; }
   const oldR = w.route; if (w.kind === 't6') { w.str = null; w.kind = 'reg'; } w.unas = false; w.route = b.r; w.off = undefined; delete w.hold;
   s.ppl.forEach(p => { if (p.hold === b.r) delete p.hold; });
@@ -8267,7 +8352,7 @@ function crRequestHire(s) {
   if (s.hiring.length) return 'A hiring request is already in with HR.';
   const crew = s.ppl.filter(p => !p.gone && p.kind !== 'clk').length, cap = s.routes.length + 6;
   if (crew >= cap) return `District says no: ${crew} carriers for ${s.routes.length} routes is already a full complement.`;
-  const wks = 4 + Math.floor(sfRnd(s) * 4); s.hiring.push({ due: s.date + wks * 7 }); crLog(s, 'You requested a CCA hire.');
+  const slow = sfRnd(s) < 0.25, wks = 4 + Math.floor(sfRnd(s) * 4) + (slow ? 2 : 0); s.hiring.push({ due: s.date + wks * 7, dry: sfRnd(s) < 0.22 }); crLog(s, 'You requested a CCA hire.');
   return `HR says about ${wks} weeks: posting, the entrance exam, background and drug checks.`;
 }
 function crCandidates(s) {
@@ -8283,7 +8368,7 @@ function crHire(s, i) {
 
 /* ---------- grievances on your desk ---------- */
 const CR_GRV_KIND = [
-  [/mandated/, '8.5.G', 'Mandated off the list', 0.85, 1.5 * 2],
+  [/mandated/, '8.5.D / 8.5.G', 'Mandated off the list', 0.85, 9],
   [/pay\/clock-ring/, '8 / ELM 432', 'Pay error', 0.8, 1.5],
   [/steward time/, '17.3', 'Steward time denied', 0.75, 0],
   [/PDI over a scan/, '16.1', 'Discipline without cause', 0.85, 0],
@@ -8291,13 +8376,13 @@ const CR_GRV_KIND = [
 ];
 function crNewGrievance(s, txt, merit, kind) {
   const k = CR_GRV_KIND.find(x => x[0].test(txt)) || [null, '8', 'Contract violation', 0.7, 1];
-  const rate = 34, rem = Math.round(k[4] * rate * (0.8 + sfRnd(s) * 0.6));
+  const rate = 49, rem = Math.round(k[4] * rate * (0.8 + sfRnd(s) * 0.6));
   const g = { id: 'G' + (s.grv.length + 1), filed: s.date, due: s.date + 14, step: 'infA', art: k[1], t: k[2], txt, merit: k[3], rem, done: false, out: null };
   s.grv.push(g);
   crMsg(s, 'union', `Grievance ${g.id}: ${g.t}`, `${stP(s, s.steward) ? stP(s, s.steward).n : 'The steward'} wants an Informal Step A meeting on: ${txt}.\n\nArticle ${g.art}. Requested remedy: ${rem ? sfMoney(rem) : 'cease and desist'}. You have until ${crFmt(g.due)} to meet.`, 'act', 'grv', { g: g.id });
 }
 function crFrivolous(s) {
-  const g = { id: 'G' + (s.grv.length + 1), filed: s.date, due: s.date + 14, step: 'infA', art: '8.5.C', t: 'Overtime equitability', txt: 'an ODL carrier says overtime wasn\'t shared equitably this quarter (the posted overtime sheets show it was)', merit: 0.15, rem: Math.round(6 * 51), done: false, out: null };
+  const g = { id: 'G' + (s.grv.length + 1), filed: s.date, due: s.date + 14, step: 'infA', art: '8.5.C', t: 'Overtime equitability', txt: 'an ODL carrier says overtime wasn\'t shared equitably this quarter (the posted overtime sheets show it was)', merit: 0.15, rem: Math.round(9 * 49), done: false, out: null };
   s.grv.push(g);
   crMsg(s, 'union', `Grievance ${g.id}: ${g.t}`, `The steward files on behalf of a carrier: ${g.txt}. Requested remedy: ${sfMoney(g.rem)}.`, 'act', 'grv', { g: g.id });
 }
@@ -8324,7 +8409,8 @@ function crDiscipline(s, pid, why, interview, level) {
   p.mor = sfClamp(p.mor - (li + 1) * 5, 0, 100);
   if (level !== 'none') p.disc.push({ d: s.date, lv: level, why });
   if (why === 'scans' && (interview || li >= 1)) p.stc = false;
-  if (why === 'attendance' && li >= 1) p.a.rel = Math.min(20, p.a.rel + 2);
+  if ((why === 'attendance' || why === 'awol') && li >= 1) p.a.rel = Math.min(20, p.a.rel + 2);
+  if (why === 'accident' && (interview || li >= 1)) p.a.safety = Math.min(20, p.a.safety + 2);
   crDerive(p); delete p.flagged;
   if (level === 'removal') { if (li > top + 1 || !interview) { crNewGrievance(s, `${p.n} removed without progressive discipline or a proper investigation (Article 16)`, true); s.grv[s.grv.length - 1].merit = 0.92; s.grv[s.grv.length - 1].rem = Math.round(p.rate * 80); return `${p.n} gets a notice of removal. The union grieves it immediately; under the Step B memo they generally stay on the clock until Step B decides.`; } crGone(s, p, `${p.n} was removed from the Postal Service.`); return 'The removal is upheld through review. They\'re gone.'; }
   if (level !== 'none' && level !== 'discussion' && sfRnd(s) < risk) { crNewGrievance(s, `discipline of ${p.n} lacks just cause (${!interview ? 'no investigative interview' : li > top + 1 ? 'skipped progressive steps' : 'disputed facts'})`, true); s.grv[s.grv.length - 1].merit = Math.min(0.95, 0.35 + risk); s.grv[s.grv.length - 1].rem = 0; }
@@ -8335,13 +8421,13 @@ function crDiscipline(s, pid, why, interview, level) {
 function crInspStart(s, rid) { if (s.insp) return 'You\'re already running a count on another route.'; s.insp = { r: rid, end: crNextWork(crNextWork(crNextWork(crNextWork(crNextWork(s.date))))) }; crLog(s, `Mail count and inspection started on ${rid}.`); return `The count week on ${rid} runs through ${crFmt(s.insp.end)}. You'll walk with the carrier one day (PS 3999 street time) and the office time gets counted on PS 1838.`; }
 function crInspDone(s) {
   const r = stR(s, s.insp.r); s.insp = null;
-  const ev = Math.round((r.sb + (33 + r.del * 0.45 / 18 + r.del * 0.55 / 8 + r.del / 70 + r.del * 0.13 * 0.25) / 60) * 100) / 100; r.ev = ev; r.req = false; r.streak = 0;
+  const ev = Math.round((r.sb + stOffice(r.del * ST_VOL.cl, r.del * ST_VOL.fl, r.del * ST_VOL.pc, r.del * ST_VOL.sat) / 60) * 100) / 100; r.ev = ev; r.req = false; r.streak = 0;
   const light = s.routes.filter(x => x.id !== r.id).map(x => ({ x, ev: x.ev })).sort((a, b) => a.ev - b.ev)[0];
   crMsg(s, 'district', `Inspection result: ${r.id}`, `${r.id} evaluates at ${stHM(ev)} a day (${r.del} deliveries). ${ev > 8.2 ? `That's over 8 hours, so the route needs an adjustment. ${light.x.id} is the lightest nearby route at about ${stHM(light.ev)}.` : 'It\'s within 8 hours; no adjustment needed.'}`, ev > 8.2 ? 'act' : 'info', ev > 8.2 ? 'adjust' : null, ev > 8.2 ? { r: r.id, to: light.x.id } : null);
 }
 function crAdjust(s, rid, to, n) {
   const a = stR(s, rid), b = stR(s, to); a.del -= n; b.del += n; const dh = n / 210 * 0.45 * 0.9; a.sb -= dh; b.sb += dh;
-  [a, b].forEach(r => { r.ev = Math.round((r.sb + (33 + r.del * 0.45 / 18 + r.del * 0.55 / 8 + r.del / 70 + r.del * 0.13 * 0.25) / 60) * 100) / 100; });
+  [a, b].forEach(r => { r.ev = Math.round((r.sb + stOffice(r.del * ST_VOL.cl, r.del * ST_VOL.fl, r.del * ST_VOL.pc, r.del * ST_VOL.sat) / 60) * 100) / 100; });
   s.ppl.forEach(p => { if (p.route === to) p.mor -= 3; if (p.route === rid) p.mor += 6; });
   return `Moved ${n} deliveries from ${rid} to ${to}. ${rid} now evaluates at ${stHM(a.ev)}, ${to} at ${stHM(b.ev)}. The carrier on ${to} isn't thrilled.`;
 }
@@ -8362,7 +8448,7 @@ function crAct(s, mid, key) {
   m.done = true; m.read = true; m.result = out; return out;
 }
 /* every few days, things beyond your control */
-function crDailyExtra(s) { if (sfRnd(s) < 0.02) crFrivolous(s); }
+function crDailyExtra(s) { if (sfRnd(s) < 0.008) crFrivolous(s); }
 /* ===== end MAIL CALL: CAREER ENGINE ===== */
 
 /* ===================== MAIL CALL: CAREER — UI ===================== */
@@ -8457,7 +8543,7 @@ function crStaff(s) {
   return `<div class="sf-chips">${[['all', 'ALL'], ['reg', 'REGULARS'], ['cca', 'CCA / PTF'], ['clk', 'CLERKS'], ['out', 'OUT TODAY']].map(([k, l]) => `<button data-cr="filter" data-v="${k}" aria-pressed="${CRU.filter === k}">${l}</button>`).join('')}</div>
   <div class="sf-chips" style="margin-top:4px">${[['route', 'ROUTE'], ['sen', 'SENIORITY'], ['mor', 'MORALE'], ['case', 'CASING'], ['street', 'STREET'], ['rel', 'ATTENDANCE']].map(([k, l]) => `<button data-cr="sort" data-v="${k}" aria-pressed="${CRU.sort === k}">${l}</button>`).join('')}</div>
   <div class="sub" style="color:var(--mute);font-size:17px;margin:4px 0">${list.length} people. Tap anyone for their full file.</div>
-  ${list.map(p => `<button class="cr-row" data-cr="person" data-v="${p.id}"><div class="hd"><b>${esc(p.n)}</b><span class="sf-chip ${D.st[p.id] === 'work' ? 'ok' : D.st[p.id] === 'sick' || D.st[p.id] === 'inj' ? 'bad' : ''}">${({ work: 'WORKING', off: 'OFF', al: 'LEAVE', sick: 'SICK', inj: 'INJURED', train: 'ACADEMY' })[D.st[p.id]] || ''}</span></div>
+  ${list.map(p => `<button class="cr-row" data-cr="person" data-v="${p.id}"><div class="hd"><b>${esc(p.n)}</b><span class="sf-chip ${D.st[p.id] === 'work' ? 'ok' : D.st[p.id] === 'sick' || D.st[p.id] === 'inj' ? 'bad' : ''}">${({ work: 'WORKING', off: 'OFF', al: 'LEAVE', awol: 'AWOL', lt: 'EXT. LEAVE', sick: 'SICK', inj: 'INJURED', train: 'ACADEMY' })[D.st[p.id]] || ''}</span></div>
     <div class="sub">${esc(crRole(p))}${p.kind !== 'clk' && p.kind !== 'cca' ? ' · ' + stOdl(p) : ''} · ${Math.floor(p.yrs)} yrs</div>
     ${p.kind !== 'clk' ? `<div class="cr-mini"><span>CAS <b style="color:${crAttrCol(p.a.case)}">${p.a.case}</b></span><span>STR <b style="color:${crAttrCol(p.a.street)}">${p.a.street}</b></span><span>ATT <b style="color:${crAttrCol(p.a.rel)}">${p.a.rel}</b></span><span>MOR <b class="${sfTone(p.mor, 60, 40)}">${Math.round(p.mor)}</b></span></div>` : ''}
     ${crFlags(s, p).length ? `<div class="sf-chips">${crChips(crFlags(s, p))}</div>` : ''}</button>`).join('')}`;
@@ -8506,8 +8592,8 @@ function crReports(s) {
 /* ---------- OFFICE ---------- */
 function crOffice(s) {
   const R = s.you, o = s.orders, chip = (k, v, l) => `<button data-cr="order" data-k="${k}" data-v="${v}" aria-pressed="${o[k] === v}">${l}</button>`;
-  return `<section class="sf-sec"><h3><span>YOUR CAREER</span><em>${esc(CR_RANKS[R.rank].n)}</em></h3><div class="sf-card"><div class="sf-nums"><span>In the job since <b>${crFmt(R.since, true)}</b></span><span>Postmaster's trust <b class="${sfTone(R.trust, 60, 40)}">${Math.round(R.trust)}</b></span><span>Labor relations <b class="${sfTone(R.lm, 55, 35)}">${Math.round(R.lm)}</b></span></div>
-    <div class="sub">Quarterly reviews: ${R.evals.length ? R.evals.map(e => `${crFmt(e.d)} ${e.avg}`).join(' · ') : 'the first is on April 1'}. Your review blends the weekly scores with your postmaster's trust, which rises and falls with how you handle grievances, injuries and people. A strong quarter (78+) gets you promoted; two bad ones (under 55) in a row end it.</div></div></section>
+  return `<section class="sf-sec"><h3><span>YOUR CAREER</span><em>${esc(CR_RANKS[R.rank].n)}</em></h3><div class="sf-card"><div class="sf-nums"><span>Pay <b>${esc(CR_RANKS[R.rank].sal)}</b></span><span>In the job since <b>${crFmt(R.since, true)}</b></span><span>Postmaster's trust <b class="${sfTone(R.trust, 60, 40)}">${Math.round(R.trust)}</b></span><span>Labor relations <b class="${sfTone(R.lm, 55, 35)}">${Math.round(R.lm)}</b></span></div>
+    <div class="sub">Quarterly reviews: ${R.evals.length ? R.evals.map(e => `${crFmt(e.d)} ${e.avg}`).join(' · ') : 'the first is on April 1'}. Your review blends the weekly scores with your postmaster's trust, which rises and falls with how you handle grievances, injuries and people. A strong quarter (70+ on a 204-B detail, 75+ after that) gets you promoted; two bad ones (under 55) in a row end it.</div></div></section>
   <section class="sf-sec"><h3><span>STANDING ORDERS</span><em>what your stand-in does on days you don't play</em></h3><div class="sf-card">
     <div class="sub">Carrier running behind</div><div class="sf-chips">${chip('calls', 'help', 'SEND HELP')}${chip('calls', 'ot', 'AUTHORIZE OT')}${chip('calls', 'curtail', 'CURTAIL')}</div>
     <div class="sub">Late DUT</div><div class="sf-chips">${chip('clerk', 'auto', 'CALL A CLERK IN EARLY')}${chip('clerk', 'never', 'NEVER')}</div>
