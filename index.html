@@ -7965,7 +7965,7 @@ function crPerson(s, kind, o) {
 }
 function crNew(seed) {
   const s = { v: 1, career: true, seed: (seed == null ? (Date.now() & 0x7fffffff) : seed) | 0, nid: 0, date: 0, day: 0, diff: 'scs', routes: [], ppl: [], veh: [], inbox: [], grv: [], hist: [], weeks: [], seen: {}, streak: 0, tot: { grv: 0, viol: 0, cmp: 0, delayed: 0, pay: 0, settled: 0 },
-    station: { name: 'Riverbend Station', town: 'Riverbend' }, you: { rank: 0, since: 0, evals: [], trust: 55, lm: 55, warn: 0 }, steward: null, orders: { clerk: 'auto', pme: 'always', talk: 'rotate', calls: 'help', dcv: 'honest', ns: 'callin', grv: 'judge', detailMon: false },
+    station: { name: 'Riverbend Station', town: 'Riverbend' }, amazon: 1, sun: {}, you: { rank: 0, since: 0, evals: [], trust: 55, lm: 55, warn: 0 }, steward: null, orders: { clerk: 'auto', pme: 'always', talk: 'rotate', calls: 'help', dcv: 'honest', ns: 'callin', grv: 'judge', sun: 'drt', detailMon: false },
     wk: null, q: { scores: [] }, hiring: [], cand: [], bids: [], log: [], over: null, msgN: 0, plant: { rel: 0.8 }, insp: null, quarter: 0, lastPP: 0 };
   /* 14 routes; regular days off rotate across the week */
   const streets = ['Oak Hill', 'Riverside', 'Mill Street', 'Cedar Park', 'Old Town', 'Fairview', 'Lakeshore', 'Maple Row', 'Hillcrest', 'Depot Road', 'Westgate', 'Brookside', 'Pine Hollow', 'Sutton Farms'];
@@ -7991,6 +7991,7 @@ function crNew(seed) {
   s.award = 90 + Math.floor(sfRnd(s) * 150);
   crMsg(s, 'union', `Your steward: ${stw.n}`, `${stw.n} (${stw.yrs} years, ${stw.route}) is the NALC steward. Grievances over your decisions come through them, starting at Informal Step A with you.`, 'info');
   if (!crWorkday(s.date)) s.date = crNextWork(s.date);
+  crSunPlan(s);
   crMorning(s);
   return s;
 }
@@ -8080,6 +8081,91 @@ function crMorning(s) {
     const h = D.vol[r.id].W * stF(p, r.id) + stWait(s, D) / 60;
     if (h > 8.1) D.req[r.id] = { who: p.id, h: Math.max(0.25, stQ((h - 8) * p.pad)) };
   }
+}
+
+/* ---------- Sunday and holiday parcels: Riverbend is the hub ----------
+   Parcels and Express only, out of a hub that covers neighboring offices. Amazon sends its forecast 6-9 days ahead,
+   the dynamic routing tool (DRT) builds routes from it, CCAs do most of the work, and by the end of the day every
+   parcel has to show a scan in DMS: only the regional vice president can release parcels early. */
+const CR_HUB = ['Riverbend', 'Millbrook', 'Ashford'];
+const crHubDay = d => crD(d).getUTCDay() === 0 || (crHoliday(d) && !/Thanksgiving|Christmas|New Year/.test(crHoliday(d)));
+function crSunFc(s, d) {
+  const m = crD(d).getUTCMonth(), day = crD(d).getUTCDate();
+  let base = 560 * (s.amazon || 1) * [1, 0.95, 1, 0.95, 0.95, 0.95, 0.97, 0.97, 0.97, 1, 1.12, 1.45][m];
+  if (m === 11 && day > 24) base *= 0.75;
+  if (crHoliday(d)) base *= 1.2; /* a holiday's parcels plus the next morning's head start */
+  return Math.round(base * (0.9 + sfRnd(s) * 0.2));
+}
+const CR_SUN_RATE = 24; /* parcels an hour on the street for an average carrier, driving between ZIP Codes included */
+const crSunRoutes = fc => Math.max(2, Math.ceil(fc / 115));
+function crSunPlan(s) {
+  s.sun = s.sun || {};
+  for (let d = s.date + 6; d <= s.date + 9; d++) {
+    if (!crHubDay(d) || s.sun[d]) continue;
+    const fc = crSunFc(s, d), drt = crSunRoutes(fc), hol = crHoliday(d);
+    s.sun[d] = { fc, drt, n: null, hol: hol || null };
+    crMsg(s, 'plant', `${hol ? hol : 'Sunday'} parcels: ${crFmt(d)}`, `Amazon's forecast for the ${CR_HUB.join(', ')} hub on ${crFmt(d, true)}: about ${fc.toLocaleString('en-US')} parcels. The dynamic routing tool (DRT) builds ${drt} routes from it, at up to 5 street hours each.${hol ? ' It\'s a holiday, so UPS drops more parcels between 10 and noon.' : ''}\n\nStaff it to the forecast, not to last week's hours. CCAs go first, then volunteers from the overtime list. If you run short of those, you'll have to force someone in on their day off.\n\nForecasts miss by 10-15% either way. Short-staffed, parcels go unscanned and the district asks why. Over-staffed, you pay hours the volume didn't earn.`, 'act', 'sun', { d });
+  }
+}
+function crSunCrew(s, d, n) {
+  const sat = d - ((crD(d).getUTCDay() + 1) % 7), ok = p => !p.gone && !p.academy && !(p.inj > 0) && !(p.lt > 0) && !p.leave.includes(d) && !p.sickRun;
+  const nh = p => p.nhStart != null && d - p.nhStart < 28; /* weeks 1-4: 40 hours a week, so no sixth day */
+  const ccas = s.ppl.filter(p => p.kind === 'cca' && !p.ptf && ok(p) && !nh(p)).sort((a, b) => (a.sunN || 0) - (b.sunN || 0));
+  const ptfs = s.ppl.filter(p => p.ptf && ok(p) && !nh(p));
+  const odl = s.ppl.filter(p => (p.kind === 'reg' || p.kind === 't6') && (p.odl === '12' || p.odl === 'ns') && ok(p)).sort((a, b) => (a.sunN || 0) - (b.sunN || 0));
+  const junior = s.ppl.filter(p => (p.kind === 'reg' || p.kind === 't6') && p.odl === 'none' && ok(p)).sort((a, b) => b.hire - a.hire);
+  const crew = [];
+  for (const [list, how] of [[ccas, 'cca'], [ptfs, 'ptf'], [odl, 'odl'], [junior, 'forced']]) for (const p of list) { if (crew.length >= n) break; crew.push({ p, how }); }
+  return crew;
+}
+function crSunday(s, d) {
+  s.sun = s.sun || {};
+  const plan = s.sun[d] || { fc: crSunFc(s, d), drt: 0, n: null, hol: crHoliday(d) };
+  plan.drt = plan.drt || crSunRoutes(plan.fc);
+  const o = s.orders.sun || 'drt';
+  const n = plan.n != null ? plan.n : Math.max(1, plan.drt + (o === 'lean' ? -1 : o === 'heavy' ? 1 : 0));
+  const vol = Math.round(plan.fc * (0.85 + sfRnd(s) * 0.3)), crew = crSunCrew(s, d, n);
+  const dec = crExcl(d);
+  let cap = 0, pay = 0, hrs = 0, forced = [];
+  const rows = crew.map(({ p, how }) => {
+    const first = !p.sunN && p.kind === 'cca' && p.nhStart != null;
+    const rate = CR_SUN_RATE * p.spd * (first ? 0.5 : 1) * (sfRnd(s) * 0.2 + 0.9);
+    return { p, how, rate, first, max: p.kind === 'cca' ? 10 : how === 'odl' && p.odl === '12' ? 10 : 8 };
+  });
+  /* everyone loads (15 minutes) and gets to the first stop (45); the work is shared out by pace */
+  let left = vol;
+  const tot = rows.reduce((a, r) => a + r.rate, 0) || 1;
+  rows.forEach(r => { r.share = Math.round(vol * r.rate / tot); });
+  rows.forEach(r => { const need = 1.25 + r.share / r.rate; r.h = Math.min(r.max, Math.max(4, need)); r.done = Math.min(r.share, Math.round((r.h - 1.25) * r.rate)); left -= r.done; });
+  /* anyone with room takes what's left */
+  left = Math.max(0, left);
+  for (const r of rows.sort((a, b) => a.h - b.h)) { if (left <= 0) break; const room = (r.max - r.h) * r.rate; const take = Math.min(left, Math.round(room)); if (take > 0) { r.h += take / r.rate; r.done += take; left -= take; } }
+  for (const r of rows) {
+    const p = r.p; r.h = Math.round(r.h * 4) / 4; hrs += r.h; p.wk += r.h; p.sunN = (p.sunN || 0) + 1; p.lastSun = d;
+    const ns = r.how === 'odl' || r.how === 'forced';
+    pay += stPay(p, r.h, ns, dec) + (plan.hol && p.kind !== 'cca' ? p.rate * 8 * 0.5 : 0);
+    if (p.kind === 'cca') { const recent = s.ppl.length && p.sunList ? p.sunList.filter(x => x > d - 35).length : 0; p.sunList = (p.sunList || []).filter(x => x > d - 35).concat(d); p.mor -= recent >= 4 ? 4 : 1; }
+    else if (r.how === 'odl') p.mor += 1;
+    if (r.how === 'forced') { p.mor -= 10; forced.push(p); }
+  }
+  /* what the volume earned: DRT routes at 5 street hours plus the hour of loading and driving */
+  const earned = (vol / CR_SUN_RATE + crSunRoutes(vol) * 1.25) * 30;
+  s.wk.pay += pay; s.wk.earned += earned; s.wk.sunPay = (s.wk.sunPay || 0) + pay;
+  const label = plan.hol || 'Sunday';
+  let body = `${label} at the hub: ${vol.toLocaleString('en-US')} parcels came in (forecast ${plan.fc.toLocaleString('en-US')}). You ran ${rows.length} carrier${rows.length === 1 ? '' : 's'} against the DRT's ${plan.drt} routes: ${rows.map(r => `${r.p.n} ${stHM(r.h)}${r.how === 'forced' ? ' (forced)' : r.how === 'odl' ? ' (ODL)' : ''}${r.first ? ' (first Sunday, rode with a mentor)' : ''}`).join(', ') || 'nobody'}.\n\nHours: ${stHM(hrs)}, about ${sfMoney(pay)}.`;
+  let pri = 'info';
+  if (left > 0) {
+    s.wk.delayed += left; s.tot.delayed += left; s.you.trust -= Math.min(6, 1.5 + left / 60); pri = 'warn';
+    body += `\n\n${left.toLocaleString('en-US')} parcels never got a delivery scan. DMS flagged the hub, and only the regional vice president can release parcels to sit until Monday. Expect a call, and the Monday carriers start with them.`;
+    if (left > 80) crMsg(s, 'district', `${label}: unscanned parcels`, `The DMS closing check shows ${left} parcels at ${CR_HUB[0]} without a delivery scan. Explain how the hub was staffed against the forecast.`, 'warn');
+  } else if (hrs > (vol / CR_SUN_RATE + rows.length * 1.25) * 1.25 && rows.length > plan.drt) { body += '\n\nEvery parcel scanned, but the crew ran out of work early. The extra hours show up against what the volume earned.'; }
+  else { body += '\n\nEvery parcel scanned by the DMS check.'; s.you.trust += 0.4; }
+  if (forced.length) { body += `\n\nYou forced ${forced.map(p => p.n).join(' and ')} in on a day off.`; forced.forEach(p => { if (sfRnd(s) < 0.55 + (p.a.union - 10) / 40) crNewGrievance(s, `${p.n} was mandated on a non-scheduled day for Sunday parcels while CCAs or ODL carriers were available or the order wasn't followed`, true); }); }
+  if (plan.hol && rows.some(r => r.p.kind !== 'cca')) body += '\n\nCareer carriers who worked the holiday get holiday premium pay on top (Article 11.6).';
+  left = Math.max(0, left);
+  s.sunLog = (s.sunLog || []).concat({ d, vol, fc: plan.fc, n: rows.length, drt: plan.drt, left, hrs: Math.round(hrs * 4) / 4 }).slice(-30);
+  crMsg(s, 'you', `${label} parcels: ${left > 0 ? left + ' left unscanned' : 'all scanned'}`, body, pri);
+  delete s.sun[d];
 }
 function crPrevLong(s, p) { return p.otd > 2; }
 /* extended absences: surgery, family FMLA, military orders. About 6% of scheduled staff are on leave without pay on a given day (FY2025) */
@@ -8196,6 +8282,7 @@ function crBetween(s, a, b) {
   for (let d = a + 1; d <= b; d++) {
     const dt = crD(d), wd = dt.getUTCDay(), md = dt.getUTCDate(), m = dt.getUTCMonth();
     if (wd === 6) crWeekEnd(s, d);                  /* a new service week starts Saturday */
+    if (d < b && crHubDay(d)) crSunday(s, d);
     if (wd === 6 && (d - s.lastPP) >= 14) { s.lastPP = d; crPayPeriod(s); }
     if (md === 1) crMonth(s, d, m);
     if (md === 1 && m % 3 === 0) crQuarter(s, d, m);
@@ -8211,7 +8298,7 @@ function crWeekEnd(s, d) {
     s.weeks.push(row); if (s.weeks.length > 160) s.weeks.shift(); s.q.scores.push(sc);
     s.you.trust = sfClamp(s.you.trust + (sc - 66) / 14 + (55 - s.you.trust) * 0.03, 0, 100);
     const praise = sc >= 85 ? 'Nice week. Keep it there.' : sc >= 70 ? 'Acceptable. Watch the overtime.' : sc >= 55 ? 'Not good. I need a plan for your workhours and your late carriers.' : 'This is a problem week. The district manager asked about Riverbend by name.';
-    crMsg(s, 'district', `Weekly telecon: grade ${g}`, `Week of ${crFmt(w.start)}: ${w.days} delivery days.\n\nWorkhours vs earned: ${row.ratio}%\nOvertime: ${row.ot} hours (${row.otPct}% of hours)\nDelayed mail: ${row.delayed.toLocaleString('en-US')} pieces\nExpress failures: ${row.pme}\nLast carrier back (avg): ${sfClock(row.last - 15)}\nGrievances filed: ${row.grv}\n\n${praise}`, sc < 55 ? 'warn' : 'info');
+    crMsg(s, 'district', `Weekly telecon: grade ${g}`, `Week of ${crFmt(w.start)}: ${w.days} delivery days.\n\nWorkhours vs earned: ${row.ratio}%\nOvertime: ${row.ot} hours (${row.otPct}% of hours)\nDelayed mail: ${row.delayed.toLocaleString('en-US')} pieces\nExpress failures: ${row.pme}\nLast carrier back (avg): ${sfClock(row.last - 15)}\nGrievances filed: ${row.grv}${(s.sunLog || []).filter(x => x.d >= w.start - 1).map(x => `\n${crFmt(x.d)} hub: ${x.vol} parcels, ${x.n} carriers, ${x.left ? x.left + ' unscanned' : 'all scanned'}`).join('')}\n\n${praise}`, sc < 55 ? 'warn' : 'info');
   }
   s.ppl.forEach(p => { p.wk = 0; });
   s.wk = crNewWeek(s); s.wk.start = d;
@@ -8274,6 +8361,7 @@ function crLog(s, t) { s.log.unshift({ d: s.date, t }); if (s.log.length > 80) s
 /* small daily churn: leave requests, quits, retirements, discipline flags, hiring arrivals, grievance clocks */
 function crDaily(s) {
   const n = s.date;
+  crSunPlan(s);
   /* annual leave requests (PS 3971) for a day 1-6 weeks out */
   if (sfRnd(s) < 0.22) {
     const pool = s.ppl.filter(x => (x.kind === 'reg' || x.kind === 't6' || x.ptf) && !x.gone && x.al >= 8), p = pool[Math.floor(sfRnd(s) * pool.length)];
@@ -8319,6 +8407,7 @@ function crDaily(s) {
   /* decisions you sat on resolve themselves, usually badly */
   for (const m of s.inbox) {
     if (m.done || !m.act) continue; const d = m.data || {};
+    if (m.act === 'sun' && n >= d.d - 1) { m.done = true; m.result = 'You didn\'t decide, so your stand-in staffed it by your standing order.'; continue; }
     if (m.act === 'leave' && n - m.date > 3) { const p = stP(s, d.p); if (p && !p.leave.includes(d.d)) p.leave.push(d.d); m.done = true; m.result = 'You didn\'t answer within the LMOU\'s 3 days, so the leave was approved automatically.'; }
     else if (m.act === 'disc' && n - m.date > 30) { m.done = true; m.result = 'Too much time passed. Discipline has to be timely to hold up, so this one is gone.'; const p = stP(s, d.p); if (p) { delete p.flagged; } }
     else if (m.act === 'hire' && n - m.date > 21) { m.done = true; s.cand = []; m.result = 'The candidates took other jobs while you waited.'; }
@@ -8443,6 +8532,7 @@ function crAct(s, mid, key) {
     case 'hire': { if (key === 'pass') { s.cand = []; out = 'You passed on all three.'; } else { crHire(s, Number(key)); out = 'Hired.'; } break; }
     case 'insp': { if (key === 'go') out = crInspStart(s, d.r); else { out = 'You put it off. The steward notes the 4-week clock.'; if (sfRnd(s) < 0.7) crNewGrievance(s, `special inspection on ${d.r} not done within 4 weeks of request (M-39 271.g)`, true); } break; }
     case 'adjust': { const n = Number(key); out = n ? crAdjust(s, d.r, d.to, n) : 'You left the route as is for now.'; break; }
+    case 'sun': { const P = s.sun && s.sun[d.d]; if (!P) { out = 'That day has passed.'; break; } const k = Number(key); if (!isFinite(k)) { out = 'Nothing changed.'; break; } P.n = Math.max(1, Math.round(k)); const c = crSunCrew(s, d.d, P.n), f = c.filter(x => x.how === 'forced').length; out = `Scheduled ${P.n} for ${crFmt(d.d)}: ${c.map(x => x.p.n.split(' ')[0] + (x.how === 'odl' ? ' (ODL)' : x.how === 'forced' ? ' (forced)' : '')).join(', ')}.${c.length < P.n ? ` You only have ${c.length} people who can work it.` : ''}${f ? ' Forcing people off the list on their day off will draw grievances.' : ''}`; break; }
     case 'newveh': { const v = s.veh.find(x => x.id === d.old); if (key === 'yes' && v) { v.t = sfRnd(s) < 0.6 ? 'NGDV' : 'E-Transit'; v.cond = 100; out = `${v.id} on ${v.route} is now a new ${v.t}. Its carrier is grinning.`; s.ppl.forEach(p => { if (p.route === v.route) p.mor += 8; }); } else out = 'It goes to the spare line.'; break; }
   }
   m.done = true; m.read = true; m.result = out; return out;
@@ -8481,7 +8571,8 @@ const crChips = f => f.map(([t, c]) => `<span class="sf-chip ${c}">${t}</span>`)
 function crHome(s) {
   const D = s.D, n = s.date, by = st => s.ppl.filter(p => p.kind !== 'clk' && D.st[p.id] === st), mid = D.phase !== 'brief';
   const att = s.inbox.filter(m => !m.done && m.act).slice(0, 4), last = s.last;
-  const up = []; for (let d = n + 1; d <= n + 21; d++) { const h = crHoliday(d); if (h) up.push(`${crFmt(d)}: ${h}, no delivery`); }
+  const up = []; for (let d = n + 1; d <= n + 21; d++) { const h = crHoliday(d); if (h) up.push(`${crFmt(d)}: ${h}, no letter delivery${crHubDay(d) ? '; parcels run from the hub' : ''}`); }
+  Object.keys(s.sun || {}).map(Number).sort((a, b) => a - b).forEach(d => { const P = s.sun[d]; up.push(`${crFmt(d)}: ${P.hol || 'Sunday'} parcels, forecast ${P.fc.toLocaleString('en-US')}, ${P.n != null ? P.n + ' scheduled' : 'not staffed yet'}`); });
   s.bids.forEach(b => up.push(`${crFmt(b.close)}: bid closes on ${b.r}`)); s.ppl.filter(p => p.retire && !p.gone).forEach(p => up.push(`${crFmt(p.retire)}: ${p.n} retires`));
   if (s.insp) up.push(`${crFmt(s.insp.end)}: count and inspection on ${s.insp.r} ends`); if (s.hiring.length) up.push(`${crFmt(s.hiring[0].due)}: CCA candidates due from HR`);
   return `<div class="sf-frame"><canvas data-scene="st-brief" width="160" height="100" aria-label="The station workroom"></canvas></div>
@@ -8513,11 +8604,13 @@ function crActions(s, m) {
     case 'insp': return [['go', 'SCHEDULE THE COUNT WEEK', 'primary'], ['later', 'PUT IT OFF', '']];
     case 'adjust': return [['30', 'MOVE 30 DELIVERIES', ''], ['60', 'MOVE 60 DELIVERIES', 'primary'], ['90', 'MOVE 90 DELIVERIES', ''], ['0', 'LEAVE IT', '']];
     case 'newveh': return [['yes', 'ASSIGN IT', 'primary'], ['no', 'SEND IT TO THE SPARE LINE', '']];
+    case 'sun': { const P = s.sun && s.sun[d.d]; if (!P) return []; return [[String(P.drt - 1), `STAFF LEAN: ${P.drt - 1} CARRIERS`, ''], [String(P.drt), `STAFF TO THE DRT: ${P.drt}`, 'primary'], [String(P.drt + 1), `STAFF HEAVY: ${P.drt + 1}`, '']]; }
   }
   return [];
 }
 function crMsgExtra(s, m) {
   const d = m.data || {};
+  if (m.act === 'sun') { const P = s.sun && s.sun[d.d]; if (!P) return ''; const c = crSunCrew(s, d.d, P.drt + 1); return `<div class="sf-tip"><b>WHO'S AVAILABLE</b>${c.length ? c.map(x => `${esc(x.p.n)} (${x.how === 'cca' ? 'CCA' : x.how === 'ptf' ? 'PTF' : x.how === 'odl' ? 'ODL volunteer' : 'would be forced'})`).join(', ') : 'Nobody.'}. New carriers in their first 4 weeks are capped at 40 hours, so they can't take a sixth day.</div>`; }
   if (m.act === 'grv') { const g = s.grv.find(x => x.id === d.g); if (!g) return ''; const look = g.merit > 0.75 ? 'Looking at the facts, the union has a strong case.' : g.merit > 0.45 ? 'The facts cut both ways.' : 'The union\'s facts look thin.'; return `<div class="sf-tip"><b>YOUR READ</b>${look} Settling now costs the remedy; denying sends it up, and losing at Step B usually costs more.</div>`; }
   if (m.act === 'disc') { const p = stP(s, d.p); if (!p) return ''; const act = p.disc.filter(x => x.d > s.date - 730); return `<div class="sf-tip"><b>JUST CAUSE CHECK</b>Active discipline (last 2 years): ${act.length ? act.map(x => `${x.lv} (${crFmt(x.d)})`).join(', ') : 'none'}. Progressive discipline means the next step up, not a jump. An investigative interview (with a steward if they ask) is part of a fair investigation.${p.fmla ? ' FMLA-protected absences can\'t be counted against them.' : ''}</div>`; }
   if (m.act === 'hire') return s.cand.map(p => `<div class="sf-card"><div class="hd"><b>${esc(p.n)}</b><span class="sf-chip">AGE ${p.age}</span></div>${CR_ATTR.map(([k, l]) => `<div class="cr-attr"><span>${l}</span>${p.scout.includes(k) ? `<i style="width:${p.a[k] * 5}%;background:${crAttrCol(p.a[k])}"></i><b>${p.a[k]}</b>` : '<em>?</em>'}</div>`).join('')}</div>`).join('');
@@ -8600,6 +8693,7 @@ function crOffice(s) {
     <div class="sub">Late Express</div><div class="sf-chips">${chip('pme', 'always', 'ALWAYS RUN IT')}${chip('pme', 'never', 'LET IT RIDE')}</div>
     <div class="sub">Vacant routes</div><div class="sf-chips">${chip('ns', 'callin', 'CALL ODL IN ON DAYS OFF')}${chip('ns', 'never', 'NEVER CALL IN')}</div>
     <div class="sub">Stand-up talk</div><div class="sf-chips">${chip('talk', 'rotate', 'ROTATE')}${chip('talk', 'safety', 'SAFETY')}${chip('talk', 'scan', 'SCANNING')}${chip('talk', 'skip', 'SKIP')}</div>
+    <div class="sub">Sunday and holiday parcels</div><div class="sf-chips">${chip('sun', 'lean', 'ONE UNDER THE DRT')}${chip('sun', 'drt', 'STAFF TO THE DRT')}${chip('sun', 'heavy', 'ONE OVER')}</div>
     <div class="sub">Informal A meeting on its last day</div><div class="sf-chips">${chip('grv', 'judge', 'JUDGE EACH ONE')}${chip('grv', 'settle', 'SETTLE')}${chip('grv', 'deny', 'DENY')}${chip('grv', 'wait', 'LEAVE IT TO ME')}</div>
     <div class="sub">Delayed mail in DCV</div><div class="sf-chips">${chip('dcv', 'honest', 'REPORT IT ALL')}${chip('dcv', 'low', 'SHAVE IT')}</div></div></section>
   <section class="sf-sec"><h3><span>STAFFING</span></h3><div class="sf-card"><div class="sf-nums"><span>Carriers <b>${s.ppl.filter(p => !p.gone && p.kind !== 'clk').length}</b></span><span>Routes <b>${s.routes.length}</b></span><span>Vacant <b>${s.routes.filter(r => !s.ppl.some(p => p.route === r.id && !p.gone)).length}</b></span></div>
