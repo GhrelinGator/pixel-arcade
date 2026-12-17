@@ -881,6 +881,47 @@ body:has(.sf) { background: #d9d0bd; }
 /* the steward works out of the union hall: same paper, union-red masthead */
 .sf.sw { --navy: #6e1f1a; --navy2: #8c2a22; }
 .sf.sw .sf-top { box-shadow: 0 4px 0 #fff, 0 7px 0 #1b2d4f, 0 10px 0 #fff, 0 13px 0 #8c2a22; }
+
+/* the hearing room: same paper, a walnut masthead */
+.sf.hr { --navy: #3a2a1f; --navy2: #5a4330; }
+.sf.hr .sf-top { box-shadow: 0 4px 0 #fff, 0 7px 0 #b08d57, 0 10px 0 #fff, 0 13px 0 #5a4330; }
+.sf .hr-sub { padding: 0 12px; margin-bottom: 2px; flex: none; }
+.sf .hr-big { font-size: 16.5px; line-height: 1.45; color: var(--ink); }
+.sf .hr-key { display: grid; gap: 1px; border-top: 1px dotted var(--line); padding: 6px 0 2px; }
+.sf .hr-key span { font-family: var(--font-d); font-weight: 700; font-size: 11px; letter-spacing: .8px; text-transform: uppercase; color: var(--mute); }
+.sf .hr-key b { font-size: 15px; }
+.sf .hr-exh { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; text-align: left; background: none; padding: 0; color: var(--ink); }
+.sf .hr-exh b { font-family: var(--font-d); font-weight: 700; font-size: 17px; line-height: 1.15; }
+.sf .hr-doc { font-family: var(--font-m); font-size: 14.5px; line-height: 1.45; color: #2a261d; background: #faf6ea; border-left: 3px solid var(--manila2); padding: 6px 9px; }
+.sf .hr-tap { font-style: italic; }
+.sf .hr-prep { display: grid; gap: 2px; border-top: 1px dotted var(--line); padding: 6px 0; }
+.sf .hr-prep span { font-size: 13.5px; color: var(--mute); }
+.sf .hr-prep b { font-weight: 400; font-size: 15px; font-family: var(--font-m); }
+.sf .hr-prep b.ok { color: var(--good); } .sf .hr-prep b.bad { color: var(--bad); }
+.sf .hr-tx { display: grid; gap: 6px; }
+.sf .hr-q { font-size: 15px; line-height: 1.4; color: var(--ink); padding: 7px 10px; background: #fff; border: 1px solid var(--line); border-radius: 10px 10px 10px 2px; }
+.sf .hr-q.me { background: #eef3fb; border-color: #c9d6ea; }
+.sf .hr-q span { display: block; font-family: var(--font-d); font-weight: 700; font-size: 11px; letter-spacing: .8px; color: var(--mute); }
+.sf .hr-a { font-family: var(--font-m); font-size: 15px; line-height: 1.45; padding: 2px 4px 4px 22px; color: #22201b; }
+.sf .hr-a em { display: block; font-family: var(--font-b); font-style: normal; font-size: 13px; color: #7a5a06; margin-top: 3px; }
+.sf .hr-a i { color: var(--mute); }
+.sf .hr-sys { font-size: 13px; color: var(--mute); font-style: italic; text-align: center; padding: 2px 6px; }
+.sf .hr-conf { padding: 8px 10px; border-radius: 6px; font-size: 14.5px; line-height: 1.4; }
+.sf .hr-conf.ok { background: #fde3de; color: #5a1610; } .sf .hr-conf.bad { background: #f1ede3; color: var(--mute); }
+.sf .hr-conf b { display: block; font-family: var(--font-d); font-weight: 800; font-size: 12px; letter-spacing: 1px; margin-bottom: 2px; }
+.sf .hr-it { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; margin-bottom: 6px; display: grid; gap: 2px; }
+.sf .hr-it.der { margin-left: 18px; background: #fbf8ef; }
+.sf .hr-src { font-family: var(--font-d); font-weight: 700; font-size: 11px; letter-spacing: .6px; text-transform: uppercase; color: var(--mute); display: block; }
+.sf .hr-it b, .sf .st-pick button .hr-src + b { font-weight: 400; font-size: 15px; line-height: 1.35; }
+.sf .hr-x { text-decoration: line-through; color: var(--mute); }
+.sf .hr-find { display: grid; gap: 2px; border-top: 1px dotted var(--line); padding: 7px 0; }
+.sf .hr-find b { font-family: var(--font-d); font-weight: 700; font-size: 13px; letter-spacing: .4px; text-transform: uppercase; color: var(--navy); }
+.sf .hr-find span { font-size: 15px; line-height: 1.4; }
+.sf .sub.bad { color: var(--bad); }
+body:has(.sf) .sheet .hr-src { font-family: 'Avenir Next Condensed', 'Arial Narrow', Arial, sans-serif; font-weight: 700; font-size: 11px; letter-spacing: .6px; text-transform: uppercase; color: #6b665c; display: block; }
+body:has(.sf) .sheet .st-pick button b { font-weight: 500; }
+body:has(.sf) .toast { background: #1b2d4f; color: #fff; font-family: -apple-system, 'Helvetica Neue', 'Segoe UI', Roboto, Arial, sans-serif; font-size: 15px; line-height: 1.35; padding: 10px 16px; border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.25); bottom: 26px; -webkit-font-smoothing: antialiased; }
+.sf .sf-kpi b.sm { font-size: 18px; padding-top: 3px; }
 /* sheets that open over Mail Call */
 body:has(.sf) .modal { background: rgba(30, 26, 18, .55); }
 body:has(.sf) .sheet { background: #fffdf7; color: #1d2738; font-family: -apple-system, 'Helvetica Neue', 'Segoe UI', Roboto, Arial, sans-serif; font-size: 16px; line-height: 1.45; border-radius: 14px 14px 0 0; box-shadow: 0 -2px 20px rgba(0,0,0,.25); border-top: 6px solid #1b2d4f; -webkit-font-smoothing: antialiased; }
@@ -4815,7 +4856,7 @@ function arcadeLoad(code) {
     if (o.clinic && o.clinic.v === 1) { S = Object.assign(newSave(), o.clinic, { cur: null }); P = null; CS = null; persist(); got.push('Pixel Clinic'); }
     if (o.deep && o.deep.v === 1) { DRS = Object.assign(drNewState(), o.deep); drSave(); got.push('The Deep Rear'); }
     if (o.turnover && o.turnover.v === 1) { const t = tnNewSave(); t.meta = Object.assign(t.meta, o.turnover.meta || {}); t.run = o.turnover.run && o.turnover.run.v === 2 ? o.turnover.run : null; TNS = t; tnSave(); got.push('TURNOVER'); }
-    if (o.sorting && o.sorting.v === 1) { sfStopTimer(); const x = sfNewSave(); x.meta = Object.assign(x.meta, o.sorting.meta || {}); x.run = o.sorting.run && o.sorting.run.v === 1 && Array.isArray(o.sorting.run.emps) ? Object.assign(o.sorting.run, { speed: 0 }) : null; x.station = o.sorting.station && o.sorting.station.v === 1 && o.sorting.station.D ? o.sorting.station : null; x.steward = o.sorting.steward && o.sorting.steward.v === 1 && Array.isArray(o.sorting.steward.docket) ? o.sorting.steward : null; x.career = o.sorting.career && o.sorting.career.v === 1 && o.sorting.career.D ? o.sorting.career : null; SFS = x; sfStore(); got.push('Mail Call'); }
+    if (o.sorting && o.sorting.v === 1) { sfStopTimer(); const x = sfNewSave(); x.meta = Object.assign(x.meta, o.sorting.meta || {}); x.run = o.sorting.run && o.sorting.run.v === 1 && Array.isArray(o.sorting.run.emps) ? Object.assign(o.sorting.run, { speed: 0 }) : null; x.station = o.sorting.station && o.sorting.station.v === 1 && o.sorting.station.D ? o.sorting.station : null; x.steward = o.sorting.steward && o.sorting.steward.v === 1 && Array.isArray(o.sorting.steward.docket) ? o.sorting.steward : null; x.career = o.sorting.career && o.sorting.career.v === 1 && o.sorting.career.D ? o.sorting.career : null; x.hearing = o.sorting.hearing && o.sorting.hearing.v === 1 && Array.isArray(o.sorting.hearing.docket) ? o.sorting.hearing : null; SFS = x; sfStore(); got.push('Mail Call'); }
   } else if (o && o.v === 1 && 'lvl' in o) { S = Object.assign(newSave(), o, { cur: null }); P = null; CS = null; persist(); got.push('Pixel Clinic'); }
   else if (o && o.v === 1 && 'cycle' in o) { DRS = Object.assign(drNewState(), o); drSave(); got.push('The Deep Rear'); }
   if (!got.length) throw new Error('empty');
@@ -6685,11 +6726,11 @@ const sfMoney = x => (x < 0 ? '-$' : '$') + Math.abs(Math.round(x)).toLocaleStri
 const sfK = n => (n >= 10000 ? Math.round(n / 1000) + 'k' : n >= 1000 ? (n / 1000).toFixed(1) + 'k' : String(Math.round(n)));
 const sfDur = m => (m >= 60 ? Math.floor(m / 60) + 'h ' + String(m % 60).padStart(2, '0') + 'm' : m + 'm');
 const sfTone = (v, good, mid) => (v >= good ? 'ok' : v >= mid ? 'warn' : 'bad');
-function sfNewSave() { return { v: 1, meta: { quarters: 0, best: '' }, run: null, station: null, steward: null, career: null }; }
+function sfNewSave() { return { v: 1, meta: { quarters: 0, best: '' }, run: null, station: null, steward: null, career: null, hearing: null }; }
 function sfLoad() {
   try {
     const o = JSON.parse(localStorage.getItem(SF_KEY) || 'null');
-    if (o && o.v === 1) { const x = sfNewSave(); x.meta = Object.assign(x.meta, o.meta || {}); x.run = o.run && o.run.v === 1 && Array.isArray(o.run.emps) && o.run.st ? o.run : null; if (x.run) x.run.speed = 0; x.station = o.station && o.station.v === 1 && o.station.D && Array.isArray(o.station.ppl) ? o.station : null; x.steward = o.steward && o.steward.v === 1 && Array.isArray(o.steward.docket) ? o.steward : null; x.career = o.career && o.career.v === 1 && o.career.career && o.career.D ? o.career : null; return x; }
+    if (o && o.v === 1) { const x = sfNewSave(); x.meta = Object.assign(x.meta, o.meta || {}); x.run = o.run && o.run.v === 1 && Array.isArray(o.run.emps) && o.run.st ? o.run : null; if (x.run) x.run.speed = 0; x.station = o.station && o.station.v === 1 && o.station.D && Array.isArray(o.station.ppl) ? o.station : null; x.steward = o.steward && o.steward.v === 1 && Array.isArray(o.steward.docket) ? o.steward : null; x.career = o.career && o.career.v === 1 && o.career.career && o.career.D ? o.career : null; x.hearing = o.hearing && o.hearing.v === 1 && Array.isArray(o.hearing.docket) ? o.hearing : null; return x; }
   } catch (e) {}
   return sfNewSave();
 }
@@ -6736,6 +6777,7 @@ function sfRender(keep) {
   if (SFU.screen === 'cr') html = crHTML();
   else if (SFU.screen === 'st') html = stHTML();
   else if (SFU.screen === 'sw') html = swHTML();
+  else if (SFU.screen === 'hr') html = hrHTML();
   else if (SFU.screen === 'stdiff') html = stDiffHTML();
   else if (SFU.screen === 'end' && R && R.over) html = sfEndHTML(R);
   else if (SFU.screen === 'run' && R) html = `<div class="sf"><div class="sf-top" id="sf-top">${sfTopHTML(R)}</div><nav class="sf-tabs" id="sf-tabs">${sfTabsHTML(R)}</nav><div class="sf-main" id="sf-main">${sfBody(R)}</div></div>`;
@@ -6913,7 +6955,7 @@ function sfTitleHTML() {
   return `<div class="sf"><div class="sf-main sf-title"><a class="sf-back" href="#">◀ Arcade</a>
     <div class="sf-frame"><canvas data-scene="st-brief" width="160" height="100" aria-label="A post office workroom with carrier cases and parcel hampers"></canvas></div>
     <h1 class="sf-logo">MAIL<span>CALL</span></h1>
-    <p class="sf-lede">Run a post office for years in the Career, or play the quick modes: a two-week station detail, the union steward, or the processing plant.</p>
+    <p class="sf-lede">Run a post office for years in the Career, or play the quick modes: a two-week station detail, the union steward, an arbitration hearing, or the processing plant.</p>
     <div class="sf-mode">
       <div class="sf-card" style="box-shadow: inset 3px 0 0 var(--warn)"><div class="hd"><b>THE CAREER</b><span class="sf-chip warn">NEW · DEEP</span></div><div class="sub">The full simulation: years at one station. Every carrier is a person with ratings, leave, seniority and a life. Holidays, peak season, hiring, retirements, bids, grievances, discipline, inspections, vehicles, the inbox and the quarterly reviews, from 204-B to postmaster. Play any day yourself or let your standing orders run it.</div>
         <div class="sf-acts">${SFS.career && !SFS.career.over ? `<button class="btn primary sm" data-cr="crcont">CONTINUE · ${esc(crFmt(SFS.career.date))} ${crYear(SFS.career.date)}</button>` : ''}<button class="btn sm ${SFS.career && !SFS.career.over ? '' : 'primary'}" data-cr="${SFS.career && !SFS.career.over ? 'newask' : 'new'}">NEW CAREER</button></div></div>
@@ -6921,6 +6963,8 @@ function sfTitleHTML() {
         <div class="sf-acts">${tl ? `<button class="btn primary sm" data-st="stcont">CONTINUE · DAY ${T.day + 1}</button>` : ''}<button class="btn sm ${tl ? '' : 'primary'}" data-st="pickdiff">NEW STATION</button><button class="btn sm" data-st="glos">GLOSSARY</button></div></div>
       <div class="sf-card"><div class="hd"><b>THE STEWARD</b><span class="sf-chip warn">UNION</span></div><div class="sub">Be the shop steward. Investigate complaints, find the article in the binder, ask for the right remedy and fight it from Informal Step A to arbitration, all inside the 14-day clock.</div>
         <div class="sf-acts">${SFS.steward && !SFS.steward.over ? `<button class="btn primary sm" data-sw="swcont">CONTINUE · CASE ${SFS.steward.i + 1}</button>` : ''}<button class="btn sm ${SFS.steward && !SFS.steward.over ? '' : 'primary'}" data-sw="newsw">NEW DOCKET</button><button class="btn sm" data-sw="binder">THE BINDER</button></div></div>
+      <div class="sf-card"><div class="hd"><b>THE HEARING</b><span class="sf-chip warn">NEW · ARBITRATION</span></div><div class="sub">Argue grievances before an arbitrator, for the union or for management. Prep your witnesses, cross-examine theirs, object, and catch testimony that can't all be true. Every word goes on the record.</div>
+        <div class="sf-acts">${SFS.hearing && !SFS.hearing.over ? `<button class="btn primary sm" data-hr="hrcont">CONTINUE · HEARING ${SFS.hearing.i + 1}</button>` : ''}<button class="btn sm ${SFS.hearing && !SFS.hearing.over ? '' : 'primary'}" data-hr="newpick">NEW DOCKET</button></div></div>
       <div class="sf-card"><div class="hd"><b>THE PLANT</b><span class="sf-chip">SORTING FLOOR</span></div><div class="sub">Run the Riverbend Sort Center through a 30-day peak season: three tours, machines that jam, trucks and the books.</div>
         <div class="sf-acts">${R && !R.over ? `<button class="btn primary sm" data-sf="continue">CONTINUE · DAY ${R.day}</button>` : R && R.over ? `<button class="btn sm" data-sf="seeend">LAST RESULT</button>` : ''}<button class="btn sm" data-sf="${R && !R.over ? 'newask' : 'new'}">NEW PLANT</button><button class="btn sm" data-sf="howto">HOW IT WORKS</button></div></div>
     </div>
@@ -7745,15 +7789,18 @@ function stScene(cv, ts) {
 }
 /* ===== end MAIL CALL: THE STATION UI ===== */
 /* ===== MAIL CALL: THE STEWARD (union grievances) — ENGINE ===== */
-const SW_CASES_PER_DOCKET = 8;
+const SW_CASES_PER_DOCKET = 10;
 /* the binder: articles of the National Agreement and the handbooks it pulls in */
 const SW_BINDER = [
   ['1.6', 'Art. 1.6', 'Supervisors doing our work', 'Supervisors, including 204-Bs on detail, are barred from bargaining-unit work except for five things: emergencies, training employees, keeping equipment running, protecting employee safety, and protecting Postal Service property. The PS Form 1723 shows when a 204-B detail starts and ends. The usual remedy pays the carrier who should have done the work.'],
   ['3', 'Art. 3', 'Management rights', 'Management directs the work, hires, assigns and decides methods, but only "subject to the provisions of this Agreement and consistent with applicable laws and regulations." Management cites it in almost every meeting.'],
   ['8.5C', 'Art. 8.5.C', 'Sharing out the overtime', 'Carriers sign the Overtime Desired List in the two weeks before each quarter. Overtime goes to the list and must be shared equitably among them over the quarter. A carrier on their own route on a regular day can be given its overtime without going to the list. The usual fix for uneven overtime is make-up chances next quarter, unless management willfully ignored the list.'],
   ['8.5G', 'Art. 8.5.G', 'Mandates and the limits', 'Carriers not on the ODL may be required to work overtime only after everyone available on the list has been used to 12 hours a day / 60 a week. Since July 2025, non-ODL carriers can stop at 11:30 a day; ODL carriers can be required up to 12 and may volunteer past it. Every hour past 12 or 60 pays 2.5x automatically (Art. 8.4.G). The JCAM remedy for bypassing the ODL: pay the bypassed ODL carrier at the overtime rate.'],
+  ['8.3', 'Art. 8.3', 'Days off for CCAs and PTFs', 'Every CCA and PTF is guaranteed at least one non-scheduled day each service week, except during the December penalty-overtime exclusion period, and must be told which day by the Wednesday before.'],
+  ['8.8', 'Art. 8.8', 'Call-in guarantees', 'A full-time regular called in on a non-scheduled day is guaranteed 8 hours of work or pay. Anyone scheduled or called in gets at least 2 hours of work or pay in an office under 200 workyears (4 hours in larger ones); CCAs too.'],
   ['10', 'Art. 10', 'Leave', 'Annual and sick leave. The details live in the ELM. ELM 513.36: for absences of 3 days or less, medical documentation can be required only if the carrier is on restricted sick leave, or when the supervisor decides, case by case, that it is needed to protect the Postal Service.'],
   ['11', 'Art. 11', 'Holidays', 'Holiday pay and the order for who works a holiday. Volunteers come before full-time regulars who didn\'t volunteer; the local agreement (LMOU) can set the details. A regular forced out of order gets an extra 50% of base pay.'],
+  ['13', 'Art. 13', 'Light duty', 'A full-time regular or PTF recovering from an illness or injury can ask in writing, with medical support, for temporary light duty. Management must give the request the greatest consideration and, if it refuses, say why in writing.'],
   ['14', 'Art. 14', 'Safety and health', 'Management is responsible for safe working conditions; carriers can report hazards and grieve unsafe conditions. Vehicle defects get tagged out for repair.'],
   ['15', 'Art. 15', 'The grievance procedure', 'Informal Step A within 14 days of when the member learned (or should have learned) of the problem; appeal to Formal Step A within 7 days; Step B (a two-person team, one union, one management) within 7 more; arbitration within 14 days of an impasse. A missed deadline can waive the grievance, but management must raise timeliness in writing at Formal Step A or it loses the objection. Settlements at Informal Step A set no precedent.'],
   ['16.1', 'Art. 16.1', 'Just cause', 'No discipline without just cause, and discipline must be corrective, not punitive. The JCAM\'s just-cause tests ask whether the rule was known and reasonable, whether a thorough investigation was done (usually an interview called a PDI, though that term isn\'t in the contract), whether the penalty fits, and whether it was applied the same to everyone. Suspensions of 14 days or less are served with no time off, but still count as discipline.'],
@@ -7863,6 +7910,79 @@ const SW_CASES = [
     args: [['"It was just a discussion, not an investigation."', 'a'], ['"{G} never asked for a steward."', 'c']],
     rem: [['Rescind the Letter of Warning and remove it from the file', 'ok', 0], ['Rescind it and discipline {S}', 'over', 0], ['Reduce it to an official discussion', 'under', 0]],
     lesson: 'A carrier has the right to a steward in any investigatory interview they reasonably believe may lead to discipline: the Weingarten right, covered in the JCAM under Article 17. It doesn\'t apply to an official discussion under Article 16.2, which isn\'t discipline, but a meeting whose answers end up quoted in a Letter of Warning was an investigation. Refusing the steward also fails the just-cause test of a fair investigation.' },
+  { id: 'info', t: 'The records never came', occ: [2, 5], viol: true, art: '31', ok: ['17', '15'],
+    intake: 'You\'re working a grievance about forced overtime and asked {S} in writing for the clock rings and 3996s for that week. Ten days later you still have nothing. "I\'m busy. You\'ll get them when you get them."',
+    src: [['req', 'Your dated written request', 'doc', 0.25, ['a']], ['s', 'Ask {S} for a reason in writing', 'int', 0.5, ['b']], ['tacs', 'Ask the timekeeper if the reports exist', 'int', 0.5, ['c']], ['clock', 'Count the days left on the original grievance', 'doc', 0.25, ['d']]],
+    facts: { a: ['Your request is dated, names the documents and says they\'re needed for a pending grievance.', 1], b: ['{S} won\'t give a reason, in writing or out loud.', 1], c: ['The timekeeper says the reports print in two minutes.', 1], d: ['The original grievance has 4 days left before Informal Step A must be held.', 0] },
+    args: [['"I don\'t have to do the union\'s homework for it."', 'a'], ['"Pulling those reports takes hours."', 'c']],
+    rem: [['Provide the documents now, extend the time limits on the original grievance, and a cease and desist', 'ok', 0], ['Pay you 20 hours as a penalty for the delay', 'over', 0], ['Ask for the documents again next week', 'under', 0]],
+    lesson: 'Articles 17 and 31 give the union the right to the information it needs to investigate and process grievances. A dated, specific request that says why the records are relevant should be answered promptly. Sitting on it runs the clock on the member\'s grievance, so the usual fix also extends the time limits.' },
+  { id: 'bid', t: 'The route went to the junior bidder', occ: [1, 6], viol: true, art: '41', ok: [],
+    intake: '{G}, a 16-year carrier, bid on Route C08 when it was posted. The award went to {O}, who has 9 years. "{S} said {O} \'knows the route better.\' I outrank {O}."',
+    src: [['post', 'The bid posting and the bids received', 'doc', 0.5, ['a']], ['sen', 'The seniority list', 'doc', 0.25, ['b']], ['award', 'The award notice', 'doc', 0.25, ['c']], ['s', 'Interview {S}', 'int', 1, ['d']], ['g', 'Interview {G}', 'int', 1, ['e']]],
+    facts: { a: ['{G} and {O} both bid on time; the posting lists no special qualifications beyond a driver\'s license, which both have.', 1], b: ['{G}\'s seniority date is seven years ahead of {O}\'s.', 1], c: ['The award notice names {O} with no reason given.', 1], d: ['{S}: "{O} has been carrying C08 on days off. It made sense."', 0], e: ['{G} has never had trouble on a mounted route.', 0] },
+    args: [['"{O} knows the route. Management picks the best person for the job."', 'b'], ['"{G}\'s bid didn\'t say they wanted C08 specifically."', 'a']],
+    rem: [['Award C08 to {G}, the senior qualified bidder, effective the original award date', 'ok', 0], ['Award C08 to {G} and pay {G} $5,000', 'over', 0], ['Re-post the route', 'under', 0]],
+    lesson: 'Article 41.1.C.1: a full-time city carrier route goes to the senior bidder who meets the posted qualifications. Knowing the route better isn\'t a qualification, and management can\'t pick the bidder it prefers.' },
+  { id: 'ns8', t: 'Called in, sent home after four', occ: [1, 4], viol: true, art: '8.8', ok: ['8.5C'],
+    intake: '{G}, a regular on the ODL, was called in on their day off on Saturday. After four hours {S} said "we\'re caught up, go home," and {G} was paid for four hours.',
+    src: [['tacs', 'TACS clock rings for Saturday', 'doc', 0.5, ['a']], ['call', 'The call-in log', 'doc', 0.25, ['b']], ['stub', '{G}\'s pay stub', 'doc', 0.5, ['c']], ['s', 'Interview {S}', 'int', 1, ['d']]],
+    facts: { a: ['TACS shows {G} worked 4:00 on their non-scheduled day.', 1], b: ['The log shows {S} called {G} in on Friday afternoon.', 1], c: ['{G} was paid 4 hours at the overtime rate, nothing more.', 1], d: ['{S}: "There was only four hours of work. Why pay for eight?"', 0] },
+    args: [['"There was only four hours of work."', 'c'], ['"{G} agreed to leave early."', 'b']],
+    rem: [['Pay the remaining 4 hours of the 8-hour guarantee at the overtime rate', 'ok', 6], ['Pay a full extra day at double time', 'over', 0], ['Promise to schedule {G} for a full day next time', 'under', 0]],
+    lesson: 'Article 8.8.B: a full-time regular called in on their non-scheduled day is guaranteed eight hours of work or pay. "There was only four hours of work" is exactly the situation the guarantee covers.' },
+  { id: 'cca2', t: 'Sent home after an hour', occ: [1, 4], viol: true, art: '8.8', ok: [],
+    intake: '{G}, a CCA, was scheduled Tuesday, showed up at 8:00, and was sent home at 9:00 because the truck was late. "They paid me one hour. I drove 40 minutes to get here."',
+    src: [['tacs', 'TACS clock rings for Tuesday', 'doc', 0.5, ['a']], ['sched', 'The posted schedule', 'doc', 0.25, ['b']], ['size', 'How big is this office?', 'doc', 0.25, ['c']], ['s', 'Interview {S}', 'int', 1, ['d']]],
+    facts: { a: ['TACS shows {G} clocked in 8:00 and out 9:00.', 1], b: ['{G} was on the posted schedule for Tuesday.', 1], c: ['The office is well under 200 workyears.', 1], d: ['{S}: "The truck was late. I can\'t pay people to stand around."', 0] },
+    args: [['"I can\'t pay people to stand around."', 'b'], ['"CCAs aren\'t guaranteed anything."', 'c']],
+    rem: [['Pay {G} the second hour of the 2-hour guarantee', 'ok', 1], ['Pay {G} 8 hours', 'over', 0], ['Tell {S} to call CCAs before they leave home next time', 'under', 0]],
+    lesson: 'Article 8.8.D: a CCA who is scheduled and reports to work is guaranteed two hours of work or pay in an office under 200 workyears (four hours in larger ones). A late truck doesn\'t cancel the guarantee.' },
+  { id: 'ccaday', t: 'Seven days straight', occ: [1, 5], viol: true, art: '8.3', ok: [],
+    intake: '{G}, a CCA, was scheduled every day from Saturday through Friday in March, Sunday parcels included. "I haven\'t had a day off in nine days. Is that even allowed?"',
+    src: [['sched', 'The weekly schedules', 'doc', 0.5, ['a', 'b']], ['tacs', 'TACS for the service week', 'doc', 0.5, ['c']], ['s', 'Interview {S}', 'int', 1, ['d']], ['g', 'Interview {G}', 'int', 1, ['e']]],
+    facts: { a: ['The schedule gave {G} no non-scheduled day that service week.', 1], b: ['Nobody told {G} their day off by the Wednesday before.', 1], c: ['TACS shows {G} worked all seven days, 61 hours.', 1], d: ['{S}: "We\'re short. Everybody\'s working."', 0], e: ['{G} is exhausted and thinking about quitting.', 0] },
+    args: [['"We\'re short. CCAs work when they\'re needed."', 'a'], ['"It\'s busy season."', 'c']],
+    rem: [['A cease and desist, post each CCA\'s day off by the Wednesday before as the contract requires, and pay the hour past 60 at 2.5x (Article 8.4.G)', 'ok', 1], ['Double time for every hour of the week', 'over', 0], ['Nothing; the CCA chose to work', 'under', 0]],
+    lesson: 'Article 8.3: every CCA is guaranteed at least one non-scheduled day each service week, and must be told which day by the Wednesday before. The only exception is the December penalty-overtime exclusion period, and March isn\'t December.' },
+  { id: 'light', t: '"We don\'t do light duty here"', occ: [2, 7], viol: true, art: '13', ok: ['14'],
+    intake: '{G}, a regular recovering from knee surgery (not a work injury), handed {S} a written request for light duty with a doctor\'s note: no walking routes for six weeks, office work is fine. {S} said "we don\'t do light duty here" and walked off.',
+    src: [['req', '{G}\'s written request and doctor\'s note', 'doc', 0.25, ['a']], ['ans', 'Did management answer in writing?', 'doc', 0.25, ['b']], ['work', 'Look for office work that was available', 'doc', 0.5, ['c']], ['lmou', 'The local agreement on light duty', 'doc', 0.5, ['d']], ['s', 'Interview {S}', 'int', 1, ['e']]],
+    facts: { a: ['The request is in writing, with a doctor\'s note giving the limits and six weeks\' duration.', 1], b: ['There\'s no written answer, and no reasons given.', 1], c: ['The station paid clerks 14 hours of overtime casing and answering phones that week.', 1], d: ['The LMOU says light duty requests get a written response within 7 days.', 0], e: ['{S}: "If you can\'t carry, stay home."', 0] },
+    args: [['"There\'s no light duty work in a delivery unit."', 'c'], ['"{G} never asked properly."', 'a']],
+    rem: [['Answer the request in writing, give {G} the available office work, and pay the hours of work {G} lost while it sat', 'ok', 24], ['Pay {G} full pay for all six weeks plus damages', 'over', 0], ['Tell {S} to read the request', 'under', 0]],
+    lesson: 'Article 13.2.C: management must give light duty requests "the greatest consideration" and, when it refuses one, notify the employee in writing with the reasons. A verbal "we don\'t do that here," while overtime is being paid for office work, fails both.' },
+  { id: 'insp', t: 'Six weeks of overtime, no inspection', occ: [2, 8], viol: true, art: '19', ok: ['41'],
+    intake: '{G}\'s route has run over every week since February. Five weeks ago {G} asked in writing for a special inspection. Nothing has happened.',
+    src: [['ot', 'Six weeks of overtime and help on the route (DOIS)', 'doc', 0.5, ['a']], ['req', '{G}\'s written request', 'doc', 0.25, ['b']], ['perf', 'Any performance problems on file?', 'doc', 0.5, ['c']], ['s', 'Interview {S}', 'int', 1, ['d']]],
+    facts: { a: ['For six straight weeks the route needed more than 30 minutes of overtime or help on 3 or more days each week. None of it was in December.', 1], b: ['{G}\'s written request is dated five weeks ago.', 1], c: ['There\'s nothing on file about {G}\'s work performance.', 1], d: ['{S}: "Inspections are expensive. We\'ll get to it in the fall."', 0] },
+    args: [['"We schedule inspections when we can afford them."', 'b'], ['"{G} is just slow."', 'c']],
+    rem: [['Do the special count and inspection now, and a cease and desist', 'ok', 0], ['Pay {G} an hour a day of overtime until it\'s done', 'over', 0], ['Put {G} on the list for the fall', 'under', 0]],
+    lesson: 'M-39 Section 271.g, enforceable through Article 19: when a route shows more than 30 minutes of overtime or help on 3 or more days a week for 6 straight weeks (not counting December), and the carrier\'s performance is otherwise satisfactory, the carrier gets a special count and inspection on request, completed within 4 weeks.' },
+  { id: 'fmla', t: 'Discipline for FMLA days', occ: [1, 6], viol: true, art: '10', ok: ['19', '16.1'],
+    intake: '{G} got a Letter of Warning for "failure to maintain a regular schedule": four absences in three months. {G} says two of them were for their mother\'s chemotherapy, and those were approved as FMLA leave.',
+    src: [['low', 'The Letter of Warning', 'doc', 0.25, ['a']], ['3971', 'The four PS 3971s', 'doc', 0.5, ['b']], ['fmla', 'The FMLA approval letter', 'doc', 0.5, ['c']], ['s', 'Interview {S}', 'int', 1, ['d']], ['g', 'Interview {G}', 'int', 1, ['e']]],
+    facts: { a: ['The letter counts all four absences.', 1], b: ['Two of the 3971s are marked FMLA and approved.', 1], c: ['The approval covers intermittent leave to care for a parent for the whole period.', 1], d: ['{S}: "An absence is an absence. I don\'t care why."', 0], e: ['{G} has used no other unscheduled leave this year.', 0] },
+    args: [['"An absence is an absence."', 'c'], ['"Four absences is a pattern."', 'b']],
+    rem: [['Rescind the Letter of Warning and remove it from the file', 'ok', 0], ['Rescind it and pay {G} damages', 'over', 0], ['Cut it to an official discussion', 'under', 0]],
+    lesson: 'Leave protected by the Family and Medical Leave Act can\'t be counted against an employee in attendance discipline (ELM 515, applied through Articles 10 and 19). Take out the two FMLA days and there\'s no pattern left.' },
+  { id: 'disparate', t: 'The only one disciplined', occ: [1, 6], viol: true, art: '16.1', ok: [],
+    intake: '{G} got a Letter of Warning for skipping a "vehicle inspection" scan. {G} says half the station skips it every morning and nobody else got anything.',
+    src: [['low', 'The Letter of Warning', 'doc', 0.25, ['a']], ['scan', 'Station scan report for the vehicle inspection, that week', 'doc', 0.5, ['b']], ['disc', 'Discipline issued for this at the station (Article 31 request)', 'doc', 1, ['c']], ['s', 'Interview {S}', 'int', 1, ['d']], ['w', 'Interview {W}', 'int', 1, ['e']]],
+    facts: { a: ['The letter cites one missed vehicle-inspection scan.', 0], b: ['The scan report shows 9 carriers missed the same scan that week.', 1], c: ['No one else has been disciplined for it.', 1], d: ['{S}: "{G} is the one I caught."', 1], e: ['{W} says {G} filed a grievance against {S} two weeks earlier.', 0] },
+    args: [['"A rule is a rule. {G} broke it."', 'b'], ['"I can only discipline who I catch."', 'c']],
+    rem: [['Rescind the Letter of Warning; if management wants the scan done, it has to tell everyone first', 'ok', 0], ['Rescind it and discipline {S}', 'over', 0], ['Reduce it to an official discussion', 'under', 0]],
+    lesson: 'The JCAM\'s just-cause tests ask whether a rule is consistently and equitably enforced. If management has let everyone skip a scan, it can\'t suddenly discipline one carrier for it without first putting everyone on notice. Singling out one employee is usually improper.' },
+  { id: 'senior', t: 'Upset about a fair bid', occ: [1, 6], viol: false, art: null, ok: [],
+    intake: '{G} is angry: Route C02, the "gravy route," went to {O} on the bid. "I\'ve been here longer than {O} has been in this station. File on it!"',
+    src: [['sen', 'The seniority list', 'doc', 0.25, ['a']], ['bids', 'The bids received', 'doc', 0.5, ['b']], ['g', 'Interview {G}', 'int', 1, ['c']], ['award', 'The award notice', 'doc', 0.25, ['d']]],
+    facts: { a: ['{O} transferred in from another office but has more career seniority than {G}.', 1], b: ['Both bid on time; {O} was the senior bidder.', 1], c: ['{G} didn\'t know seniority carries over with a transfer like {O}\'s.', 0], d: ['The award went to {O}, the senior bidder.', 1] },
+    args: [], rem: [], lesson: 'Article 41 awards routes to the senior bidder, and {O}\'s seniority was higher. There\'s no violation. A good steward walks {G} through the seniority list rather than filing a grievance against another member\'s fair award.' },
+  { id: 'emerg', t: 'The supervisor cased mail', occ: [1, 4], viol: false, art: null, ok: [],
+    intake: '{W} tells you {S}, the supervisor, cased mail on Route C10 for an hour Thursday morning. "That\'s our work. File on it."',
+    src: [['w', 'Interview {W}', 'int', 1, ['a']], ['1769', 'The accident report from Thursday', 'doc', 0.5, ['b']], ['tacs', 'TACS for Thursday', 'doc', 0.5, ['c']], ['s', 'Interview {S}', 'int', 1, ['d']]],
+    facts: { a: ['{W} saw {S} casing C10 from about 7:50 to 8:50.', 0], b: ['At 7:40 the C10 carrier collapsed at the case and left by ambulance.', 1], c: ['Every available carrier and CCA was already working or on the way in; all of them got 8 hours or more.', 1], d: ['{S}: "I cased it while I was calling people in. As soon as {O} got there, I stopped."', 1] },
+    args: [], rem: [], lesson: 'Article 1.6 lets a supervisor do bargaining-unit work in an emergency. A carrier collapsing at the case, with everyone else already working, is one, and {S} stopped once help arrived. Nobody lost hours. A steward who checks first keeps the union\'s credibility for the cases that count.' }
 ];
 
 function swNew(seed) {
@@ -8061,6 +8181,1030 @@ document.addEventListener('click', e => {
   }
 });
 /* ===== end MAIL CALL: THE STEWARD UI ===== */
+/* ===== MAIL CALL: THE HEARING — CASES ===== */
+/* cases: cast letters {G} grievant, {S} supervisor, {O} other carrier, {W} witness, {M} manager, {N} a name that never testifies.
+   keys: r = proof (the side with the burden must establish it), def (the other side wins if it's established),
+   mit (mitigates discipline), lesser (a smaller offense that still stands), harm (no harm, no money), info.
+   u = the value that helps the union. g = a group: impeaching a witness on one key discredits them on the whole group. */
+const HR_CASES = [
+{ id: 'odl', t: 'Forced off the list', kind: 'contract', burden: 'union', art: { union: '8.5G', mgmt: '8.5G' },
+  params: r => ({ day: ['Monday, March 8', 'Tuesday, March 9', 'Thursday, March 11'][Math.floor(r() * 3)], oet: ['4:10', '4:25', '4:40'][Math.floor(r() * 3)], back: ['3:05', '3:20', '3:35'][Math.floor(r() * 3)] }),
+  grv: '{G}, a city carrier who is not on the Overtime Desired List, was required to carry 2:05 of overtime on Route C11 on {#day}. {O}, on the 12-hour ODL, worked only 8:30 that day and went home at {#oet} pm. The union says management skipped the list before forcing a carrier who isn\'t on it.',
+  issue: 'Did management violate Article 8.5 when it required {G} to work overtime on {#day}? If so, what is the remedy?',
+  cast: { G: ['The grievant', 'union', 52, 'City carrier, not on the ODL'], O: ['ODL carrier', 'union', 52, 'On the 12-hour ODL. Would be paid if the union wins, which the arbitrator knows'], S: ['The supervisor', 'mgmt', 62, 'Ran the floor that afternoon'] },
+  keys: {
+    g_odl: { l: 'Was {G} on the ODL?', u: 'no', r: 'proof', v: { no: '{G} was not on the Overtime Desired List', yes: '{G} was on the Overtime Desired List' } },
+    g_order: { l: 'Was {G} made to stay?', u: 'ordered', r: 'proof', v: { ordered: '{S} required {G} to work the overtime', vol: '{G} agreed to the overtime when asked' } },
+    o_room: { l: 'Did {O} have room under 12 hours?', u: 'yes', r: 'proof', v: { yes: '{O} worked 8:30 and had more than three hours of room under 12', no: '{O} had no room left under 12 hours' } },
+    o_offer: { l: 'Was the overtime offered to {O}?', u: 'no', r: 'def', g: 'offer', v: { no: 'Nobody offered {O} the overtime', declined: '{O} was offered the overtime and turned it down' } },
+    o_when: { l: 'When and how was {O} asked?', r: 'info', g: 'offer', v: { office130: '{S} asked {O} in the office around 1:30', radio240: '{S} asked {O} over the radio around 2:40', none: '{S} never asked {O}' } },
+    o_1330: { l: 'Where was {O} at 1:30?', r: 'info', v: { street: '{O} was out on the route at 1:30, until {#back} pm', office: '{O} was in the office at 1:30' } },
+  },
+  rules: [['o_when', 'office130', [['o_1330', 'office'], ['o_offer', 'declined']], 'If {S} asked {O} in the office at 1:30, {O} was in the office at 1:30.'],
+    ['o_when', 'radio240', [['o_offer', 'declined']], ''], ['o_when', 'none', [['o_offer', 'no']], '']],
+  variants: [
+    { w: 3, truth: { g_odl: 'no', g_order: 'ordered', o_room: 'yes', o_offer: 'no', o_when: 'none', o_1330: 'street' },
+      story: { S: { o_offer: 'declined', o_when: 'office130' } }, stmt: { S: { o_offer: 'no', g_order: 'ordered' }, G: { g_order: 'ordered', g_odl: 'no' }, O: { o_offer: 'no' } },
+      note: '{S} never asked {O}. At the hearing {S} claimed to have asked {O} in the office at 1:30, but the clock rings put {O} on the street until {#back}, and {S}\'s own written statement said {O} couldn\'t be reached.' },
+    { w: 2, truth: { g_odl: 'no', g_order: 'ordered', o_room: 'yes', o_offer: 'declined', o_when: 'radio240', o_1330: 'street' },
+      story: { O: { o_offer: 'no' } }, stmt: { S: { o_offer: 'declined', o_when: 'radio240' }, G: { g_order: 'ordered', g_odl: 'no' }, O: { o_offer: 'declined' } },
+      note: '{S} really did radio {O} at 2:40, and {O} turned the overtime down to pick up a child. {O}\'s own written statement says so, even though {O} denied it on the stand. With the list exhausted, requiring {G} to stay was allowed.' },
+    { w: 1, truth: { g_odl: 'no', g_order: 'vol', o_room: 'yes', o_offer: 'no', o_when: 'none', o_1330: 'street' },
+      story: { G: { g_order: 'ordered' } }, stmt: { S: { o_offer: 'no', g_order: 'vol' }, G: { g_order: 'vol', g_odl: 'no' }, O: { o_offer: 'no' } },
+      note: '{G} agreed to the overtime when asked; {G}\'s own written statement and 3996 say so. {O} was skipped, which is {O}\'s grievance to file, not {G}\'s.' },
+  ],
+  exh: [
+    { id: 'odl', n: 'ODL sign-up sheet for the quarter', by: 'joint', k: ['g_odl'], line: { g_odl: { no: 'The 12-hour list has three names, {O}\'s among them. {G}\'s name is not on it.' } } },
+    { id: 'tacs', n: 'TACS clock rings for {#day}', by: 'joint', k: ['o_room', 'o_1330'], line: { o_room: { yes: '{O}: begin tour 7:30, end tour {#oet} pm, 8:30 worked. {G}: 10:05 worked.' }, o_1330: { street: '{O}: move to street 9:40 am, move to office {#back} pm.' } } },
+    { id: '3996', n: '{G}\'s PS 3996 for {#day}', by: 'joint', k: ['g_order'], line: { g_order: { ordered: '{G} wrote: "Not on ODL. Can\'t stay, kids." {S} wrote "Carry C11 2:05" and signed.', vol: '{G} wrote: "Can do 2 hrs if needed." {S} wrote "Carry C11 2:05" and signed.' } } },
+    { id: 'stS', n: '{S}\'s written statement (Formal Step A file)', by: 'joint', stmt: 'S', k: ['o_offer', 'o_when', 'g_order'], line: { o_offer: { no: '"I could not reach {O}, who was still out on the route."', declined: '"I offered the overtime to {O} and {O} declined."' }, o_when: { radio240: '"I radioed {O} around 2:40."' }, g_order: { ordered: '"I instructed {G} to carry the piece."', vol: '"I asked {G}, who agreed."' } } },
+    { id: 'stG', n: '{G}\'s written statement', by: 'joint', stmt: 'G', k: ['g_order', 'g_odl'], line: { g_order: { ordered: '"{S} told me it wasn\'t optional."', vol: '"{S} asked if I could take two hours. I said fine, even though I\'m not on the list."' }, g_odl: { no: '"I have never signed the ODL."' } } },
+    { id: 'stO', n: '{O}\'s written statement', by: 'joint', stmt: 'O', k: ['o_offer'], line: { o_offer: { no: '"Nobody asked me to take any overtime that day."', declined: '"{S} radioed around 2:40 and asked if I could take a piece. I said I couldn\'t; I had to get my daughter."' } } },
+  ],
+  topics: {
+    G: [
+      { k: 'g_odl', q: 'Are you on the Overtime Desired List?', x: 'You\'ve never signed the ODL, have you?', a: { no: 'No. I\'ve never signed it. I have two kids to pick up.', yes: 'Yes.' } },
+      { k: 'g_order', q: 'What happened when you got back from your route on {#day}?', x: 'Nobody forced you. You agreed to take the piece, didn\'t you?', a: { ordered: '{S} handed me two hours of C11 and said it wasn\'t optional. I told {S} I\'m not on the list.', vol: '{S} asked if I could take it. I said OK.' } },
+      { k: 'o_1330', q: 'Did you see {O} in the office in the early afternoon?', x: '{O} was in the office at 1:30, wasn\'t {O}?', a: { street: 'No. {O} wasn\'t back until after three.', office: 'Yes.' } },
+    ],
+    O: [
+      { k: 'o_room', q: 'How long did you work on {#day}?', x: 'You worked a full 8:30 that day, right?', a: { yes: 'Eight-thirty. I clocked out at {#oet}. I could have done three more hours easy.', no: 'I was close to 12.' } },
+      { k: 'o_offer', q: 'Did anyone offer you overtime that afternoon?', x: 'Isn\'t it true {S} offered you that overtime and you said no?', a: { no: 'Nobody asked me. I would have taken it.', declined: 'Yeah, {S} radioed. I said I couldn\'t; I had to pick up my daughter.' } },
+      { k: 'o_1330', q: 'Where were you at 1:30 that afternoon?', x: 'You were out on your route at 1:30, weren\'t you?', a: { street: 'On my route. I didn\'t get back until {#back}.', office: 'In the office.' } },
+    ],
+    S: [
+      { k: 'g_odl', q: 'Was {G} on the ODL?', x: '{G} wasn\'t on the list, and you knew it?', a: { no: 'No, {G} isn\'t on it.', yes: 'I believe so.' } },
+      { k: 'o_room', q: 'How many hours did {O} work that day?', x: '{O} went home at {#oet} with more than three hours of room under 12, didn\'t {O}?', a: { yes: 'About eight and a half.', no: '{O} was maxed out.' } },
+      { k: 'o_offer', q: 'Did you go to the ODL before requiring {G} to stay?', x: 'You never offered that overtime to {O}, did you?', a: { no: 'I couldn\'t reach {O}.', declined: 'I did. {O} turned it down.' } },
+      { k: 'o_when', q: 'When and how did you offer it to {O}?', x: 'You didn\'t talk to {O} at all that afternoon, did you?', need: 'o_offer', a: { office130: 'Around 1:30. {O} was in the office, by the time clock.', radio240: 'Around 2:40, on the radio.', none: 'I didn\'t get to.' } },
+      { k: 'g_order', q: 'How did {G} come to carry the extra piece?', x: 'You told {G} it wasn\'t optional, didn\'t you?', a: { ordered: 'I told {G} the route had to be covered.', vol: 'I asked and {G} said yes.' } },
+    ],
+  },
+  theories: {
+    union: [['The list wasn\'t used up: {O} had hours left and nobody asked.', 'o_offer'], ['{G} was ordered to stay without being on the list.', 'g_order'], ['Management ignores the list all quarter long.', null]],
+    mgmt: [['The list was used up: the ODL carrier turned the overtime down.', 'o_offer'], ['{G} agreed to the overtime.', 'g_order'], ['Article 3 lets management assign overtime as the mail requires.', null]],
+  },
+  rem: [['Pay {O}, the bypassed ODL carrier, for the 2:05 at the overtime rate, plus a cease and desist', 'ok'], ['Pay {G} double time for the whole day plus $500 in damages', 'over'], ['A cease and desist, nothing more', 'under']],
+  settle: { union: ['Management offers a cease and desist and a promise to post the ODL rules. No money.', 'Management offers to pay {O} 1:30 at the overtime rate, no admission of a violation, if the union withdraws.'],
+    mgmt: ['The union will settle for {O}\'s 2:05 at the overtime rate, no admission.', 'The union offers to withdraw if management re-trains supervisors on the ODL.'] },
+  lesson: 'Article 8.5.D and 8.5.G: a carrier who isn\'t on the ODL can be required to work overtime only after everyone on the list who is available has been used up to their limit, and then junior first. If the ODL carrier was offered the work and turned it down, the list is used up. The JCAM remedy for a bypassed ODL carrier is pay for the lost opportunity at the overtime rate.',
+},
+
+{ id: 'scan', t: 'The "notice left" scans', kind: 'discipline', burden: 'mgmt', art: { union: '16.1', mgmt: '16.1' },
+  params: r => ({ day: ['Thursday, April 1', 'Friday, April 2'][Math.floor(r() * 2)], pdi: 'April 6', yrs: 9 + Math.floor(r() * 8) }),
+  grv: 'Management issued {G}, a {#yrs}-year carrier, a Notice of Removal for "Falsification of delivery scans." On {#day}, three Priority parcels were scanned "Notice Left, No Authorized Recipient Available." Management says {G} never went to the doors. The union says there was no just cause.',
+  issue: 'Was the Notice of Removal issued to {G} for just cause? If not, what is the remedy?',
+  cast: { G: ['The grievant', 'union', 50, '{#yrs}-year city carrier'], W: ['The steward', 'union', 66, 'Branch steward at the station'], S: ['The supervisor', 'mgmt', 60, 'Issued the removal'], M: ['The manager', 'mgmt', 64, 'Manager, Customer Services; pulled the scan data'] },
+  keys: {
+    scans: { l: 'Where were the scans made?', u: 'near', r: 'proof', g: 'scans', v: { far: 'The three "notice left" scans were made about a quarter mile from the addresses, within four minutes', near: 'The three scans were made at the addresses' } },
+    notice: { l: 'Were notices left?', u: 'left', r: 'proof', g: 'scans', v: { none: 'No delivery notices were left at the three addresses', left: 'Delivery notices (PS 3849) were left at all three addresses' } },
+    device: { l: 'Was {G}\'s scanner working?', u: 'gps', r: 'def', v: { ok: '{G}\'s scanner was working normally', gps: '{G}\'s scanner had an open trouble ticket for a GPS fault' } },
+    pdi: { l: 'Was {G} interviewed first?', u: 'none', r: 'def', g: 'pdi', v: { held: '{G} was interviewed, with a steward, before the removal was issued', none: 'Nobody interviewed {G} before the removal was issued' } },
+    pdi_w: { l: 'Did {W} sit in on an interview?', r: 'info', g: 'pdi', v: { w6: '{W} sat in on an interview with {G} on {#pdi}', none: '{W} never sat in on any interview with {G}' } },
+    w_6: { l: 'Where was {W} on {#pdi}?', r: 'info', v: { away: '{W} was on approved annual leave on {#pdi}', here: '{W} was at work on {#pdi}' } },
+    record: { l: '{G}\'s discipline record', u: 'clean', r: 'mit', v: { clean: '{G} had no active discipline in {#yrs} years', active: '{G} had an active Letter of Warning for scanning' } },
+    others: { l: 'What did others get for the same thing?', u: 'less', r: 'mit', g: 'others', v: { same: 'Other carriers caught with false attempt scans here were removed too', less: 'Other carriers caught with false attempt scans here got Letters of Warning' } },
+  },
+  rules: [['pdi_w', 'w6', [['w_6', 'here'], ['pdi', 'held']], 'If {W} sat in on an interview on {#pdi}, {W} was at work on {#pdi}.'], ['pdi_w', 'none', [['pdi', 'none']], '']],
+  variants: [
+    { w: 3, truth: { scans: 'far', notice: 'none', device: 'ok', pdi: 'none', pdi_w: 'none', w_6: 'away', record: 'clean', others: 'less' },
+      story: { S: { pdi: 'held', pdi_w: 'w6' }, M: { others: 'same' }, G: { scans: 'near', notice: 'left' } }, stmt: { G: { notice: 'left' }, S: { pdi: 'held' } },
+      note: '{G} really did scan the parcels from the truck. But nobody ever interviewed {G}: {S} claimed {W} sat in on {#pdi}, and {W} was on annual leave that day. Without an investigation there is no just cause, and other carriers had gotten Letters of Warning for the same thing.' },
+    { w: 2, truth: { scans: 'near', notice: 'left', device: 'gps', pdi: 'held', pdi_w: 'w6', w_6: 'here', record: 'clean', others: 'same' },
+      story: { M: { device: 'ok', scans: 'far' }, S: { scans: 'far', notice: 'none' } }, stmt: { G: { notice: 'left', scans: 'near' }, S: { pdi: 'held' } },
+      note: '{G} went to every door. The scanner had a ticketed GPS fault that plotted scans a quarter mile off. {M} testified the scanner was fine; the trouble ticket says otherwise.' },
+    { w: 2, truth: { scans: 'far', notice: 'none', device: 'ok', pdi: 'held', pdi_w: 'w6', w_6: 'here', record: 'active', others: 'same' },
+      story: { G: { scans: 'near', notice: 'left', record: 'clean' } }, stmt: { G: { notice: 'none', scans: 'far' }, S: { pdi: 'held' } },
+      note: '{G} scanned from the truck and admitted it in a written statement, then denied it at the hearing. The interview was done right and {G} already had an active Letter of Warning for scanning.' },
+  ],
+  exh: [
+    { id: 'nor', n: 'The Notice of Removal', by: 'joint', k: ['pdi'], fix: { pdi: 'held' }, wt: 40, line: { pdi: { held: 'The notice says: "On {#pdi} you were given the opportunity to explain your actions."' } }, d: 'Management\'s own words, so the arbitrator gives it modest weight on whether an interview happened.' },
+    { id: 'gps', n: 'Scan location report (GPS)', by: 'joint', k: ['scans'], fix: { scans: 'far' }, line: { scans: { far: 'The three "Notice Left" scans at 2:14, 2:16 and 2:17 pm plot at Elm and 4th, a quarter mile from the addresses.' } } },
+    { id: 'stG', n: '{G}\'s written statement', by: 'joint', stmt: 'G', k: ['notice', 'scans'], line: { notice: { left: '"I left a notice at every door."', none: '"I was behind and scanned them from the truck. I didn\'t leave notices. I know I shouldn\'t have."' }, scans: { near: '"I walked each one to the door."', far: '"I scanned them at the corner."' } } },
+    { id: 'stS', n: '{S}\'s written statement', by: 'joint', stmt: 'S', k: ['pdi'], line: { pdi: { held: '"I gave {G} an investigative interview before issuing the removal."' } } },
+    { id: 'file', n: '{G}\'s discipline file (last two years)', by: 'joint', k: ['record'], line: { record: { clean: 'Empty. No active discipline.', active: 'One Letter of Warning, 14 months ago: "Improper scanning."' } } },
+    { id: 'cmp', n: 'Customer complaint (C360 case)', by: 'mgmt', k: ['notice'], fix: { notice: 'none' }, hs: true, line: { notice: { none: 'The customer writes: "My package says a notice was left. There was no notice. I was home all day."' } }, d: 'A customer\'s written complaint. The customer won\'t testify, so it\'s hearsay.' },
+    { id: 'tick', n: 'Scanner trouble-ticket history', by: 'union', k: ['device'], line: { device: { gps: 'Ticket opened the week before: "MDD GPS jumps blocks, plots scans on wrong street." Status: open.', ok: 'No tickets on that scanner in the past six months.' } } },
+    { id: 'leave', n: '{W}\'s PS 3971 for {#pdi}', by: 'union', k: ['w_6'], line: { w_6: { away: 'Annual leave approved for {#pdi}, signed by the postmaster.', here: 'No leave on file for {#pdi}.' } } },
+    { id: 'disc', n: 'Station discipline log for scan offenses (Article 31 request)', by: 'union', late: true, k: ['others'], line: { others: { less: 'Three other carriers, same charge, past two years: three Letters of Warning.', same: 'Two other carriers, same charge, past two years: both removed.' } } },
+  ],
+  topics: {
+    G: [
+      { k: 'scans', q: 'Walk us through those three parcels on {#day}.', x: 'You scanned all three parcels from your truck at Elm and 4th, didn\'t you?', a: { near: 'I took each one to the door and knocked. Nobody answered.', far: 'I scanned them from the truck. I was running late.' } },
+      { k: 'notice', q: 'Did you leave notices?', x: 'You didn\'t leave a single notice, did you?', a: { left: 'At all three. Pink slips in the door.', none: 'No.' } },
+      { k: 'pdi', q: 'Did anyone ask for your side before the removal?', x: '{S} interviewed you about these scans before the removal, correct?', a: { none: 'Nobody. I found out when they handed me the removal.', held: 'Yes, on {#pdi}.' } },
+      { k: 'device', q: 'Was anything wrong with your scanner?', x: 'Your scanner was working fine that day, wasn\'t it?', a: { gps: 'It kept putting me on the wrong street. I told {S} the week before.', ok: 'Not that I know of.' } },
+      { k: 'record', q: 'Have you been disciplined before?', x: 'You\'ve been disciplined for scanning before, haven\'t you?', a: { clean: 'Never. {#yrs} years.', active: 'I got a Letter of Warning last year.' } },
+    ],
+    W: [
+      { k: 'pdi_w', q: 'Did you represent {G} in any interview about these scans?', x: 'You sat in on {G}\'s interview on {#pdi}, didn\'t you?', a: { none: 'No. Nobody ever called me for one.', w6: 'Yes, on {#pdi}.' } },
+      { k: 'w_6', q: 'Where were you on {#pdi}?', x: 'You were at work on {#pdi}, weren\'t you?', a: { away: 'On annual leave. My sister\'s wedding.', here: 'At work.' } },
+      { k: 'device', q: 'Did you hear anything about {G}\'s scanner before {#day}?', x: 'Nobody ever reported a problem with that scanner, right?', hs: true, a: { gps: '{G} told me the week before that it kept jumping streets.', ok: 'Nothing.' } },
+      { k: 'others', q: 'What have other carriers here gotten for attempt-scan problems?', x: 'Carriers caught doing this get removed. Isn\'t that the rule here?', a: { less: 'Letters of Warning. I handled three of them.', same: 'Removal, both times I saw it.' } },
+    ],
+    S: [
+      { k: 'pdi', q: 'Did you interview {G} before issuing the removal?', x: 'You never interviewed {G} before the removal, did you?', a: { held: 'Yes, I did an investigative interview.', none: 'The scan data spoke for itself.' } },
+      { k: 'pdi_w', q: 'When was the interview, and who was the steward?', x: 'There was no steward at any interview, was there?', need: 'pdi', a: { w6: '{#pdi}. {W} was the steward.', none: 'There wasn\'t one.' } },
+      { k: 'scans', q: 'What did the scan data show?', x: 'The GPS data is all you have that {G} wasn\'t at the doors, isn\'t it?', a: { far: 'All three scans a quarter mile away, within four minutes.', near: 'They were at the addresses.' } },
+      { k: 'notice', q: 'Were notices left?', x: 'You never checked those doors for notices yourself, did you?', hs: true, a: { none: 'The customer said there was no notice.', left: 'I believe so.' } },
+      { k: 'record', q: 'What was {G}\'s record?', x: '{G} has a clean record, doesn\'t {G}?', a: { clean: 'Nothing active.', active: 'An active Letter of Warning for scanning.' } },
+    ],
+    M: [
+      { k: 'device', q: 'Did you check whether the scanner was working?', x: 'There was an open trouble ticket on that scanner, wasn\'t there?', a: { ok: 'I checked. Nothing wrong with it.', gps: 'There was a ticket for GPS drift.' } },
+      { k: 'scans', q: 'How do you read the GPS data?', x: 'GPS on these scanners can be off by a block or more, can\'t it?', a: { far: 'It plots all three scans at one corner a quarter mile away. That\'s a carrier scanning from the truck.', near: 'It\'s at the addresses.' } },
+      { k: 'others', q: 'How has the station handled this charge before?', x: 'Carriers here have gotten Letters of Warning for false attempt scans, haven\'t they?', a: { same: 'Removal. It\'s an integrity offense.', less: 'Letters of Warning, mostly.' } },
+    ],
+  },
+  theories: {
+    union: [['No one heard {G}\'s side: there was no real investigation.', 'pdi'], ['The GPS data can\'t be trusted.', 'device'], ['{G} is a good carrier who had a bad day.', null]],
+    mgmt: [['The GPS data proves the scans were made from the truck.', 'scans'], ['{G} got a full investigation before the removal.', 'pdi'], ['Integrity offenses always mean removal.', null]],
+  },
+  rem: [['Rescind the removal and make {G} whole for any lost pay and benefits', 'ok'], ['Rescind it, make {G} whole and pay $10,000 for stress', 'over'], ['Reduce the removal to a 14-day suspension', 'under']],
+  settle: { union: ['Management will reduce the removal to a 14-day no-time-off suspension, last chance.', 'Management will reduce the removal to a Letter of Warning, kept in the file one year.'],
+    mgmt: ['The union will accept a 14-day no-time-off suspension in place of the removal.', 'The union will accept a last-chance agreement: the removal held in abeyance for two years.'] },
+  lesson: 'Article 16.1 and the JCAM\'s just-cause tests: management must prove the misconduct and must investigate before disciplining, giving the employee a real chance to answer the charge. A false "notice left" scan is serious, but discipline must also be consistent with what others got for the same thing, and a long clean record weighs on the penalty.',
+},
+
+{ id: 'att', t: 'Five absences, two of them FMLA', kind: 'discipline', burden: 'mgmt', art: { union: '10', mgmt: '16.1' },
+  params: r => ({ f1: ['March 12', 'March 15'][Math.floor(r() * 2)], f2: ['April 6', 'April 9'][Math.floor(r() * 2)] }),
+  grv: '{G} received a 7-day no-time-off suspension for "failure to maintain a regular schedule": five unscheduled absences in 90 days. The union says two of them, {#f1} and {#f2}, were approved FMLA leave and can\'t be counted.',
+  issue: 'Was the 7-day suspension issued to {G} for just cause? If not, what is the remedy?',
+  cast: { G: ['The grievant', 'union', 50, 'City carrier'], W: ['Coworker', 'union', 60, 'Carrier at the next case'], S: ['The supervisor', 'mgmt', 60, 'Issued the suspension'] },
+  keys: {
+    count: { l: 'How many absences count?', u: 'three', r: 'proof', g: 'fmla', v: { five: '{G} had five countable unscheduled absences in 90 days', three: 'Only three of {G}\'s absences can be counted' } },
+    fmla: { l: 'Were two absences FMLA leave?', u: 'yes', r: 'info', g: 'fmla', v: { yes: 'The absences on {#f1} and {#f2} were approved FMLA leave', no: 'None of the absences was FMLA-protected' } },
+    cover: { l: 'What did the FMLA approval cover?', r: 'info', v: { spring: 'The FMLA approval covered {#f1} and {#f2}', june: 'The FMLA approval only started June 1, after the absences' } },
+    box: { l: 'Was FMLA marked on the 3971s?', r: 'info', g: 'fmla', v: { checked: 'The FMLA box was checked on the 3971s for {#f1} and {#f2}', blank: 'The FMLA box was blank on every 3971' } },
+    warned: { l: 'Was {G} warned first?', u: 'no', r: 'mit', g: 'warn', v: { yes: '{S} had warned {G} about attendance in an official discussion', no: 'No one had discussed attendance with {G} before' } },
+    prior: { l: '{G}\'s prior discipline', u: 'none', r: 'mit', v: { low: '{G} had an active Letter of Warning for attendance', none: '{G} had no active discipline' } },
+  },
+  rules: [['fmla', 'yes', [['count', 'three'], ['cover', 'spring']], 'If two of the five were FMLA leave, only three can be counted, and the approval must have covered those days.'],
+    ['box', 'checked', [['fmla', 'yes']], 'A checked FMLA box on an approved 3971 means the absence was FMLA leave.'], ['cover', 'june', [['fmla', 'no']], 'An approval starting June 1 can\'t cover absences in March and April.']],
+  variants: [
+    { w: 3, truth: { count: 'three', fmla: 'yes', cover: 'spring', box: 'checked', warned: 'no', prior: 'none' },
+      story: { S: { count: 'five', fmla: 'no', box: 'blank', warned: 'yes' } }, stmt: { S: { count: 'five' }, G: { fmla: 'yes' } },
+      note: 'Two of the five absences were approved FMLA leave; the 3971s for those days have the FMLA box checked. Counting them violates the FMLA and ELM 515, so only three absences remained, and no one had ever talked to {G} about attendance.' },
+    { w: 2, truth: { count: 'five', fmla: 'no', cover: 'june', box: 'blank', warned: 'no', prior: 'none' },
+      story: { G: { fmla: 'yes', cover: 'spring' } }, stmt: { S: { count: 'five' }, G: { fmla: 'yes' } },
+      note: '{G} believed the absences were covered, but the FMLA approval didn\'t start until June 1. All five counted. Still, {G} had no prior discipline and no warning, so jumping straight to a 7-day suspension wasn\'t corrective.' },
+    { w: 2, truth: { count: 'five', fmla: 'no', cover: 'june', box: 'blank', warned: 'yes', prior: 'low' },
+      story: { G: { warned: 'no', fmla: 'yes' } }, stmt: { S: { count: 'five', warned: 'yes' }, G: { fmla: 'no', warned: 'yes' } },
+      note: 'All five absences counted, {G} had been warned in an official discussion and already had a Letter of Warning for attendance. The 7-day suspension was the next corrective step.' },
+  ],
+  exh: [
+    { id: 'susp', n: 'The suspension letter', by: 'joint', k: ['count'], fix: { count: 'five' }, wt: 40, line: { count: { five: '"You had five unscheduled absences between March 1 and May 28."' } }, d: 'Management\'s charge, so it carries modest weight on its own.' },
+    { id: '3971', n: 'The five PS 3971s', by: 'joint', k: ['box'], line: { box: { checked: 'The 3971s for {#f1} and {#f2} have "FMLA" checked and are approved. The other three are plain sick leave.', blank: 'All five are approved sick leave. None has the FMLA box checked.' } } },
+    { id: 'fmlaL', n: 'FMLA approval letter (HR Shared Service Center)', by: 'union', k: ['cover'], line: { cover: { spring: 'Intermittent FMLA approved February 15 through August 15 for {G}\'s own condition.', june: 'Intermittent FMLA approved starting June 1.' } } },
+    { id: 'file', n: '{G}\'s discipline file', by: 'joint', k: ['prior'], line: { prior: { none: 'No active discipline.', low: 'Letter of Warning, 5 months ago: "Failure to maintain a regular schedule."' } } },
+    { id: 'disc', n: '{S}\'s notes of an official discussion', by: 'mgmt', only: [2], k: ['warned'], line: { warned: { yes: 'Dated in February: "Discussed attendance with {G}. Explained expectations."' } }, fix: { warned: [undefined, undefined, 'yes'] } },
+    { id: 'stG', n: '{G}\'s written statement', by: 'joint', stmt: 'G', k: ['fmla', 'warned'], line: { fmla: { yes: '"Two of those days were my FMLA."', no: '"I know I missed too much. I thought I had FMLA but it hadn\'t started yet."' }, warned: { yes: '"{S} talked to me about my attendance in February."' } } },
+  ],
+  topics: {
+    G: [
+      { k: 'fmla', q: 'Why were you out on {#f1} and {#f2}?', x: 'Those two days were ordinary sick days, weren\'t they?', a: { yes: 'My back. That\'s my FMLA condition. I marked FMLA on the 3971.', no: 'I was sick.' } },
+      { k: 'cover', q: 'When did your FMLA approval start?', x: 'Your FMLA didn\'t start until June, did it?', need: 'fmla', a: { spring: 'February. It was approved before any of this.', june: 'June 1.' } },
+      { k: 'warned', q: 'Did anyone talk to you about your attendance before the suspension?', x: '{S} talked to you about your attendance in February, didn\'t {S}?', a: { no: 'Never. The suspension was the first I heard of it.', yes: 'Once, in February.' } },
+      { k: 'prior', q: 'Any discipline before this?', x: 'You already have a Letter of Warning for attendance, don\'t you?', a: { none: 'None.', low: 'One letter.' } },
+    ],
+    W: [
+      { k: 'warned', q: 'Were you there for any talk between {S} and {G} about attendance?', x: 'You wouldn\'t know what {S} said to {G} in the office, would you?', a: { no: 'I\'m at the next case. I never saw {S} talk to {G} about it.', yes: 'I saw {S} call {G} over in February.' } },
+      { k: 'fmla', q: 'Do you know why {G} was out in March and April?', x: 'You don\'t really know why {G} was out, do you?', hs: true, a: { yes: '{G} told me it was the back thing, the FMLA.', no: 'No idea.' } },
+    ],
+    S: [
+      { k: 'count', q: 'How many absences did {G} have?', x: 'You counted two FMLA days in those five, didn\'t you?', a: { five: 'Five unscheduled absences in 90 days.', three: 'Three, if you take out the FMLA days.' } },
+      { k: 'fmla', q: 'Were any of them FMLA?', x: 'Two of those absences were approved FMLA leave, weren\'t they?', a: { no: 'None of them.', yes: 'Two were.' } },
+      { k: 'box', q: 'Did you look at the 3971s before you issued the suspension?', x: 'The FMLA box was checked on the 3971s for {#f1} and {#f2}, wasn\'t it?', a: { blank: 'Yes. None of them said FMLA.', checked: 'Two said FMLA.' } },
+      { k: 'warned', q: 'Did you talk to {G} about attendance before issuing discipline?', x: 'You never had an official discussion with {G} about attendance, did you?', a: { yes: 'In February. I explained the expectations.', no: 'Not formally.' } },
+      { k: 'prior', q: 'What was {G}\'s record?', x: '{G} had no active discipline at all, did {G}?', a: { none: 'Nothing active.', low: 'An active Letter of Warning for attendance.' } },
+    ],
+  },
+  theories: {
+    union: [['Two of the five days were FMLA, and FMLA leave can\'t be counted against anyone.', 'fmla'], ['Discipline has to be corrective, and {G} was never warned.', 'warned'], ['{G} has a hard family situation.', null]],
+    mgmt: [['Five unscheduled absences in 90 days, none of them protected.', 'count'], ['{G} was warned and already had a Letter of Warning.', 'prior'], ['Attendance rules apply to everyone, no exceptions.', null]],
+  },
+  rem: [['Rescind the suspension and remove it from {G}\'s file', 'ok'], ['Rescind it and pay {G} $2,000 in damages', 'over'], ['Reduce it to a Letter of Warning', 'under']],
+  settle: { union: ['Management will reduce the suspension to a Letter of Warning.', 'Management will rescind the suspension if the union withdraws.'],
+    mgmt: ['The union will settle for a reduction to a Letter of Warning.', 'The union will withdraw if management agrees to remove the suspension after 6 months with no new absences.'] },
+  lesson: 'Leave protected by the Family and Medical Leave Act can\'t be counted against a carrier in attendance discipline (ELM 515). Article 16 also requires discipline to be corrective: a first attendance problem usually starts with a discussion or a Letter of Warning, not a suspension.',
+},
+
+{ id: 'place', t: '"You\'ll be sorry"', kind: 'discipline', burden: 'mgmt', art: { union: '16.7', mgmt: '16.7' },
+  params: r => ({ day: ['Wednesday, May 12', 'Friday, May 14'][Math.floor(r() * 2)] }),
+  grv: 'After an argument on the workroom floor at 7:50 am on {#day}, {G} was put off duty without pay under Article 16.7 and later given a 14-day suspension for "threatening behavior." {S} says {G} threatened them. The union says there was an argument, not a threat.',
+  issue: 'Were the emergency placement and the 14-day suspension issued to {G} for just cause? If not, what is the remedy?',
+  cast: { G: ['The grievant', 'union', 50, 'City carrier'], W: ['Eyewitness', 'union', 68, 'Carrier at the next case'], S: ['The supervisor', 'mgmt', 56, 'Says {G} threatened them'], M: ['The manager', 'mgmt', 64, 'Came out after the argument'] },
+  keys: {
+    threat: { l: 'Did {G} threaten {S}?', u: 'no', r: 'proof', g: 'threat', v: { yes: '{G} said "you\'ll be sorry" and moved toward {S}', no: '{G} made no threat' } },
+    dist: { l: 'How close did {G} get?', r: 'info', g: 'threat', v: { close: '{G} came within arm\'s reach of {S}', apart: '{G} stayed behind the case, about ten feet from {S}' } },
+    loud: { l: 'Who raised their voice?', u: 'both', r: 'lesser', v: { both: 'Both {G} and {S} raised their voices', g: 'Only {G} raised their voice' } },
+    prior: { l: '{G}\'s record', u: 'clean', r: 'mit', v: { clean: '{G} had no active discipline', active: '{G} had an active suspension for conduct' } },
+  },
+  rules: [['threat', 'yes', [['dist', 'close']], 'If {G} moved toward {S} while saying it, {G} came within reach of {S}.'], ['dist', 'apart', [['threat', 'no']], 'Someone who stayed ten feet back behind a case didn\'t "move toward" anyone.']],
+  variants: [
+    { w: 3, truth: { threat: 'no', dist: 'apart', loud: 'both', prior: 'clean' },
+      story: { S: { threat: 'yes', dist: 'close', loud: 'g' }, M: { threat: 'yes' } }, stmt: { S: { dist: 'apart' }, G: { threat: 'no', loud: 'both' } },
+      note: 'There was a loud argument on both sides and no threat. {S}\'s own incident report, written that morning, said {G} yelled from behind the case; by the hearing {S} had {G} walking up to the desk.' },
+    { w: 2, truth: { threat: 'yes', dist: 'close', loud: 'g', prior: 'clean' },
+      story: { G: { threat: 'no', dist: 'apart', loud: 'both' }, W: { threat: '?', dist: 'close' } }, stmt: { S: { dist: 'close', threat: 'yes' }, G: { threat: 'yes' } },
+      note: '{G} did walk up to the desk and say "you\'ll be sorry," and wrote as much in a statement the next day. A threat on the floor is what Article 16.7 placements are for.' },
+    { w: 2, truth: { threat: 'no', dist: 'apart', loud: 'g', prior: 'clean' },
+      story: { S: { threat: 'yes', dist: 'close' }, G: { loud: 'both' } }, stmt: { S: { dist: 'apart', loud: 'g' }, G: { threat: 'no' } },
+      note: '{G} lost their temper and did the yelling, but there was no threat and {G} never came out from behind the case. That\'s discourteous, worth a lesser discipline, not a threat case.' },
+  ],
+  exh: [
+    { id: 'rep', n: '{S}\'s incident report, written {#day}', by: 'joint', stmt: 'S', k: ['dist', 'threat', 'loud'], line: { dist: { apart: '"{G} yelled at me from behind the case."', close: '"{G} walked up to my desk."' }, threat: { yes: '"{G} said I\'d be sorry."' }, loud: { g: '"{G} was shouting. I stayed calm."' } } },
+    { id: 'stG', n: '{G}\'s written statement', by: 'joint', stmt: 'G', k: ['threat', 'loud'], line: { threat: { no: '"I never threatened anybody. I said this isn\'t right."', yes: '"I told {S} they\'d be sorry they did this to me. I was angry."' }, loud: { both: '"We were both yelling."' } } },
+    { id: 'file', n: '{G}\'s discipline file', by: 'joint', k: ['prior'], line: { prior: { clean: 'No active discipline.', active: 'Active 7-day suspension for conduct.' } } },
+    { id: 'jsv', n: 'Joint Statement on Violence and Behavior in the Workplace', by: 'mgmt', k: [], d: 'The 1992 Joint Statement on Violence and Behavior in the Workplace, signed by the Postal Service and the unions: violence and threats are not tolerated from anyone at any level, and that includes supervisors.' },
+  ],
+  topics: {
+    G: [
+      { k: 'threat', q: 'What did you say to {S}?', x: 'You told {S} "you\'ll be sorry," didn\'t you?', a: { no: 'I said "this isn\'t right." That\'s it.', yes: 'I said they\'d be sorry. I was angry.' } },
+      { k: 'dist', q: 'Where were you standing?', x: 'You walked right up to {S}\'s desk, didn\'t you?', a: { apart: 'Behind my case. I never came out.', close: 'I walked up to the desk.' } },
+      { k: 'loud', q: 'Who raised their voice?', x: 'You were the one shouting, weren\'t you?', a: { both: 'We both did. {S} started it.', g: 'Me, mostly.' } },
+    ],
+    W: [
+      { k: 'threat', q: 'What did you hear?', x: 'You heard {G} say "you\'ll be sorry," didn\'t you?', a: { no: 'An argument about the route. No threats.', yes: 'I heard "you\'ll be sorry."', '?': 'I was loading trays. I heard yelling but not the words.' } },
+      { k: 'dist', q: 'Where was {G} during the argument?', x: '{G} walked up to the desk, didn\'t {G}?', a: { apart: 'Behind the case the whole time.', close: '{G} walked right up to the desk.' } },
+      { k: 'loud', q: 'Who was yelling?', x: 'It was {G} doing the yelling, wasn\'t it?', a: { both: 'Both of them.', g: '{G}, mostly.' } },
+    ],
+    S: [
+      { k: 'threat', q: 'What did {G} say to you?', x: '{G} never actually threatened you, did {G}?', a: { yes: '{G} said "you\'ll be sorry" and came at me.', no: '{G} didn\'t threaten me.' } },
+      { k: 'dist', q: 'Where was {G} when {G} said it?', x: '{G} stayed behind the case, didn\'t {G}?', a: { close: 'At my desk, close enough to touch.', apart: 'Behind the case.' } },
+      { k: 'loud', q: 'Did you raise your voice?', x: 'You were yelling too, weren\'t you?', a: { g: 'No. I stayed calm.', both: 'We both got loud.' } },
+    ],
+    M: [
+      { k: 'threat', q: 'What happened when you came out to the floor?', x: 'You didn\'t hear anything {G} said, did you?', hs: true, a: { yes: '{S} told me {G} had threatened them, so I placed {G} off duty.', no: '{S} said there had been an argument.' } },
+      { k: 'prior', q: 'What did you consider in setting the penalty?', x: '{G} has a clean record, doesn\'t {G}?', a: { clean: 'The seriousness of a threat. {G} had nothing active.', active: '{G}\'s active suspension.' } },
+    ],
+  },
+  theories: {
+    union: [['It was an argument, not a threat, and {S}\'s own report proves it.', 'threat'], ['Both of them were yelling; {S} escalated it.', 'loud'], ['{G} has a right to complain about their route.', null]],
+    mgmt: [['{G} threatened a supervisor. The Joint Statement on Violence means zero tolerance.', 'threat'], ['{G} came at {S} across the floor.', 'dist'], ['Supervisors must be able to supervise without being yelled at.', null]],
+  },
+  rem: [['Rescind the placement and the suspension, with back pay for the days off', 'ok'], ['Rescind it all, back pay, and transfer {S} to another station', 'over'], ['Reduce the suspension to a Letter of Warning', 'under']],
+  settle: { union: ['Management will reduce the 14-day suspension to 7 days, no back pay for the placement.', 'Management will pay back the placement days and reduce the suspension to a Letter of Warning.'],
+    mgmt: ['The union will settle for back pay for the placement and a reduction to a Letter of Warning.', 'The union will withdraw if the suspension is reduced to 7 days.'] },
+  lesson: 'Article 16.7 lets management put a carrier off duty immediately when keeping them on could injure others, and a real threat qualifies. But management carries the burden of proving the threat happened. The Joint Statement on Violence and Behavior in the Workplace applies to supervisors and carriers alike, and a loud argument with no threat is a lesser offense.',
+},
+
+{ id: 'b204', t: 'The 204-B on the case', kind: 'contract', burden: 'union', art: { union: '1.6', mgmt: '1.6' },
+  params: r => ({ day: ['Monday, August 2', 'Monday, August 9'][Math.floor(r() * 2)] }),
+  grv: 'On {#day}, {S}, a carrier serving as an acting supervisor (204-B), cased flats on Route C05 for about 90 minutes. That afternoon {G}, a CCA, was sent home at 12:30 for "lack of work." The union says a supervisor did bargaining-unit work.',
+  issue: 'Did management violate Article 1.6 on {#day}? If so, what is the remedy?',
+  cast: { W: ['Eyewitness', 'union', 64, 'Carrier at the next case'], G: ['The grievant', 'union', 54, 'CCA'], S: ['The 204-B', 'mgmt', 58, 'Acting supervisor'], M: ['The manager', 'mgmt', 66, 'Manager, Customer Services; signs the 204-B paperwork'] },
+  keys: {
+    detail: { l: 'Was {S} on a 204-B detail?', u: 'on', r: 'proof', v: { on: '{S} was on a 204-B detail that day', off: '{S}\'s 204-B detail had ended the Friday before' } },
+    cased: { l: 'Did {S} case mail?', u: 'yes', r: 'proof', v: { yes: '{S} cased flats on C05 for about 90 minutes', no: '{S} did not case any mail' } },
+    train: { l: 'Was {S} training someone?', u: 'no', r: 'def', g: 'excuse', v: { no: 'No one was being trained on C05 that morning', yes: '{S} was training {N}, a new CCA, on the case' } },
+    n_here: { l: 'Was {N} in the station?', r: 'info', v: { away: '{N} was at the carrier academy that week', here: '{N} was in the station that morning' } },
+    emerg: { l: 'Was there an emergency?', u: 'no', r: 'def', g: 'excuse', v: { no: 'It was an ordinary Monday', yes: 'The C05 carrier collapsed at 7:45 and left by ambulance' } },
+    g_home: { l: 'Was {G} sent home?', u: 'yes', r: 'harm', v: { yes: '{G} was sent home at 12:30 for "lack of work"', no: '{G} worked a full day' } },
+  },
+  rules: [['train', 'yes', [['n_here', 'here']], 'To train {N} on the case, {N} had to be in the station.']],
+  variants: [
+    { w: 3, truth: { detail: 'on', cased: 'yes', train: 'no', n_here: 'away', emerg: 'no', g_home: 'yes' },
+      story: { S: { train: 'yes' }, M: { train: 'yes' } }, stmt: { S: { cased: 'yes' } },
+      note: '{S} cased C05 on an ordinary Monday while {G} was sent home. The "training" story fell apart: {N} was at the academy all week.' },
+    { w: 2, truth: { detail: 'off', cased: 'yes', train: 'no', n_here: 'away', emerg: 'no', g_home: 'yes' },
+      story: { W: { detail: 'on' }, G: { detail: 'on' } }, stmt: { S: { cased: 'yes' } },
+      note: '{S}\'s 204-B detail ended the Friday before, so on Monday {S} was a carrier doing carrier work. The carriers on the floor assumed {S} was still acting. No Article 1.6 violation.' },
+    { w: 2, truth: { detail: 'on', cased: 'yes', train: 'no', n_here: 'away', emerg: 'yes', g_home: 'no' },
+      story: { W: { emerg: 'no' }, G: { g_home: 'yes', emerg: '?' } }, stmt: { S: { cased: 'yes', emerg: 'yes' } },
+      note: 'The C05 carrier collapsed at 7:45 and {S} cased the route while calling in help. Emergencies are one of Article 1.6\'s exceptions, and {G} actually worked a full day.' },
+  ],
+  exh: [
+    { id: '1723', n: 'PS Form 1723 (204-B detail)', by: 'mgmt', k: ['detail'], line: { detail: { on: 'Detail of {S} to 204-B, effective July 19 through August 27.', off: 'Detail of {S} to 204-B, effective July 6 through July 30.' } } },
+    { id: 'tacs', n: 'TACS clock rings for {#day}', by: 'joint', k: ['g_home', 'n_here'], line: { g_home: { yes: '{G}: begin tour 7:30, end tour 12:30.', no: '{G}: begin tour 7:30, end tour 4:30.' }, n_here: { away: '{N}: clocked at the carrier academy, all week.' } } },
+    { id: 'stS', n: '{S}\'s written statement', by: 'joint', stmt: 'S', k: ['cased', 'emerg'], line: { cased: { yes: '"I cased flats on C05 that morning."' }, emerg: { yes: '"The C05 carrier collapsed and I had to get the route moving."' } } },
+    { id: 'amb', n: 'Accident report and 911 log', by: 'mgmt', only: [2], late: true, k: ['emerg'], line: { emerg: { yes: 'PS 1769, 7:47 am: C05 carrier collapsed at the case; transported by ambulance.', no: '' } }, fix: { emerg: [undefined, undefined, 'yes'] } },
+  ],
+  topics: {
+    W: [
+      { k: 'cased', q: 'What did you see on C05 that morning?', x: 'You were busy at your own case. You couldn\'t see C05, could you?', a: { yes: '{S} casing flats into C05 from about 7:40 to 9:10.', no: 'Nothing unusual.' } },
+      { k: 'detail', q: 'Was {S} acting as a supervisor that day?', x: 'You don\'t know whether {S}\'s detail had ended, do you?', a: { on: 'Yes. {S} was running the floor.', off: 'I heard the detail ended Friday.' } },
+      { k: 'train', q: 'Was {S} training anyone at that case?', x: 'There was a new CCA at that case with {S}, wasn\'t there?', a: { no: 'No. {S} was alone.', yes: 'Maybe someone new.' } },
+      { k: 'emerg', q: 'Was there anything unusual that morning?', x: 'The C05 carrier collapsed that morning, didn\'t they?', a: { no: 'Nothing. A regular Monday.', yes: 'The C05 carrier went out in an ambulance.', '?': 'I got in at 8:30. I don\'t know what happened before.' } },
+    ],
+    G: [
+      { k: 'g_home', q: 'What happened to your hours that day?', x: 'You worked a full day that Monday, didn\'t you?', a: { yes: '{S} sent me home at 12:30. "No work."', no: 'I worked 8 hours.' } },
+      { k: 'detail', q: 'Who was supervising that morning?', x: 'You don\'t know who was on detail that day, do you?', a: { on: '{S}. {S} gave me my assignment.', off: 'I\'m not sure.' } },
+      { k: 'emerg', q: 'Did anything unusual happen that morning?', x: 'You know the C05 carrier was taken away in an ambulance, don\'t you?', a: { no: 'No.', yes: 'Someone got sick.', '?': 'I was on the dock. I didn\'t see.' } },
+    ],
+    S: [
+      { k: 'cased', q: 'Did you case any mail on {#day}?', x: 'You cased C05 for an hour and a half, didn\'t you?', a: { yes: 'Some flats on C05.', no: 'No.' } },
+      { k: 'train', q: 'Why were you at the C05 case?', x: 'You weren\'t training anybody, were you?', a: { yes: 'Training {N}, a new CCA. Training is an exception.', no: 'Getting the route out.' } },
+      { k: 'emerg', q: 'Was there anything unusual that morning?', x: 'It was an ordinary Monday, wasn\'t it?', a: { no: 'Normal day.', yes: 'The C05 carrier collapsed. We called 911.' } },
+      { k: 'detail', q: 'What was your status on {#day}?', x: 'You were on a 204-B detail that day, weren\'t you?', a: { on: 'Acting supervisor.', off: 'My detail had ended. I was carrying.' } },
+    ],
+    M: [
+      { k: 'detail', q: 'What do your records show about {S}\'s detail?', x: '{S} was a supervisor that day, wasn\'t {S}?', a: { on: 'The 1723 has {S} on detail through August 27.', off: 'The 1723 ended July 30.' } },
+      { k: 'train', q: 'Do you know why {S} was at C05?', x: 'You weren\'t on the floor that morning, were you?', hs: true, a: { yes: '{S} told me {S} was training a new CCA.', no: 'No.' } },
+      { k: 'g_home', q: 'Was {G} sent home that day?', x: '{G} was sent home at 12:30, wasn\'t {G}?', a: { yes: 'Yes, for lack of work.', no: '{G} worked a full day.' } },
+    ],
+  },
+  theories: {
+    union: [['A supervisor did carrier work on an ordinary day and a CCA lost the hours.', 'cased'], ['The "training" excuse is invented.', 'train'], ['204-Bs are always doing our work.', null]],
+    mgmt: [['{S} was covering an emergency, which Article 1.6 allows.', 'emerg'], ['{S} wasn\'t a supervisor that day.', 'detail'], ['Management can assign work as it sees fit (Article 3).', null]],
+  },
+  rem: [['Pay {G} the 1:30 at the straight-time rate, and a cease and desist', 'ok'], ['Pay every carrier at the station for 1:30 and bar {S} from 204-B details', 'over'], ['A cease and desist, nothing more', 'under']],
+  settle: { union: ['Management offers a cease and desist and a reminder to all 204-Bs. No money.', 'Management offers {G} 1:30 at straight time, no admission.'],
+    mgmt: ['The union will settle for 1:30 at straight time for {G}.', 'The union will withdraw for a cease and desist.'] },
+  lesson: 'Article 1.6 bars supervisors, including carriers on a 204-B detail, from doing bargaining-unit work except in emergencies, to train or instruct employees, to keep equipment running, to protect safety, or to protect Postal Service property. The PS 1723 shows exactly when a detail starts and ends. When an exception doesn\'t apply, the usual remedy pays the carrier who lost the work.',
+},
+
+{ id: 'bid', t: 'The bid that came in "late"', kind: 'contract', burden: 'union', art: { union: '41', mgmt: '41' },
+  params: r => ({ close: 'Sunday, September 12 at 11:59 pm', route: ['C03', 'C08', 'C12'][Math.floor(r() * 3)] }),
+  grv: 'Route {#route} was posted for bid and awarded to {N}. {G}, who has more seniority, says they bid on time by email. Management says {G}\'s bid came in after the posting closed on {#close}.',
+  issue: 'Did management violate Article 41 when it awarded Route {#route} to {N}? If so, what is the remedy?',
+  cast: { G: ['The grievant', 'union', 52, 'City carrier, 14 years'], W: ['The steward', 'union', 64, 'Branch steward'], M: ['The manager', 'mgmt', 62, 'Manager, Customer Services; processed the bids'] },
+  keys: {
+    senior: { l: 'Was {G} senior to {N}?', u: 'yes', r: 'proof', v: { yes: '{G} was senior to {N}', no: '{G} was junior to {N}' } },
+    ontime: { l: 'Was {G}\'s bid on time?', u: 'yes', r: 'proof', g: 'bid', v: { yes: '{G}\'s bid arrived before the posting closed', no: '{G}\'s bid arrived after the posting closed' } },
+    sent: { l: 'When was the email sent?', r: 'info', g: 'bid', v: { sun: '{G}\'s bid email was sent Sunday at 9:42 pm', mon: '{G}\'s bid email was sent Monday at 7:15 am' } },
+    how: { l: 'How did {G} bid?', r: 'info', g: 'bid', v: { email: '{G} bid by email, as the posting allowed', box: '{G} bid on paper in the bid box' } },
+    qual: { l: 'Could {G} work the route?', u: 'yes', r: 'def', v: { yes: '{G} had a valid driver\'s license and could drive the route', no: '{G}\'s driver\'s license was suspended when the route was awarded' } },
+  },
+  rules: [['sent', 'sun', [['ontime', 'yes']], 'An email sent Sunday at 9:42 pm arrived before the 11:59 pm close.'], ['sent', 'mon', [['ontime', 'no']], 'An email sent Monday arrived after the close.'], ['how', 'box', [['ontime', 'no']], 'A paper bid found in the box Monday morning wasn\'t in by the close.']],
+  variants: [
+    { w: 3, truth: { senior: 'yes', ontime: 'yes', sent: 'sun', how: 'email', qual: 'yes' },
+      story: { M: { ontime: 'no', how: 'box' } }, stmt: { G: { sent: 'sun' } },
+      note: '{G} emailed the bid Sunday night. {M} checked only the paper bid box and assumed a paper copy {G} dropped off Monday was the bid. The email printout settles it.' },
+    { w: 2, truth: { senior: 'yes', ontime: 'no', sent: 'mon', how: 'email', qual: 'yes' },
+      story: { G: { sent: 'sun', ontime: 'yes' } }, stmt: { G: { sent: 'sun' } },
+      note: '{G} remembered sending the bid Sunday night, but the email went out Monday at 7:15 am, after the close. The station\'s inbox log and {G}\'s own sent-mail printout show it.' },
+    { w: 2, truth: { senior: 'yes', ontime: 'yes', sent: 'sun', how: 'email', qual: 'no' },
+      story: { G: { qual: 'yes' } }, stmt: { G: { sent: 'sun' } },
+      note: '{G}\'s bid was on time, but {G}\'s driver\'s license was suspended when the mounted route was awarded. A carrier who can\'t drive can\'t hold a driving route.' },
+  ],
+  exh: [
+    { id: 'sen', n: 'Seniority list', by: 'joint', k: ['senior'], line: { senior: { yes: '{G}: career seniority 14 years. {N}: 9 years.' } } },
+    { id: 'post', n: 'The bid posting for {#route}', by: 'joint', k: [], d: '"Bids must be received by {#close}. Bids may be submitted on paper in the bid box or by email to the station manager."' },
+    { id: 'mail', n: '{G}\'s sent-email printout', by: 'union', k: ['sent', 'how'], line: { sent: { sun: 'Sent: Sunday 9:42 pm. To: station manager. Subject: "Bid for {#route}."', mon: 'Sent: Monday 7:15 am. To: station manager. Subject: "Bid for {#route}."' }, how: { email: 'An emailed bid, as the posting allows.' } } },
+    { id: 'log', n: 'Station manager\'s inbox log', by: 'mgmt', late: true, k: ['sent'], line: { sent: { sun: '"Bid for {#route}" from {G} received Sunday 9:43 pm.', mon: '"Bid for {#route}" from {G} received Monday 7:16 am.' } } },
+    { id: 'mvr', n: 'State driving record for {G}', by: 'mgmt', k: ['qual'], line: { qual: { yes: 'License valid, no suspensions.', no: 'License suspended August 30 to October 15.' } } },
+    { id: 'stG', n: '{G}\'s written statement', by: 'joint', stmt: 'G', k: ['sent'], line: { sent: { sun: '"I emailed my bid Sunday night, before the deadline."' } } },
+  ],
+  topics: {
+    G: [
+      { k: 'sent', q: 'When did you send your bid?', x: 'You sent that email Monday morning, didn\'t you?', a: { sun: 'Sunday night, around 9:40.', mon: 'Monday morning, before work.' } },
+      { k: 'how', q: 'How did you submit it?', x: 'You put a paper bid in the box Monday, didn\'t you?', a: { email: 'By email, like the posting said. I dropped a paper copy in the box Monday just to be safe.', box: 'Paper, in the box.' } },
+      { k: 'qual', q: 'Could you drive the route when it was awarded?', x: 'Your license was suspended when that route was awarded, wasn\'t it?', a: { yes: 'Of course.', no: 'It was suspended for a few weeks.' } },
+      { k: 'senior', q: 'How long have you been a carrier?', x: '{N} has more seniority than you, right?', a: { yes: 'Fourteen years. {N} has nine.', no: 'Less than {N}.' } },
+    ],
+    W: [
+      { k: 'how', q: 'What did you see when you reviewed the bids?', x: 'All you saw was a paper bid from {G} dated Monday, right?', a: { email: '{G} showed me the sent email on their phone Monday morning, and a paper copy was in the box.', box: 'A paper bid in the box.' } },
+      { k: 'sent', q: 'Did you see the time on {G}\'s email?', x: 'You only saw that email on {G}\'s phone. You didn\'t check the station\'s inbox, did you?', a: { sun: 'Sunday, 9:42 pm.', mon: 'Monday morning.' } },
+    ],
+    M: [
+      { k: 'ontime', q: 'Was {G}\'s bid received on time?', x: '{G}\'s bid was received before the close, wasn\'t it?', a: { no: 'No. It came in Monday.', yes: 'Yes.' } },
+      { k: 'how', q: 'How did you receive {G}\'s bid?', x: '{G} emailed that bid to you, didn\'t {G}?', need: 'ontime', a: { box: 'A paper bid in the box Monday morning.', email: 'By email.' } },
+      { k: 'qual', q: 'Was {G} qualified to drive the route?', x: '{G} had a valid license when you awarded the route, didn\'t {G}?', a: { yes: 'As far as I know.', no: 'No. {G}\'s license was suspended.' } },
+      { k: 'senior', q: 'Who was senior, {G} or {N}?', x: '{G} is senior to {N}, isn\'t {G}?', a: { yes: '{G}.', no: '{N}.' } },
+    ],
+  },
+  theories: {
+    union: [['{G} was the senior bidder and bid on time, so the route is {G}\'s.', 'ontime'], ['Management lost track of an emailed bid.', 'how'], ['Seniority should always win.', null]],
+    mgmt: [['{G}\'s bid came in after the close.', 'ontime'], ['{G} couldn\'t drive the route when it was awarded.', 'qual'], ['Management decides who is best for the route.', null]],
+  },
+  rem: [['Award {G} the route, effective the original award date, and pay any lost differential', 'ok'], ['Award the route and pay {G} $5,000', 'over'], ['Re-post the route for new bids', 'under']],
+  settle: { union: ['Management offers to re-post the route for bids.', 'Management offers to award {G} the route at the next pay period, no back pay.'],
+    mgmt: ['The union will settle for awarding {G} the route going forward, no back pay.', 'The union will withdraw if the route is re-posted.'] },
+  lesson: 'Article 41.1.C.1: a full-time route is awarded to the senior bidder who meets its qualifications. A bid has to be in by the posting\'s deadline, by a method the posting allows. And a route that requires driving goes only to a bidder who can drive.',
+},
+];
+
+/* ===== MAIL CALL: THE HEARING (arbitration) — ENGINE ===== */
+/* An arbitration hearing in the old American style: informal, one day, no formal rules of evidence (Article 15.4.C.3),
+   but every word a witness says goes on the record. Each fact in dispute is a key; every answer, exhibit line and
+   prior written statement puts a value for a key on the record. Some answers carry an implication (a rule): saying one
+   thing commits the witness to another. Two record items with the same key and different values can't both be true.
+   Catch a witness's testimony against their own words or against a document and they are impeached on that subject.
+   At the end the arbitrator weighs what is left: documents first, then credible witnesses, and the side with the
+   burden of proof loses every tie (management in discipline cases, the union in contract cases). */
+const HR_PER_DOCKET = 5;
+const HR_ARBS = [
+  { id: 'kessler', n: 'Ruth Kessler', d: 'By the book. Sustains every proper objection, gives hearsay little weight and won\'t extend the day.', lead: 1, hs: 0.35, doc: 85, late: 0.9, mins: 200, q: 8, over: 6 },
+  { id: 'delacroix', n: 'Paul Delacroix', d: 'Informal. Lets most things in "for what they\'re worth" and hates long objection fights.', lead: 0.6, hs: 0.7, doc: 85, late: 0.5, mins: 220, q: 8, over: 9 },
+  { id: 'brandt', n: 'Helen Brandt', d: 'A documents arbitrator. Paper outweighs memory every time.', lead: 0.85, hs: 0.5, doc: 100, late: 0.75, mins: 210, q: 8, over: 6 },
+  { id: 'yi', n: 'Samuel Yi', d: 'Fast. Keeps the hearing moving and has no patience for wasted questions.', lead: 0.85, hs: 0.5, doc: 85, late: 0.75, mins: 170, q: 9, over: 7 },
+];
+const HR_SIDE = { union: 'The union', mgmt: 'Management' };
+const hrOther = side => (side === 'union' ? 'mgmt' : 'union');
+const hrCase = id => HR_CASES.find(c => c.id === id);
+const hrExs = (C, def) => def.exh.filter(e => C.exh[e.id]); /* the exhibits that exist in this version of the case */
+const hrArb = C => HR_ARBS.find(a => a.id === C.arb);
+
+function hrNew(side, seed) {
+  const H = { v: 1, seed: (seed == null ? (Date.now() & 0x7fffffff) : seed) | 0, side, i: 0, docket: [], done: [], pts: 0, max: 0, C: null, over: null };
+  const ids = HR_CASES.map(c => c.id);
+  for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(sfRnd(H) * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
+  H.docket = ids.slice(0, HR_PER_DOCKET);
+  hrOpen(H);
+  return H;
+}
+function hrOpen(H) {
+  const def = hrCase(H.docket[H.i]), used = new Set();
+  const nm = () => { for (;;) { const f = ST_FN[Math.floor(sfRnd(H) * ST_FN.length)], l = ST_LN[Math.floor(sfRnd(H) * ST_LN.length)]; if (!used.has(f) && !used.has(l)) { used.add(f); used.add(l); return f + ' ' + l; } } };
+  const names = {}; 'GSOWMN'.split('').forEach(k => { names[k] = nm(); });
+  const tot = def.variants.reduce((a, v) => a + (v.w || 1), 0); let r = sfRnd(H) * tot, vi = 0;
+  for (; vi < def.variants.length - 1; vi++) { r -= def.variants[vi].w || 1; if (r < 0) break; }
+  const P = def.params ? def.params(() => sfRnd(H)) : {};
+  const arb = HR_ARBS[Math.floor(sfRnd(H) * HR_ARBS.length)];
+  const skill = Math.min(0.92, 0.5 + H.i * 0.1);
+  const C = {
+    id: def.id, vi, names, P, arb: arb.id, skill, phase: 'brief', side: H.side, seed: (H.seed + H.i * 7919 + 17) | 0,
+    rec: [], n: 0, log: [], wit: {}, exh: {}, prep: 2, prepped: [], call: [], theory: null,
+    mins: arb.mins - H.i * 8, pat: 80, seg: null, segs: [], si: 0, close: { arts: [], rem: null, hl: [], ai: [] }, settle: null, award: null,
+  };
+  for (const X in def.cast) C.wit[X] = { cred: def.cast[X][2], imp: {}, asked: [] };
+  for (const e of def.exh) if (!e.only || e.only.includes(vi)) C.exh[e.id] = { st: e.by === 'joint' ? 'joint' : 'file' };
+  C.call = Object.keys(def.cast).filter(X => def.cast[X][1] === H.side);
+  H.C = C;
+  C.settle = hrSettleOffer(H, C, def);
+}
+/* text fill: {G} names, {#x} params */
+function hrFill(C, t) { return String(t).replace(/\{([GSOWMN])\}/g, (m, k) => C.names[k]).replace(/\{#(\w+)\}/g, (m, k) => (C.P[k] != null ? C.P[k] : '?')); }
+const hrV = (C, def) => def.variants[C.vi];
+const hrTruth = (C, def, k) => hrV(C, def).truth[k];
+/* what a witness will say about a key: their story, else the truth if they have a question about it */
+function hrStory(C, def, X, k) {
+  const v = hrV(C, def), s = v.story && v.story[X];
+  if (s && s[k] !== undefined) return s[k];
+  return (def.topics[X] || []).some(t => t.k === k) ? v.truth[k] : undefined;
+}
+const hrGrp = (def, k) => (def.keys[k] && def.keys[k].g) || k;
+/* which side a value helps */
+function hrGood(def, k, val) { const K = def.keys[k]; if (!K || !K.u || val == null || val === '?') return null; return val === K.u ? 'union' : 'mgmt'; }
+const hrText = (C, def, k, val) => hrFill(C, (def.keys[k] && def.keys[k].v[val]) || `${k}: ${val}`);
+
+/* ---------- the record ---------- */
+/* implications: saying one thing commits the speaker to another, and those commitments chain */
+function hrDerive(C, def, it, depth) {
+  if (depth > 3) return;
+  for (const r of def.rules || []) if (r[0] === it.k && r[1] === it.v) for (const [k2, v2] of r[2]) {
+    const root = it.root || it.id;
+    if (C.rec.some(x => x.root === root && x.k === k2)) continue;
+    const d = { id: 'r' + (++C.n), t: it.t, src: it.src, kind: it.kind, k: k2, v: v2, from: it.id, root, why: hrFill(C, r[3] || ''), hs: it.hs };
+    C.rec.push(d); hrDerive(C, def, d, depth + 1);
+  }
+}
+function hrAdd(C, def, it) {
+  it.id = 'r' + (++C.n); it.t = C.log.length; C.rec.push(it);
+  hrDerive(C, def, it, 0);
+  return it;
+}
+function hrExLines(C, def, e) {
+  const v = hrV(C, def), out = [];
+  for (const k of e.k) {
+    let val;
+    if (e.stmt) { const st = (v.stmt && v.stmt[e.stmt]) || {}; val = st[k]; }
+    else if (e.fix && e.fix[k] !== undefined) val = typeof e.fix[k] === 'object' ? e.fix[k][C.vi] : e.fix[k];
+    else val = v.truth[k];
+    if (val == null || val === '?') continue;
+    const line = e.line && e.line[k] && e.line[k][val] ? hrFill(C, e.line[k][val]) : hrText(C, def, k, val);
+    out.push({ k, v: val, txt: line });
+  }
+  return out;
+}
+function hrAdmit(C, def, id) {
+  const e = def.exh.find(x => x.id === id); if (!e) return;
+  C.exh[id].st = 'in';
+  for (const L of hrExLines(C, def, e)) hrAdd(C, def, { src: 'X:' + id, kind: e.stmt ? 'stmt' : 'doc', k: L.k, v: L.v, txt: L.txt, hs: !!e.hs, wt: e.wt });
+}
+/* ---------- weighing ---------- */
+function hrWeight(C, def, it) {
+  const A = hrArb(C);
+  if (it.struck) return 0;
+  let w;
+  /* paper counts for most when an advocate puts it in front of the arbitrator: in a confrontation or in closing */
+  const isShown = r => r && (r.used || C.close.hl.includes(r.id) || (C.close.ai || []).includes(r.id));
+  const shown = isShown(it) || (it.root && isShown(C.rec.find(r => r.id === it.root)));
+  if (it.wt != null) w = shown ? Math.max(it.wt, 60) : it.wt;
+  else if (it.src.startsWith('X:')) {
+    const e = def.exh.find(x => x.id === it.src.slice(2));
+    w = e.stmt ? (it.used ? 66 : 30) : shown ? A.doc : 55; /* a witness's own earlier statement matters when it's used against them */
+  } else {
+    const W = C.wit[it.src]; if (W.imp[hrGrp(def, it.k)]) return 0; w = W.cred;
+  }
+  if (it.hs) w *= A.hs;
+  if (it.from) w *= 0.95;
+  return w;
+}
+/* the arbitrator's finding on one key from the record as it stands */
+function hrFind(C, def, k, final) {
+  const items = C.rec.filter(x => x.k === k && !x.struck);
+  const best = {};
+  for (const it of items) { const w = hrWeight(C, def, it); if (w > (best[it.v] ? best[it.v].w : 0)) best[it.v] = { w, it }; }
+  const vals = Object.keys(best).filter(v => best[v].w >= 30);
+  if (!vals.length) return { st: 'none' };
+  const bonus = v => { let b = 0; const g = hrGood(def, k, v);
+    if (C.theory && C.theory.k === k && g === C.side) b += 10;
+    if (final && C.pat < 40 && g === C.side) b -= 6;
+    if (final && C.close.arts.includes(def.art[C.side]) && g === C.side) b += 4;
+    return b; };
+  vals.sort((a, b) => (best[b].w + bonus(b)) - (best[a].w + bonus(a)));
+  const top = vals[0], s1 = best[top].w + bonus(top), s2 = vals[1] ? best[vals[1]].w + bonus(vals[1]) : 0;
+  if (vals.length > 1 && s1 - s2 < 8) return { st: 'split', vals: vals.slice(0, 2).map(v => ({ v, it: best[v].it })) };
+  return { st: 'found', v: top, it: best[top].it, w: s1 };
+}
+/* the award */
+function hrDecide(C, def) {
+  const B = def.burden, O = hrOther(B), F = {};
+  for (const k in def.keys) F[k] = hrFind(C, def, k, true);
+  const got = (k, side) => F[k].st === 'found' && hrGood(def, k, F[k].v) === side;
+  const proof = Object.keys(def.keys).filter(k => def.keys[k].r === 'proof'), defs = Object.keys(def.keys).filter(k => def.keys[k].r === 'def');
+  const miss = proof.filter(k => !got(k, B)), beat = defs.filter(k => got(k, O));
+  const mit = Object.keys(def.keys).filter(k => def.keys[k].r === 'mit' && got(k, 'union'));
+  const lesser = Object.keys(def.keys).filter(k => def.keys[k].r === 'lesser' && got(k, 'mgmt'));
+  const harmless = Object.keys(def.keys).filter(k => def.keys[k].r === 'harm' && got(k, 'mgmt'));
+  let win, kind;
+  if (!miss.length && !beat.length) {
+    win = B; kind = 'full';
+    if (def.kind === 'discipline' && mit.length) { win = 'union'; kind = 'partial'; }
+    if (def.kind === 'contract' && harmless.length) kind = 'partial';
+  } else {
+    win = O; kind = 'full';
+    if (def.kind === 'discipline' && lesser.length) { win = 'union'; kind = 'partial'; }
+  }
+  /* what the union asked for shapes what a winning union gets */
+  const rem = C.close.rem != null ? def.rem[C.close.rem] : null;
+  let pts;
+  if (C.side === 'union') {
+    if (win === 'union') { pts = kind === 'full' ? 100 : 60; if (rem && rem[1] === 'under') pts = Math.min(pts, 60); if (rem && rem[1] === 'over') pts -= 10; if (!rem) pts -= 20; }
+    else pts = 0;
+  } else pts = win === 'mgmt' ? 100 : kind === 'partial' ? 40 : 0;
+  return { win, kind, F, miss, beat, mit, lesser, harmless, pts, rem };
+}
+/* what the case is worth if every true fact came out cleanly */
+function hrMerits(C, def) {
+  const v = hrV(C, def), save = { rec: C.rec, wit: C.wit, theory: C.theory, close: C.close, pat: C.pat };
+  C.rec = []; C.wit = {}; for (const X in def.cast) C.wit[X] = { cred: 70, imp: {}, asked: [] }; C.theory = null; C.pat = 80;
+  C.close = { arts: [def.art[C.side]], rem: def.rem.findIndex(r => r[1] === 'ok'), hl: [], ai: [] };
+  for (const k in def.keys) if (v.truth[k] != null) C.rec.push({ id: 'm' + k, src: 'X:' + def.exh[0].id, kind: 'doc', k, v: v.truth[k], wt: 90 });
+  const d = hrDecide(C, def);
+  Object.assign(C, save);
+  return d;
+}
+/* ---------- settlement before the hearing ---------- */
+function hrSettleOffer(H, C, def) {
+  const m = hrMerits(C, def), strong = m.pts >= 60;
+  const t = def.settle[C.side][strong ? 1 : 0];
+  return { txt: t, pts: C.side === 'union' ? (strong ? 65 : 25) : (strong ? 80 : 45), strong, taken: false };
+}
+
+/* ---------- the examination schedule ---------- */
+function hrBuildSegs(C, def) {
+  const B = def.burden, order = [B, hrOther(B)], segs = [];
+  for (const side of order) {
+    const wits = side === C.side ? C.call : Object.keys(def.cast).filter(X => def.cast[X][1] === side);
+    for (const X of wits) {
+      const by = side === C.side ? 'you' : 'ai', opp = by === 'you' ? 'ai' : 'you';
+      segs.push({ X, mode: 'direct', by }, { X, mode: 'cross', by: opp }, { X, mode: 'redirect', by });
+    }
+  }
+  C.segs = segs; C.si = -1; hrNextSeg(C, def);
+}
+function hrNextSeg(C, def) {
+  for (;;) {
+    C.si++;
+    if (C.si >= C.segs.length) { C.seg = null; C.phase = 'close'; C.log.push({ t: 'sys', txt: 'Both sides rest. Closing arguments.' }); return; }
+    const g = C.segs[C.si];
+    if (g.by === 'you' && C.mins <= 0) continue;
+    if (g.mode === 'redirect' && g.by === 'ai') continue; /* the other side waives redirect */
+    if (g.mode === 'redirect' && !C.log.some(x => x.seg === C.si - 1 && x.q)) continue; /* nothing to redirect after no cross */
+    C.seg = { X: g.X, mode: g.mode, by: g.by, q: 0, plan: g.by === 'ai' ? hrAiPlan(C, def, g.X, g.mode) : null, pi: 0, pend: null };
+    C.log.push({ t: 'sys', seg: C.si, txt: `${hrFill(C, '{' + g.X + '}')} — ${g.mode === 'direct' ? 'direct examination' : g.mode === 'cross' ? 'cross-examination' : 'redirect'} by ${g.by === 'you' ? 'you' : 'the other side'}.` });
+    if (g.by === 'ai' && !C.seg.plan.length) { C.log.push({ t: 'sys', seg: C.si, txt: g.mode === 'cross' ? '"No questions for this witness."' : '"Nothing further."' }); continue; }
+    return;
+  }
+}
+const HR_QMAX = { direct: 6, cross: 6, redirect: 1 };
+/* ask one question; by = 'you' | 'ai'; flaw = objection-worthy defect in the AI's question */
+function hrAsk(C, def, X, ti, opts) {
+  const t = def.topics[X][ti], o = opts || {}, W = C.wit[X], cross = C.seg && C.seg.mode === 'cross';
+  const q = hrFill(C, cross || o.lead ? (t.x || t.q) : t.q);
+  const val = hrStory(C, def, X, t.k);
+  const ans = val === undefined || val === '?' ? hrFill(C, (t.a && t.a['?']) || 'I don\'t know. I wasn\'t there for that.') : hrFill(C, t.a[val] || hrText(C, def, t.k, val));
+  const entry = { seg: C.si, X, q, by: o.by || 'you', a: ans, k: t.k };
+  C.log.push(entry); W.asked.push(ti);
+  if (C.seg) C.seg.q++;
+  if (o.struck) { entry.a = null; entry.note = 'Objection sustained. The witness doesn\'t answer.'; return entry; }
+  if (val !== undefined && val !== '?') entry.rec = hrAdd(C, def, { src: X, kind: 'test', k: t.k, v: val, txt: hrText(C, def, t.k, val), hs: !!(t.hs && !o.hsOK), q: entry.t }).id;
+  return entry;
+}
+/* can item a (the witness's) be impeached with item b? */
+function hrConfrontOK(C, def, X, a, b) {
+  if (!a || !b || a.id === b.id) return { ok: false, why: 'Pick two different things.' };
+  if (a.src !== X) return { ok: false, why: 'You can only confront the witness on the stand with their own testimony.' };
+  if (a.k !== b.k) return { ok: false, why: 'Those two statements are about different things. They can both be true.' };
+  if (a.v === b.v) return { ok: false, why: 'Those say the same thing.' };
+  if (b.struck) return { ok: false, why: 'That was struck from the record.' };
+  const bx = b.src.startsWith('X:') ? def.exh.find(e => e.id === b.src.slice(2)) : null;
+  if (b.src === X || (bx && (!bx.stmt || bx.stmt === X))) return { ok: true, self: b.src === X || (bx && bx.stmt === X) };
+  return { ok: false, conflict: true, why: 'That conflicts with another witness, not with this witness\'s own words or a document. It\'s a credibility question for the arbitrator, not an impeachment.' };
+}
+function hrConfront(C, def, aid, bid, by) {
+  const X = C.seg.X, a = C.rec.find(r => r.id === aid), b = C.rec.find(r => r.id === bid);
+  const r = hrConfrontOK(C, def, X, a, b);
+  const nm = hrFill(C, '{' + X + '}');
+  if (!r.ok) { if (by === 'you') { C.pat -= r.conflict ? 2 : 8; C.mins -= 3; } C.log.push({ seg: C.si, by, X, conf: true, ok: false, a: r.why }); return r; }
+  const W = C.wit[X], g = hrGrp(def, a.k), par = a.from ? C.rec.find(r => r.id === a.from) : null;
+  if (!W.imp[g]) W.cred = Math.max(10, W.cred - 18);
+  W.imp[g] = true; if (par) W.imp[hrGrp(def, par.k)] = true;
+  if (a.root) { const rt = C.rec.find(r => r.id === a.root); if (rt) W.imp[hrGrp(def, rt.k)] = true; }
+  b.used = true;
+  if (by === 'you') { C.mins -= 5; C.pat = Math.min(100, C.pat + 3); }
+  const said = a.from ? `${hrText(C, def, a.k, a.v)} (it follows from what ${nm} said)` : hrText(C, def, a.k, a.v);
+  const src = b.src.startsWith('X:') ? def.exh.find(e => e.id === b.src.slice(2)).n : 'their own testimony';
+  C.log.push({ seg: C.si, by, X, conf: true, ok: true, a: hrFill(C, `${nm} is confronted: "${said}" against ${src}: "${b.txt}". ${r.self ? nm + ' has no good answer.' : 'The witness can\'t square it with the document.'} The arbitrator makes a note.`), k: a.k });
+  return r;
+}
+
+/* ---------- the other side's advocate ---------- */
+function hrAiPlan(C, def, X, mode) {
+  const side = hrOther(C.side), plan = [], T = def.topics[X] || [], A = hrArb(C);
+  const imp = k => (def.keys[k] && ['proof', 'def', 'mit', 'lesser', 'harm'].includes(def.keys[k].r) ? 2 : 1);
+  const docAgainst = (k, val) => { /* an admitted document or the witness's own written statement on this key with a different value */
+    const v = hrV(C, def);
+    for (const e of hrExs(C, def)) {
+      if (C.exh[e.id].st !== 'in') continue; if (e.stmt && e.stmt !== X) continue;
+      for (const L of hrExLines(C, def, e)) if (L.k === k && L.v !== val) return true;
+    }
+    /* through an implication */
+    for (const r of def.rules || []) if (r[0] === k && r[1] === val) for (const [k2, v2] of r[2]) for (const e of hrExs(C, def)) {
+      if (C.exh[e.id].st !== 'in' || (e.stmt && e.stmt !== X)) continue;
+      for (const L of hrExLines(C, def, e)) if (L.k === k2 && L.v !== v2) return true;
+    }
+    return false;
+  };
+  if (mode === 'direct') {
+    T.forEach((t, i) => { const val = hrStory(C, def, X, t.k); if (val === undefined || val === '?') return; const g = hrGood(def, t.k, val);
+      if (g === hrOther(side)) return;
+      if (docAgainst(t.k, val) && sfRnd(C) < C.skill) return; /* a prepared advocate keeps a shaky story off direct */
+      const flaw = sfRnd(C) < 0.3 - C.skill * 0.15 ? 'lead' : t.hs ? 'hs' : null;
+      plan.push({ ti: i, flaw, lead: flaw === 'lead', w: imp(t.k) + (g === side ? 1 : 0) });
+    });
+  } else if (mode === 'cross') {
+    T.forEach((t, i) => { const val = hrStory(C, def, X, t.k); if (val === undefined || val === '?') return; const g = hrGood(def, t.k, val);
+      if (g === side) { plan.push({ ti: i, w: imp(t.k) + 1 }); return; }
+      if (docAgainst(t.k, val) && sfRnd(C) < C.skill) plan.push({ ti: i, w: imp(t.k) + 3, trap: true });
+    });
+  }
+  plan.sort((a, b) => b.w - a.w);
+  return plan.slice(0, mode === 'cross' ? 4 : 5);
+}
+/* run the AI's next action. Returns the log entry; may set C.seg.pend for an objection the player can raise */
+function hrAiStep(C, def) {
+  const S = C.seg; if (!S || S.by !== 'ai') return null;
+  if (S.pi >= S.plan.length || S.q >= HR_QMAX[S.mode]) { C.log.push({ t: 'sys', seg: C.si, txt: '"Nothing further."' }); hrNextSeg(C, def); return null; }
+  const p = S.plan[S.pi];
+  /* you get a chance to object to every flawed question, and to some clean ones, so a prompt alone gives nothing away */
+  if (!p.prompted && (p.flaw || sfRnd(C) < 0.25)) { p.prompted = true; S.pend = { ti: p.ti, flaw: p.flaw || null }; return 'pend'; }
+  S.pi++;
+  const e = hrAsk(C, def, S.X, p.ti, { by: 'ai', struck: p.struck, hsOK: p.hsOK, lead: p.lead });
+  if (p.trap && e.rec) {
+    const a = C.rec.find(r => r.id === e.rec), cands = C.rec.filter(r => r.k === a.k && r.v !== a.v && !r.struck && hrConfrontOK(C, def, S.X, a, r).ok);
+    let pick = cands[0], ai = a;
+    if (!pick) { /* through an implication */
+      const der = C.rec.filter(r => r.from === a.id);
+      for (const d of der) { const c = C.rec.find(r => r.k === d.k && r.v !== d.v && !r.struck && hrConfrontOK(C, def, S.X, d, r).ok); if (c) { pick = c; ai = d; break; } }
+    }
+    if (pick) hrConfront(C, def, ai.id, pick.id, 'ai');
+  }
+  return e;
+}
+/* the player's objection to the pending AI question */
+function hrObject(C, def, kind) {
+  const S = C.seg, P = S.pend; if (!P) return '';
+  const A = hrArb(C), p = S.plan[S.pi]; let out;
+  if (kind === 'none') { out = ''; p.flaw = null; }
+  else if (kind === P.flaw) {
+    if (kind === 'lead') { if (sfRnd(C) < A.lead) { p.struck = true; out = 'Sustained. "Rephrase, counsel." They move on.'; } else out = 'Overruled. "I\'ll allow it."'; }
+    else if (kind === 'hs') { out = `"I\'ll take it for what it\'s worth."`; }
+    p.flaw = null; C.pat = Math.min(100, C.pat + 1);
+  } else { out = 'Overruled.'; C.pat -= A.over; if (P.flaw === 'hs') p.hsOK = true; p.flaw = null; }
+  if (kind === 'none' && P.flaw === 'hs') p.hsOK = true; /* nobody objected: it comes in at full weight */
+  S.pend = null;
+  C.log.push({ seg: C.si, by: 'you', obj: kind, a: out || null });
+  return out;
+}
+/* when you offer a document the other side never saw at Step B */
+function hrOffer(C, def, ids) {
+  const A = hrArb(C), msgs = [];
+  for (const id of ids) {
+    const e = def.exh.find(x => x.id === id); if (!e || C.exh[id].st !== 'file') continue;
+    if (e.late && sfRnd(C) < C.skill && sfRnd(C) < A.late) { C.exh[id].st = 'out'; msgs.push(hrFill(C, `${e.n}: excluded. The other side objected that it was never shared in the grievance procedure (Article 15.2 requires a full exchange of facts and documents), and the arbitrator agreed.`)); continue; }
+    hrAdmit(C, def, id); msgs.push(hrFill(C, `${e.n}: admitted.`));
+  }
+  for (const id in C.exh) if (C.exh[id].st === 'file' && def.exh.find(x => x.id === id).by === C.side) C.exh[id].st = 'kept';
+  return msgs;
+}
+/* the other side offers what helps it; late ones wait for your objection */
+function hrAiExhibits(C, def) {
+  const side = hrOther(C.side), out = [];
+  for (const e of hrExs(C, def)) {
+    if (e.by !== side || C.exh[e.id].st !== 'file') continue;
+    const L = hrExLines(C, def, e).slice();
+    for (const x of L.slice()) for (const r of def.rules || []) if (r[0] === x.k && r[1] === x.v) for (const [k2, v2] of r[2]) L.push({ k: k2, v: v2 });
+    const help = L.filter(x => hrGood(def, x.k, x.v) === side).length, hurt = L.filter(x => hrGood(def, x.k, x.v) === C.side).length;
+    if (help >= hurt && (help > 0 || sfRnd(C) < 0.5)) out.push(e.id); else C.exh[e.id].st = 'kept';
+  }
+  return out;
+}
+function hrAiExhibitRule(C, def, id, objected) {
+  const e = def.exh.find(x => x.id === id), A = hrArb(C);
+  if (objected && !e.late) { C.pat -= A.over; hrAdmit(C, def, id); return hrFill(C, `Overruled: ${e.n} was in the Step B file. Admitted.`); }
+  if (objected && e.late && sfRnd(C) < A.late) { C.exh[id].st = 'out'; return hrFill(C, `Sustained: ${e.n} was never shared in the grievance procedure. Excluded.`); }
+  hrAdmit(C, def, id); return hrFill(C, `${e.n}: admitted.`);
+}
+/* the joint exhibits (the grievance file both sides built through the steps) go in first */
+function hrJoint(C, def) { for (const e of hrExs(C, def)) if (C.exh[e.id].st === 'joint') hrAdmit(C, def, e.id); }
+function hrStartHearing(C, def) {
+  C.phase = 'exam'; hrBuildSegs(C, def);
+}
+function hrRate(H) {
+  const p = H.max ? H.pts / H.max : 0;
+  return H.side === 'union' ? (p >= 0.8 ? 'The National Business Agent\'s first call' : p >= 0.62 ? 'Regional advocate' : p >= 0.45 ? 'Branch advocate' : 'Back to steward school')
+    : (p >= 0.8 ? 'Manager, Labor Relations' : p >= 0.62 ? 'Senior labor relations specialist' : p >= 0.45 ? 'Labor relations specialist' : 'Back to the workroom floor');
+}
+function hrFinish(H, C, def, settled) {
+  const m = hrMerits(C, def), par = Math.max(m.pts, C.settle.pts);
+  let pts, res;
+  if (settled) { pts = C.settle.pts; res = { settled: true, pts }; }
+  else { res = hrDecide(C, def); pts = res.pts; }
+  C.award = Object.assign(res, { par, merits: m });
+  C.phase = 'award';
+  H.pts += pts; H.max += 100;
+  H.done.push({ id: C.id, t: def.t, pts, par, settled: !!settled, win: res.win, kind: res.kind });
+}
+function hrNext(H) {
+  H.i++;
+  if (H.i >= H.docket.length) { H.over = { rank: hrRate(H) }; H.C = null; return; }
+  hrOpen(H);
+}
+/* the other side's closing: point the arbitrator to the paper that helps it */
+function hrAiClose(C, def) {
+  const side = hrOther(C.side), out = [];
+  const keys = Object.keys(def.keys).filter(k => def.keys[k].r !== 'info');
+  for (const k of keys) {
+    const f = hrFind(C, def, k, false); if (f.st === 'found' && hrGood(def, k, f.v) === side && f.w >= 70) continue;
+    const paper = r => r.src.startsWith('X:') && !def.exh.find(e => e.id === r.src.slice(2)).stmt;
+    const it = C.rec.filter(r => r.k === k && !r.struck && !r.from && paper(r) && hrGood(def, k, r.v) === side)[0]
+      || C.rec.filter(r => r.from && r.k === k && hrGood(def, k, r.v) === side && paper(r) && !(r.root && C.close.ai.includes(r.root)))[0];
+    if (it && sfRnd(C) < 0.4 + C.skill * 0.6) out.push(it.id);
+    if (out.length >= 3) break;
+  }
+  C.close.ai = out;
+  return out;
+}
+/* ===== end MAIL CALL: THE HEARING ENGINE ===== */
+
+/* ===================== MAIL CALL: THE HEARING — UI ===================== */
+const HRU = { view: 'stand', conf: null, open: {} };
+const HR_PH = { brief: 'The case', prep: 'Preparing', open: 'Opening statement', exh: 'Exhibits', exam: 'The hearing', close: 'Closing argument', award: 'The award' };
+const hrClock = m => `${Math.floor(Math.max(0, m) / 60)}:${String(Math.max(0, Math.round(m)) % 60).padStart(2, '0')}`;
+const hrWho = (C, X) => hrFill(C, '{' + X + '}');
+const hrFirst = (C, X) => hrWho(C, X).split(' ')[0];
+function hrSrcName(C, def, it) {
+  if (it.src.startsWith('X:')) { const e = def.exh.find(x => x.id === it.src.slice(2)); return hrFill(C, e.n); }
+  return hrWho(C, it.src);
+}
+function hrHTML() {
+  const H = SFS.hearing; if (!H) return sfTitleHTML();
+  if (H.over) return hrEndHTML(H);
+  const C = H.C, def = hrCase(C.id);
+  const sub = C.phase === 'exam' ? `<nav class="sf-chips hr-sub">${[['stand', 'THE STAND'], ['record', 'RECORD'], ['file', 'EXHIBITS'], ['check', 'CHECKLIST']].map(([v, l]) => `<button data-hr="view" data-v="${v}" aria-pressed="${HRU.view === v}">${l}</button>`).join('')}</nav>` : '';
+  const body = C.phase === 'exam' ? ({ stand: hrStand, record: hrRecord, file: hrFile, check: hrCheck })[HRU.view](H, C, def)
+    : ({ brief: hrBrief, prep: hrPrep, open: hrOpenHTML, exh: hrExhHTML, close: hrCloseHTML, award: hrAwardHTML })[C.phase](H, C, def);
+  return `<div class="sf st hr"><div class="sf-top">${hrTop(H, C, def)}</div>${sub}<div class="sf-main" id="sf-main">${body}</div></div>`;
+}
+function hrTop(H, C, def) {
+  const A = hrArb(C);
+  return `<div class="sf-row"><a class="ib" href="#" aria-label="Back to the arcade">◀</a>
+    <div class="sf-clock"><b>HEARING ${H.i + 1} OF ${H.docket.length} · ${esc(def.t).toUpperCase()}</b><span>${HR_PH[C.phase]}</span></div>
+    <button class="ib" data-hr="menu" aria-label="Hearing menu">☰</button></div>
+    <div class="sf-kpi"><div><span>TIME LEFT</span><b class="${C.mins < 30 ? 'bad' : C.mins < 70 ? 'warn' : ''}">${hrClock(C.mins)}</b></div><div><span>ARBITRATOR</span><b class="${sfTone(C.pat, 65, 40)}">${Math.round(C.pat)}</b></div><div><span>ON RECORD</span><b>${C.rec.filter(r => !r.from && !r.struck).length}</b></div><div><span>YOUR SIDE</span><b class="sm">${C.side === 'union' ? 'UNION' : 'MGMT'}</b></div></div>`;
+}
+const hrRoleTag = (def, k) => ({ proof: def.burden === 'union' ? 'The union must prove' : 'Management must prove', def: def.burden === 'union' ? 'Management\'s defense' : 'The union\'s defense', mit: 'Bears on the penalty', lesser: 'A lesser offense', harm: 'Bears on the remedy' })[def.keys[k].r] || '';
+function hrBrief(H, C, def) {
+  const A = hrArb(C), keys = Object.keys(def.keys).filter(k => def.keys[k].r !== 'info');
+  const exp = def.id === 'att' || def.id === 'place';
+  return `<div class="sf-card"><div class="sub">${exp ? '<b>Expedited arbitration</b> (Article 15.4.C), for suspensions of 14 days or less: informal, finished in one day, no formal rules of evidence, a decision within five days.' : '<b>Regular arbitration</b> (Article 15.4.B), for removals and contract disputes: arbitrators don\'t apply courtroom rules of evidence, each side argues at the close of the hearing, and the award comes within 30 days.'}</div></div>
+  ${H.i === 0 ? `<div class="sf-tip"><b>HOW A HEARING WORKS</b>Each side calls its witnesses; the other side cross-examines. Everything a witness says goes on the record, and some answers commit the witness to other facts. When a witness's testimony can't be squared with their own words or with a document, confront them with it: that impeaches them on the subject. At the end, point the arbitrator to the paper that proves your case.</div>` : ''}
+  <section class="sf-sec"><h3><span>THE GRIEVANCE</span><em>${def.kind === 'discipline' ? 'discipline' : 'contract'} case</em></h3><div class="sf-card"><div class="hr-big">${esc(hrFill(C, def.grv))}</div><div class="sub"><b>The issue:</b> ${esc(hrFill(C, def.issue))}</div></div></section>
+  <section class="sf-sec"><h3><span>THE BURDEN</span><em>${def.burden === 'mgmt' ? 'on management' : 'on the union'}</em></h3><div class="sf-card"><div class="sub">${def.burden === 'mgmt' ? 'In a discipline case management must prove just cause. If the record leaves a fact in doubt, the union gets the benefit.' : 'In a contract case the union must prove the violation. If the record leaves a fact in doubt, management gets the benefit.'} You argue for <b>${C.side === 'union' ? 'the union' : 'management'}</b>.</div>
+    ${keys.map(k => `<div class="hr-key"><span>${esc(hrRoleTag(def, k))}</span><b>${esc(hrFill(C, def.keys[k].l))}</b></div>`).join('')}</div></section>
+  <section class="sf-sec"><h3><span>THE ARBITRATOR</span><em>${esc(A.n)}</em></h3><div class="sf-card"><div class="sub">${esc(A.d)}</div></div></section>
+  <section class="sf-sec"><h3><span>THE WITNESSES</span></h3>${Object.keys(def.cast).map(X => `<div class="sf-card"><div class="hd"><b>${esc(hrWho(C, X))}</b><span class="sf-chip ${def.cast[X][1] === C.side ? 'ok' : 'bad'}">${def.cast[X][1] === 'union' ? 'UNION' : 'MGMT'} WITNESS</span></div><div class="sub">${esc(def.cast[X][0])} · ${esc(hrFill(C, def.cast[X][3]))}</div></div>`).join('')}</section>
+  <button class="btn primary block big" data-hr="go" data-v="prep">PREPARE THE CASE ▶</button>`;
+}
+function hrExCard(C, def, e, mine) {
+  const st = C.exh[e.id].st, L = hrExLines(C, def, e), open = HRU.open[e.id];
+  const tag = e.by === 'joint' ? 'JOINT' : e.by === C.side ? 'YOURS' : 'THEIRS';
+  const stt = { joint: 'IN THE FILE', in: 'ADMITTED', out: 'EXCLUDED', file: e.by === C.side ? 'NOT OFFERED YET' : 'NOT OFFERED YET', kept: 'NOT OFFERED' }[st];
+  return `<div class="sf-card hr-ex"><button class="hr-exh" data-hr="exopen" data-v="${e.id}"><b>${esc(hrFill(C, e.n))}</b><span class="sf-chip ${tag === 'YOURS' ? 'ok' : tag === 'THEIRS' ? 'bad' : ''}">${tag}</span></button>
+    <div class="sub">${stt}${e.late ? ' · never shared in the grievance procedure' : ''}${e.hs ? ' · hearsay' : ''}</div>
+    ${open ? `${e.d ? `<div class="sub hr-doc">${esc(hrFill(C, e.d))}</div>` : ''}${L.map(x => `<div class="hr-doc">${esc(x.txt)}</div>`).join('')}${!L.length && !e.d ? '<div class="sub">Nothing that bears on the facts in dispute.</div>' : ''}` : '<div class="sub hr-tap">Tap to read</div>'}</div>`;
+}
+function hrPrep(H, C, def) {
+  const mine = Object.keys(def.cast).filter(X => def.cast[X][1] === C.side);
+  const O = C.settle;
+  const exhs = hrExs(C, def).filter(e => e.by === 'joint' || e.by === C.side || !e.late);
+  return `<section class="sf-sec"><h3><span>A SETTLEMENT OFFER</span><em>before the hearing</em></h3><div class="sf-card amber"><div class="hr-big">${esc(hrFill(C, O.txt))}</div><div class="sub">Most grievances settle before an arbitrator ever hears them. Take it if you think the hearing will go worse.</div>
+    <div class="sf-acts"><button class="btn sm" data-hr="settle">ACCEPT THE OFFER</button></div></div></section>
+  <section class="sf-sec"><h3><span>PREP YOUR WITNESSES</span><em>${C.prep} prep session${C.prep === 1 ? '' : 's'} left</em></h3>
+    ${mine.map(X => { const done = C.prepped.includes(X), call = C.call.includes(X);
+      return `<div class="sf-card ${done ? 'good' : ''}"><div class="hd"><b>${esc(hrWho(C, X))}</b><span class="sf-chip">${esc(def.cast[X][0]).toUpperCase()}</span></div>
+      ${done ? hrPrepNotes(C, def, X) : `<div class="sub">${esc(hrFill(C, def.cast[X][3]))}. Prep to hear what they'll say on the stand, before the other side does.</div>`}
+      <div class="sf-acts">${done ? '' : `<button class="btn sm" data-hr="prepw" data-v="${X}" ${C.prep < 1 ? 'disabled' : ''}>PREP ${esc(hrFirst(C, X)).toUpperCase()}</button>`}<button class="btn sm ${call ? 'primary' : ''}" data-hr="call" data-v="${X}">${call ? '✓ WILL CALL' : 'WON\'T CALL'}</button></div></div>`; }).join('')}</section>
+  <section class="sf-sec"><h3><span>THE FILE</span><em>exchanged through the grievance steps</em></h3>${exhs.map(e => hrExCard(C, def, e)).join('')}</section>
+  <button class="btn primary block big" data-hr="go" data-v="open">GO TO THE HEARING ▶</button>`;
+}
+function hrPrepNotes(C, def, X) {
+  const T = def.topics[X] || [];
+  return T.map(t => { const v = hrStory(C, def, X, t.k); const ans = v === undefined || v === '?' ? hrFill(C, (t.a && t.a['?']) || 'Doesn\'t know.') : hrFill(C, t.a[v] || hrText(C, def, t.k, v));
+    const g = v != null && v !== '?' ? hrGood(def, t.k, v) : null;
+    return `<div class="hr-prep"><span>${esc(hrFill(C, t.q))}</span><b class="${g === C.side ? 'ok' : g ? 'bad' : ''}">"${esc(ans)}"</b></div>`; }).join('') + '<div class="sub">Green helps you, red hurts you. Check what they say against the file: the other side will.</div>';
+}
+function hrOpenHTML(H, C, def) {
+  return `<div class="sf-tip"><b>YOUR THEORY OF THE CASE</b>Tell the arbitrator, in one sentence, what this case is about. A theory that matches the real dispute gets you the benefit of the doubt on that question; one that doesn't makes the arbitrator impatient.</div>
+  <div class="st-pick">${def.theories[C.side].map((t, i) => `<button data-hr="theory" data-v="${i}"><b>"${esc(hrFill(C, t[0]))}"</b></button>`).join('')}</div>`;
+}
+function hrExhHTML(H, C, def) {
+  const mine = hrExs(C, def).filter(e => e.by === C.side), X = C.exhX || { step: 'mine', pick: mine.filter(e => !e.late || true).map(e => e.id) };
+  C.exhX = X;
+  if (X.step === 'mine') return `<div class="sf-tip"><b>EXHIBITS</b>The joint exhibits, the file both sides built through the grievance steps, are in. Now offer yours. Anything you never shared in the grievance procedure can be challenged: Article 15.2 requires a full exchange of facts and documents. Offer only what helps.</div>
+    ${mine.length ? mine.map(e => `<div class="sf-card"><div class="hd"><b>${esc(hrFill(C, e.n))}</b><button class="btn tiny ${X.pick.includes(e.id) ? 'primary' : ''}" data-hr="expick" data-v="${e.id}">${X.pick.includes(e.id) ? '✓ OFFER' : 'HOLD BACK'}</button></div>${e.late ? '<div class="sub">Never shared in the grievance procedure.</div>' : ''}${hrExLines(C, def, e).map(x => `<div class="hr-doc">${esc(x.txt)}</div>`).join('')}${e.d ? `<div class="sub hr-doc">${esc(hrFill(C, e.d))}</div>` : ''}</div>`).join('') : '<div class="sf-card"><div class="sub">You have no exhibits of your own beyond the joint file.</div></div>'}
+    <button class="btn primary block big" data-hr="offer">OFFER ${X.pick.length ? 'THESE' : 'NOTHING MORE'} ▶</button>`;
+  if (X.step === 'theirs') {
+    const id = X.q[X.qi];
+    if (id) { const e = def.exh.find(x => x.id === id);
+      return `${X.msgs.map(m => `<div class="sf-card"><div class="sub">${esc(m)}</div></div>`).join('')}
+      <div class="sf-card hot"><div class="hd"><b>They offer: ${esc(hrFill(C, e.n))}</b></div>${hrExLines(C, def, e).map(x => `<div class="hr-doc">${esc(x.txt)}</div>`).join('')}${e.d ? `<div class="sub hr-doc">${esc(hrFill(C, e.d))}</div>` : ''}<div class="sub">Was this in the Step B file? ${e.late ? '' : ''}Object only if it never came up in the grievance procedure.</div>
+      <div class="sf-acts"><button class="btn sm" data-hr="exobj" data-v="0">NO OBJECTION</button><button class="btn sm warn" data-hr="exobj" data-v="1">OBJECT: NOT IN THE STEP B FILE</button></div></div>`; }
+    return `${X.msgs.map(m => `<div class="sf-card"><div class="sub">${esc(m)}</div></div>`).join('')}<button class="btn primary block big" data-hr="begin">CALL THE FIRST WITNESS ▶</button>`;
+  }
+  return '';
+}
+/* ---------- the stand ---------- */
+function hrStand(H, C, def) {
+  const S = C.seg; if (!S) return '<div class="sf-card"><div class="sub">Both sides rest.</div></div>';
+  const X = S.X, W = C.wit[X], A = hrArb(C), mine = def.cast[X][1] === C.side;
+  const imp = Object.keys(W.imp).filter(g => W.imp[g]);
+  const lines = C.log.filter(l => l.X === X || (l.seg != null && C.segs[l.seg] && C.segs[l.seg].X === X && (l.obj || l.t === 'sys'))).slice(-12);
+  const title = `${S.mode === 'direct' ? 'Direct examination' : S.mode === 'cross' ? 'Cross-examination' : 'Redirect'} by ${S.by === 'you' ? 'you' : 'the other side'}`;
+  let ctl = '';
+  if (S.by === 'you') {
+    const T = def.topics[X] || [], asked = S.asked || [];
+    const tip = S.mode === 'cross' && H.i < 2 && !C.log.some(l => l.conf && l.by === 'you') ? `<div class="sf-tip"><b>CROSS-EXAMINATION</b>Pin the witness down: get their version on the record, including the details that commit them to other facts (the lines marked "which means"). Then, if any of it can't be squared with their own earlier words, their written statement or a document, press CONFRONT. A miss costs you with the arbitrator.</div>` : '';
+    ctl = tip + `<section class="sf-sec"><h3><span>YOUR QUESTIONS</span><em>${S.q}/${HR_QMAX[S.mode]} · ${A.q} min each</em></h3><div class="st-pick">${T.map((t, i) => {
+      const done = asked.includes(i), needOK = !t.need || C.rec.some(r => r.k === t.need && !r.struck);
+      return `<button data-hr="ask" data-v="${i}" ${done || C.mins <= 0 ? 'disabled' : ''}><b>${esc(hrFill(C, S.mode === 'cross' ? (t.x || t.q) : t.q))}</b>${!needOK ? `<span>Assumes something not yet on the record: ${esc(hrFill(C, def.keys[t.need].l))}</span>` : done ? '<span>Asked</span>' : ''}</button>`; }).join('')}</div></section>
+      <div class="sf-acts">${S.mode === 'cross' ? `<button class="btn sm warn" data-hr="conf">CONFRONT THE WITNESS</button>` : ''}<button class="btn sm primary" data-hr="done">NO FURTHER QUESTIONS ▶</button></div>`;
+  } else if (S.pend) {
+    const t = def.topics[X][S.pend.ti];
+    ctl = `<div class="sf-card hot"><div class="sub">They ask:</div><div class="hr-big">"${esc(hrFill(C, S.mode === 'cross' || S.plan[S.pi].lead ? (t.x || t.q) : t.q))}"</div>
+      <div class="sf-acts"><button class="btn sm" data-hr="obj" data-v="none">NO OBJECTION</button><button class="btn sm warn" data-hr="obj" data-v="lead">OBJECTION: LEADING</button><button class="btn sm warn" data-hr="obj" data-v="hs">OBJECTION: HEARSAY</button></div>
+      <div class="sub">On direct, a lawyer can't put the answer in their own witness's mouth (leading). Hearsay is a witness repeating what someone else told them; arbitrators usually let it in but give it less weight.</div></div>`;
+  } else ctl = `<div class="sf-acts"><button class="btn sm primary" data-hr="ai">NEXT ▶</button><button class="btn sm" data-hr="aiall">LET THEM FINISH ▶▶</button></div>`;
+  return `<div class="sf-card ${mine ? 'good' : 'hot'}"><div class="hd"><b>${esc(hrWho(C, X))}</b><span class="sf-chip ${mine ? 'ok' : 'bad'}">${mine ? 'YOUR WITNESS' : 'THEIR WITNESS'}</span></div>
+    <div class="sub">${esc(def.cast[X][0])} · ${esc(title)}</div>
+    <div class="cr-attr"><span>Credibility</span><i style="width:${W.cred}%;background:${W.cred >= 55 ? 'var(--good)' : W.cred >= 40 ? 'var(--warn)' : 'var(--bad)'}"></i><b>${Math.round(W.cred)}</b></div>
+    ${imp.length ? `<div class="sub bad">Impeached on: ${imp.map(g => esc(hrFill(C, (def.keys[g] || def.keys[Object.keys(def.keys).find(k => hrGrp(def, k) === g)]).l))).join('; ')}</div>` : ''}</div>
+  <section class="sf-sec"><h3><span>TRANSCRIPT</span><em>${esc(hrFirst(C, X))}</em></h3><div class="hr-tx">${lines.map(l => hrLine(C, def, l)).join('') || '<div class="sub">The witness is sworn.</div>'}</div></section>
+  ${ctl}`;
+}
+function hrLine(C, def, l) {
+  if (l.t === 'sys') return `<div class="hr-sys">${esc(l.txt)}</div>`;
+  if (l.obj) return `<div class="hr-sys">You: ${l.obj === 'none' ? 'no objection.' : l.obj === 'lead' ? '"Objection, leading."' : '"Objection, hearsay."'}${l.a ? ' ' + esc(l.a) : ''}</div>`;
+  if (l.conf) return `<div class="hr-conf ${l.ok ? 'ok' : 'bad'}"><b>${l.by === 'you' ? 'YOU CONFRONT' : 'THEY CONFRONT'}</b>${esc(l.a)}</div>`;
+  const it = l.rec ? C.rec.find(r => r.id === l.rec) : null, der = it ? C.rec.filter(r => r.root === it.id) : [];
+  return `<div class="hr-q ${l.by === 'you' ? 'me' : ''}"><span>${l.by === 'you' ? 'YOU' : 'THEM'}</span>${esc(l.q)}</div><div class="hr-a">${l.a ? `"${esc(l.a)}"` : `<i>${esc(l.note || '')}</i>`}${der.map(d => `<em>↳ which means: ${esc(d.txt || hrText(C, def, d.k, d.v))}</em>`).join('')}</div>`;
+}
+function hrRecItem(C, def, it, btn) {
+  const imp = !it.src.startsWith('X:') && C.wit[it.src].imp[hrGrp(def, it.k)];
+  const txt = it.txt || hrText(C, def, it.k, it.v);
+  const body = `<span class="hr-src">${esc(hrSrcName(C, def, it))}${it.from ? ' · follows from what was said' : ''}${it.hs ? ' · hearsay' : ''}${imp ? ' · IMPEACHED' : ''}${it.used ? ' · used' : ''}</span><b class="${imp || it.struck ? 'hr-x' : ''}">${it.from ? '↳ ' : ''}${esc(txt)}</b>`;
+  return btn ? `<button data-hr="${btn}" data-v="${it.id}">${body}</button>` : `<div class="hr-it ${it.from ? 'der' : ''}">${body}</div>`;
+}
+function hrRecord(H, C, def) {
+  const items = C.rec.filter(r => !r.struck);
+  return `<div class="sf-tip"><b>THE RECORD</b>Everything said and admitted so far, in order. Lines marked ↳ follow from what a witness said. Two lines about the same thing that disagree are a contradiction: if one is the witness's own words or a document, confront the witness with it while they're on the stand.</div>
+  ${items.length ? items.map(it => hrRecItem(C, def, it)).join('') : '<div class="sf-card"><div class="sub">Nothing yet.</div></div>'}`;
+}
+function hrFile(H, C, def) {
+  return hrExs(C, def).filter(e => C.exh[e.id].st !== 'file' || e.by === C.side || !e.late).map(e => hrExCard(C, def, e)).join('');
+}
+function hrCheck(H, C, def) {
+  const keys = Object.keys(def.keys).filter(k => def.keys[k].r !== 'info');
+  return `<div class="sf-tip"><b>YOUR CHECKLIST</b>How the record reads right now on each question that decides the case, before closing arguments. Paper counts for more once you point the arbitrator to it.</div>
+  ${keys.map(k => { const f = hrFind(C, def, k, false), g = f.st === 'found' ? hrGood(def, k, f.v) : null;
+    const read = f.st === 'found' ? hrText(C, def, k, f.v) : f.st === 'split' ? 'Contested: the record goes both ways.' : 'Nothing on the record yet.';
+    return `<div class="sf-card ${g === C.side ? 'good' : g ? 'hot' : 'amber'}"><div class="hd"><b>${esc(hrFill(C, def.keys[k].l))}</b><span class="sf-chip ${g === C.side ? 'ok' : g ? 'bad' : 'warn'}">${g === C.side ? 'FOR YOU' : g ? 'AGAINST YOU' : f.st === 'split' ? 'CONTESTED' : 'OPEN'}</span></div><div class="sub">${esc(hrRoleTag(def, k))}</div><div class="sub" style="color:var(--ink)">${esc(read)}</div></div>`; }).join('')}`;
+}
+/* ---------- confront ---------- */
+function hrConfModal(C, def) {
+  const X = C.seg.X, st = HRU.conf;
+  if (!st || !st.a) {
+    const seen = new Set(), mine = C.rec.filter(r => r.src === X && !r.struck).filter(r => { const k = r.k + '=' + r.v; if (seen.has(k)) return false; seen.add(k); return true; });
+    modal(`<button class="x" data-act="close">CLOSE</button><h2>CONFRONT ${esc(hrWho(C, X)).toUpperCase()}</h2><p class="hint">Step 1: which of ${esc(hrFirst(C, X))}'s statements can't be true?</p>
+      <div class="st-pick">${mine.length ? mine.map(it => hrRecItem(C, def, it, 'confa')).join('') : '<p>The witness hasn\'t said anything yet. Ask a question first.</p>'}</div>`);
+    return;
+  }
+  const a = C.rec.find(r => r.id === st.a), others = C.rec.filter(r => r.id !== a.id && !r.struck);
+  modal(`<button class="x" data-act="close">CLOSE</button><h2>AGAINST WHAT?</h2><p class="hint">${esc(hrFirst(C, X))} said: <b>${esc(a.txt || hrText(C, def, a.k, a.v))}</b>. Step 2: pick what it contradicts: ${esc(hrFirst(C, X))}'s own words, their written statement, or a document.</p>
+    <div class="st-pick">${others.map(it => hrRecItem(C, def, it, 'confb')).join('')}</div>`);
+}
+/* ---------- closing and award ---------- */
+function hrCloseHTML(H, C, def) {
+  const docs = C.rec.filter(r => !r.struck && (r.src.startsWith('X:') && !def.exh.find(e => e.id === r.src.slice(2)).stmt) && def.keys[r.k]);
+  return `<div class="sf-tip"><b>CLOSING ARGUMENT</b>Point the arbitrator to up to three things in the record. Paper you point to counts in full; paper nobody mentions counts for less. Then name the contract provision your case rests on${C.side === 'union' ? ' and the remedy you want' : ''}.</div>
+  <section class="sf-sec"><h3><span>POINT TO THE RECORD</span><em>${C.close.hl.length}/3</em></h3><div class="st-pick">${docs.map(it => `<button data-hr="hl" data-v="${it.id}" class="${C.close.hl.includes(it.id) ? 'on' : ''}"><span class="hr-src">${esc(hrSrcName(C, def, it))}</span><b>${C.close.hl.includes(it.id) ? '✓ ' : ''}${esc(it.txt || hrText(C, def, it.k, it.v))}</b></button>`).join('') || '<div class="sf-card"><div class="sub">No documents are in the record.</div></div>'}</div></section>
+  <section class="sf-sec"><h3><span>THE CONTRACT</span><em>up to 2</em></h3><div class="st-pick">${SW_BINDER.map(a => `<button data-hr="art" data-v="${a[0]}" class="${C.close.arts.includes(a[0]) ? 'on' : ''}"><b>${C.close.arts.includes(a[0]) ? '✓ ' : ''}${esc(a[1])}: ${esc(a[2])}</b></button>`).join('')}</div></section>
+  ${C.side === 'union' ? `<section class="sf-sec"><h3><span>THE REMEDY</span></h3><div class="st-pick">${def.rem.map((r, i) => `<button data-hr="rem" data-v="${i}" class="${C.close.rem === i ? 'on' : ''}"><b>${C.close.rem === i ? '✓ ' : ''}${esc(hrFill(C, r[0]))}</b></button>`).join('')}</div></section>` : ''}
+  <button class="btn primary block big" data-hr="rest" ${C.close.arts.length && (C.side === 'mgmt' || C.close.rem != null) ? '' : 'disabled'}>REST YOUR CASE ▶</button>`;
+}
+const hrLc = s => (/^(The|No|Nobody|None|Only|Both|Two|It|An|A|Delivery|Other|Three|All)\b/.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
+function hrVerdict(def, R) {
+  if (R.settled) return 'SETTLED';
+  if (def.kind === 'discipline') return R.win === 'mgmt' ? 'UPHELD' : R.kind === 'partial' ? 'REDUCED' : 'RESCINDED';
+  return R.win === 'union' ? (R.kind === 'partial' ? 'SUSTAINED IN PART' : 'SUSTAINED') : 'DENIED';
+}
+function hrAwardHTML(H, C, def) {
+  const R = C.award, v = hrVerdict(def, R), good = R.settled ? true : R.pts >= 60, A = hrArb(C), V = hrV(C, def);
+  const keys = Object.keys(def.keys).filter(k => def.keys[k].r !== 'info');
+  const basis = f => { if (f.st !== 'found') return ''; const it = f.it; return it.src.startsWith('X:') ? ` (${hrFill(C, def.exh.find(e => e.id === it.src.slice(2)).n)})` : it.from ? ` (it follows from ${hrWho(C, it.src)}'s testimony)` : ` (${hrWho(C, it.src)}'s testimony, which I credit)`; };
+  return `<div class="sf-card" style="text-align:center"><div class="sf-grade ${good ? '' : 'lose'}" style="font-size:clamp(30px,9vw,48px)">${v}</div><div class="sub">${R.settled ? 'You settled before the hearing.' : `Arbitrator ${esc(A.n)}`} · ${R.pts} points · the best you could have done here: ${R.par}</div></div>
+  ${R.settled ? '' : `<section class="sf-sec"><h3><span>THE OPINION</span><em>findings</em></h3><div class="sf-card">${keys.map(k => { const f = R.F[k]; return `<div class="hr-find"><b>${esc(hrFill(C, def.keys[k].l))}</b><span>${f.st === 'found' ? 'I find that ' + esc(hrLc(hrText(C, def, k, f.v))) + esc(basis(f)) + '.' : f.st === 'split' ? 'The record is evenly split; the side with the burden does not get the benefit of the doubt.' : 'Nothing in the record establishes this.'}</span></div>`; }).join('')}</div></section>`}
+  <div class="sf-tip"><b>WHAT REALLY HAPPENED</b>${esc(hrFill(C, V.note))}</div>
+  <div class="sf-tip"><b>THE CONTRACT</b>${esc(hrFill(C, def.lesson))}</div>
+  <button class="btn primary block big" data-hr="next">${H.i + 1 >= H.docket.length ? 'CLOSE THE DOCKET ▶' : 'NEXT HEARING ▶'}</button>`;
+}
+function hrEndHTML(H) {
+  return `<div class="sf hr"><div class="sf-main sf-end"><a class="sf-back" href="#">◀ Arcade</a>
+    <div class="sf-grade" style="font-size:clamp(22px,6vw,38px)">${esc(H.over.rank).toUpperCase()}</div>
+    <p class="sf-lede">${H.docket.length} hearings for ${H.side === 'union' ? 'the union' : 'management'}: ${H.pts} of ${H.max} points.</p>
+    <div class="sf-card" style="width:100%"><table class="sf-tbl"><tr><th>Case</th><th>Result</th><th>Pts</th><th>Best</th></tr>${H.done.map(d => `<tr><td>${esc(d.t)}</td><td>${d.settled ? 'Settled' : d.win === H.side ? (d.kind === 'partial' ? 'Partial' : 'Won') : d.kind === 'partial' ? 'Partial' : 'Lost'}</td><td>${d.pts}</td><td>${d.par}</td></tr>`).join('')}</table></div>
+    <div class="sf-menu"><button class="btn primary big" data-hr="newpick">NEW DOCKET</button></div></div></div>`;
+}
+function hrSidePick() {
+  modal(`<button class="x" data-act="close">CLOSE</button><h2>WHO DO YOU REPRESENT?</h2><p>A docket of ${HR_PER_DOCKET} arbitration hearings. The other side gets sharper as you go.</p>
+    <div class="st-pick"><button data-hr="newh" data-v="union"><b>THE UNION</b><span>Advocate for the grievant: carriers, stewards and your own witnesses.</span></button><button data-hr="newh" data-v="mgmt"><b>MANAGEMENT</b><span>Labor relations: defend the discipline and the supervisor's decisions.</span></button></div>`);
+}
+function hrMenu() {
+  modal(`<button class="x" data-act="close">CLOSE</button><h2>HEARING MENU</h2><div class="sf-acts"><button class="btn sm" data-hr="how">HOW IT WORKS</button><button class="btn sm" data-sw="binder">THE BINDER</button><button class="btn sm" data-st="glos">GLOSSARY</button><button class="btn sm" data-sf="mute">SOUND: ${S.muted ? 'OFF' : 'ON'}</button><button class="btn sm" data-st="totitle">MAIN MENU</button></div>`);
+}
+document.addEventListener('click', e => {
+  if (UI.view !== 'sf') return; const b = e.target.closest('[data-hr]'); if (!b || b.disabled) return; e.preventDefault();
+  const a = b.dataset.hr, v = b.dataset.v, H = SFS.hearing, C = H && H.C, def = C && hrCase(C.id), re = keep => { sfStore(); sfRender(keep); };
+  switch (a) {
+    case 'newpick': closeModal(); hrSidePick(); break;
+    case 'newh': closeModal(); sfStopTimer(); SFS.hearing = hrNew(v); SFU.screen = 'hr'; HRU.view = 'stand'; HRU.open = {}; SFX.good(); re(); break;
+    case 'hrcont': sfStopTimer(); SFU.screen = 'hr'; SFX.tap(); sfRender(); break;
+    case 'menu': SFX.tap(); hrMenu(); break;
+    case 'how': modal(`<button class="x" data-act="close">CLOSE</button><h2>HOW A HEARING WORKS</h2><div class="sf-how">
+      <h4>BEFORE</h4><p>Read the file. Prep up to two of your witnesses to hear what they will say, and decide whom to call. Weigh the settlement offer: most grievances settle, and a weak case settled beats a weak case lost.</p>
+      <h4>OPENING AND EXHIBITS</h4><p>Give your theory of the case. Offer the documents that help you. The other side can object to anything never shared in the grievance procedure, and so can you.</p>
+      <h4>WITNESSES</h4><p>The side with the burden of proof goes first. On direct, ask your witness open questions. On cross, pin the other side's witness down. When a witness's testimony contradicts their own words, their written statement or a document, CONFRONT them: they are impeached on that subject and the arbitrator stops believing them on it. Object when the other side leads its own witness or offers hearsay.</p>
+      <h4>CLOSING AND THE AWARD</h4><p>Point the arbitrator to up to three documents, name the contract provision and, for the union, the remedy. The arbitrator decides each disputed fact from the record, and the side with the burden loses every tie.</p></div><div class="row"><button class="btn primary" data-act="close">OK</button></div>`); break;
+    case 'view': HRU.view = v; SFX.tap(); re(); break;
+    case 'go': C.phase = v; SFX.paper(); re(); break;
+    case 'exopen': HRU.open[v] = !HRU.open[v]; SFX.tap(); re(true); break;
+    case 'settle': hrFinish(H, C, def, true); SFX.level(); re(); break;
+    case 'prepw': if (C.prep > 0 && !C.prepped.includes(v)) { C.prep--; C.prepped.push(v); SFX.paper(); } re(true); break;
+    case 'call': { const i = C.call.indexOf(v); if (i >= 0) C.call.splice(i, 1); else C.call.push(v); SFX.tap(); re(true); break; }
+    case 'theory': { const t = def.theories[C.side][Number(v)]; C.theory = { k: t[1] }; if (!t[1]) { C.pat -= 6; toast('The arbitrator looks unconvinced.'); }
+      C.log.push({ t: 'sys', txt: `Your opening: "${hrFill(C, t[0])}"` }); C.phase = 'exh'; hrJoint(C, def); C.exhX = null; SFX.paper(); re(); break; }
+    case 'expick': { const X = C.exhX, i = X.pick.indexOf(v); if (i >= 0) X.pick.splice(i, 1); else X.pick.push(v); SFX.tap(); re(true); break; }
+    case 'offer': { const X = C.exhX; X.msgs = hrOffer(C, def, X.pick); X.q = hrAiExhibits(C, def); X.qi = 0; X.step = 'theirs'; SFX.paper(); re(); break; }
+    case 'exobj': { const X = C.exhX, id = X.q[X.qi]; X.msgs.push(hrAiExhibitRule(C, def, id, v === '1')); X.qi++; SFX.tap(); re(); break; }
+    case 'begin': hrStartHearing(C, def); HRU.view = 'stand'; SFX.paper(); re(); break;
+    case 'ask': { const S = C.seg, t = def.topics[S.X][Number(v)], A = hrArb(C); S.asked = S.asked || [];
+      if (S.asked.includes(Number(v)) || S.q >= HR_QMAX[S.mode]) break;
+      S.asked.push(Number(v)); C.mins -= A.q;
+      if (t.need && !C.rec.some(r => r.k === t.need && !r.struck)) { C.pat -= 3; S.q++; C.log.push({ seg: C.si, X: S.X, q: hrFill(C, S.mode === 'cross' ? (t.x || t.q) : t.q), by: 'you', a: null, note: 'Objection: assumes facts not in evidence. Sustained.' }); SFX.bad(); re(true); break; }
+      const en = hrAsk(C, def, S.X, Number(v), { by: 'you' });
+      if (!en.rec) C.pat -= 1;
+      SFX.tap();
+      if (S.q >= HR_QMAX[S.mode] || C.mins <= 0) { toast(C.mins <= 0 ? 'The arbitrator: "We\'re out of time, counsel."' : 'That\'s all the questions the arbitrator will allow.'); hrNextSeg(C, def); }
+      re(true); break; }
+    case 'done': hrNextSeg(C, def); SFX.blip(); re(); break;
+    case 'conf': HRU.conf = {}; hrConfModal(C, def); break;
+    case 'confa': HRU.conf = { a: v }; hrConfModal(C, def); break;
+    case 'confb': { const r = hrConfront(C, def, HRU.conf.a, v, 'you'); HRU.conf = null; closeModal(); r.ok ? SFX.level() : SFX.bad(); toast(r.ok ? 'Impeached.' : r.why); re(true); break; }
+    case 'ai': { const r = hrAiStep(C, def); r === 'pend' ? SFX.blip() : SFX.tap(); re(true); break; }
+    case 'aiall': { let g = 0; const si0 = C.si; while (C.seg && C.seg.by === 'ai' && C.si === si0 && g++ < 40) { const r = hrAiStep(C, def); if (r === 'pend') hrObject(C, def, 'none'); } SFX.tap(); re(); break; }
+    case 'obj': { const out = hrObject(C, def, v); if (out) toast(out); hrAiStep(C, def); SFX.tap(); re(true); break; }
+    case 'hl': { const i = C.close.hl.indexOf(v); if (i >= 0) C.close.hl.splice(i, 1); else if (C.close.hl.length < 3) C.close.hl.push(v); else { toast('Three at most.'); break; } SFX.tap(); re(true); break; }
+    case 'art': { const i = C.close.arts.indexOf(v); if (i >= 0) C.close.arts.splice(i, 1); else if (C.close.arts.length < 2) C.close.arts.push(v); else { toast('Two at most.'); break; } SFX.tap(); re(true); break; }
+    case 'rem': C.close.rem = Number(v); SFX.tap(); re(true); break;
+    case 'rest': hrAiClose(C, def); hrFinish(H, C, def, false); C.award.pts >= 60 ? SFX.level() : SFX.bad(); re(); break;
+    case 'next': hrNext(H); HRU.view = 'stand'; HRU.open = {}; SFX.blip(); re(); break;
+  }
+});
+/* ===== end MAIL CALL: THE HEARING UI ===== */
+
 /* ===== MAIL CALL: CAREER — ENGINE ===== */
 /* Day numbers count from Monday, January 4, 2027. Mon-Sat are delivery days; Sundays and postal holidays are skipped. */
 const CR_EPOCH = Date.UTC(2027, 0, 4);
