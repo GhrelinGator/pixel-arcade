@@ -1,0 +1,47 @@
+# Abbreviations (deck "abk"): chat shorthand and the abbreviations of scholarly prose. Same 8 fields.
+lg|abbr|||liebe Grüße = best wishes, love|Bis morgen, lg Anna|See you tomorrow, love Anna|Chat sign-off
+glg|abbr|||ganz liebe Grüße = lots of love|Danke für alles, glg|Thanks for everything, lots of love|
+ka|abbr|||keine Ahnung = no idea|ka, frag Tim|no idea, ask Tim|
+kp|abbr|||kein Plan = no idea (colloquial)|kp wann der Zug kommt|no idea when the train comes|
+akla|abbr|||alles klar = all right, got it|akla, bis gleich|got it, see you in a bit|
+vllt|abbr|||vielleicht = maybe|vllt komm ich später|maybe I'll come later|Note the verb right after vllt
+hdl|abbr|||hab dich lieb = love you (friends, family)|Gute Nacht, hdl!|Good night, love you!|
+mfg|abbr|||mit freundlichen Grüßen = kind regards (formal)|Mfg, Max Müller|Kind regards, Max Müller|Formal emails
+bd|abbr|||bis dann = see you then|Samstag um 8, bd!|Saturday at 8, see you then!|
+bb|abbr|||bis bald / bye-bye = see you soon|Muss los, bb!|Gotta go, see you soon!|
+gn8|abbr|||gute Nacht = good night|gn8 und schlaf gut|good night and sleep well|8 = acht → "Nacht"
+jz|abbr|||jetzt = now|bin jz zu Hause|I'm home now|
+grad|abbr|||gerade = right now|bin grad im Bus|I'm on the bus right now|
+nix|abbr|||nichts = nothing (colloquial)|Ich hab nix gemacht!|I didn't do anything!|
+WG|abbr|||Wohngemeinschaft = shared flat|Ich wohne in einer WG.|I live in a shared flat.|
+Uni|abbr|||Universität = university|Ich muss zur Uni.|I have to go to uni.|
+Kita|abbr|||Kindertagesstätte = daycare|Die Kinder sind in der Kita.|The kids are at daycare.|
+z. B.|abbr|||zum Beispiel = e.g., for example|Städte wie z. B. Wien|cities such as, e.g., Vienna|
+d. h.|abbr|||das heißt = i.e., that is|morgen, d. h. am Freitag|tomorrow, i.e. on Friday|
+bzw.|abbr|||beziehungsweise = or, respectively|zwei bzw. drei Tage|two or three days|
+usw.|abbr|||und so weiter = etc., and so on|Äpfel, Birnen usw.|apples, pears, etc.|
+u. a.|abbr|||unter anderem = among other things; und andere = and others|Er schrieb u. a. drei Romane.|Among other things, he wrote three novels.|
+vgl.|abbr|||vergleiche = cf., compare|vgl. Kapitel 2|cf. chapter 2|
+ggf.|abbr|||gegebenenfalls = if necessary, if applicable|ggf. bitte anrufen|please call if necessary|
+evtl.|abbr|||eventuell = possibly|evtl. komme ich später|I may come later|eventuell = possibly, not "eventually"
+ebd.|abbr|||ebenda = ibid., in the same place|ebd., S. 14|ibid., p. 14|
+Hrsg.|abbr|||Herausgeber = editor(s), ed.|Hrsg. von K. Marx|edited by K. Marx|
+Bd.|abbr|||Band = volume, vol.|MEW, Bd. 23|MEW, vol. 23|Marx-Engels-Werke vol. 23 = Kapital I
+S.|abbr|||Seite = page, p.|S. 49–98|pp. 49–98|
+f. / ff.|abbr|||folgende (Seite / Seiten) = f., ff.|S. 12 ff.|p. 12 ff.|
+Anm.|abbr|||Anmerkung = note|Anm. d. Hrsg.|editor's note|
+Jh.|abbr|||Jahrhundert = century|im 18. Jh.|in the 18th century|
+z. T.|abbr|||zum Teil = partly|z. T. falsch|partly wrong|
+o. Ä.|abbr|||oder Ähnliches = or similar|Bücher o. Ä.|books or similar|
+i. d. R.|abbr|||in der Regel = as a rule, usually|i. d. R. dauert es zwei Tage|as a rule it takes two days|
+insb.|abbr|||insbesondere = especially|insb. im Winter|especially in winter|
+sog.|abbr|||sogenannt = so-called|die sog. Wertform|the so-called value form|
+s. o.|abbr|||siehe oben = see above|wie s. o. erwähnt|as mentioned above|
+s. u.|abbr|||siehe unten = see below|Details s. u.|details below|
+u. U.|abbr|||unter Umständen = possibly, under certain circumstances|Das kann u. U. lange dauern.|That may take a long time.|
+v. a.|abbr|||vor allem = above all, especially|v. a. im Sommer|especially in summer|
+bspw.|abbr|||beispielsweise = for example|bspw. in Berlin|for example in Berlin|
+bzgl.|abbr|||bezüglich = regarding|bzgl. Ihrer Anfrage|regarding your inquiry|
+ca.|abbr|||circa = approx., about|ca. 20 Minuten|about 20 minutes|
+Nr.|abbr|||Nummer = no., number|Haus Nr. 5|house no. 5|
+i. A.|abbr|||im Auftrag = on behalf of; im Allgemeinen = in general|i. A. Peter Schmidt|p.p. Peter Schmidt|

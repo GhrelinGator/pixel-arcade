@@ -1,0 +1,29 @@
+# Core cards that are false friends: headword|pos|warning shown on the card and used by the drill
+aktuell|adj|Not "actual" (= tatsächlich). Spanish actual = current, so trust Spanish here
+eventuell|adv|Not "eventually" (= schließlich). Spanish eventual = possible, so trust Spanish here
+bekommen|v|Not "become" (= werden)
+also|adv|Not "also" (= auch); it means "so, therefore"
+bald|adv|Not "bald" (= kahl); it means "soon"
+fast|adv|Not "fast" (= schnell); it means "almost"
+Chef|n|A boss, not a cook (= Koch)
+Handy|n|A mobile phone, not "handy" (= praktisch)
+Rat|n|Advice or a council, not a rat (= Ratte)
+Gymnasium|n|An academic high school, not a gym (= Fitnessstudio)
+Hochschule|n|A university, not a high school (= Gymnasium)
+Termin|n|An appointment or deadline, not a "term" (= Begriff; Semester)
+Note|n|A grade or musical note; a written note = Notiz
+Rente|n|A pension, not rent (= Miete)
+Mantel|n|A coat. Spanish trap: mantel = tablecloth
+Regal|n|A shelf. Spanish trap: regalo = gift
+Mund|n|A mouth. Spanish trap: mundo = world
+Kritik|n|Criticism or a critique (Kant); not a "critic" (= der Kritiker)
+Art|n|A kind or type, not "art" (= Kunst)
+Kind|n|A child, not "kind" (= nett; die Art)
+Bad|n|A bathroom, not "bad" (= schlecht)
+Hose|n|Trousers, not a hose (= Schlauch)
+Brief|n|A letter, not "brief" (= kurz)
+wer|pron|"Who", not "where" (= wo)
+wollen|v|"er will" = he wants; English "will" is werden
+spenden|v|To donate; to spend (money) = ausgeben; to spend (time) = verbringen
+Konzept|n|Often a draft or plan, not only a "concept"
+Hochzeit|n|A wedding, not "high time" (= höchste Zeit)

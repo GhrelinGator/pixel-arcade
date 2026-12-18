@@ -1,0 +1,68 @@
+# Texting phrases (deck "chat"): productive cards, English on the front, German on the back. Same 8 fields.
+Wie geht's?|phr|||How are you?|Hey, wie geht's? Lange nichts gehört!|Hey, how are you? Haven't heard from you in ages!|
+Alles gut?|phr|||Everything OK? / You OK?|Alles gut? Du warst so still.|You OK? You were so quiet.|
+Alles klar!|phr|||All right! / Got it!|Alles klar, bis morgen!|Got it, see you tomorrow!|Chat: akla
+Hast du Zeit?|phr|||Are you free? / Do you have time?|Hast du Zeit am Samstag?|Are you free on Saturday?|
+Hast du Lust auf …?|phr|||Do you feel like …?|Hast du Lust auf Kino?|Do you feel like going to the movies?|
+Ich hab keine Lust.|phr|||I don't feel like it.|Ehrlich gesagt, ich hab keine Lust.|To be honest, I don't feel like it.|Chat drops the e: hab = habe
+Bis später!|phr|||See you later!|Okay, bis später!|Okay, see you later!|
+Bis gleich!|phr|||See you in a bit!|Ich bin unterwegs, bis gleich!|I'm on my way, see you in a bit!|
+Bis dann!|phr|||See you then!|Samstag um acht? Bis dann!|Saturday at eight? See you then!|Chat: bd
+Sag Bescheid!|phr|||Let me know!|Sag Bescheid, wenn du da bist!|Let me know when you're there!|Verb last after "wenn"
+Ich bin gleich da.|phr|||I'll be there in a minute.|Sorry, ich bin gleich da!|Sorry, I'll be there in a minute!|
+Ich komme etwas später.|phr|||I'll be a bit late.|Ich komme etwas später, der Bus ist zu spät.|I'll be a bit late, the bus is delayed.|
+Ich bin unterwegs.|phr|||I'm on my way.|Keine Sorge, ich bin unterwegs.|Don't worry, I'm on my way.|
+Keine Ahnung.|phr|||No idea.|Keine Ahnung, frag Lena.|No idea, ask Lena.|Chat: ka
+Klingt gut!|phr|||Sounds good!|Pizza um sieben? Klingt gut!|Pizza at seven? Sounds good!|
+Gute Idee!|phr|||Good idea!|Gute Idee, machen wir das!|Good idea, let's do that!|
+Passt!|phr|||Works for me! / Fine!|Um acht? Passt!|At eight? Works for me!|
+Na klar!|phr|||Of course! / Sure!|Na klar komme ich mit!|Of course I'm coming along!|
+Kein Problem!|phr|||No problem!|Kein Problem, das mache ich gern.|No problem, I'm happy to do it.|
+Macht nichts.|phr|||Never mind. / No worries.|Macht nichts, ein andermal!|No worries, another time!|
+Tut mir leid!|phr|||I'm sorry!|Tut mir leid, ich hab's vergessen!|Sorry, I forgot!|
+Wie war dein Tag?|phr|||How was your day?|Na, wie war dein Tag?|So, how was your day?|
+Was machst du gerade?|phr|||What are you up to?|Was machst du gerade? Lust auf Kaffee?|What are you up to? Fancy a coffee?|Chat: grad = gerade
+Lass uns …|phr|||Let's …|Lass uns morgen telefonieren.|Let's talk on the phone tomorrow.|To several people: Lasst uns …
+Wann passt es dir?|phr|||When works for you?|Wann passt es dir am besten?|When works best for you?|
+Ich muss los.|phr|||I have to go.|Ich muss los, bis später!|I have to go, see you later!|
+Gute Nacht!|phr|||Good night!|Gute Nacht und schlaf gut!|Good night and sleep well!|Chat: gn8, n8
+Schlaf gut!|phr|||Sleep well!|Schlaf gut, bis morgen!|Sleep well, see you tomorrow!|
+Viel Spaß!|phr|||Have fun!|Viel Spaß im Konzert!|Have fun at the concert!|
+Viel Erfolg!|phr|||Good luck!|Viel Erfolg bei der Prüfung!|Good luck with the exam!|
+Gute Besserung!|phr|||Get well soon!|Oh nein! Gute Besserung!|Oh no! Get well soon!|
+Alles Gute!|phr|||All the best!|Alles Gute zum Geburtstag!|Happy birthday!|
+Danke dir!|phr|||Thank you! (informal)|Danke dir, das ist lieb!|Thank you, that's sweet!|
+Gern geschehen!|phr|||You're welcome!|Gern geschehen, jederzeit!|You're welcome, any time!|Also just "Gerne!"
+Echt?|phr|||Really?|Echt? Das wusste ich nicht!|Really? I didn't know that!|
+Krass!|phr|||Wow! / That's crazy! (colloquial)|Krass, das ist ja unglaublich!|Wow, that's unbelievable!|
+Stimmt.|phr|||True. / That's right.|Stimmt, daran hab ich nicht gedacht.|True, I didn't think of that.|
+Ach so!|phr|||Oh, I see!|Ach so! Jetzt verstehe ich.|Oh, I see! Now I get it.|
+Warte kurz!|phr|||Wait a sec!|Warte kurz, ich ruf dich gleich zurück.|Wait a sec, I'll call you right back.|
+Ich ruf dich an.|phr|||I'll call you.|Ich ruf dich heute Abend an.|I'll call you tonight.|Separable: anrufen
+Schreib mir!|phr|||Text me! / Write to me!|Schreib mir, wenn du zu Hause bist!|Text me when you're home!|
+Freut mich!|phr|||Glad to hear it! / Nice to meet you!|Freut mich, dass es dir gut geht!|Glad you're doing well!|
+Ich freue mich auf …|phr|||I'm looking forward to …|Ich freue mich auf Samstag!|I'm looking forward to Saturday!|
+Wo bist du?|phr|||Where are you?|Wo bist du? Ich warte schon.|Where are you? I'm already waiting.|
+Kein Stress!|phr|||No stress! / Take your time!|Kein Stress, wir warten.|No stress, we'll wait.|
+Mir egal.|phr|||I don't mind. / Whatever.|Mir egal, du kannst entscheiden.|I don't mind, you can decide.|Can sound dismissive; "Wie du willst" is softer
+Mal sehen.|phr|||We'll see.|Mal sehen, ob ich Zeit habe.|We'll see if I have time.|Verb last after "ob"
+Ich glaube schon.|phr|||I think so.|Kommt er? – Ich glaube schon.|Is he coming? – I think so.|
+Ich glaube nicht.|phr|||I don't think so.|Regnet es? – Ich glaube nicht.|Is it raining? – I don't think so.|
+Darf ich dich was fragen?|phr|||Can I ask you something?|Darf ich dich was fragen? Es ist wichtig.|Can I ask you something? It's important.|was = etwas
+Was meinst du?|phr|||What do you think? / What do you mean?|Was meinst du, sollen wir gehen?|What do you think, should we go?|
+Ich weiß, was du meinst.|phr|||I know what you mean.|Ja, ich weiß, was du meinst.|Yes, I know what you mean.|Verb last after "was"
+Hast du schon gegessen?|phr|||Have you eaten yet?|Hast du schon gegessen? Ich koche.|Have you eaten yet? I'm cooking.|
+Wie bitte?|phr|||Sorry? / Pardon?|Wie bitte? Kannst du das wiederholen?|Sorry? Can you repeat that?|
+Ich melde mich.|phr|||I'll get back to you.|Ich melde mich morgen bei dir.|I'll get back to you tomorrow.|
+Meld dich!|phr|||Get in touch!|Meld dich, wenn du Zeit hast!|Get in touch when you have time!|
+Bin dabei!|phr|||I'm in!|Grillen am Sonntag? Bin dabei!|Barbecue on Sunday? I'm in!|Chat drops "ich": (Ich) bin dabei
+Schade!|phr|||What a pity!|Schade, vielleicht nächstes Mal!|Too bad, maybe next time!|
+Herzlichen Glückwunsch!|phr|||Congratulations!|Herzlichen Glückwunsch zur Prüfung!|Congratulations on passing the exam!|
+Na, wie läuft's?|phr|||So, how's it going?|Na, wie läuft's mit dem neuen Job?|So, how's the new job going?|
+Was ist los?|phr|||What's up? / What's wrong?|Was ist los? Alles okay?|What's wrong? Everything OK?|
+Nicht schlecht!|phr|||Not bad!|Nicht schlecht, das hast du gut gemacht!|Not bad, you did that well!|
+Ich hab grad viel zu tun.|phr|||I'm busy right now.|Sorry, ich hab grad viel zu tun.|Sorry, I'm busy right now.|grad = gerade
+Das ist mir zu viel.|phr|||That's too much for me.|Ehrlich, das ist mir zu viel.|Honestly, that's too much for me.|
+Wie du willst.|phr|||As you like.|Kino oder Pizza? Wie du willst!|Movies or pizza? As you like!|
+Ich auch!|phr|||Me too!|Ich hab Hunger. – Ich auch!|I'm hungry. – Me too!|
+Ich auch nicht.|phr|||Me neither.|Ich hab keine Zeit. – Ich auch nicht.|I don't have time. – Me neither.|

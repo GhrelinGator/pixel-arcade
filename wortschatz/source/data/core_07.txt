@@ -1,0 +1,216 @@
+# headword|pos|gender|plural|English|example|example (English)|note
+Bezirk|n|m|Bezirke|district|Er wohnt im dritten Bezirk.|He lives in the third district.|
+aus·sprechen|v|||pronounce; express|Wie spricht man das aus?|How do you pronounce that?|spricht aus · sprach aus · ausgesprochen
+kennen·lernen|v|||get to know, meet|Wo habt ihr euch kennengelernt?|Where did you meet?|
+Baum|n|m|Bäume|tree|Der Baum ist sehr alt.|The tree is very old.|
+bedeutend|adj|||significant, important|ein bedeutender Philosoph|an important philosopher|
+künftig|adj|||future; in future|künftige Generationen|future generations|
+teil·nehmen|v|||take part, participate|Ich nehme am Kurs teil.|I'm taking part in the course.|nimmt teil · nahm teil · teilgenommen. "teilnehmen an" + Dat
+durch·setzen|v|||enforce, push through; sich durchsetzen = prevail|Er setzt sich immer durch.|He always gets his way.|
+tausend|num|||thousand|Das kostet tausend Euro.|That costs a thousand euros.|
+schmecken|v|||taste|Das schmeckt gut!|That tastes good!|"Schmeckt's?" = Do you like it?
+Geschlecht|n|n|Geschlechter|sex, gender; family, lineage|Das Geschlecht spielt keine Rolle.|Gender doesn't matter.|
+fremd|adj|||foreign, strange, unfamiliar|Ich bin hier fremd.|I'm a stranger here.|
+empfangen|v|||receive|Wir empfangen die Gäste.|We're receiving the guests.|empfängt · empfing · empfangen
+vor·liegen|v|||be available, exist|Die Ergebnisse liegen vor.|The results are in.|lag vor · vorgelegen. Formal
+ernsthaft|adj|||serious(ly)|Meinst du das ernsthaft?|Do you seriously mean that?|
+Umwelt|n|f|–|environment|Wir müssen die Umwelt schützen.|We have to protect the environment.|
+Regen|n|m|–|rain|Es kommt Regen.|Rain is coming.|
+still|adj|||quiet, still|Sei still!|Be quiet!|
+Eigenschaft|n|f|Eigenschaften|quality, property, characteristic|Das ist eine gute Eigenschaft.|That's a good quality.|
+konzentrieren|v|||sich konzentrieren = concentrate|Ich kann mich nicht konzentrieren.|I can't concentrate.|
+brennen|v|||burn|Das Haus brennt!|The house is on fire!|brannte · gebrannt
+angenehm|adj|||pleasant|Sehr angenehm!|Pleased to meet you!|
+Hose|n|f|Hosen|trousers, pants|Die Hose ist zu lang.|The trousers are too long.|
+beliebt|adj|||popular|Das Café ist sehr beliebt.|The café is very popular.|
+momentan|adv|||at the moment|Momentan habe ich viel zu tun.|I have a lot to do at the moment.|
+äußerst|adv|||extremely|Das ist äußerst wichtig.|That's extremely important.|
+Umgang|n|m|–|dealing(s), handling; contact|der Umgang mit Kindern|dealing with children|
+Übersetzung|n|f|Übersetzungen|translation|Die Übersetzung ist gut.|The translation is good.|
+Pflicht|n|f|Pflichten|duty, obligation|Das ist deine Pflicht.|That's your duty.|Kant: aus Pflicht handeln = act from duty
+verstecken|v|||hide|Wo hast du das versteckt?|Where did you hide that?|
+Meister|n|m|Meister|master; champion|Er ist deutscher Meister.|He's the German champion.|
+probieren|v|||try, taste|Probier mal!|Try it!|
+dunkel|adj|||dark|Es ist schon dunkel.|It's already dark.|With an ending: dunkle
+überprüfen|v|||check, verify|Bitte überprüfen Sie die Angaben.|Please check the information.|
+Realität|n|f|Realitäten|reality|Das ist die Realität.|That's reality.|
+Leser|n|m|Leser|reader|Liebe Leser, …|Dear readers, …|
+Angriff|n|m|Angriffe|attack|Der Angriff kam in der Nacht.|The attack came at night.|
+ansonsten|adv|||otherwise|Ansonsten ist alles gut.|Otherwise everything is fine.|
+bislang|adv|||so far|Bislang gibt es keine Antwort.|So far there's no answer.|
+Respekt|n|m|–|respect|Er hat keinen Respekt.|He has no respect.|
+Held|n|m|Helden|hero|Er ist mein Held.|He's my hero.|Weak noun
+freiwillig|adj|||voluntary|Die Teilnahme ist freiwillig.|Participation is voluntary.|
+extrem|adj|||extreme(ly)|Es ist extrem heiß.|It's extremely hot.|
+hundert|num|||hundred|Das kostet hundert Euro.|That costs a hundred euros.|
+Verständnis|n|n|–|understanding|Danke für Ihr Verständnis.|Thank you for your understanding.|
+packen|v|||pack; grab; manage|Ich muss noch packen.|I still have to pack.|
+an·sprechen|v|||address, speak to; appeal to|Ein Fremder sprach mich an.|A stranger spoke to me.|spricht an · sprach an · angesprochen
+schießen|v|||shoot|Er schießt ein Tor.|He scores a goal.|schoss · geschossen
+lügen|v|||lie (tell lies)|Du lügst!|You're lying!|log · gelogen. die Lüge = lie
+äußern|v|||express, voice|Er äußert seine Meinung.|He expresses his opinion.|die Äußerung = remark
+trauen|v|||trust; sich trauen = dare|Ich traue ihm nicht.|I don't trust him.|+ Dat
+bunt|adj|||colorful|Das Bild ist sehr bunt.|The picture is very colorful.|
+Erkenntnis|n|f|Erkenntnisse|insight, finding; (philosophy) cognition|neue wissenschaftliche Erkenntnisse|new scientific findings|Feminine despite -nis
+an·wenden|v|||apply, use|Wende die Regel an!|Apply the rule!|wandte an · angewandt (also: wendete an · angewendet)
+lehren|v|||teach|Sie lehrt an der Universität.|She teaches at the university.|
+damalig|adj|||then, of that time|der damalige Präsident|the president at that time|
+Argument|n|n|Argumente|argument (reason)|Das ist ein gutes Argument.|That's a good argument.|A quarrel is "der Streit"
+menschlich|adj|||human; humane|Das ist menschlich.|That's only human.|
+Zweck|n|m|Zwecke|purpose|Zu welchem Zweck?|For what purpose?|
+mächtig|adj|||powerful, mighty|ein mächtiger König|a powerful king|
+beeinflussen|v|||influence|Das beeinflusst meine Entscheidung.|That influences my decision.|
+andererseits|adv|||on the other hand|Einerseits ja, andererseits nein.|On the one hand yes, on the other hand no.|
+weshalb|adv|||why; which is why|Weshalb fragst du?|Why do you ask?|
+Zeitschrift|n|f|Zeitschriften|magazine, journal|Ich lese eine Zeitschrift.|I'm reading a magazine.|
+Handlung|n|f|Handlungen|action, act; plot|Die Handlung des Romans ist spannend.|The plot of the novel is exciting.|
+Garten|n|m|Gärten|garden|Die Kinder spielen im Garten.|The children are playing in the garden.|
+Gewicht|n|n|Gewichte|weight|Das hat kein Gewicht.|That carries no weight.|
+ergänzen|v|||add to, supplement, complete|Ich möchte etwas ergänzen.|I'd like to add something.|
+Gold|n|n|–|gold|Der Ring ist aus Gold.|The ring is made of gold.|
+mit·nehmen|v|||take along|Nimm einen Schirm mit!|Take an umbrella!|nimmt mit · nahm mit · mitgenommen. "zum Mitnehmen" = to go
+Aspekt|n|m|Aspekte|aspect|ein wichtiger Aspekt|an important aspect|
+unterhalten|v|||entertain; sich unterhalten = talk, chat|Wir haben uns lange unterhalten.|We talked for a long time.|unterhält · unterhielt · unterhalten
+Tisch|n|m|Tische|table|Das Essen steht auf dem Tisch.|The food is on the table.|
+erwachsen|adj|||grown-up, adult|Die Kinder sind schon erwachsen.|The children are already grown up.|der/die Erwachsene = adult
+Wein|n|m|Weine|wine|Ein Glas Rotwein, bitte.|A glass of red wine, please.|
+Flasche|n|f|Flaschen|bottle|eine Flasche Wasser|a bottle of water|
+zuständig|adj|||responsible, in charge|Wer ist dafür zuständig?|Who's in charge of that?|
+Verbot|n|n|Verbote|ban, prohibition|Hier gilt ein Rauchverbot.|There's a smoking ban here.|
+Ansatz|n|m|Ansätze|approach; starting point|Das ist ein neuer Ansatz.|That's a new approach.|Academic core word
+Besitz|n|m|–|possession, property|Das ist in meinem Besitz.|That's in my possession.|
+Himmel|n|m|Himmel|sky; heaven|Der Himmel ist blau.|The sky is blue.|
+Ruf|n|m|Rufe|reputation; call|Er hat einen guten Ruf.|He has a good reputation.|
+daneben|adv|||next to it; besides|Das Haus daneben ist neu.|The house next to it is new.|
+desto|adv|||je … desto = the … the|Je früher, desto besser.|The earlier, the better.|
+stattdessen|adv|||instead|Ich bleibe stattdessen hier.|I'll stay here instead.|
+Haar|n|n|Haare|hair|Sie hat lange Haare.|She has long hair.|
+fern|adj|||far, distant|in ferner Zukunft|in the distant future|fernsehen = watch TV
+trocken|adj|||dry|Die Wäsche ist trocken.|The laundry is dry.|
+streng|adj|||strict|Der Lehrer ist streng.|The teacher is strict.|
+zufällig|adj|||by chance, random|Wir haben uns zufällig getroffen.|We met by chance.|der Zufall = chance, coincidence
+Vorbereitung|n|f|Vorbereitungen|preparation|Die Vorbereitung dauert lange.|The preparation takes a long time.|
+Faktor|n|m|Faktoren|factor|ein wichtiger Faktor|an important factor|
+leise|adj|||quiet, soft (sound)|Sprich bitte leise.|Please speak quietly.|
+prägen|v|||shape, mark; coin|Die Zeit hat ihn geprägt.|That time shaped him.|
+hell|adj|||bright, light|Das Zimmer ist hell.|The room is bright.|
+träumen|v|||dream|Ich träume von einem Haus am Meer.|I dream of a house by the sea.|
+seltsam|adj|||strange, odd|Das ist seltsam.|That's strange.|
+befreien|v|||free, liberate|Sie haben die Gefangenen befreit.|They freed the prisoners.|
+Brief|n|m|Briefe|letter|Ich schreibe einen Brief.|I'm writing a letter.|
+aus·führen|v|||carry out, execute; explain|Er führt den Plan aus.|He's carrying out the plan.|
+Gegenteil|n|n|–|opposite|Im Gegenteil!|On the contrary!|
+gemäß|prep|||according to, in accordance with|gemäß § 3|in accordance with section 3|+ Dat. Formal
+nachts|adv|||at night|Ich arbeite oft nachts.|I often work at night.|
+gegenseitig|adj|||mutual(ly)|Wir helfen uns gegenseitig.|We help each other.|
+stehlen|v|||steal|Mein Fahrrad wurde gestohlen.|My bike was stolen.|stiehlt · stahl · gestohlen
+Ruhe|n|f|–|peace, quiet, calm|Lass mich in Ruhe!|Leave me alone!|
+endgültig|adj|||final, definitive|Das ist meine endgültige Antwort.|That's my final answer.|
+Fahrrad|n|n|Fahrräder|bicycle|Ich fahre mit dem Fahrrad.|I'm going by bike.|
+Krise|n|f|Krisen|crisis|Die Krise ist vorbei.|The crisis is over.|
+eventuell|adv|||possibly, maybe|Ich komme eventuell später.|I might come later.|False friend: not "eventually" (= schließlich). Spanish: eventual = possible
+Landschaft|n|f|Landschaften|landscape, scenery|Die Landschaft ist wunderschön.|The scenery is beautiful.|
+kündigen|v|||quit; cancel; give notice|Sie hat ihren Job gekündigt.|She quit her job.|
+Schwierigkeit|n|f|Schwierigkeiten|difficulty|Er hat Schwierigkeiten mit Mathe.|He has difficulties with math.|
+Niveau|n|n|Niveaus|level, standard|Das Niveau ist sehr hoch.|The level is very high.|
+ab·lehnen|v|||reject, decline|Sie hat das Angebot abgelehnt.|She declined the offer.|
+unterrichten|v|||teach|Er unterrichtet Deutsch.|He teaches German.|der Unterricht = lessons
+erfassen|v|||grasp; record, capture|Die Daten werden erfasst.|The data is recorded.|
+erzeugen|v|||produce, generate|Das erzeugt Energie.|That generates energy.|
+kehren|v|||sweep; turn|Er kehrte nach Hause zurück.|He returned home.|"zurückkehren" = return
+räumen|v|||clear, tidy|Räum dein Zimmer auf!|Tidy up your room!|
+hervor|adv|||out, forth|Daraus geht hervor, dass …|It follows from this that …|"hervorgehen aus" = emerge from, follow from
+nahezu|adv|||almost, nearly|nahezu alle|almost all|Formal
+stärken|v|||strengthen|Das stärkt das Vertrauen.|That strengthens trust.|
+geheim|adj|||secret|Das ist geheim!|That's a secret!|das Geheimnis = secret
+Vorwurf|n|m|Vorwürfe|accusation, reproach|Er macht mir Vorwürfe.|He blames me.|
+Verletzung|n|f|Verletzungen|injury; violation|Die Verletzung ist nicht schlimm.|The injury isn't serious.|
+bewerten|v|||evaluate, rate|Wie bewertest du das?|How do you rate that?|
+Gemeinschaft|n|f|Gemeinschaften|community|eine starke Gemeinschaft|a strong community|
+Auswirkung|n|f|Auswirkungen|effect, impact|Das hat Auswirkungen auf alle.|That has effects on everyone.|
+Fluss|n|m|Flüsse|river|Der Fluss ist breit.|The river is wide.|Old spelling: Fluß
+Gang|n|m|Gänge|corridor; gear; walk; course (meal)|Das Büro ist am Ende des Gangs.|The office is at the end of the hallway.|"in Gang bringen" = get going
+unterliegen|v|||be subject to; lose (to)|Das unterliegt strengen Regeln.|That's subject to strict rules.|unterlag · unterlegen
+körperlich|adj|||physical|körperliche Arbeit|physical work|
+Blatt|n|n|Blätter|leaf; sheet (of paper)|ein Blatt Papier|a sheet of paper|
+garantieren|v|||guarantee|Ich garantiere dir, das klappt.|I guarantee it'll work.|
+Anlass|n|m|Anlässe|occasion, cause|aus aktuellem Anlass|in light of recent events|
+demnach|adv|||accordingly, according to that|Demnach ist er schuld.|According to that, it's his fault.|Formal
+jemals|adv|||ever|Warst du jemals in Wien?|Have you ever been to Vienna?|
+Philosophie|n|f|Philosophien|philosophy|Sie studiert Philosophie.|She studies philosophy.|
+an·erkennen|v|||recognize, acknowledge|Das muss man anerkennen.|You have to give credit for that.|erkannte an · anerkannt
+fürchten|v|||fear; sich fürchten = be afraid|Ich fürchte, das geht nicht.|I'm afraid that won't work.|
+Sicht|n|f|–|view; visibility|aus meiner Sicht|from my point of view|
+malen|v|||paint|Sie malt ein Bild.|She's painting a picture.|
+Wechsel|n|m|Wechsel|change, switch; exchange|ein Wechsel der Strategie|a change of strategy|
+Geschmack|n|m|–|taste|Das ist Geschmackssache.|That's a matter of taste.|
+Arbeitgeber|n|m|Arbeitgeber|employer|Mein Arbeitgeber zahlt gut.|My employer pays well.|der Arbeitnehmer = employee
+grüßen|v|||greet, say hello|Grüß deine Eltern von mir!|Say hello to your parents for me!|Chat: lg = liebe Grüße
+geistig|adj|||mental, intellectual, spiritual|geistige Arbeit|intellectual work|
+widmen|v|||dedicate; sich widmen = devote oneself to|Er widmet das Buch seiner Frau.|He dedicates the book to his wife.|
+aufmerksam|adj|||attentive|Hör aufmerksam zu!|Listen carefully!|
+Botschaft|n|f|Botschaften|message; embassy|Was ist die Botschaft des Films?|What's the film's message?|
+Schicksal|n|n|Schicksale|fate, destiny|Das ist Schicksal.|That's fate.|
+Urlaub|n|m|Urlaube|vacation, holiday (from work)|Ich habe zwei Wochen Urlaub.|I have two weeks of vacation.|
+Netz|n|n|Netze|net; network; (das Netz) the web|Ich habe kein Netz.|I have no signal.|
+Perspektive|n|f|Perspektiven|perspective|aus einer anderen Perspektive|from another perspective|
+schreien|v|||scream, shout|Warum schreist du?|Why are you shouting?|schrie · geschrien
+berücksichtigen|v|||take into account|Das müssen wir berücksichtigen.|We have to take that into account.|
+wertvoll|adj|||valuable|Das ist sehr wertvoll.|That's very valuable.|
+Verkehr|n|m|–|traffic; transport|Der Verkehr ist schlimm.|The traffic is terrible.|
+übersetzen|v|||translate|Kannst du das übersetzen?|Can you translate that?|
+Konsequenz|n|f|Konsequenzen|consequence|Das hat Konsequenzen.|That has consequences.|konsequent = consistent (false friend)
+Zeitraum|n|m|Zeiträume|period (of time)|in einem Zeitraum von zwei Jahren|over a period of two years|
+Strategie|n|f|Strategien|strategy|Wir brauchen eine neue Strategie.|We need a new strategy.|
+Wille|n|m|–|will|Wo ein Wille ist, ist auch ein Weg.|Where there's a will, there's a way.|des Willens. Schopenhauer: "Die Welt als Wille und Vorstellung"
+an·melden|v|||register, sign up|Ich melde mich für den Kurs an.|I'm signing up for the course.|
+Leid|n|n|–|suffering, sorrow|Es tut mir leid.|I'm sorry.|"leidtun" = be sorry
+Mut|n|m|–|courage|Nur Mut!|Be brave!|
+Urteil|n|n|Urteile|verdict; judgment|Das Urteil ist gefallen.|The verdict has been reached.|Kant: Urteilskraft = (power of) judgment
+Kenntnis|n|f|Kenntnisse|knowledge (of)|Er hat gute Deutschkenntnisse.|He has a good knowledge of German.|"zur Kenntnis nehmen" = take note of
+Gegenstand|n|m|Gegenstände|object; subject (matter)|der Gegenstand der Untersuchung|the subject of the investigation|Kant: Gegenstand = object
+Stellung|n|f|Stellungen|position; stance|Er nimmt Stellung zum Thema.|He comments on the issue.|
+Blume|n|f|Blumen|flower|Ich kaufe Blumen für sie.|I'm buying flowers for her.|
+erwerben|v|||acquire|Sie hat das Haus erworben.|She acquired the house.|erwirbt · erwarb · erworben
+anscheinend|adv|||apparently|Er ist anscheinend krank.|He's apparently sick.|
+spätestens|adv|||at the latest|spätestens morgen|tomorrow at the latest|
+Wand|n|f|Wände|wall|Das Bild hängt an der Wand.|The picture is hanging on the wall.|
+bei·tragen|v|||contribute|Jeder kann etwas beitragen.|Everyone can contribute something.|trägt bei · trug bei · beigetragen. der Beitrag = contribution
+Geburt|n|f|Geburten|birth|seit meiner Geburt|since my birth|
+Vertrauen|n|n|–|trust|Vertrauen ist wichtig.|Trust is important.|
+Absicht|n|f|Absichten|intention|Das war keine Absicht.|That wasn't intentional.|
+Note|n|f|Noten|grade, mark; (musical) note|Ich habe eine gute Note bekommen.|I got a good grade.|
+Arbeiter|n|m|Arbeiter|worker|Die Arbeiter streiken.|The workers are on strike.|
+begegnen|v|||meet, encounter|Ich bin ihm gestern begegnet.|I ran into him yesterday.|ist begegnet. + Dat
+Strecke|n|f|Strecken|route, distance, stretch|Die Strecke ist sehr lang.|The route is very long.|
+beachten|v|||pay attention to, observe|Bitte beachten Sie die Regeln.|Please observe the rules.|
+begeistert|adj|||enthusiastic, thrilled|Ich bin begeistert!|I'm thrilled!|
+beschränken|v|||limit, restrict|Die Zeit ist beschränkt.|Time is limited.|
+einst|adv|||once (long ago)|Hier stand einst eine Burg.|A castle once stood here.|
+womit|adv|||with what; with which|Womit schreibst du?|What are you writing with?|
+an·schließen|v|||connect; sich anschließen = join|Darf ich mich anschließen?|May I join you?|schloss an · angeschlossen
+zurück·kehren|v|||return|Er kehrte nach Hause zurück.|He returned home.|ist zurückgekehrt
+Haushalt|n|m|Haushalte|household; budget|Wer macht den Haushalt?|Who does the housework?|
+Kern|n|m|Kerne|core, nucleus; seed|der Kern des Problems|the core of the problem|
+Gefängnis|n|n|Gefängnisse|prison|Er sitzt im Gefängnis.|He's in prison.|
+Vorbild|n|n|Vorbilder|role model|Sie ist mein Vorbild.|She's my role model.|
+Kauf|n|m|Käufe|purchase|Das war ein guter Kauf.|That was a good buy.|
+Kerl|n|m|Kerle|(colloquial) guy, fellow|Er ist ein netter Kerl.|He's a nice guy.|
+Hass|n|m|–|hatred|Hass ist keine Lösung.|Hatred is no solution.|
+abhängig|adj|||dependent|Das ist abhängig vom Wetter.|That depends on the weather.|"abhängig von" = dependent on
+Augenblick|n|m|Augenblicke|moment|Einen Augenblick, bitte.|One moment, please.|
+Steuer|n|f|Steuern|tax|Wir zahlen viele Steuern.|We pay a lot of taxes.|das Steuer = steering wheel
+mit·teilen|v|||inform, tell|Bitte teilen Sie uns Ihre Adresse mit.|Please let us know your address.|die Mitteilung = notice
+müde|adj|||tired|Ich bin so müde.|I'm so tired.|
+letztlich|adv|||ultimately, in the end|Letztlich ist es deine Entscheidung.|Ultimately it's your decision.|
+ohnehin|adv|||anyway|Das wollte ich ohnehin machen.|I was going to do that anyway.|
+worauf|adv|||on what; what … for|Worauf wartest du?|What are you waiting for?|
+zumal|conj|||especially since|Ich bleibe, zumal es regnet.|I'm staying, especially since it's raining.|Sends the verb to the end
+Haltung|n|f|Haltungen|attitude, stance; posture|eine kritische Haltung|a critical stance|
+fließen|v|||flow|Der Fluss fließt durch die Stadt.|The river flows through the city.|floss · ist geflossen
+Fahrt|n|f|Fahrten|journey, ride, drive|Gute Fahrt!|Have a good trip!|
+Messer|n|n|Messer|knife|Das Messer ist scharf.|The knife is sharp.|
+Alltag|n|m|–|everyday life, daily routine|im Alltag|in everyday life|
+langweilig|adj|||boring|Der Film war langweilig.|The film was boring.|
+ab·nehmen|v|||lose weight; decrease; take off; answer (phone)|Er hat zehn Kilo abgenommen.|He's lost ten kilos.|nimmt ab · nahm ab · abgenommen
+Brot|n|n|Brote|bread|Ich kaufe frisches Brot.|I'm buying fresh bread.|Cognate: bread (d→t)

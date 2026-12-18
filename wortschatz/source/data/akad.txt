@@ -1,0 +1,129 @@
+# Academic core (deck "akad"): the connectives, verbs and nouns of scholarly prose. Same 8 fields.
+insofern|adv|||in this respect; insofar (as)|Insofern hat er recht.|In this respect he's right.|"insofern, als …" = insofar as … (verb last)
+inwiefern|adv|||to what extent, in what way|Inwiefern ist das ein Problem?|To what extent is that a problem?|
+inwieweit|adv|||to what extent|Es bleibt offen, inwieweit das gilt.|It remains open to what extent that holds.|
+hinsichtlich|prep|||with regard to|hinsichtlich der Methode|with regard to the method|+ Gen. Formal
+bezüglich|prep|||concerning, regarding|bezüglich Ihrer Anfrage|regarding your inquiry|+ Gen. bzgl. = bezüglich
+zufolge|prep|||according to|dem Bericht zufolge|according to the report|+ Dat, placed after the noun
+anhand|prep|||on the basis of, using|anhand eines Beispiels|using an example|+ Gen
+angesichts|prep|||in view of, given|angesichts der Lage|in view of the situation|+ Gen
+mittels|prep|||by means of|mittels einer Analyse|by means of an analysis|+ Gen
+seitens|prep|||on the part of|seitens der Regierung|on the part of the government|+ Gen
+infolge|prep|||as a result of|infolge des Krieges|as a result of the war|+ Gen
+folglich|adv|||consequently|Folglich ist die These falsch.|Consequently, the thesis is false.|Verb comes right after it
+infolgedessen|adv|||as a result|Infolgedessen stiegen die Preise.|As a result, prices rose.|
+demzufolge|adv|||accordingly, consequently|Demzufolge muss man unterscheiden.|Accordingly, one has to distinguish.|
+dementsprechend|adv|||accordingly|Er hat dementsprechend gehandelt.|He acted accordingly.|
+ferner|adv|||furthermore|Ferner ist zu beachten, dass …|Furthermore, it should be noted that …|
+überdies|adv|||moreover|Überdies fehlen die Daten.|Moreover, the data is missing.|
+darüber hinaus|adv|||beyond that, moreover|Darüber hinaus gibt es ein zweites Problem.|Moreover, there's a second problem.|
+wohingegen|conj|||whereas|Er liest viel, wohingegen sie schreibt.|He reads a lot, whereas she writes.|Sends the verb to the end
+indessen|adv|||meanwhile; however|Die Frage bleibt indessen offen.|The question, however, remains open.|Formal, literary
+gleichwohl|adv|||nevertheless|Gleichwohl ist die Kritik berechtigt.|Nevertheless, the criticism is justified.|
+weitgehend|adv|||largely, to a large extent|Die Forschung ist weitgehend einig.|Researchers largely agree.|
+prinzipiell|adv|||in principle|Prinzipiell ist das möglich.|In principle that's possible.|
+keineswegs|adv|||by no means|Das ist keineswegs sicher.|That's by no means certain.|
+keinesfalls|adv|||under no circumstances|Das darf keinesfalls passieren.|That must under no circumstances happen.|
+womöglich|adv|||possibly, perhaps|Womöglich irrt er sich.|He may be mistaken.|
+schlechthin|adv|||par excellence; absolutely|das Böse schlechthin|evil as such|Placed after its noun
+an sich|adv|||in itself, as such|Das Problem an sich ist einfach.|The problem as such is simple.|Kant: das Ding an sich = the thing in itself
+einerseits|adv|||on the one hand|Einerseits ist es teuer, andererseits gut.|On the one hand it's expensive, on the other it's good.|
+beziehungsweise|conj|||or; respectively|zwei beziehungsweise drei Tage|two or three days, respectively|bzw. = beziehungsweise
+sofern|conj|||provided that, if|Sofern nichts dagegen spricht, …|Provided nothing speaks against it, …|Sends the verb to the end
+je nachdem|conj|||depending on|je nachdem, wie man es liest|depending on how you read it|
+derart|adv|||so, to such an extent|Er war derart müde, dass er einschlief.|He was so tired that he fell asleep.|"derart …, dass" = so … that
+derartig|adj|||such, of this kind|Derartige Fragen sind schwer.|Questions of this kind are hard.|
+worin|adv|||in what, in which|Worin besteht der Unterschied?|What does the difference consist in?|
+wodurch|adv|||through what, whereby|wodurch sich ein Problem ergibt|which gives rise to a problem|
+wonach|adv|||according to which; after what|die These, wonach alles Wert hat|the thesis according to which everything has value|
+ebenda|adv|||in the same place, ibid.|ebenda, S. 12|ibid., p. 12|ebd. = ebenda
+zunächst einmal|adv|||first of all|Zunächst einmal muss man fragen, …|First of all, one must ask …|
+erörtern|v|||discuss (in depth)|Im zweiten Kapitel wird die Frage erörtert.|The question is discussed in the second chapter.|
+thematisieren|v|||make a topic of, address|Der Text thematisiert die Arbeit.|The text addresses labor.|
+analysieren|v|||analyze|Wir analysieren die Wertform.|We analyze the value form.|
+widerlegen|v|||refute|Er widerlegt die These.|He refutes the thesis.|
+voraus·setzen|v|||presuppose, require|Das setzt Vertrauen voraus.|That presupposes trust.|die Voraussetzung = precondition
+folgern|v|||conclude, infer|Daraus folgert er, dass …|From this he concludes that …|
+ab·leiten|v|||derive, deduce|Die Kategorien werden aus dem Urteil abgeleitet.|The categories are derived from judgment.|
+hervor·gehen|v|||emerge, follow (from)|Daraus geht hervor, dass …|It follows from this that …|ging hervor · ist hervorgegangen
+beruhen|v|||beruhen auf = be based on, rest on|Die Theorie beruht auf drei Annahmen.|The theory rests on three assumptions.|
+basieren|v|||basieren auf = be based on|Der Film basiert auf einem Roman.|The film is based on a novel.|
+bedingen|v|||cause, determine; require|Das eine bedingt das andere.|One determines the other.|bedingt = conditional; due to
+hervor·bringen|v|||produce, bring forth|Die Arbeit bringt Werte hervor.|Labor produces values.|brachte hervor · hervorgebracht
+auf·fassen|v|||understand, interpret|Wie ist dieser Satz aufzufassen?|How is this sentence to be understood?|die Auffassung = view, conception
+deuten|v|||interpret; point|Wie deutest du das?|How do you interpret that?|die Deutung = interpretation
+aus·legen|v|||interpret; lay out|Man kann das Gesetz verschieden auslegen.|The law can be interpreted in different ways.|die Auslegung = interpretation
+interpretieren|v|||interpret|Wie interpretieren Sie den Text?|How do you interpret the text?|
+zusammen·fassen|v|||summarize|Ich fasse kurz zusammen.|Let me briefly summarize.|die Zusammenfassung = summary
+erläutern|v|||explain, elucidate|Er erläutert den Begriff.|He explains the concept.|
+verdeutlichen|v|||clarify, illustrate|Ein Beispiel soll das verdeutlichen.|An example will illustrate this.|
+hervor·heben|v|||emphasize, highlight|Er hebt zwei Punkte hervor.|He highlights two points.|hob hervor · hervorgehoben
+bestreiten|v|||dispute, deny|Das bestreitet niemand.|Nobody disputes that.|bestritt · bestritten
+ein·räumen|v|||concede, admit|Er räumt ein, dass das Beispiel schwach ist.|He concedes that the example is weak.|
+widersprechen|v|||contradict|Das widerspricht der These.|That contradicts the thesis.|widerspricht · widersprach · widersprochen. + Dat
+auf·zeigen|v|||show, demonstrate|Die Studie zeigt auf, wie …|The study shows how …|
+nach·weisen|v|||prove, demonstrate|Das lässt sich nicht nachweisen.|That can't be proven.|wies nach · nachgewiesen
+an·führen|v|||cite, put forward; lead|Er führt drei Gründe an.|He puts forward three reasons.|
+verwerten|v|||use, exploit; (Marx) valorize|Das Kapital muss sich verwerten.|Capital must valorize itself.|die Verwertung = valorization
+sich verhalten|v|||behave; (sich verhalten zu) relate to|Wie verhält sich A zu B?|How does A relate to B?|verhielt · verhalten. das Verhältnis = relation
+Annahme|n|f|Annahmen|assumption; acceptance|Die Annahme ist falsch.|The assumption is false.|
+Behauptung|n|f|Behauptungen|claim, assertion|Das ist eine bloße Behauptung.|That's a mere assertion.|
+Begründung|n|f|Begründungen|justification, reasoning|Die Begründung fehlt.|The justification is missing.|
+Folgerung|n|f|Folgerungen|conclusion, inference|eine logische Folgerung|a logical conclusion|
+Schlussfolgerung|n|f|Schlussfolgerungen|conclusion|Welche Schlussfolgerung ziehst du?|What conclusion do you draw?|
+Hypothese|n|f|Hypothesen|hypothesis|Die Hypothese wurde bestätigt.|The hypothesis was confirmed.|
+These|n|f|Thesen|thesis, claim|Seine These ist umstritten.|His thesis is controversial.|
+Hinsicht|n|f|Hinsichten|respect, regard|in dieser Hinsicht|in this respect|"in Hinsicht auf" = with regard to
+Merkmal|n|n|Merkmale|feature, characteristic|Das ist ein typisches Merkmal.|That's a typical feature.|
+Phänomen|n|n|Phänomene|phenomenon|ein gesellschaftliches Phänomen|a social phenomenon|
+Interpretation|n|f|Interpretationen|interpretation|Das ist eine mögliche Interpretation.|That's one possible interpretation.|
+Kontext|n|m|Kontexte|context|im historischen Kontext|in historical context|
+Definition|n|f|Definitionen|definition|Gib mir eine Definition!|Give me a definition!|
+Abschnitt|n|m|Abschnitte|section, passage|im dritten Abschnitt|in the third section|
+Absatz|n|m|Absätze|paragraph|Lies den ersten Absatz.|Read the first paragraph.|
+Anmerkung|n|f|Anmerkungen|note, annotation|Siehe Anmerkung 3.|See note 3.|Anm. = Anmerkung
+Fußnote|n|f|Fußnoten|footnote|Die Quelle steht in der Fußnote.|The source is in the footnote.|
+Zeile|n|f|Zeilen|line (of text)|in der vierten Zeile|in the fourth line|
+Exemplar|n|n|Exemplare|copy (of a book); specimen|ein Exemplar der Erstausgabe|a copy of the first edition|
+Fassung|n|f|Fassungen|version (of a text); composure|die erste Fassung des Textes|the first version of the text|
+Herausgeber|n|m|Herausgeber|editor (of a volume)|Der Herausgeber hat Anmerkungen ergänzt.|The editor added notes.|Hrsg. = Herausgeber
+Auffassung|n|f|Auffassungen|view, conception|Nach Auffassung des Autors …|In the author's view …|
+Ausgangspunkt|n|m|Ausgangspunkte|starting point|der Ausgangspunkt der Analyse|the starting point of the analysis|
+Fragestellung|n|f|Fragestellungen|question, research question|Die Fragestellung ist klar.|The question being asked is clear.|
+Untersuchungsgegenstand|n|m|Untersuchungsgegenstände|object of study|Der Untersuchungsgegenstand ist die Ware.|The object of study is the commodity.|
+Zusammenfassung|n|f|Zusammenfassungen|summary|Hier ist eine kurze Zusammenfassung.|Here's a short summary.|
+Abhängigkeit|n|f|Abhängigkeiten|dependence|die Abhängigkeit vom Markt|dependence on the market|
+Entstehung|n|f|Entstehungen|origin, emergence|die Entstehung des Kapitalismus|the emergence of capitalism|
+Ursprung|n|m|Ursprünge|origin|der Ursprung des Wortes|the origin of the word|
+Gestalt|n|f|Gestalten|form, shape; figure|in Gestalt von Geld|in the form of money|
+Tendenz|n|f|Tendenzen|tendency, trend|eine steigende Tendenz|a rising tendency|
+Vorgang|n|m|Vorgänge|process, procedure|ein komplexer Vorgang|a complex process|
+Verlauf|n|m|Verläufe|course (of events)|im Verlauf der Geschichte|in the course of history|
+Gegenwart|n|f|–|present (time); presence|in der Gegenwart|in the present|
+Wirklichkeit|n|f|Wirklichkeiten|reality, actuality|Theorie und Wirklichkeit|theory and reality|Hegel: "Was vernünftig ist, das ist wirklich"
+Notwendigkeit|n|f|Notwendigkeiten|necessity|aus Notwendigkeit|out of necessity|
+Bestandteil|n|m|Bestandteile|component, part|ein wesentlicher Bestandteil|an essential component|
+Grundsatz|n|m|Grundsätze|principle|ein moralischer Grundsatz|a moral principle|
+Kriterium|n|n|Kriterien|criterion|nach welchen Kriterien?|by which criteria?|
+Widerspruch|n|m|Widersprüche|contradiction|ein Widerspruch in sich|a contradiction in terms|Hegel and Marx: Widerspruch drives development
+objektiv|adj|||objective|eine objektive Darstellung|an objective account|
+subjektiv|adj|||subjective|Das ist rein subjektiv.|That's purely subjective.|
+abstrakt|adj|||abstract|abstrakt menschliche Arbeit|abstract human labor|Marx, Kapital ch. 1
+empirisch|adj|||empirical|empirische Daten|empirical data|
+formal|adj|||formal|aus formalen Gründen|for formal reasons|
+inhaltlich|adj|||in terms of content|inhaltlich richtig|correct in terms of content|
+eigentümlich|adj|||peculiar, characteristic|eine eigentümliche Form|a peculiar form|Marx: "eigentümlich" = specific to
+angemessen|adj|||appropriate, adequate|eine angemessene Antwort|an appropriate answer|
+fraglich|adj|||questionable, in question|Es ist fraglich, ob …|It's questionable whether …|
+umstritten|adj|||controversial, disputed|Die These ist umstritten.|The thesis is disputed.|
+einschlägig|adj|||relevant, pertinent|die einschlägige Literatur|the relevant literature|
+maßgeblich|adj|||decisive, significant|Er war maßgeblich beteiligt.|He played a decisive role.|
+ausschließlich|adv|||exclusively|ausschließlich für Studierende|exclusively for students|
+jeweilig|adj|||respective|die jeweilige Situation|the respective situation|
+wechselseitig|adj|||mutual, reciprocal|eine wechselseitige Beziehung|a reciprocal relationship|
+selbstständig|adj|||independent; self-employed|Er arbeitet selbstständig.|He works independently.|
+zweifellos|adv|||undoubtedly|Das ist zweifellos richtig.|That's undoubtedly right.|
+zuweilen|adv|||at times, occasionally|Zuweilen irrt sich auch Kant.|At times even Kant errs.|Literary
+gewissermaßen|adv|||so to speak, to some extent|Das ist gewissermaßen der Kern.|That's the core, so to speak.|
+vornehmlich|adv|||chiefly, mainly|vornehmlich im 19. Jahrhundert|chiefly in the 19th century|Formal
+mithin|adv|||consequently, therefore|Mithin ist der Wert gesellschaftlich.|Value is therefore social.|Formal; common in older texts

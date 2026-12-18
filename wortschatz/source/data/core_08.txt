@@ -1,0 +1,310 @@
+# headword|pos|gender|plural|English|example|example (English)|note
+einfach|adj|||simple, easy; simply|Das ist ganz einfach.|That's quite simple.|
+also|adv|||so, therefore; well|Also, was machen wir?|So, what are we doing?|False friend: not "also" (= auch)
+Ziel|n|n|Ziele|goal, aim; destination|Was ist dein Ziel?|What's your goal?|
+Hotel|n|n|Hotels|hotel|Das Hotel ist im Zentrum.|The hotel is in the center.|
+Tor|n|n|Tore|goal (sports); gate|Er hat ein Tor geschossen.|He scored a goal.|
+russisch|adj|||Russian|Sie liest russische Literatur.|She reads Russian literature.|
+buchen|v|||book|Ich buche einen Flug.|I'm booking a flight.|
+Dame|n|f|Damen|lady|Meine Damen und Herren!|Ladies and gentlemen!|
+okay|int|||okay|Okay, bis morgen!|Okay, see you tomorrow!|
+Kommentar|n|m|Kommentare|comment, commentary|Kein Kommentar!|No comment!|
+bloß|adv|||only, merely; (particle) on earth|Was hast du bloß gemacht?|What on earth have you done?|
+Insel|n|f|Inseln|island|Wir machen Urlaub auf einer Insel.|We're vacationing on an island.|
+Kilometer|n|m|Kilometer|kilometer|Es sind nur zwei Kilometer.|It's only two kilometers.|
+Kamera|n|f|Kameras|camera|Die Kamera ist neu.|The camera is new.|
+ach|int|||oh; ah|Ach so!|Oh, I see!|
+Polizist|n|m|Polizisten|police officer|Der Polizist hilft uns.|The police officer is helping us.|Weak noun
+Party|n|f|Partys|party (celebration)|Kommst du zur Party?|Are you coming to the party?|A political party is "die Partei"
+Auftrag|n|m|Aufträge|order, assignment|Ich habe einen neuen Auftrag.|I have a new assignment.|"im Auftrag" (i. A.) = on behalf of
+naja|int|||well …|Naja, mal sehen.|Well, we'll see.|
+Bad|n|n|Bäder|bathroom; bath|Das Bad ist oben.|The bathroom is upstairs.|
+großartig|adj|||great, magnificent|Das ist eine großartige Idee!|That's a great idea!|
+Reis|n|m|–|rice|Ich koche Reis.|I'm cooking rice.|die Reise = trip
+Büro|n|n|Büros|office|Ich bin noch im Büro.|I'm still at the office.|
+Baby|n|n|Babys|baby|Das Baby schläft.|The baby is sleeping.|
+schade|adj|||a pity, too bad|Schade, dass du nicht kommst.|Too bad you're not coming.|
+Kategorie|n|f|Kategorien|category|In welche Kategorie gehört das?|Which category does that belong in?|
+Kaiser|n|m|Kaiser|emperor|Der Kaiser regierte lange.|The emperor ruled for a long time.|
+verlaufen|v|||go, run (of events); sich verlaufen = get lost|Wie ist das Gespräch verlaufen?|How did the conversation go?|verläuft · verlief · verlaufen
+Bürgermeister|n|m|Bürgermeister|mayor|Der Bürgermeister eröffnet das Fest.|The mayor opens the festival.|
+Sendung|n|f|Sendungen|broadcast, program; shipment|Die Sendung beginnt um acht.|The show starts at eight.|
+Experte|n|m|Experten|expert|Er ist Experte für Kant.|He's an expert on Kant.|Weak noun
+Bekannte|n|m/f|Bekannten|acquaintance|Sie ist eine Bekannte von mir.|She's an acquaintance of mine.|Adjective noun: ein Bekannter, eine Bekannte
+irgendein|pron|||some, any (at all)|Gib mir irgendein Buch.|Give me any book.|
+Tipp|n|m|Tipps|tip, hint|Danke für den Tipp!|Thanks for the tip!|
+Leiter|n|m|Leiter|head, manager, leader|Er ist der Leiter des Projekts.|He's the head of the project.|die Leiter = ladder
+Antrag|n|m|Anträge|application; motion|Ich stelle einen Antrag.|I'm submitting an application.|
+Tätigkeit|n|f|Tätigkeiten|activity, occupation|Was ist Ihre Tätigkeit?|What's your occupation?|
+produzieren|v|||produce|Die Firma produziert Autos.|The company produces cars.|
+traditionell|adj|||traditional|Das ist ein traditionelles Gericht.|That's a traditional dish.|
+Strom|n|m|Ströme|electricity; current; stream|Der Strom ist weg.|The power is out.|
+bisherig|adj|||previous, existing|Die bisherigen Ergebnisse sind gut.|The results so far are good.|
+Standort|n|m|Standorte|location, site|Die Firma hat drei Standorte.|The company has three sites.|
+zentral|adj|||central|Das Hotel liegt zentral.|The hotel is centrally located.|
+rechtlich|adj|||legal|aus rechtlichen Gründen|for legal reasons|
+Verwendung|n|f|Verwendungen|use|Die Verwendung von Daten ist geregelt.|The use of data is regulated.|
+Fahrer|n|m|Fahrer|driver|Der Fahrer wartet.|The driver is waiting.|
+katholisch|adj|||Catholic|eine katholische Kirche|a Catholic church|
+Daten|n|pl||data|Die Daten sind sicher.|The data is secure.|Plural; singular "das Datum" = date
+Verkauf|n|m|Verkäufe|sale|Das Haus steht zum Verkauf.|The house is for sale.|
+Karriere|n|f|Karrieren|career|Sie macht Karriere.|She's building a career.|
+Stiftung|n|f|Stiftungen|foundation (institution)|Die Stiftung fördert Kunst.|The foundation supports art.|
+Lauf|n|m|Läufe|run; course|im Laufe der Zeit|in the course of time|"im Laufe" = in the course of
+regional|adj|||regional|Ich kaufe regionale Produkte.|I buy regional products.|
+besetzen|v|||occupy|Der Platz ist besetzt.|The seat is taken.|
+automatisch|adj|||automatic(ally)|Das geht automatisch.|That happens automatically.|
+Journalist|n|m|Journalisten|journalist|Der Journalist stellt Fragen.|The journalist asks questions.|Weak noun
+wenden|v|||turn; sich wenden an = turn to (for help)|Wenden Sie sich an die Polizei.|Contact the police.|
+Analyse|n|f|Analysen|analysis|Die Analyse zeigt das deutlich.|The analysis shows that clearly.|
+blöd|adj|||stupid, silly|Das ist echt blöd.|That's really stupid.|
+raten|v|||guess; advise|Rate mal!|Guess!|rät · riet · geraten. der Rat = advice
+christlich|adj|||Christian|christliche Werte|Christian values|
+Radio|n|n|Radios|radio|Ich höre Radio.|I'm listening to the radio.|
+demokratisch|adj|||democratic|eine demokratische Wahl|a democratic election|
+überzeugt|adj|||convinced|Ich bin davon überzeugt.|I'm convinced of it.|
+Computer|n|m|Computer|computer|Mein Computer ist langsam.|My computer is slow.|
+Vorsitzende|n|m/f|Vorsitzenden|chair(person)|Sie ist die Vorsitzende der Partei.|She's the party chair.|Adjective noun: der/die Vorsitzende
+mehrfach|adv|||repeatedly, several times|Ich habe mehrfach angerufen.|I called several times.|
+alternativ|adj|||alternative(ly)|Das ist eine alternative Lösung.|That's an alternative solution.|
+weiblich|adj|||female, feminine|Die meisten Wörter auf -ung sind weiblich.|Most words in -ung are feminine.|
+Sammlung|n|f|Sammlungen|collection|eine Sammlung von Briefen|a collection of letters|
+steuern|v|||steer, control|Wer steuert das Schiff?|Who's steering the ship?|
+medizinisch|adj|||medical|Er braucht medizinische Hilfe.|He needs medical help.|
+westlich|adj|||western; west of|Das Dorf liegt westlich von Berlin.|The village lies west of Berlin.|
+jüdisch|adj|||Jewish|das Jüdische Museum|the Jewish Museum|
+rennen|v|||run, race|Er rennt zum Bus.|He's running to the bus.|rannte · ist gerannt
+heftig|adj|||violent, heavy, intense|ein heftiger Sturm|a violent storm|
+individuell|adj|||individual(ly)|Wir suchen eine individuelle Lösung.|We're looking for an individual solution.|
+Vortrag|n|m|Vorträge|lecture, talk|Sie hält einen Vortrag über Kant.|She's giving a talk on Kant.|
+Bühne|n|f|Bühnen|stage|Er steht auf der Bühne.|He's standing on the stage.|
+hin·weisen|v|||point out, indicate|Ich weise darauf hin, dass es spät ist.|I'd point out that it's late.|wies hin · hingewiesen
+tätig|adj|||active, working|Sie ist als Ärztin tätig.|She works as a doctor.|
+ermitteln|v|||investigate; determine|Die Polizei ermittelt.|The police are investigating.|
+aus·zeichnen|v|||award, honor; distinguish|Er wurde mit einem Preis ausgezeichnet.|He was awarded a prize.|ausgezeichnet = excellent
+wunderschön|adj|||beautiful|Der Tag ist wunderschön.|The day is beautiful.|
+Einführung|n|f|Einführungen|introduction|eine Einführung in die Philosophie|an introduction to philosophy|
+Variante|n|f|Varianten|variant|Es gibt eine andere Variante.|There's another variant.|
+Training|n|n|Trainings|training|Das Training war hart.|The training was hard.|
+intensiv|adj|||intensive, intense|Das ist ein intensiver Kurs.|That's an intensive course.|
+gesetzlich|adj|||legal, statutory|ein gesetzlicher Feiertag|a public holiday|
+männlich|adj|||male, masculine|Ist das Wort männlich oder weiblich?|Is the word masculine or feminine?|
+Weltkrieg|n|m|Weltkriege|world war|nach dem Zweiten Weltkrieg|after the Second World War|
+Restaurant|n|n|Restaurants|restaurant|Wir gehen ins Restaurant.|We're going to a restaurant.|Neuter despite -ant
+Anwalt|n|m|Anwälte|lawyer|Ich brauche einen Anwalt.|I need a lawyer.|
+Hersteller|n|m|Hersteller|manufacturer|Der Hersteller ist aus Japan.|The manufacturer is from Japan.|
+berufen|v|||appoint; sich berufen auf = refer to, invoke|Er beruft sich auf Kant.|He invokes Kant.|berief · berufen
+Kanal|n|m|Kanäle|canal; channel|Er hat einen YouTube-Kanal.|He has a YouTube channel.|
+Nutzer|n|m|Nutzer|user|Die App hat viele Nutzer.|The app has many users.|
+bereiten|v|||prepare; cause|Das bereitet mir Sorgen.|That worries me.|
+religiös|adj|||religious|Er ist sehr religiös.|He's very religious.|
+maximal|adj|||maximum, at most|maximal zehn Personen|ten people at most|
+Abteilung|n|f|Abteilungen|department|Sie arbeitet in einer anderen Abteilung.|She works in another department.|
+Kommission|n|f|Kommissionen|commission|die Europäische Kommission|the European Commission|
+Hochschule|n|f|Hochschulen|university, college|Sie studiert an einer Hochschule.|She studies at a university.|Not "high school" (= Gymnasium)
+hübsch|adj|||pretty|Das Kleid ist hübsch.|The dress is pretty.|
+Alkohol|n|m|–|alcohol|Ich trinke keinen Alkohol.|I don't drink alcohol.|
+Beschreibung|n|f|Beschreibungen|description|eine genaue Beschreibung|an exact description|
+verzichten|v|||verzichten auf = do without, give up|Ich verzichte auf Zucker.|I'm giving up sugar.|
+kulturell|adj|||cultural|das kulturelle Leben der Stadt|the city's cultural life|
+Nation|n|f|Nationen|nation|die Vereinten Nationen|the United Nations|
+klären|v|||clarify, settle|Das müssen wir klären.|We need to clear that up.|
+Anhänger|n|m|Anhänger|supporter, follower; trailer|Er ist ein Anhänger von Hegel.|He's a follower of Hegel.|
+Objekt|n|n|Objekte|object|Das Subjekt erkennt das Objekt.|The subject knows the object.|
+Aktie|n|f|Aktien|share, stock|Die Aktie ist gestiegen.|The share price has risen.|
+Interview|n|n|Interviews|interview|Er gibt ein Interview.|He's giving an interview.|
+vermitteln|v|||convey; mediate; arrange|Der Kurs vermittelt Grundwissen.|The course conveys basic knowledge.|Hegel: vermittelt = mediated
+Adresse|n|f|Adressen|address|Was ist deine Adresse?|What's your address?|
+runter|adv|||(colloquial) down|Komm runter!|Come down!|= herunter, hinunter
+durchschnittlich|adj|||average; on average|Er arbeitet durchschnittlich acht Stunden.|He works eight hours on average.|
+Vogel|n|m|Vögel|bird|Der Vogel singt.|The bird is singing.|
+Förderung|n|f|Förderungen|funding, support|die Förderung junger Künstler|support for young artists|
+zu·lassen|v|||allow, permit; register|Das kann ich nicht zulassen.|I can't allow that.|lässt zu · ließ zu · zugelassen
+an·legen|v|||create, set up; invest; dock|Er legt eine Liste an.|He's making a list.|
+real|adj|||real|Das sind reale Probleme.|These are real problems.|
+witzig|adj|||funny, witty|Das ist witzig!|That's funny!|
+jugendlich|adj|||youthful, young|Das Buch ist für jugendliche Leser.|The book is for young readers.|der/die Jugendliche = teenager
+auf·stellen|v|||set up, put up; draw up|Wir stellen eine Liste auf.|We're drawing up a list.|
+Einwohner|n|m|Einwohner|inhabitant|Wien hat zwei Millionen Einwohner.|Vienna has two million inhabitants.|
+gebraucht|adj|||used, second-hand|Ich kaufe ein gebrauchtes Auto.|I'm buying a used car.|
+vergeben|v|||forgive; award; give away|Ich vergebe dir.|I forgive you.|vergibt · vergab · vergeben
+Debatte|n|f|Debatten|debate|Die Debatte war heftig.|The debate was heated.|
+investieren|v|||invest|Sie investieren viel Geld.|They're investing a lot of money.|
+Statistik|n|f|Statistiken|statistics|Laut Statistik lesen Frauen mehr.|According to statistics, women read more.|
+fair|adj|||fair|Das ist nicht fair!|That's not fair!|
+an·gehen|v|||tackle; concern|Das geht dich nichts an!|That's none of your business!|ging an · angegangen
+Schloss|n|n|Schlösser|castle, palace; lock|Das Schloss ist sehr alt.|The castle is very old.|
+nerven|v|||(colloquial) annoy|Du nervst!|You're annoying!|
+Minister|n|m|Minister|minister|Der Minister ist zurückgetreten.|The minister has resigned.|
+Droge|n|f|Drogen|drug|Drogen sind gefährlich.|Drugs are dangerous.|
+integrieren|v|||integrate|Wir integrieren die neuen Daten.|We're integrating the new data.|
+Truppe|n|f|Truppen|troop; company (theater)|Die Truppen ziehen ab.|The troops are withdrawing.|
+Effekt|n|m|Effekte|effect|Das hat einen positiven Effekt.|That has a positive effect.|
+tanzen|v|||dance|Wir tanzen die ganze Nacht.|We dance all night.|
+Motiv|n|n|Motive|motive; motif|Was war das Motiv?|What was the motive?|
+Dokument|n|n|Dokumente|document|Bitte unterschreiben Sie das Dokument.|Please sign the document.|
+ein·richten|v|||furnish; set up|Wir richten die Wohnung ein.|We're furnishing the apartment.|
+hierbei|adv|||here, in this case|Hierbei handelt es sich um einen Fehler.|This is an error.|Formal
+sperren|v|||block, close off|Die Straße ist gesperrt.|The road is closed.|
+klicken|v|||click|Klick auf den Link!|Click on the link!|
+bedienen|v|||serve; operate|Wie bedient man das Gerät?|How do you operate the device?|
+Bewohner|n|m|Bewohner|resident, inhabitant|Die Bewohner sind zufrieden.|The residents are satisfied.|
+Verhandlung|n|f|Verhandlungen|negotiation; hearing (court)|Die Verhandlungen laufen.|Negotiations are ongoing.|
+sichtbar|adj|||visible|Das ist kaum sichtbar.|That's barely visible.|
+Feier|n|f|Feiern|celebration, party|Die Feier war schön.|The celebration was nice.|
+Republik|n|f|Republiken|republic|die Bundesrepublik Deutschland|the Federal Republic of Germany|
+Nutzung|n|f|Nutzungen|use|Die Nutzung ist kostenlos.|Use is free of charge.|
+Operation|n|f|Operationen|operation, surgery|Die Operation ist gut verlaufen.|The operation went well.|
+Verlag|n|m|Verlage|publishing house|Der Verlag veröffentlicht das Buch.|The publisher is bringing out the book.|
+zweimal|adv|||twice|Ich war zweimal in Berlin.|I've been to Berlin twice.|
+Musiker|n|m|Musiker|musician|Er ist Musiker.|He's a musician.|
+Mission|n|f|Missionen|mission|Die Mission war erfolgreich.|The mission was successful.|
+aus·wählen|v|||choose, select|Wähl eine Farbe aus!|Pick a color!|
+Jugendliche|n|m/f|Jugendlichen|young person, teenager|Viele Jugendliche lesen wenig.|Many young people read little.|Adjective noun: der/die Jugendliche
+Aufbau|n|m|–|structure; construction|Der Aufbau des Textes ist klar.|The structure of the text is clear.|
+definieren|v|||define|Wie definierst du Freiheit?|How do you define freedom?|
+Kandidat|n|m|Kandidaten|candidate|Wer ist der Kandidat?|Who's the candidate?|Weak noun
+errichten|v|||erect, build; establish|Hier wird ein Denkmal errichtet.|A monument is being erected here.|
+Wähler|n|m|Wähler|voter|Die Wähler haben entschieden.|The voters have decided.|
+Aktivität|n|f|Aktivitäten|activity|Welche Aktivitäten gibt es?|What activities are there?|
+ein·nehmen|v|||take (medicine); occupy; earn|Nehmen Sie die Tabletten zweimal täglich ein.|Take the tablets twice a day.|nimmt ein · nahm ein · eingenommen
+Motor|n|m|Motoren|engine, motor|Der Motor läuft.|The engine is running.|
+Gymnasium|n|n|Gymnasien|academic high school|Sie geht aufs Gymnasium.|She goes to an academic high school.|False friend: not a gym (= Fitnessstudio)
+illegal|adj|||illegal|Das ist illegal.|That's illegal.|
+generell|adv|||generally|Ich trinke generell keinen Kaffee.|I generally don't drink coffee.|
+schieben|v|||push, shove|Er schiebt das Fahrrad.|He's pushing the bike.|schob · geschoben
+Park|n|m|Parks|park|Wir gehen im Park spazieren.|We're walking in the park.|
+Regelung|n|f|Regelungen|regulation, arrangement|Es gibt eine neue Regelung.|There's a new regulation.|
+Niederlage|n|f|Niederlagen|defeat|Das war eine bittere Niederlage.|That was a bitter defeat.|
+stoppen|v|||stop|Die Polizei stoppt das Auto.|The police stop the car.|
+negativ|adj|||negative|Der Test war negativ.|The test was negative.|
+engagieren|v|||hire; sich engagieren = get involved|Sie engagiert sich für Flüchtlinge.|She's involved in helping refugees.|
+Profil|n|n|Profile|profile|Er hat ein neues Profil.|He has a new profile.|
+global|adj|||global|Das ist ein globales Problem.|That's a global problem.|
+Auflage|n|f|Auflagen|edition; condition, requirement|die dritte Auflage des Buches|the third edition of the book|
+locker|adj|||loose; relaxed, laid-back|Bleib locker!|Stay cool!|
+Instrument|n|n|Instrumente|instrument|Spielst du ein Instrument?|Do you play an instrument?|
+Hauptstadt|n|f|Hauptstädte|capital (city)|Berlin ist die Hauptstadt.|Berlin is the capital.|
+sämtlich|pron|||all, entire|Sämtliche Werke|Complete Works|Formal
+Formel|n|f|Formeln|formula|Das ist eine einfache Formel.|That's a simple formula.|
+verraten|v|||betray; reveal, give away|Verrat es niemandem!|Don't tell anyone!|verrät · verriet · verraten
+militärisch|adj|||military|Sie bekommen militärische Hilfe.|They're getting military aid.|
+Initiative|n|f|Initiativen|initiative|Er hat die Initiative ergriffen.|He took the initiative.|
+Revolution|n|f|Revolutionen|revolution|die Französische Revolution|the French Revolution|
+Kommunikation|n|f|–|communication|Kommunikation ist alles.|Communication is everything.|
+Auftritt|n|m|Auftritte|appearance, performance|Sein Auftritt war gut.|His performance was good.|
+beruflich|adj|||professional, job-related|Ich bin beruflich hier.|I'm here on business.|
+Protest|n|m|Proteste|protest|Es gab viele Proteste.|There were many protests.|
+finanzieren|v|||finance|Wer finanziert das?|Who's financing that?|
+parken|v|||park|Hier darf man nicht parken.|You can't park here.|
+Archiv|n|n|Archive|archive|Die Briefe liegen im Archiv.|The letters are in the archive.|
+Medizin|n|f|–|medicine|Sie studiert Medizin.|She studies medicine.|
+ausführlich|adj|||detailed, in detail|Er hat es ausführlich erklärt.|He explained it in detail.|
+Teilnahme|n|f|–|participation|Die Teilnahme ist kostenlos.|Participation is free.|
+Konto|n|n|Konten|(bank) account|Ich habe ein Konto bei der Bank.|I have an account at the bank.|
+Alternative|n|f|Alternativen|alternative|Es gibt keine Alternative.|There's no alternative.|
+willkommen|adj|||welcome|Herzlich willkommen!|Welcome!|
+Unternehmer|n|m|Unternehmer|entrepreneur, business owner|Er ist Unternehmer.|He's an entrepreneur.|
+an·passen|v|||adapt, adjust|Wir passen uns an.|We adapt.|
+ein·treten|v|||enter; occur|Bitte treten Sie ein!|Please come in!|tritt ein · trat ein · ist eingetreten. "eintreten für" = stand up for
+definitiv|adv|||definitely|Das ist definitiv besser.|That's definitely better.|
+Schatz|n|m|Schätze|treasure; (darling) honey|Danke, Schatz!|Thanks, honey!|der Wortschatz = vocabulary (word-treasure)
+Bier|n|n|Biere|beer|Ein Bier, bitte!|A beer, please!|
+Geschwindigkeit|n|f|Geschwindigkeiten|speed|mit hoher Geschwindigkeit|at high speed|
+ausländisch|adj|||foreign|Viele ausländische Studenten wohnen hier.|Many foreign students live here.|
+umfangreich|adj|||extensive|ein umfangreiches Werk|an extensive work|
+Engel|n|m|Engel|angel|Du bist ein Engel!|You're an angel!|
+Versicherung|n|f|Versicherungen|insurance|Die Versicherung zahlt.|The insurance pays.|
+Besitzer|n|m|Besitzer|owner|Wer ist der Besitzer?|Who's the owner?|
+wild|adj|||wild|Hier leben wilde Tiere.|Wild animals live here.|
+lokal|adj|||local|Ich lese die lokale Zeitung.|I read the local paper.|
+verfügbar|adj|||available|Das Buch ist nicht verfügbar.|The book isn't available.|
+Klinik|n|f|Kliniken|clinic, hospital|Er liegt in der Klinik.|He's in the clinic.|
+Überraschung|n|f|Überraschungen|surprise|Was für eine Überraschung!|What a surprise!|
+Oma|n|f|Omas|grandma|Meine Oma ist 90.|My grandma is 90.|
+Herausforderung|n|f|Herausforderungen|challenge|Das ist eine große Herausforderung.|That's a big challenge.|
+Option|n|f|Optionen|option|Wir haben zwei Optionen.|We have two options.|
+Feuerwehr|n|f|Feuerwehren|fire brigade|Ruf die Feuerwehr!|Call the fire brigade!|
+verweisen|v|||refer|Ich verweise auf Kapitel drei.|I refer to chapter three.|verwies · verwiesen
+Paket|n|n|Pakete|package, parcel|Das Paket ist angekommen.|The package has arrived.|
+streichen|v|||paint; cross out; cancel|Er streicht die Wand.|He's painting the wall.|strich · gestrichen
+Grundstück|n|n|Grundstücke|plot of land, property|Sie kaufen ein Grundstück.|They're buying a plot of land.|
+Kombination|n|f|Kombinationen|combination|Das ist eine gute Kombination.|That's a good combination.|
+korrekt|adj|||correct|Das ist korrekt.|That's correct.|
+Verbesserung|n|f|Verbesserungen|improvement; correction|Das ist eine deutliche Verbesserung.|That's a clear improvement.|
+profitieren|v|||profit, benefit|Alle profitieren davon.|Everyone benefits from it.|
+trainieren|v|||train, practice|Ich trainiere dreimal pro Woche.|I train three times a week.|
+ungewöhnlich|adj|||unusual|Das ist ungewöhnlich.|That's unusual.|
+unbekannt|adj|||unknown|ein unbekannter Autor|an unknown author|
+Autobahn|n|f|Autobahnen|motorway, highway|Wir fahren auf der Autobahn.|We're driving on the highway.|
+Arbeitsplatz|n|m|Arbeitsplätze|workplace; job|Sie hat einen neuen Arbeitsplatz.|She has a new job.|
+professionell|adj|||professional|Das Team ist sehr professionell.|The team is very professional.|
+Schwerpunkt|n|m|Schwerpunkte|focus, emphasis|Der Schwerpunkt liegt auf Kant.|The focus is on Kant.|
+enorm|adj|||enormous|Die Kosten sind enorm.|The costs are enormous.|
+Sitzung|n|f|Sitzungen|meeting, session|Die Sitzung dauert zwei Stunden.|The meeting lasts two hours.|
+Nachfolger|n|m|Nachfolger|successor|Wer ist sein Nachfolger?|Who's his successor?|
+entscheidend|adj|||decisive, crucial|Das ist der entscheidende Punkt.|That's the crucial point.|
+zitieren|v|||quote, cite|Er zitiert Goethe.|He quotes Goethe.|das Zitat = quotation
+Gedicht|n|n|Gedichte|poem|Sie schreibt Gedichte.|She writes poems.|
+zukünftig|adj|||future|Das ist für zukünftige Projekte.|That's for future projects.|
+aus·lösen|v|||trigger, set off|Das hat eine Debatte ausgelöst.|That triggered a debate.|
+vergehen|v|||pass (time)|Die Zeit vergeht schnell.|Time passes quickly.|verging · ist vergangen
+ignorieren|v|||ignore|Er ignoriert mich.|He's ignoring me.|
+Achtung|n|f|–|attention; respect|Achtung, Stufe!|Mind the step!|
+anstatt|prep|||instead of|Er schläft, anstatt zu arbeiten.|He's sleeping instead of working.|+ Gen. "anstatt … zu" = instead of …ing
+daraufhin|adv|||thereupon, as a result|Daraufhin ging er.|Thereupon he left.|
+Status|n|m|–|status|Was ist der Status?|What's the status?|
+Zitat|n|n|Zitate|quotation|Das ist ein Zitat von Kant.|That's a quote from Kant.|
+Feuer|n|n|Feuer|fire|Das Feuer brennt.|The fire is burning.|
+Schmerz|n|m|Schmerzen|pain|Ich habe Schmerzen.|I'm in pain.|
+übergeben|v|||hand over|Er übergibt den Schlüssel.|He hands over the key.|übergibt · übergab · übergeben
+an·rufen|v|||call (phone)|Ich rufe dich morgen an.|I'll call you tomorrow.|rief an · angerufen
+entschuldigen|v|||excuse; sich entschuldigen = apologize|Ich möchte mich entschuldigen.|I'd like to apologize.|"Entschuldigung!" = Excuse me! / Sorry!
+Veröffentlichung|n|f|Veröffentlichungen|publication|Das ist seine erste Veröffentlichung.|That's his first publication.|
+Geheimnis|n|n|Geheimnisse|secret, mystery|Das ist ein Geheimnis.|That's a secret.|
+berühren|v|||touch|Bitte nicht berühren!|Please don't touch!|
+Gelände|n|n|Gelände|grounds, site, terrain|auf dem Gelände der Universität|on the university grounds|
+bedrohen|v|||threaten|Er wurde bedroht.|He was threatened.|
+Spur|n|f|Spuren|trace, track; lane|Es gibt keine Spur von ihm.|There's no trace of him.|
+Dauer|n|f|–|duration|Das ist auf Dauer zu teuer.|That's too expensive in the long run.|
+scheinbar|adv|||seemingly|Das ist nur scheinbar einfach.|That's only seemingly simple.|
+Freundschaft|n|f|Freundschaften|friendship|Unsere Freundschaft ist mir wichtig.|Our friendship matters to me.|
+Tabelle|n|f|Tabellen|table, chart|Siehe Tabelle 2.|See table 2.|
+Rezept|n|n|Rezepte|recipe; prescription|Hast du das Rezept?|Do you have the recipe?|
+Milch|n|f|–|milk|Kaffee mit Milch, bitte.|Coffee with milk, please.|Cognate: milk (k→ch)
+normalerweise|adv|||normally, usually|Normalerweise stehe ich früh auf.|I usually get up early.|
+verheiratet|adj|||married|Sie ist verheiratet.|She's married.|
+Zustimmung|n|f|–|approval, consent|Er gab seine Zustimmung.|He gave his consent.|
+Auseinandersetzung|n|f|Auseinandersetzungen|argument, conflict; engagement (with a topic)|die Auseinandersetzung mit Hegel|the engagement with Hegel|
+Hochzeit|n|f|Hochzeiten|wedding|Die Hochzeit ist im Mai.|The wedding is in May.|
+heiraten|v|||marry, get married|Sie heiraten im Sommer.|They're getting married in the summer.|
+vorsichtig|adj|||careful|Sei vorsichtig!|Be careful!|
+langfristig|adj|||long-term|Das sind langfristige Ziele.|These are long-term goals.|
+rauchen|v|||smoke|Rauchen Sie?|Do you smoke?|
+Umfeld|n|n|–|(social) environment, surroundings|Er kommt aus einem schwierigen Umfeld.|He comes from a difficult background.|
+Übersicht|n|f|Übersichten|overview|Hier ist eine kurze Übersicht.|Here's a brief overview.|
+überlassen|v|||leave (to someone)|Das überlasse ich dir.|I'll leave that to you.|überlässt · überließ · überlassen
+Wissenschaftler|n|m|Wissenschaftler|scientist, scholar|Die Wissenschaftler sind sich einig.|The scientists agree.|
+Gehirn|n|n|Gehirne|brain|Das Gehirn braucht Schlaf.|The brain needs sleep.|
+Bibliothek|n|f|Bibliotheken|library|Ich lerne in der Bibliothek.|I study in the library.|
+Symbol|n|n|Symbole|symbol|ein Symbol der Freiheit|a symbol of freedom|
+Brust|n|f|Brüste|chest; breast|Er hat Schmerzen in der Brust.|He has chest pains.|
+auf·fallen|v|||be noticeable, strike|Das ist mir nicht aufgefallen.|I didn't notice that.|fällt auf · fiel auf · ist aufgefallen
+erwischen|v|||catch|Ich habe den Bus gerade noch erwischt.|I just caught the bus.|
+dünn|adj|||thin|Das Buch ist dünn.|The book is thin.|Cognate: thin (th→d)
+nackt|adj|||naked, bare|die nackten Tatsachen|the bare facts|
+vielmehr|adv|||rather|Es geht vielmehr um Freiheit.|It's rather about freedom.|Formal
+wohin|adv|||where (to)|Wohin gehst du?|Where are you going?|
+Rücken|n|m|Rücken|back|Mir tut der Rücken weh.|My back hurts.|
+empfinden|v|||feel, perceive|Wie empfindest du das?|How do you feel about that?|empfand · empfunden
+Anruf|n|m|Anrufe|phone call|Danke für deinen Anruf!|Thanks for your call!|
+vernünftig|adj|||reasonable, sensible; rational|Sei vernünftig!|Be reasonable!|die Vernunft = reason. Hegel: "Was vernünftig ist, das ist wirklich"
+gelb|adj|||yellow|Die Blume ist gelb.|The flower is yellow.|
+Haut|n|f|Häute|skin|Sie hat helle Haut.|She has fair skin.|
+Spannung|n|f|Spannungen|tension; suspense; voltage|Die Spannung steigt.|The suspense is rising.|
+wiederholen|v|||repeat; revise|Kannst du das wiederholen?|Can you repeat that?|
+Wetter|n|n|–|weather|Das Wetter ist schön.|The weather is nice.|Cognate: weather (th→tt)
+Zufall|n|m|Zufälle|chance, coincidence|Was für ein Zufall!|What a coincidence!|
+theoretisch|adj|||theoretical(ly)|Theoretisch ist das möglich.|Theoretically that's possible.|
+Blut|n|n|–|blood|Er hat viel Blut verloren.|He lost a lot of blood.|
+unterschreiben|v|||sign|Bitte hier unterschreiben.|Please sign here.|unterschrieb · unterschrieben

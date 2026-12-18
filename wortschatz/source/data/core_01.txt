@@ -1,0 +1,261 @@
+# headword|pos|gender|plural|English|example|example (English)|note
+der / die / das|art|||the; (as pronoun) who, which, that|Das Buch, das ich lese, ist neu.|The book that I'm reading is new.|Case forms: den (acc. masc.), dem (dat.), des (gen.). As a relative pronoun it sends the verb to the end.
+und|conj|||and|Ich lese und du schreibst.|I read and you write.|
+ein / eine|art|||a, an; one|Ich habe eine Frage.|I have a question.|Forms: einen (acc. masc.), einem (dat.), einer (dat./gen. fem.), eines (gen.)
+sein|v|||be|Das ist nicht so einfach.|That's not so simple.|ist · war · ist gewesen
+in|prep|||in; into|Wir wohnen in Berlin.|We live in Berlin.|+ Dat (where?) / + Akk (where to?). im = in dem, ins = in das
+nicht|adv|||not|Ich weiß es nicht.|I don't know.|
+zu|prep|||to; too; (before an infinitive) to|Ich gehe heute zu meiner Mutter.|I'm going to my mother's today.|+ Dat. zum = zu dem, zur = zu der. "zu teuer" = too expensive
+haben|v|||have|Hast du heute Zeit?|Do you have time today?|hat · hatte · gehabt. Also builds the perfect: ich habe gelesen = I (have) read
+mit|prep|||with; by (means)|Ich fahre mit dem Bus.|I'm going by bus.|+ Dat
+ich|pron|||I|Ich komme gleich.|I'm coming right away.|mich = me (acc.), mir = (to) me (dat.)
+werden|v|||become; will (future); be (passive)|Es wird kalt.|It's getting cold.|wird · wurde · ist geworden. Future: er wird kommen. Passive: es wird gebaut = it is being built
+auf|prep|||on; onto; at; (prefix) up, open|Das Buch liegt auf dem Tisch.|The book is lying on the table.|+ Dat (where?) / + Akk (where to?)
+sich|pron|||oneself, himself, herself, itself, themselves; each other|Er freut sich sehr.|He's very pleased.|Reflexive verbs: sich freuen = be glad; sich treffen = meet (each other)
+auch|adv|||also, too; even|Ich komme auch mit.|I'm coming along too.|
+als|conj|||as; than; when (one time in the past)|Er ist älter als ich.|He is older than me.|"als ich jung war" = when I was young (verb last)
+können|v|||can, be able to|Kannst du mir helfen?|Can you help me?|kann · konnte · gekonnt. könnte = could
+ihr|pron|||you (plural, informal); her; their|Seid ihr morgen da?|Are you all here tomorrow?|euch = you (pl. acc./dat.). Also: ihr Auto = her/their car; Ihr = your (formal)
+an|prep|||at; on (a vertical surface); to|Das Bild hängt an der Wand.|The picture hangs on the wall.|+ Dat / + Akk. am = an dem, ans = an das
+dass|conj|||that (conjunction)|Ich glaube, dass er recht hat.|I think that he's right.|Sends the verb to the end. Old spelling: daß
+so|adv|||so; like this; thus|So geht das nicht.|It doesn't work like that.|
+von|prep|||from; of; by (in the passive)|Das Buch ist von Kant.|The book is by Kant.|+ Dat. vom = von dem
+wir|pron|||we|Wir sehen uns morgen.|We'll see each other tomorrow.|uns = us
+dieser|pron|||this, that (diese, dieses)|Dieses Buch ist gut.|This book is good.|Endings like der: diesen, diesem, dieses
+es|pron|||it; there (es gibt = there is/are)|Es gibt hier kein Café.|There's no café here.|
+er|pron|||he; it (for der-nouns)|Er kommt später.|He's coming later.|ihn = him/it (acc.), ihm = (to) him/it (dat.)
+sie|pron|||she; they; it (for die-nouns)|Sie wohnt in Wien.|She lives in Vienna.|The verb tells you: sie wohnt = she lives, sie wohnen = they live
+Sie|pron|||you (formal)|Können Sie mir helfen?|Can you help me?|Always capitalized. Ihnen = (to) you
+für|prep|||for|Das ist für dich.|This is for you.|+ Akk
+nach|prep|||after; to (places); according to|Nach dem Essen fahren wir nach Hause.|After the meal we're going home.|+ Dat. nach Hause = home(ward)
+noch|adv|||still; yet; another; even (more)|Hast du noch Zeit?|Do you still have time?|noch nicht = not yet; noch ein = another
+alle|pron|||all; everyone|Alle sind da.|Everyone is here.|alles = everything
+du|pron|||you (informal, singular)|Kommst du mit?|Are you coming along?|dich = you (acc.), dir = (to) you (dat.)
+nur|adv|||only, just|Ich habe nur eine Frage.|I only have one question.|
+was|pron|||what; (colloquial) something|Was machst du?|What are you doing?|
+um|prep|||around; at (clock time)|Wir treffen uns um acht.|We're meeting at eight.|+ Akk. um … zu = in order to
+kein|art|||no, not a, not any|Ich habe keine Zeit.|I have no time.|Forms like ein: keinen, keinem, keiner
+mein|pron|||my|Das ist mein Bruder.|That's my brother.|
+über|prep|||over; above; about|Wir sprechen über das Buch.|We're talking about the book.|+ Dat / + Akk
+da|adv|||there; here; then|Da kommt der Bus.|Here comes the bus.|As a conjunction "da" = since, because (verb last)
+bei|prep|||at; near; at someone's place|Ich bin bei meinen Eltern.|I'm at my parents' place.|+ Dat. beim = bei dem
+geben|v|||give; es gibt = there is/are|Gibst du mir das Buch?|Will you give me the book?|gibt · gab · gegeben
+wie|adv|||how; like, as|Wie geht's?|How are you?|
+dann|adv|||then|Erst essen wir, dann gehen wir.|First we eat, then we go.|
+schon|adv|||already; (particle) surely, don't worry|Bist du schon fertig?|Are you done already?|Particle: "Das wird schon klappen" = It'll work out
+machen|v|||make; do|Was machst du heute?|What are you doing today?|Cognate: make (k→ch)
+Jahr|n|n|Jahre|year|Ich lerne seit einem Jahr Deutsch.|I've been learning German for a year.|
+aber|conj|||but; (particle) really|Das ist teuer, aber gut.|That's expensive but good.|
+kommen|v|||come|Woher kommst du?|Where are you from?|kam · ist gekommen
+vor|prep|||before; in front of; ago|Vor zwei Jahren war ich in Wien.|Two years ago I was in Vienna.|+ Dat / + Akk. "vor zwei Jahren" = two years ago
+aus|prep|||out of; from; made of|Sie kommt aus Spanien.|She comes from Spain.|+ Dat. Cognate: out (t→s)
+müssen|v|||must, have to|Ich muss jetzt gehen.|I have to go now.|muss · musste · gemusst. "muss nicht" = don't have to
+gut|adj|||good; well|Das Essen ist gut.|The food is good.|besser · am besten
+anderer|pron|||other, different|Das ist eine andere Frage.|That's another question.|andere, anderes. "unter anderem" = among other things
+durch|prep|||through; by (means of)|Wir gehen durch den Park.|We're walking through the park.|+ Akk
+hier|adv|||here|Ich wohne hier.|I live here.|
+gehen|v|||go; walk; work (function)|Wie geht es dir?|How are you?|ging · ist gegangen. "Das geht nicht" = That doesn't work
+wollen|v|||want (to)|Ich will das nicht.|I don't want that.|will · wollte · gewollt. False friend: "er will" = he wants
+bis|prep|||until; by; up to|Bis morgen!|See you tomorrow!|+ Akk. "bis zu" = up to
+sollen|v|||should, be supposed to; be said to|Was soll ich machen?|What should I do?|soll · sollte. "Er soll reich sein" = He is said to be rich
+doch|part|||yes (contradicting a negative); after all; (particle) come on, really|Komm doch mit!|Why don't you come along!|"Kommst du nicht?" – "Doch!" = "Aren't you coming?" – "Yes, I am!"
+wenn|conj|||if; when(ever)|Wenn du Zeit hast, komm vorbei.|If you have time, drop by.|Sends the verb to the end
+immer|adv|||always|Er ist immer müde.|He's always tired.|"immer noch" = still; "immer mehr" = more and more
+viel|adj|||much, a lot; (viele) many|Ich habe viel zu tun.|I have a lot to do.|mehr · am meisten
+oder|conj|||or; (at the end) right?|Kaffee oder Tee?|Coffee or tea?|"…, oder?" = …, right?
+wieder|adv|||again; back|Er ist wieder da.|He's back again.|
+man|pron|||one, you, people (generic)|Das macht man nicht.|You don't do that.|Often best translated with a passive: "Man sagt …" = It is said …
+sehen|v|||see|Ich sehe dich morgen.|I'll see you tomorrow.|sieht · sah · gesehen
+sehr|adv|||very; very much|Das ist sehr gut.|That's very good.|
+finden|v|||find; think (opinion)|Wie findest du das?|What do you think of it?|fand · gefunden
+sagen|v|||say; tell|Was sagst du?|What are you saying?|
+mehr|adv|||more|Ich habe keine Zeit mehr.|I have no more time.|"nicht mehr" = no longer
+ganz|adj|||whole; quite; completely|Ich habe den ganzen Tag gearbeitet.|I worked the whole day.|"ganz gut" = quite good
+jeder|pron|||every, each; everyone|Jeder Tag ist anders.|Every day is different.|jede, jedes
+lassen|v|||let; leave; have (something) done|Lass mich in Ruhe!|Leave me alone!|lässt · ließ · gelassen. "Das lässt sich lösen" = That can be solved
+erst|adv|||first; only, not until|Ich komme erst morgen.|I'm not coming until tomorrow.|erst + a time = not until
+erster|adj|||first|Das ist mein erster Tag.|It's my first day.|
+unser|pron|||our|Unser Haus ist klein.|Our house is small.|
+ja|part|||yes; (particle) after all, really|Das ist ja toll!|That's really great!|Particle "ja" marks shared knowledge or surprise
+dein|pron|||your (informal, singular)|Ist das dein Handy?|Is that your phone?|
+mal|adv|||times; (particle) just, for a sec|Komm mal her!|Come here a sec!|"zweimal" = twice. Particle "mal" softens a request
+Mensch|n|m|Menschen|human being, person|Er ist ein guter Mensch.|He is a good person.|Weak noun: den/dem/des Menschen
+denn|conj|||because; (particle in questions) then|Was ist denn los?|What's the matter, then?|As "because" the verb stays in second place
+neu|adj|||new|Ich habe ein neues Handy.|I have a new phone.|
+wissen|v|||know (a fact)|Ich weiß es nicht.|I don't know.|weiß · wusste · gewusst. kennen = know a person or place
+stehen|v|||stand; be (written)|Was steht in dem Brief?|What does the letter say?|stand · gestanden
+groß|adj|||big, large; tall; great|Berlin ist sehr groß.|Berlin is very big.|größer · am größten
+damit|conj|||so that; (adverb) with it|Ich spare, damit ich reisen kann.|I'm saving so that I can travel.|As a conjunction it sends the verb to the end
+ohne|prep|||without|Ich trinke Kaffee ohne Milch.|I drink coffee without milk.|+ Akk. "ohne … zu" = without …ing
+weil|conj|||because|Ich bleibe zu Hause, weil ich krank bin.|I'm staying home because I'm sick.|Sends the verb to the end
+weit|adj|||far; wide|Ist es weit bis zum Bahnhof?|Is it far to the station?|
+wer|pron|||who|Wer ist das?|Who is that?|wen = whom (acc.), wem = (to) whom, wessen = whose. Not "where"!
+seit|prep|||since; for (up to now)|Ich wohne seit drei Jahren hier.|I've lived here for three years.|+ Dat. German uses the present tense here
+jetzt|adv|||now|Ich habe jetzt keine Zeit.|I don't have time now.|
+Frau|n|f|Frauen|woman; wife; Mrs.|Die Frau liest ein Buch.|The woman is reading a book.|
+wo|adv|||where|Wo wohnst du?|Where do you live?|wo = where, wer = who
+nehmen|v|||take|Ich nehme den Bus.|I'm taking the bus.|nimmt · nahm · genommen
+nun|adv|||now; well|Was machen wir nun?|What do we do now?|
+wenig|adj|||little, not much; (wenige) few|Ich habe wenig Zeit.|I have little time.|"ein wenig" = a little
+mögen|v|||like|Ich mag keinen Kaffee.|I don't like coffee.|mag · mochte. "ich möchte" = I would like
+welcher|pron|||which|Welches Buch liest du?|Which book are you reading?|welche, welches. Also a (formal) relative pronoun
+Kind|n|n|Kinder|child|Das Kind spielt im Garten.|The child is playing in the garden.|
+unter|prep|||under; among; below|Die Katze liegt unter dem Tisch.|The cat is lying under the table.|+ Dat / + Akk. "unter anderem" = among other things
+zwischen|prep|||between|Zwischen uns ist alles gut.|Everything is fine between us.|+ Dat / + Akk
+dürfen|v|||may, be allowed to|Darf ich hier rauchen?|May I smoke here?|darf · durfte · gedurft. "darf nicht" = must not
+deutsch|adj|||German|Ich lese ein deutsches Buch.|I'm reading a German book.|das Deutsch = the German language; Deutschland = Germany
+beide|pron|||both|Beide Bücher sind gut.|Both books are good.|
+spielen|v|||play|Die Kinder spielen draußen.|The children are playing outside.|
+dabei|adv|||there, present; with it; in doing so|Ich war gestern nicht dabei.|I wasn't there yesterday.|da-compound: points back or ahead
+gleich|adv|||right away; same; equal|Ich komme gleich.|I'll be right there.|"das Gleiche" = the same thing
+stellen|v|||put (upright), place; ask (a question)|Darf ich eine Frage stellen?|May I ask a question?|
+dort|adv|||there|Dort drüben ist der Bahnhof.|The station is over there.|
+bringen|v|||bring; take|Bringst du mir ein Wasser?|Will you bring me a water?|brachte · gebracht
+zeigen|v|||show|Kannst du mir das zeigen?|Can you show me that?|
+hoch|adj|||high; tall|Der Berg ist sehr hoch.|The mountain is very high.|With an ending: hohe (die hohe Mauer). höher · am höchsten
+sondern|conj|||but (rather), but instead|Nicht heute, sondern morgen.|Not today but tomorrow.|After a negative: nicht A, sondern B
+Zeit|n|f|Zeiten|time|Ich habe keine Zeit.|I don't have time.|Cognate: tide (t→z)
+wirklich|adv|||really|Das ist wirklich gut.|That's really good.|
+einige|pron|||some, a few|Ich habe einige Fragen.|I have a few questions.|
+richtig|adj|||right, correct; really|Das ist richtig.|That's correct.|
+liegen|v|||lie, be located|Das Buch liegt auf dem Tisch.|The book is lying on the table.|lag · gelegen. "Das liegt daran, dass …" = That's because …
+bleiben|v|||stay, remain|Wir bleiben heute zu Hause.|We're staying home today.|blieb · ist geblieben
+warum|adv|||why|Warum lernst du Deutsch?|Why are you learning German?|
+weiter|adv|||further; on (continuing)|Mach weiter!|Keep going!|weiter- = continue: weitermachen, weiterlesen
+hören|v|||hear; listen (to)|Ich höre gern Musik.|I like listening to music.|
+Stadt|n|f|Städte|city, town|Wien ist eine schöne Stadt.|Vienna is a beautiful city.|
+Mann|n|m|Männer|man; husband|Der Mann sieht den Hund.|The man sees the dog.|
+fragen|v|||ask|Darf ich dich etwas fragen?|May I ask you something?|
+gegen|prep|||against; around (time)|Er spielt gegen seinen Bruder.|He's playing against his brother.|+ Akk. "gegen acht" = around eight
+leben|v|||live|Wir leben in Berlin.|We live in Berlin.|
+Leben|n|n|Leben|life|Das Leben ist schön.|Life is beautiful.|
+schön|adj|||beautiful, nice|Das ist ein schöner Tag.|It's a nice day.|
+tun|v|||do|Was kann ich für dich tun?|What can I do for you?|tut · tat · getan. "Es tut mir leid" = I'm sorry
+Weg|n|m|Wege|way, path|Ich bin auf dem Weg.|I'm on my way.|
+vielleicht|adv|||maybe, perhaps|Vielleicht komme ich morgen.|Maybe I'll come tomorrow.|
+genau|adj|||exact(ly), precise(ly)|Genau!|Exactly!|
+bekommen|v|||get, receive|Ich habe eine Nachricht bekommen.|I got a message.|bekam · bekommen. False friend: not "become" (= werden)
+alt|adj|||old|Wie alt bist du?|How old are you?|älter · am ältesten
+eigen|adj|||own|Ich habe ein eigenes Zimmer.|I have my own room.|
+dazu|adv|||in addition; to it, for it|Was sagst du dazu?|What do you say to that?|da-compound
+lang|adj|||long|Der Text ist sehr lang.|The text is very long.|länger · am längsten
+Tag|n|m|Tage|day|Guten Tag!|Hello! (Good day)|Cognate: day (d→t)
+sowie|conj|||as well as|Er spricht Englisch sowie Spanisch.|He speaks English as well as Spanish.|Formal
+Ende|n|n|Enden|end|Am Ende war alles gut.|In the end everything was fine.|
+wichtig|adj|||important|Das ist sehr wichtig.|That's very important.|
+während|prep|||during; (conjunction) while|Während des Essens liest er.|He reads during the meal.|+ Gen. As a conjunction it sends the verb to the end
+dafür|adv|||for it; in return; in favor|Ich bin dafür.|I'm in favor of it.|da-compound
+ab|prep|||from (on); off|Ab morgen arbeite ich.|From tomorrow on I'm working.|+ Dat. Prefix ab- = off, away
+Uhr|n|f|Uhren|clock, watch; o'clock|Es ist acht Uhr.|It's eight o'clock.|"Wie viel Uhr ist es?" = What time is it?
+Welt|n|f|Welten|world|Die Welt ist klein.|It's a small world.|
+bereits|adv|||already|Er ist bereits gegangen.|He has already left.|More formal than schon
+nie|adv|||never|Ich war nie in Berlin.|I've never been to Berlin.|
+natürlich|adv|||of course; natural(ly)|Natürlich helfe ich dir.|Of course I'll help you.|
+einmal|adv|||once; (mal) just|Ich war einmal in Wien.|I was in Vienna once.|"noch einmal" = once more; "auf einmal" = suddenly
+denken|v|||think|Ich denke, du hast recht.|I think you're right.|dachte · gedacht. "denken an" = think of
+Seite|n|f|Seiten|side; page|Lies Seite zehn.|Read page ten.|"auf der einen Seite … auf der anderen Seite" = on the one hand … on the other
+schnell|adj|||fast, quick(ly)|Er fährt zu schnell.|He drives too fast.|
+brauchen|v|||need|Ich brauche deine Hilfe.|I need your help.|
+spät|adj|||late|Es ist schon spät.|It's already late.|"Wie spät ist es?" = What time is it?
+gar|adv|||at all (gar nicht = not at all)|Das ist gar nicht schwer.|That's not hard at all.|"gar nichts" = nothing at all
+zwei|num|||two|Ich habe zwei Brüder.|I have two brothers.|Cognate: two (t→z)
+etwas|pron|||something; somewhat|Ich möchte etwas trinken.|I'd like something to drink.|Colloquial: was
+Leute|n|pl||people|Die Leute hier sind nett.|The people here are nice.|Plural only
+eigentlich|adv|||actually; really|Was willst du eigentlich?|What do you actually want?|
+Woche|n|f|Wochen|week|Nächste Woche habe ich Zeit.|Next week I have time.|Cognate: week (k→ch)
+nichts|pron|||nothing|Ich habe nichts gesagt.|I didn't say anything.|
+stark|adj|||strong|Der Kaffee ist sehr stark.|The coffee is very strong.|
+etwa|adv|||about, approximately|Das kostet etwa zehn Euro.|That costs about ten euros.|
+jemand|pron|||someone, anyone|Ist jemand da?|Is anyone there?|
+Problem|n|n|Probleme|problem|Kein Problem!|No problem!|
+nah|adj|||near, close|Der Bahnhof ist ganz nah.|The station is very close.|näher · am nächsten. "nächste Woche" = next week
+verstehen|v|||understand|Ich verstehe dich nicht.|I don't understand you.|verstand · verstanden
+sicher|adj|||sure; safe; certainly|Bist du sicher?|Are you sure?|
+Geld|n|n|Gelder|money|Ich habe kein Geld.|I have no money.|
+kennen|v|||know (be familiar with)|Kennst du diesen Film?|Do you know this film?|kannte · gekannt. wissen = know a fact
+halten|v|||hold; stop; keep; consider|Der Bus hält hier.|The bus stops here.|hält · hielt · gehalten. "halten für" = consider to be
+klar|adj|||clear; sure, of course|Alles klar!|All right! / Got it!|
+solcher|pron|||such|Eine solche Frage ist schwer.|Such a question is hard.|
+Land|n|n|Länder|country; land; (German) state|Deutschland ist ein großes Land.|Germany is a big country.|"auf dem Land" = in the countryside
+selbst|pron|||-self (myself, yourself …); even|Ich mache das selbst.|I'll do it myself.|Before a noun: "selbst Kinder" = even children
+setzen|v|||set, put; sich setzen = sit down|Setz dich!|Sit down!|
+kurz|adj|||short|Der Text ist kurz.|The text is short.|
+führen|v|||lead; run (a business)|Der Weg führt zum See.|The path leads to the lake.|
+lange|adv|||(for) a long time|Ich warte schon lange.|I've been waiting for a long time.|
+davon|adv|||of it, from it, about it|Ich habe davon gehört.|I've heard about it.|da-compound
+fast|adv|||almost|Ich bin fast fertig.|I'm almost done.|False friend: not "quick" (= schnell)
+heute|adv|||today|Was machst du heute?|What are you doing today?|
+sprechen|v|||speak|Sprechen Sie Englisch?|Do you speak English?|spricht · sprach · gesprochen
+glauben|v|||believe, think|Ich glaube, er kommt nicht.|I think he isn't coming.|"glauben an" = believe in
+zurück|adv|||back|Ich bin gleich zurück.|I'll be right back.|
+Spiel|n|n|Spiele|game; play; match|Das Spiel beginnt um acht.|The game starts at eight.|
+Person|n|f|Personen|person|Der Tisch ist für vier Personen.|The table is for four people.|
+Fall|n|m|Fälle|case; fall|Auf jeden Fall!|Definitely! (in any case)|"im Fall, dass …" = in case …
+jedoch|adv|||however|Das ist jedoch nicht alles.|However, that's not all.|Formal
+laufen|v|||run; walk; go (work)|Wie läuft es?|How's it going?|läuft · lief · ist gelaufen
+Recht|n|n|Rechte|right; law|Du hast recht.|You're right.|"recht haben" = be right
+zusammen|adv|||together|Wir wohnen zusammen.|We live together.|
+erhalten|v|||receive; preserve|Wir haben Ihre Mail erhalten.|We've received your email.|erhält · erhielt · erhalten
+Art|n|f|Arten|kind, type; way, manner|Das ist eine Art Spiel.|It's a kind of game.|"auf diese Art" = in this way
+ziehen|v|||pull; move (house)|Wir ziehen nach Berlin.|We're moving to Berlin.|zog · gezogen (moving: ist gezogen)
+ob|conj|||whether, if|Ich weiß nicht, ob er kommt.|I don't know whether he's coming.|Sends the verb to the end
+folgen|v|||follow|Folgen Sie mir!|Follow me!|ist gefolgt. + Dat
+echt|adj|||real, genuine; (colloquial) really|Das ist echt gut!|That's really good!|
+möglich|adj|||possible|Ist das möglich?|Is that possible?|
+oft|adv|||often|Ich lese oft abends.|I often read in the evening.|
+Frage|n|f|Fragen|question|Ich habe eine Frage.|I have a question.|
+Grund|n|m|Gründe|reason; ground|Aus welchem Grund?|For what reason?|"im Grunde" = basically
+schreiben|v|||write|Ich schreibe dir morgen.|I'll write to you tomorrow.|schrieb · geschrieben
+darauf|adv|||on it; to it; then|Ich freue mich darauf.|I'm looking forward to it.|da-compound. "Es kommt darauf an" = It depends
+sogar|adv|||even|Er spricht sogar Japanisch.|He even speaks Japanese.|
+zwar|adv|||admittedly (zwar … aber); namely|Das ist zwar teuer, aber gut.|It is expensive, but it's good.|"und zwar" = namely
+meist|adv|||mostly; (die meisten) most|Die meisten Leute arbeiten.|Most people work.|"meistens" = usually
+Geschichte|n|f|Geschichten|history; story|Er erzählt eine Geschichte.|He's telling a story.|
+allerdings|adv|||however; certainly|Das ist allerdings ein Problem.|That is, however, a problem.|
+Dank|n|m|–|thanks|Vielen Dank!|Thank you very much!|"dank" + Dat/Gen = thanks to
+Name|n|m|Namen|name|Wie ist Ihr Name?|What is your name?|des Namens
+Thema|n|n|Themen|topic, subject|Das ist ein schwieriges Thema.|That's a difficult topic.|Greek -ma nouns are neuter (Spanish: el tema)
+Arbeit|n|f|Arbeiten|work; job; (academic) paper|Ich gehe zur Arbeit.|I'm going to work.|
+fallen|v|||fall|Das Glas ist gefallen.|The glass fell.|fällt · fiel · ist gefallen
+jung|adj|||young|Sie ist noch jung.|She's still young.|jünger · am jüngsten
+bitten|v|||ask, request|Ich bitte dich um Hilfe.|I'm asking you for help.|bat · gebeten. "bitten um" = ask for
+Monat|n|m|Monate|month|Ich bleibe einen Monat.|I'm staying for a month.|
+Familie|n|f|Familien|family|Meine Familie wohnt in Wien.|My family lives in Vienna.|
+Herr|n|m|Herren|Mr.; gentleman; lord|Guten Tag, Herr Müller!|Hello, Mr. Müller!|den/dem/des Herrn
+versuchen|v|||try|Ich versuche es noch einmal.|I'll try again.|
+gelten|v|||be valid; (gelten als) be considered|Er gilt als guter Lehrer.|He is considered a good teacher.|gilt · galt · gegolten
+bestimmen|v|||determine, decide|Wer bestimmt das?|Who decides that?|bestimmt = certainly; definite
+Platz|n|m|Plätze|place; seat; square; room (space)|Ist hier noch Platz?|Is there still room here?|
+arbeiten|v|||work|Ich arbeite von zu Hause.|I work from home.|
+gern|adv|||gladly; (+ verb) like to|Ich lese gern.|I like reading.|"gern haben" = like. lieber · am liebsten
+helfen|v|||help|Kannst du mir helfen?|Can you help me?|hilft · half · geholfen. + Dat
+Minute|n|f|Minuten|minute|Ich komme in fünf Minuten.|I'll come in five minutes.|
+nennen|v|||name, call|Man nennt ihn Max.|People call him Max.|nannte · genannt
+verschieden|adj|||different, various|Wir haben verschiedene Meinungen.|We have different opinions.|
+schwer|adj|||heavy; difficult|Deutsch ist nicht so schwer.|German isn't that hard.|
+heißen|v|||be called; mean|Wie heißt du?|What's your name?|hieß · geheißen. "das heißt" (d. h.) = that is
+treffen|v|||meet; hit|Wir treffen uns um acht.|We're meeting at eight.|trifft · traf · getroffen
+besonders|adv|||especially, particularly|Das Buch ist besonders gut.|The book is especially good.|
+Teil|n|m|Teile|part|Ein Teil davon ist neu.|Part of it is new.|"zum Teil" = partly
+gerade|adv|||just (now); straight|Ich esse gerade.|I'm eating right now.|
+Sache|n|f|Sachen|thing, matter|Das ist meine Sache.|That's my business.|Cognate: sake
+Hand|n|f|Hände|hand|Gib mir deine Hand.|Give me your hand.|
+neben|prep|||next to, beside; besides|Er sitzt neben mir.|He's sitting next to me.|+ Dat / + Akk
+statt|prep|||instead of|Statt Kaffee trinke ich Tee.|I drink tea instead of coffee.|+ Gen. "statt … zu" = instead of …ing
+Bild|n|n|Bilder|picture, image|Das Bild hängt an der Wand.|The picture hangs on the wall.|
+lieb|adj|||dear; kind, sweet|Das ist lieb von dir.|That's sweet of you.|"Liebe Anna, …" = Dear Anna
+suchen|v|||look for, search|Ich suche meinen Schlüssel.|I'm looking for my key.|Cognate: seek (k→ch)
+klein|adj|||small, little|Die Wohnung ist klein.|The apartment is small.|
+schlecht|adj|||bad|Das Wetter ist schlecht.|The weather is bad.|
+letzter|adj|||last|Das ist meine letzte Chance.|That's my last chance.|"letzte Woche" = last week
+beginnen|v|||begin|Der Kurs beginnt morgen.|The course begins tomorrow.|begann · begonnen
+bestehen|v|||exist; pass (an exam); (bestehen aus) consist of|Ich habe die Prüfung bestanden.|I passed the exam.|bestand · bestanden
+direkt|adj|||direct(ly)|Ich komme direkt nach Hause.|I'm coming straight home.|
+darüber|adv|||about it; over it|Wir sprechen später darüber.|We'll talk about it later.|da-compound
+hin|adv|||there (away from the speaker)|Wo gehst du hin?|Where are you going?|"hin und her" = back and forth
+eben|adv|||just (now); (particle) simply, just|So ist es eben.|That's just how it is.|Particle "eben" = that's how it is, nothing to be done
+wohl|adv|||probably; well|Er ist wohl krank.|He's probably sick.|Particle "wohl" = an assumption
+kaufen|v|||buy|Ich kaufe ein neues Handy.|I'm buying a new phone.|
+bilden|v|||form; educate|Sie bilden eine Gruppe.|They form a group.|die Bildung = education
+einzig|adj|||only, sole, single|Das ist die einzige Lösung.|That's the only solution.|
+lesen|v|||read|Ich lese gern Romane.|I like reading novels.|liest · las · gelesen

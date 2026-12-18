@@ -1,0 +1,206 @@
+# headword|pos|gender|plural|English|example|example (English)|note
+Bedingung|n|f|Bedingungen|condition|unter einer Bedingung|on one condition|
+Zustand|n|m|Zustände|condition, state|Das Auto ist in gutem Zustand.|The car is in good condition.|
+weinen|v|||cry, weep|Warum weinst du?|Why are you crying?|
+vor·bereiten|v|||prepare|Ich bereite das Essen vor.|I'm preparing the meal.|sich vorbereiten auf = prepare for
+Schuld|n|f|Schulden|guilt, fault; (die Schulden) debts|Das ist nicht deine Schuld.|That's not your fault.|
+Jahrzehnt|n|n|Jahrzehnte|decade|seit Jahrzehnten|for decades|
+Bahnhof|n|m|Bahnhöfe|(train) station|Wir treffen uns am Bahnhof.|Let's meet at the station.|
+Verwaltung|n|f|Verwaltungen|administration|Die Verwaltung ist im ersten Stock.|The administration is on the first floor.|
+Geschenk|n|n|Geschenke|present, gift|Das ist ein Geschenk für dich.|This is a present for you.|Gift (German) = poison!
+ab·geben|v|||hand in, give up|Bis Freitag musst du die Arbeit abgeben.|You have to hand in the paper by Friday.|gibt ab · gab ab · abgegeben
+Mehrheit|n|f|Mehrheiten|majority|Die Mehrheit ist dafür.|The majority is in favor.|
+längst|adv|||long ago, long since|Das weiß ich längst.|I've known that for ages.|"längst nicht" = by no means
+drohen|v|||threaten|Es droht Regen.|Rain is threatening.|+ Dat
+Ausland|n|n|–|abroad, foreign countries|Sie lebt im Ausland.|She lives abroad.|
+Zuschauer|n|m|Zuschauer|spectator, viewer|Das Spiel hatte 50.000 Zuschauer.|The game had 50,000 spectators.|
+Änderung|n|f|Änderungen|change, alteration|Gibt es Änderungen?|Are there any changes?|
+Katze|n|f|Katzen|cat|Die Katze schläft.|The cat is sleeping.|Cognate: cat (t→tz)
+Industrie|n|f|Industrien|industry|Die Industrie braucht Energie.|Industry needs energy.|
+Frieden|n|m|–|peace|Wir wollen Frieden.|We want peace.|
+Herbst|n|m|Herbste|autumn, fall|Im Herbst fallen die Blätter.|In autumn the leaves fall.|
+Unterschied|n|m|Unterschiede|difference|Was ist der Unterschied?|What's the difference?|
+Milliarde|n|f|Milliarden|billion (10⁹)|zwei Milliarden Euro|two billion euros|German "Billion" = trillion (10¹²)!
+diesmal|adv|||this time|Diesmal klappt es.|This time it'll work.|
+hoffentlich|adv|||hopefully|Hoffentlich regnet es nicht.|Hopefully it won't rain.|
+Verantwortung|n|f|–|responsibility|Ich übernehme die Verantwortung.|I take responsibility.|
+klappen|v|||(colloquial) work out|Hat alles geklappt?|Did everything work out?|
+sinken|v|||sink; fall|Die Preise sinken.|Prices are falling.|sank · ist gesunken
+Nachbar|n|m|Nachbarn|neighbor|Unser Nachbar ist sehr nett.|Our neighbor is very nice.|des Nachbarn
+Parlament|n|n|Parlamente|parliament|Das Parlament stimmt ab.|Parliament is voting.|
+springen|v|||jump|Er springt ins Wasser.|He jumps into the water.|sprang · ist gesprungen
+doppelt|adj|||double, twice|Das kostet doppelt so viel.|That costs twice as much.|
+Veränderung|n|f|Veränderungen|change|Das ist eine große Veränderung.|That's a big change.|
+Prinzip|n|n|Prinzipien|principle|im Prinzip|in principle|
+Gelegenheit|n|f|Gelegenheiten|opportunity, occasion|Das ist eine gute Gelegenheit.|That's a good opportunity.|
+untersuchen|v|||examine, investigate|Der Arzt untersucht ihn.|The doctor is examining him.|
+erheblich|adj|||considerable|Die Kosten sind erheblich gestiegen.|Costs have risen considerably.|
+Brücke|n|f|Brücken|bridge|Die Brücke ist sehr alt.|The bridge is very old.|
+Tatsache|n|f|Tatsachen|fact|Das ist eine Tatsache.|That's a fact.|
+Bauer|n|m|Bauern|farmer; pawn (chess)|Der Bauer arbeitet auf dem Feld.|The farmer works in the field.|Weak noun
+Prüfung|n|f|Prüfungen|exam; check|Morgen habe ich eine Prüfung.|I have an exam tomorrow.|
+Forderung|n|f|Forderungen|demand|Die Forderungen sind hoch.|The demands are high.|
+außen|adv|||outside|Von außen sieht es gut aus.|From the outside it looks good.|
+Heimat|n|f|–|home, homeland|Wien ist meine Heimat.|Vienna is my home.|
+innen|adv|||inside|Innen ist es warm.|It's warm inside.|
+vorne|adv|||at the front|Ich sitze vorne.|I'm sitting at the front.|
+Produktion|n|f|Produktionen|production|Die Produktion steigt.|Production is rising.|
+ordentlich|adj|||tidy; proper; (colloquial) a lot|Sein Zimmer ist ordentlich.|His room is tidy.|
+stören|v|||disturb, bother|Störe ich?|Am I disturbing you?|
+Nutzen|n|m|–|benefit, use|Was ist der Nutzen davon?|What's the benefit of that?|
+ewig|adj|||eternal; forever|Das dauert ewig!|That takes forever!|
+Wind|n|m|Winde|wind|Der Wind ist kalt.|The wind is cold.|
+Ereignis|n|n|Ereignisse|event|Das war ein wichtiges Ereignis.|That was an important event.|
+Angabe|n|f|Angaben|information, detail; statement|nach Angaben der Polizei|according to the police|"nach Angaben" = according to
+Rand|n|m|Ränder|edge, margin|am Rand der Stadt|on the edge of town|
+umfassen|v|||comprise, include|Das Buch umfasst 300 Seiten.|The book comprises 300 pages.|umfassend = comprehensive
+um·gehen|v|||umgehen mit = deal with, handle|Er kann gut mit Kindern umgehen.|He's good with children.|ging um · ist umgegangen
+Ei|n|n|Eier|egg|Ich esse ein Ei.|I'm eating an egg.|
+Gesundheit|n|f|–|health|Gesundheit!|Bless you!|
+Struktur|n|f|Strukturen|structure|Die Struktur des Textes ist klar.|The structure of the text is clear.|
+ungefähr|adv|||approximately, roughly|Das dauert ungefähr eine Stunde.|That takes roughly an hour.|
+Anwendung|n|f|Anwendungen|application, use|in der Anwendung|in practice, in use|
+belegen|v|||prove, document; take (a course); occupy|Die Zahlen belegen das.|The figures prove it.|
+eindeutig|adj|||clear, unambiguous|Das ist eindeutig falsch.|That's clearly wrong.|
+schneiden|v|||cut|Ich schneide das Brot.|I'm cutting the bread.|schnitt · geschnitten
+Verlust|n|m|Verluste|loss|Das ist ein großer Verlust.|That's a great loss.|
+Besucher|n|m|Besucher|visitor|Das Museum hat viele Besucher.|The museum has many visitors.|
+Finger|n|m|Finger|finger|Ich habe mir in den Finger geschnitten.|I cut my finger.|
+Darstellung|n|f|Darstellungen|representation, depiction; account|eine klare Darstellung|a clear account|
+erweitern|v|||expand, extend|Wir erweitern das Angebot.|We're expanding the range.|
+Gegend|n|f|Gegenden|area, region|Die Gegend ist sehr schön.|The area is very beautiful.|
+wundern|v|||surprise; sich wundern = be surprised|Das wundert mich.|That surprises me.|
+Ohr|n|n|Ohren|ear|Mir tut das Ohr weh.|My ear hurts.|
+vollkommen|adj|||complete(ly), perfect|Du hast vollkommen recht.|You're completely right.|
+herzlich|adj|||warm, cordial|Herzlich willkommen!|A warm welcome!|"Herzlichen Glückwunsch!" = Congratulations!
+Detail|n|n|Details|detail|Erzähl mir die Details!|Tell me the details!|
+Element|n|n|Elemente|element|ein wichtiges Element|an important element|
+Aufnahme|n|f|Aufnahmen|recording; photo; admission|Die Aufnahme ist sehr gut.|The recording is very good.|
+Tradition|n|f|Traditionen|tradition|Das ist bei uns Tradition.|That's a tradition with us.|
+nach·denken|v|||think (about), reflect|Ich denke darüber nach.|I'm thinking about it.|dachte nach · nachgedacht. "nachdenken über" + Akk
+verpflichten|v|||oblige, commit|Ich bin dazu verpflichtet.|I'm obliged to do it.|
+aus·schließen|v|||exclude, rule out|Das kann ich nicht ausschließen.|I can't rule that out.|schloss aus · ausgeschlossen
+kritisieren|v|||criticize|Er kritisiert die Regierung.|He criticizes the government.|
+Streit|n|m|–|argument, quarrel|Sie hatten Streit.|They had an argument.|
+an·schauen|v|||look at, watch|Schau dir das an!|Look at this!|
+herum|adv|||around|Er läuft im Kreis herum.|He's walking around in circles.|"um … herum" = around
+Stil|n|m|Stile|style|Das ist nicht mein Stil.|That's not my style.|
+Zimmer|n|n|Zimmer|room|Mein Zimmer ist klein.|My room is small.|
+ein·laden|v|||invite|Ich lade dich zum Essen ein.|I'm inviting you to dinner (my treat).|lädt ein · lud ein · eingeladen
+beantworten|v|||answer (a question)|Kannst du die Frage beantworten?|Can you answer the question?|+ Akk (antworten auf + Akk)
+freundlich|adj|||friendly, kind|Sie ist sehr freundlich.|She's very friendly.|
+unmöglich|adj|||impossible|Das ist unmöglich!|That's impossible!|
+kochen|v|||cook; boil|Ich koche heute.|I'm cooking today.|Cognate: cook (k→ch)
+Rechnung|n|f|Rechnungen|bill, invoice; calculation|Die Rechnung, bitte!|The bill, please!|
+Theorie|n|f|Theorien|theory|In der Theorie ist das einfach.|In theory that's easy.|
+treiben|v|||drive; do (sports)|Er treibt viel Sport.|He does a lot of sports.|trieb · getrieben
+Kino|n|n|Kinos|cinema|Gehen wir ins Kino?|Shall we go to the movies?|
+verfügen|v|||verfügen über = have (at one's disposal)|Die Stadt verfügt über einen Flughafen.|The city has an airport.|Formal
+Mittwoch|n|m|Mittwoche|Wednesday|Am Mittwoch habe ich frei.|I'm off on Wednesday.|
+studieren|v|||study (at university)|Sie studiert Philosophie.|She studies philosophy.|"lernen" = study (for a test), learn
+auf·treten|v|||appear, perform; occur|Das Problem tritt oft auf.|The problem occurs often.|tritt auf · trat auf · ist aufgetreten
+ein·führen|v|||introduce|Sie führen ein neues System ein.|They're introducing a new system.|die Einführung = introduction
+Bett|n|n|Betten|bed|Ich gehe ins Bett.|I'm going to bed.|
+schätzen|v|||estimate; value, appreciate|Ich schätze deine Hilfe.|I appreciate your help.|
+Täter|n|m|Täter|perpetrator, culprit|Die Polizei sucht den Täter.|The police are looking for the culprit.|
+lauten|v|||be, read (of words)|Die Antwort lautet: Nein.|The answer is: no.|
+Küche|n|f|Küchen|kitchen; cuisine|Wir essen in der Küche.|We eat in the kitchen.|
+erforderlich|adj|||required, necessary|Eine Anmeldung ist erforderlich.|Registration is required.|Formal
+hauptsächlich|adv|||mainly|Ich lese hauptsächlich Romane.|I mainly read novels.|
+reduzieren|v|||reduce|Wir müssen die Kosten reduzieren.|We have to reduce costs.|
+aus·sagen|v|||testify; state, express|Was sagt das über uns aus?|What does that say about us?|die Aussage = statement
+heilig|adj|||holy, sacred|der Heilige Abend|Christmas Eve|
+geeignet|adj|||suitable|Das ist für Kinder nicht geeignet.|That's not suitable for children.|
+überzeugen|v|||convince|Du hast mich überzeugt.|You've convinced me.|
+Ursache|n|f|Ursachen|cause|Was ist die Ursache?|What's the cause?|"Keine Ursache!" = Don't mention it!
+ein·gehen|v|||eingehen auf = respond to, go into|Darauf gehe ich später ein.|I'll go into that later.|ging ein · ist eingegangen
+Zweifel|n|m|Zweifel|doubt|Ohne Zweifel!|No doubt!|
+vermeiden|v|||avoid|Das lässt sich nicht vermeiden.|That can't be avoided.|vermied · vermieden
+gesellschaftlich|adj|||social, societal|gesellschaftliche Verhältnisse|social relations|
+entgegen|prep|||contrary to; toward|entgegen meiner Erwartung|contrary to my expectation|+ Dat
+hinzu|adv|||in addition|Hinzu kommt, dass …|In addition, …|
+möglicherweise|adv|||possibly|Möglicherweise kommt er später.|He may come later.|
+Öffentlichkeit|n|f|–|the public|in der Öffentlichkeit|in public|
+verursachen|v|||cause|Der Sturm verursachte große Schäden.|The storm caused great damage.|
+übertragen|v|||broadcast; transfer; translate|Das Spiel wird live übertragen.|The game is broadcast live.|überträgt · übertrug · übertragen
+selbstverständlich|adj|||obvious; of course|Das ist selbstverständlich.|That goes without saying.|
+um·setzen|v|||implement, put into practice|Wir setzen den Plan um.|We're putting the plan into practice.|
+sieben|num|||seven|Die Woche hat sieben Tage.|The week has seven days.|
+schenken|v|||give (as a present)|Was schenkst du ihr?|What are you giving her?|das Geschenk = present
+bemerken|v|||notice; remark|Hast du das bemerkt?|Did you notice that?|
+vergangen|adj|||past, last|in der vergangenen Woche|last week|
+Konflikt|n|m|Konflikte|conflict|Der Konflikt dauert an.|The conflict is continuing.|
+böse|adj|||evil; angry|Bist du mir böse?|Are you angry with me?|
+Schrift|n|f|Schriften|writing, script; (die Schriften) writings|Ich kann seine Schrift nicht lesen.|I can't read his handwriting.|
+akzeptieren|v|||accept|Ich akzeptiere das.|I accept that.|
+aus·geben|v|||spend (money)|Ich gebe zu viel Geld aus.|I spend too much money.|gibt aus · gab aus · ausgegeben
+davor|adv|||before it; in front of it|Ich habe Angst davor.|I'm afraid of it.|da-compound
+sicherlich|adv|||certainly, surely|Das ist sicherlich richtig.|That's certainly right.|
+berühmt|adj|||famous|Er ist ein berühmter Schauspieler.|He's a famous actor.|
+acht|num|||eight|Wir treffen uns um acht.|We're meeting at eight.|Cognate: eight (gh→ch)
+pflegen|v|||care for, nurse; maintain|Sie pflegt ihre Mutter.|She takes care of her mother.|
+Wettbewerb|n|m|Wettbewerbe|competition|Sie hat den Wettbewerb gewonnen.|She won the competition.|
+sinnvoll|adj|||sensible, meaningful|Das ist nicht sinnvoll.|That doesn't make sense.|
+spüren|v|||feel, sense|Ich spüre die Kälte.|I can feel the cold.|
+Rat|n|m|–|advice; council|Kannst du mir einen Rat geben?|Can you give me some advice?|False friend: not "rat" (= Ratte)
+warnen|v|||warn|Ich habe dich gewarnt!|I warned you!|
+zu·nehmen|v|||increase; gain weight|Die Zahl nimmt zu.|The number is increasing.|nimmt zu · nahm zu · zugenommen
+Stoff|n|m|Stoffe|material, fabric; substance|Der Stoff ist sehr weich.|The fabric is very soft.|
+vertrauen|v|||trust|Ich vertraue dir.|I trust you.|+ Dat. das Vertrauen = trust
+Voraussetzung|n|f|Voraussetzungen|requirement, precondition|Das ist die Voraussetzung dafür.|That's the precondition for it.|
+Flugzeug|n|n|Flugzeuge|airplane|Das Flugzeug landet.|The plane is landing.|
+verurteilen|v|||sentence; condemn|Er wurde zu zwei Jahren verurteilt.|He was sentenced to two years.|
+seitdem|adv|||since then|Seitdem wohne ich hier.|I've lived here since then.|
+kontrollieren|v|||check, control|Der Schaffner kontrolliert die Fahrkarten.|The conductor checks the tickets.|
+Nase|n|f|Nasen|nose|Meine Nase läuft.|My nose is running.|
+Zeug|n|n|–|(colloquial) stuff|Was ist das für Zeug?|What's that stuff?|
+vermuten|v|||suspect, assume|Ich vermute, er kommt nicht.|I suspect he isn't coming.|
+Material|n|n|Materialien|material|Das Material ist teuer.|The material is expensive.|
+Verfahren|n|n|Verfahren|procedure, process; (legal) proceedings|ein neues Verfahren|a new procedure|
+Donnerstag|n|m|Donnerstage|Thursday|Am Donnerstag ist das Treffen.|The meeting is on Thursday.|
+dicht|adj|||dense, thick; closed, tight|Der Nebel ist dicht.|The fog is thick.|
+Tasche|n|f|Taschen|bag; pocket|Das Handy ist in meiner Tasche.|The phone is in my bag.|
+Stimmung|n|f|Stimmungen|mood, atmosphere|Die Stimmung war toll.|The atmosphere was great.|
+Einstellung|n|f|Einstellungen|attitude; setting|Er hat eine positive Einstellung.|He has a positive attitude.|
+scheitern|v|||fail|Der Plan ist gescheitert.|The plan failed.|ist gescheitert
+stolz|adj|||proud|Ich bin stolz auf dich.|I'm proud of you.|
+Berg|n|m|Berge|mountain|Wir wandern in den Bergen.|We go hiking in the mountains.|
+Liste|n|f|Listen|list|Ich schreibe eine Liste.|I'm writing a list.|
+Ausdruck|n|m|Ausdrücke|expression; printout|Das ist ein schöner Ausdruck.|That's a nice expression.|"zum Ausdruck bringen" = express
+billig|adj|||cheap|Das Hotel ist billig.|The hotel is cheap.|
+wunderbar|adj|||wonderful|Das ist wunderbar!|That's wonderful!|
+betonen|v|||stress, emphasize|Er betont, dass es wichtig ist.|He stresses that it's important.|
+üben|v|||practice|Ich übe jeden Tag.|I practice every day.|die Übung = exercise
+ausreichend|adj|||sufficient|Das ist ausreichend.|That's sufficient.|
+Publikum|n|n|–|audience|Das Publikum war begeistert.|The audience was thrilled.|
+Flug|n|m|Flüge|flight|Der Flug dauert zwei Stunden.|The flight takes two hours.|
+Dienstag|n|m|Dienstage|Tuesday|Am Dienstag fahre ich weg.|I'm going away on Tuesday.|
+schaden|v|||harm, damage|Rauchen schadet der Gesundheit.|Smoking harms your health.|+ Dat. der Schaden = damage
+Beweis|n|m|Beweise|proof, evidence|Es gibt keinen Beweis.|There's no proof.|
+Zugang|n|m|Zugänge|access; entrance|Ich habe keinen Zugang zum Internet.|I have no internet access.|
+zeichnen|v|||draw|Sie zeichnet ein Pferd.|She's drawing a horse.|
+heben|v|||lift, raise|Er hebt die Hand.|He raises his hand.|hob · gehoben
+Ausnahme|n|f|Ausnahmen|exception|Das ist eine Ausnahme.|That's an exception.|
+decken|v|||cover; den Tisch decken = set the table|Deckst du den Tisch?|Will you set the table?|
+Phase|n|f|Phasen|phase|Das ist nur eine Phase.|It's just a phase.|
+Schiff|n|n|Schiffe|ship|Das Schiff fährt nach Hamburg.|The ship is going to Hamburg.|Cognate: ship (p→ff)
+verteidigen|v|||defend|Sie verteidigt ihre Meinung.|She defends her opinion.|
+Fähigkeit|n|f|Fähigkeiten|ability, skill|Er hat viele Fähigkeiten.|He has many skills.|
+kaputt|adj|||broken; exhausted|Mein Handy ist kaputt.|My phone is broken.|
+senden|v|||send; broadcast|Die Sendung wird live gesendet.|The show is broadcast live.|
+begründen|v|||justify, give reasons for; found|Kannst du das begründen?|Can you justify that?|die Begründung = justification
+Aussage|n|f|Aussagen|statement; testimony|Seine Aussage ist falsch.|His statement is false.|
+Verhalten|n|n|–|behavior|Sein Verhalten war seltsam.|His behavior was strange.|
+Erde|n|f|–|earth; soil, ground|Die Erde ist rund.|The earth is round.|Cognate: earth (th→d)
+Ehe|n|f|Ehen|marriage|Ihre Ehe ist glücklich.|Their marriage is happy.|
+füllen|v|||fill|Füll das Glas!|Fill the glass!|
+Beruf|n|m|Berufe|profession, occupation|Was sind Sie von Beruf?|What do you do for a living?|
+herrschen|v|||rule; prevail|Hier herrscht Chaos.|Chaos reigns here.|
+erledigen|v|||take care of, get done|Ich erledige das sofort.|I'll take care of it right away.|
+Aufmerksamkeit|n|f|–|attention|Danke für Ihre Aufmerksamkeit.|Thank you for your attention.|
+entlang|prep|||along|Wir gehen den Fluss entlang.|We're walking along the river.|Usually after the noun (+ Akk)
+meistens|adv|||mostly, usually|Ich lese meistens abends.|I usually read in the evening.|
+sodass|conj|||so that (result)|Es regnete, sodass wir zu Hause blieben.|It rained, so we stayed home.|Sends the verb to the end
+woher|adv|||where from|Woher weißt du das?|How do you know that?|
+sauber|adj|||clean|Die Küche ist sauber.|The kitchen is clean.|
+Widerstand|n|m|Widerstände|resistance|Es gibt viel Widerstand.|There's a lot of resistance.|

@@ -1,0 +1,279 @@
+# headword|pos|gender|plural|English|example|example (English)|note
+sein / seine|pron|||his; its|Er sucht seine Brille.|He's looking for his glasses.|For der- and das-nouns: "its"
+sonst|adv|||otherwise; else; usually|Was noch? Sonst nichts.|What else? Nothing else.|
+Beispiel|n|n|Beispiele|example|Zum Beispiel heute.|For example, today.|z. B. = zum Beispiel = e.g.
+meinen|v|||mean; think, be of the opinion|Was meinst du damit?|What do you mean by that?|die Meinung = opinion
+politisch|adj|||political|Das ist eine politische Frage.|That's a political question.|
+bitte|part|||please; you're welcome; pardon?|Einen Kaffee, bitte.|A coffee, please.|"Bitte?" = Pardon?
+schaffen|v|||manage (to do); create|Ich schaffe das!|I can do it!|Manage: schaffte · geschafft. Create: schuf · geschaffen
+stimmen|v|||be right; vote|Das stimmt.|That's right.|"Stimmt!" = True!
+Wort|n|n|Wörter|word|Ich kenne das Wort nicht.|I don't know the word.|Plural Worte = words in a statement ("in Worten")
+Euro|n|m|Euro|euro|Das kostet zehn Euro.|That costs ten euros.|
+Auto|n|n|Autos|car|Wir fahren mit dem Auto.|We're going by car.|
+erklären|v|||explain; declare|Kannst du mir das erklären?|Can you explain that to me?|
+fahren|v|||drive; ride; go (by vehicle)|Ich fahre morgen nach Wien.|I'm going to Vienna tomorrow.|fährt · fuhr · ist gefahren
+halt|part|||(particle) just, simply|Das ist halt so.|That's just how it is.|Like "eben": resignation. Also: Halt! = Stop!
+leicht|adj|||easy; light|Die Frage ist leicht.|The question is easy.|
+bekannt|adj|||well-known; familiar|Er ist ein bekannter Autor.|He's a well-known author.|der/die Bekannte = acquaintance
+frei|adj|||free; vacant|Ist der Platz frei?|Is this seat free?|
+je|adv|||ever; per; je … desto = the … the|Je mehr, desto besser.|The more, the better.|
+Auge|n|n|Augen|eye|Sie hat blaue Augen.|She has blue eyes.|
+deshalb|adv|||that's why, therefore|Ich bin müde, deshalb bleibe ich zu Hause.|I'm tired, so I'm staying home.|Verb comes right after it (verb second)
+Polizei|n|f|–|police|Ruf die Polizei!|Call the police!|
+Gott|n|m|Götter|God; god|Gott sei Dank!|Thank God!|
+Junge|n|m|Jungen|boy|Der Junge spielt Fußball.|The boy is playing football.|Weak noun: den/dem/des Jungen
+Straße|n|f|Straßen|street, road|Ich wohne in dieser Straße.|I live on this street.|Cognate: street (t→ss/ß)
+deutlich|adj|||clear, distinct|Sprich bitte deutlicher.|Please speak more clearly.|
+danken|v|||thank|Ich danke dir!|Thank you!|+ Dat. "Danke!" = Thanks!
+scheinen|v|||seem; shine|Die Sonne scheint.|The sun is shining.|schien · geschienen. "Er scheint müde zu sein" = He seems to be tired
+außerdem|adv|||besides, in addition|Außerdem habe ich keine Zeit.|Besides, I have no time.|
+legen|v|||lay, put (flat)|Leg das Buch auf den Tisch.|Put the book on the table.|
+aktuell|adj|||current, up to date|Das ist ein aktuelles Thema.|That's a current topic.|False friend: not "actual" (= tatsächlich). Spanish: actual = current
+weg|adv|||away, gone|Mein Schlüssel ist weg.|My key is gone.|
+wegen|prep|||because of|Wegen des Regens bleiben wir hier.|Because of the rain we're staying here.|+ Gen (spoken: + Dat)
+daher|adv|||therefore; from there|Daher ist das falsch.|That's why it's wrong.|
+kaum|adv|||hardly, barely|Ich habe kaum geschlafen.|I hardly slept.|
+daran|adv|||on it; of it; about it|Ich denke oft daran.|I often think about it.|da-compound
+passieren|v|||happen|Was ist passiert?|What happened?|ist passiert
+gemeinsam|adj|||common, shared; together|Wir haben viel gemeinsam.|We have a lot in common.|
+hinter|prep|||behind|Der Garten liegt hinter dem Haus.|The garden is behind the house.|+ Dat / + Akk
+genug|adv|||enough|Ich habe genug gegessen.|I've eaten enough.|
+lieben|v|||love|Ich liebe dich.|I love you.|
+Staat|n|m|Staaten|state, nation|Der Staat zahlt die Schulen.|The state pays for the schools.|
+allein|adj|||alone; only|Ich wohne allein.|I live alone.|
+überhaupt|adv|||at all; in general|Das ist überhaupt nicht wahr.|That's not true at all.|
+Idee|n|f|Ideen|idea|Das ist eine gute Idee!|That's a good idea!|Hegel: die Idee = the (absolute) Idea
+voll|adj|||full; (colloquial) totally|Der Bus ist voll.|The bus is full.|
+erreichen|v|||reach; achieve|Ich habe ihn nicht erreicht.|I couldn't reach him.|
+Bereich|n|m|Bereiche|area, field, sector|Sie arbeitet im Bereich Medizin.|She works in the field of medicine.|
+Wasser|n|n|–|water|Ein Glas Wasser, bitte.|A glass of water, please.|Cognate: water (t→ss)
+Anfang|n|m|Anfänge|beginning, start|Am Anfang war alles neu.|At the beginning everything was new.|
+Kopf|n|m|Köpfe|head|Mir tut der Kopf weh.|My head hurts.|
+passen|v|||fit; suit|Das passt mir gut.|That suits me fine.|+ Dat. "Pass auf!" = Watch out!
+handeln|v|||act; trade; (es handelt sich um) it's about|Es handelt sich um ein Missverständnis.|It's a misunderstanding.|"handeln von" = be about (a book)
+öffentlich|adj|||public|Das ist ein öffentlicher Platz.|That's a public square.|die Öffentlichkeit = the public
+euer|pron|||your (plural, informal)|Ist das euer Auto?|Is that your car?|eure, euren …
+Team|n|n|Teams|team|Unser Team hat gewonnen.|Our team won.|
+ebenfalls|adv|||likewise, also|Danke, ebenfalls!|Thanks, you too!|
+eher|adv|||rather; earlier, sooner|Ich bin eher müde als hungrig.|I'm more tired than hungry.|
+Musik|n|f|–|music|Ich höre gern Musik.|I like listening to music.|
+pro|prep|||per|Das kostet zehn Euro pro Person.|That costs ten euros per person.|
+Vater|n|m|Väter|father|Mein Vater ist Lehrer.|My father is a teacher.|
+falsch|adj|||wrong; false|Die Antwort ist falsch.|The answer is wrong.|
+Million|n|f|Millionen|million|Die Stadt hat zwei Millionen Einwohner.|The city has two million inhabitants.|
+Haus|n|n|Häuser|house|Das Haus ist sehr alt.|The house is very old.|nach Hause = home(ward); zu Hause = at home
+Mutter|n|f|Mütter|mother|Meine Mutter heißt Anna.|My mother's name is Anna.|
+Video|n|n|Videos|video|Hast du das Video gesehen?|Have you seen the video?|
+bald|adv|||soon|Bis bald!|See you soon!|False friend: not "bald" (= kahl)
+nachdem|conj|||after (conjunction)|Nachdem er gegessen hatte, ging er.|After he had eaten, he left.|Sends the verb to the end
+sofort|adv|||immediately, right away|Komm sofort her!|Come here right now!|
+Gesellschaft|n|f|Gesellschaften|society; company|Die Gesellschaft verändert sich.|Society is changing.|-schaft nouns are feminine
+Stelle|n|f|Stellen|place, spot; job, position|An deiner Stelle würde ich warten.|In your place I would wait.|
+fühlen|v|||feel|Ich fühle mich gut.|I feel good.|sich fühlen = feel (well, bad …)
+tragen|v|||carry; wear; bear|Sie trägt einen roten Mantel.|She's wearing a red coat.|trägt · trug · getragen
+Partei|n|f|Parteien|(political) party|Welche Partei wählst du?|Which party do you vote for?|A party with friends is "die Party"
+freuen|v|||sich freuen = be glad; (auf) look forward to; (über) be happy about|Ich freue mich auf das Wochenende.|I'm looking forward to the weekend.|
+danach|adv|||afterwards; after it|Danach gehen wir essen.|Afterwards we're going out to eat.|
+hoffen|v|||hope|Ich hoffe, es geht dir gut.|I hope you're well.|die Hoffnung = hope
+Mitglied|n|n|Mitglieder|member|Er ist Mitglied im Verein.|He's a member of the club.|
+endlich|adv|||finally, at last|Endlich Wochenende!|Finally, the weekend!|
+damals|adv|||back then, at that time|Damals war alles anders.|Back then everything was different.|
+schließen|v|||close; conclude|Bitte schließ die Tür.|Please close the door.|schloss · geschlossen
+gewinnen|v|||win; gain|Wer hat gewonnen?|Who won?|gewann · gewonnen
+paar|pron|||(ein paar) a few, a couple of|Ich habe ein paar Fragen.|I have a few questions.|das Paar = pair, couple
+bieten|v|||offer|Die Stadt bietet viel.|The city offers a lot.|bot · geboten
+egal|adj|||all the same, doesn't matter|Das ist mir egal.|I don't care.|
+offen|adj|||open|Die Tür ist offen.|The door is open.|Cognate: open (p→f)
+Artikel|n|m|Artikel|article|Hast du den Artikel gelesen?|Have you read the article?|
+Zahl|n|f|Zahlen|number, figure|Die Zahlen sind gut.|The figures are good.|
+Wahl|n|f|Wahlen|election; choice|Ich habe keine Wahl.|I have no choice.|
+Sohn|n|m|Söhne|son|Ihr Sohn ist zehn.|Her son is ten.|
+Ergebnis|n|n|Ergebnisse|result|Das Ergebnis ist klar.|The result is clear.|-nis nouns: mostly neuter
+Wissen|n|n|–|knowledge|Wissen ist Macht.|Knowledge is power.|
+Glaube|n|m|–|belief, faith|Er hat einen starken Glauben.|He has a strong faith.|des Glaubens
+erfolgen|v|||take place, ensue (formal)|Die Zahlung erfolgt am Montag.|Payment is made on Monday.|ist erfolgt. Typical of formal German; often = a passive
+Foto|n|n|Fotos|photo|Schick mir ein Foto!|Send me a photo!|
+sterben|v|||die|Er ist letztes Jahr gestorben.|He died last year.|stirbt · starb · ist gestorben
+Liebe|n|f|–|love|Liebe ist alles.|Love is everything.|
+sitzen|v|||sit, be sitting|Wir sitzen im Café.|We're sitting in the café.|saß · gesessen
+System|n|n|Systeme|system|Das System funktioniert nicht.|The system doesn't work.|
+Buch|n|n|Bücher|book|Ich lese ein gutes Buch.|I'm reading a good book.|Cognate: book (k→ch)
+entstehen|v|||arise, come into being|So entstand die Idee.|That's how the idea came about.|entstand · ist entstanden
+lernen|v|||learn; study|Ich lerne Deutsch.|I'm learning German.|
+Richtung|n|f|Richtungen|direction|In welche Richtung gehen wir?|Which direction are we going?|
+Möglichkeit|n|f|Möglichkeiten|possibility, chance|Es gibt eine andere Möglichkeit.|There's another possibility.|-keit nouns are feminine
+oben|adv|||above; upstairs|Er wohnt oben.|He lives upstairs.|
+Regierung|n|f|Regierungen|government|Die Regierung plant neue Gesetze.|The government is planning new laws.|
+Tod|n|m|–|death|Nach seinem Tod …|After his death …|tot = dead. Cognate: death (d→t)
+bisher|adv|||so far, until now|Bisher ist alles gut.|So far everything is fine.|
+Eltern|n|pl||parents|Meine Eltern wohnen in Wien.|My parents live in Vienna.|Plural only
+folgend|adj|||following|Im folgenden Kapitel …|In the following chapter …|"Folgendes" = the following
+reden|v|||talk|Wir müssen reden.|We need to talk.|die Rede = speech
+schauen|v|||look; watch|Schau mal!|Look!|
+Hilfe|n|f|Hilfen|help|Danke für deine Hilfe!|Thanks for your help!|
+ändern|v|||change|Das ändert nichts.|That doesn't change anything.|sich ändern = change (intr.)
+her|adv|||here (toward the speaker)|Komm her!|Come here!|hin = away, her = toward the speaker
+trotzdem|adv|||nevertheless, still|Es regnet, trotzdem gehe ich.|It's raining; I'm going anyway.|Verb comes right after it
+allgemein|adj|||general|Im Allgemeinen …|In general …|
+entsprechend|adj|||corresponding; accordingly|Er hat entsprechend reagiert.|He reacted accordingly.|
+Stunde|n|f|Stunden|hour; lesson|Ich brauche eine Stunde.|I need an hour.|
+Internet|n|n|–|internet|Ich habe es im Internet gelesen.|I read it on the internet.|
+sozial|adj|||social|Das ist ein soziales Problem.|That's a social problem.|
+Politik|n|f|–|politics; policy|Er interessiert sich für Politik.|He's interested in politics.|
+zunächst|adv|||first, at first|Zunächst müssen wir planen.|First we have to plan.|
+Freund|n|m|Freunde|friend; boyfriend|Er ist ein alter Freund.|He's an old friend.|die Freundin = (female) friend, girlfriend
+wählen|v|||choose; vote (for); dial|Wen hast du gewählt?|Who did you vote for?|
+nutzen|v|||use|Wir nutzen das Internet.|We use the internet.|der Nutzen = benefit
+mancher|pron|||some, many a|Manche Leute mögen das.|Some people like that.|
+bedeuten|v|||mean|Was bedeutet dieses Wort?|What does this word mean?|die Bedeutung = meaning
+persönlich|adj|||personal(ly)|Ich kenne ihn persönlich.|I know him personally.|
+Entwicklung|n|f|Entwicklungen|development|Das ist eine gute Entwicklung.|That's a good development.|
+schließlich|adv|||finally; after all|Schließlich hat er ja gesagt.|In the end he said yes.|
+Kirche|n|f|Kirchen|church|Die Kirche ist sehr alt.|The church is very old.|Cognate: church (k→ch)
+ähnlich|adj|||similar|Das ist sehr ähnlich.|That's very similar.|
+früh|adj|||early|Ich stehe früh auf.|I get up early.|
+schlagen|v|||hit, beat|Er hat ihn geschlagen.|He hit him.|schlägt · schlug · geschlagen. "vorschlagen" = suggest
+schlimm|adj|||bad, serious|Das ist nicht so schlimm.|That's not so bad.|
+toll|adj|||great, terrific|Das ist toll!|That's great!|
+Mädchen|n|n|Mädchen|girl|Das Mädchen liest.|The girl is reading.|-chen nouns are always neuter
+Prozent|n|n|Prozente|percent|Zehn Prozent sind zu viel.|Ten percent is too much.|After a number: "zehn Prozent"
+holen|v|||fetch, get|Ich hole dich ab.|I'll pick you up.|abholen = pick up
+erkennen|v|||recognize; realize|Ich habe dich nicht erkannt.|I didn't recognize you.|erkannte · erkannt. die Erkenntnis = insight
+früher|adv|||earlier; in the past, used to|Früher habe ich viel gelesen.|I used to read a lot.|
+verkaufen|v|||sell|Wir verkaufen das Auto.|We're selling the car.|
+international|adj|||international|Das ist eine internationale Firma.|It's an international company.|
+nein|part|||no|Nein, danke.|No, thanks.|
+europäisch|adj|||European|Die Europäische Union …|The European Union …|
+selber|pron|||(colloquial) myself, yourself …|Mach es doch selber!|Do it yourself!|= selbst
+kriegen|v|||(colloquial) get|Ich kriege keine Antwort.|I'm not getting an answer.|= bekommen
+entwickeln|v|||develop|Sie entwickeln eine neue App.|They're developing a new app.|
+Lage|n|f|Lagen|situation; location|Die Lage ist ernst.|The situation is serious.|
+Nachricht|n|f|Nachrichten|message; (die Nachrichten) the news|Ich schicke dir eine Nachricht.|I'll send you a message.|
+verwenden|v|||use|Welches Wort verwendest du?|Which word do you use?|
+Moment|n|m|Momente|moment|Einen Moment, bitte!|One moment, please!|Philosophy: das Moment = factor, element (Hegel)
+bauen|v|||build|Sie bauen ein Haus.|They're building a house.|
+Zukunft|n|f|–|future|In der Zukunft …|In the future …|
+Folge|n|f|Folgen|consequence; episode|Das hat Folgen.|That has consequences.|
+erwarten|v|||expect|Ich erwarte deine Antwort.|I'm expecting your answer.|
+erinnern|v|||remind; sich erinnern (an) = remember|Ich erinnere mich an dich.|I remember you.|
+Erfahrung|n|f|Erfahrungen|experience|Sie hat viel Erfahrung.|She has a lot of experience.|
+erzählen|v|||tell, narrate|Erzähl mir alles!|Tell me everything!|
+ziemlich|adv|||fairly, quite|Das ist ziemlich teuer.|That's pretty expensive.|
+darum|adv|||that's why; about it|Darum geht es nicht.|That's not the point.|"Es geht darum, …" = The point is …
+essen|v|||eat|Was essen wir heute?|What are we eating today?|isst · aß · gegessen. das Essen = food, meal. Cognate: eat (t→ss)
+Meinung|n|f|Meinungen|opinion|Meiner Meinung nach …|In my opinion …|
+Projekt|n|n|Projekte|project|Das Projekt ist fertig.|The project is finished.|
+häufig|adj|||frequent(ly)|Das passiert häufig.|That happens frequently.|
+Gefühl|n|n|Gefühle|feeling|Ich habe ein gutes Gefühl.|I have a good feeling.|
+Wohnung|n|f|Wohnungen|apartment, flat|Die Wohnung ist hell.|The apartment is bright.|
+Mitte|n|f|–|middle, center|In der Mitte der Stadt …|In the middle of the city …|
+völlig|adv|||completely|Das ist völlig falsch.|That's completely wrong.|
+Schule|n|f|Schulen|school|Die Kinder sind in der Schule.|The children are at school.|
+treten|v|||step; kick|Er tritt in die Partei ein.|He's joining the party.|tritt · trat · ist/hat getreten
+bevor|conj|||before (conjunction)|Ruf mich an, bevor du kommst.|Call me before you come.|Sends the verb to the end
+manchmal|adv|||sometimes|Manchmal lese ich abends.|Sometimes I read in the evening.|
+raus|adv|||(colloquial) out|Raus hier!|Get out of here!|= heraus / hinaus
+morgen|adv|||tomorrow|Bis morgen!|See you tomorrow!|"morgen früh" = tomorrow morning
+Morgen|n|m|Morgen|morning|Guten Morgen!|Good morning!|
+Angst|n|f|Ängste|fear, anxiety|Ich habe Angst vor Hunden.|I'm afraid of dogs.|"Angst haben vor" + Dat = be afraid of
+fehlen|v|||be missing; be absent|Du fehlst mir.|I miss you.|+ Dat. "Was fehlt dir?" = What's wrong?
+Interesse|n|n|Interessen|interest|Ich habe kein Interesse.|I'm not interested.|
+Chance|n|f|Chancen|chance|Das ist deine Chance!|This is your chance!|
+kosten|v|||cost; taste|Was kostet das?|How much is that?|die Kosten = costs
+Angebot|n|n|Angebote|offer|Das ist ein gutes Angebot.|That's a good offer.|
+obwohl|conj|||although|Ich gehe, obwohl es regnet.|I'm going although it's raining.|Sends the verb to the end
+sorgen|v|||sorgen für = take care of, ensure; sich sorgen = worry|Wer sorgt für die Kinder?|Who takes care of the children?|die Sorge = worry
+berichten|v|||report|Die Zeitung berichtet darüber.|The newspaper is reporting on it.|der Bericht = report
+verdienen|v|||earn; deserve|Er verdient gut.|He earns well.|
+tatsächlich|adv|||actually, in fact|Das ist tatsächlich passiert.|That actually happened.|This is "actual(ly)" – not aktuell
+wirken|v|||work, have an effect; seem|Das Medikament wirkt.|The medicine is working.|die Wirkung = effect
+Bruder|n|m|Brüder|brother|Mein Bruder wohnt in Köln.|My brother lives in Cologne.|
+englisch|adj|||English|Er spricht Englisch.|He speaks English.|
+rund|adj|||round; around, about|Das dauert rund zwei Stunden.|That takes around two hours.|
+Information|n|f|Informationen|information|Danke für die Information!|Thanks for the information!|-ion nouns are feminine
+Zug|n|m|Züge|train; move; feature|Der Zug kommt um acht.|The train arrives at eight.|
+dadurch|adv|||as a result; through it|Dadurch wurde alles einfacher.|That made everything easier.|da-compound
+wann|adv|||when (question)|Wann kommst du?|When are you coming?|Questions: wann; past events: als; whenever: wenn
+wieso|adv|||why|Wieso nicht?|Why not?|
+Beitrag|n|m|Beiträge|contribution; post (online); fee|Danke für deinen Beitrag.|Thanks for your contribution.|
+verlieren|v|||lose|Ich habe meinen Schlüssel verloren.|I lost my key.|verlor · verloren
+unterstützen|v|||support|Wir unterstützen das Projekt.|We support the project.|
+Unternehmen|n|n|Unternehmen|company, business; undertaking|Das Unternehmen hat 500 Mitarbeiter.|The company has 500 employees.|
+Entscheidung|n|f|Entscheidungen|decision|Das ist deine Entscheidung.|That's your decision.|
+Einsatz|n|m|Einsätze|use, deployment; effort; stake|Der Einsatz hat sich gelohnt.|The effort was worth it.|
+wahr|adj|||true|Das ist nicht wahr!|That's not true!|"nicht wahr?" = isn't it?
+übernehmen|v|||take over|Ich übernehme das.|I'll take care of that.|übernimmt · übernahm · übernommen
+gelingen|v|||succeed (es gelingt mir = I manage)|Das ist mir nicht gelungen.|I didn't manage to do it.|gelang · ist gelungen. + Dat
+aufgrund|prep|||because of, on the basis of|Aufgrund des Wetters fällt das Spiel aus.|The game is canceled because of the weather.|+ Gen. Formal
+innerhalb|prep|||within, inside|Innerhalb einer Woche …|Within a week …|+ Gen
+insgesamt|adv|||in total, altogether|Das kostet insgesamt 50 Euro.|That costs 50 euros in total.|
+zudem|adv|||moreover, besides|Zudem ist es zu teuer.|Moreover, it's too expensive.|Formal
+Firma|n|f|Firmen|company, firm|Sie arbeitet bei einer großen Firma.|She works for a big company.|
+erfolgreich|adj|||successful|Das Projekt war erfolgreich.|The project was successful.|
+Meter|n|m|Meter|meter|Es sind nur hundert Meter.|It's only a hundred meters.|
+Ding|n|n|Dinge|thing|Das ist ein wichtiges Ding.|That's an important thing.|Cognate: thing (th→d)
+Preis|n|m|Preise|price; prize|Der Preis ist zu hoch.|The price is too high.|
+Mitarbeiter|n|m|Mitarbeiter|employee, colleague|Die Firma sucht neue Mitarbeiter.|The company is looking for new employees.|
+außer|prep|||except; besides|Alle außer mir waren da.|Everyone except me was there.|+ Dat
+irgendwie|adv|||somehow|Irgendwie schaffen wir das.|Somehow we'll manage.|
+vorbei|adv|||over, past|Der Sommer ist vorbei.|Summer is over.|"vorbeikommen" = drop by
+zahlreich|adj|||numerous|Es gab zahlreiche Fragen.|There were numerous questions.|
+Ort|n|m|Orte|place, location; village|Das ist ein schöner Ort.|It's a beautiful place.|
+befinden|v|||sich befinden = be (located)|Das Büro befindet sich im ersten Stock.|The office is on the first floor.|befand · befunden. Formal
+Gesetz|n|n|Gesetze|law|Das neue Gesetz gilt ab Mai.|The new law applies from May.|
+niemand|pron|||nobody, no one|Niemand ist da.|Nobody is here.|
+Jahrhundert|n|n|Jahrhunderte|century|im 19. Jahrhundert|in the 19th century|Jh. = Jahrhundert
+Sprache|n|f|Sprachen|language|Deutsch ist eine schöne Sprache.|German is a beautiful language.|
+teilen|v|||share; divide|Wir teilen die Pizza.|We're sharing the pizza.|
+fordern|v|||demand|Sie fordern mehr Geld.|They're demanding more money.|die Forderung = demand
+Krieg|n|m|Kriege|war|Der Krieg dauerte sechs Jahre.|The war lasted six years.|
+erfahren|v|||find out, learn; experience|Wann hast du das erfahren?|When did you find out?|erfährt · erfuhr · erfahren. As an adjective: experienced
+drei|num|||three|Ich habe drei Fragen.|I have three questions.|
+vier|num|||four|Wir sind zu viert.|There are four of us.|
+unternehmen|v|||undertake, do|Was unternehmen wir heute?|What shall we do today?|unternimmt · unternahm · unternommen
+benutzen|v|||use|Darf ich dein Handy benutzen?|May I use your phone?|
+König|n|m|Könige|king|Der König ist tot.|The king is dead.|
+dagegen|adv|||against it; on the other hand|Hast du etwas dagegen?|Do you mind?|da-compound
+ebenso|adv|||just as, likewise|Er ist ebenso alt wie ich.|He's just as old as me.|
+wobei|adv|||whereby; although, mind you|Er hat recht, wobei ich nicht sicher bin.|He's right, although I'm not sure.|Sends the verb to the end
+wünschen|v|||wish|Ich wünsche dir alles Gute!|I wish you all the best!|der Wunsch = wish
+warten|v|||wait|Ich warte auf den Bus.|I'm waiting for the bus.|"warten auf" + Akk = wait for
+dienen|v|||serve|Wozu dient das?|What is that for?|+ Dat
+starten|v|||start, launch|Das Projekt startet im Mai.|The project starts in May.|
+gesamt|adj|||entire, total|Die gesamte Stadt war dunkel.|The entire city was dark.|
+Tier|n|n|Tiere|animal|Ich mag Tiere.|I like animals.|
+wahrscheinlich|adv|||probably|Er kommt wahrscheinlich später.|He's probably coming later.|
+komplett|adj|||complete(ly)|Das ist komplett falsch.|That's completely wrong.|
+Film|n|m|Filme|film, movie|Der Film war gut.|The film was good.|
+Lösung|n|f|Lösungen|solution|Wir brauchen eine Lösung.|We need a solution.|lösen = solve
+langsam|adj|||slow(ly)|Sprich bitte langsam.|Please speak slowly.|
+Tochter|n|f|Töchter|daughter|Seine Tochter studiert in Berlin.|His daughter studies in Berlin.|Cognate: daughter (d→t)
+interessant|adj|||interesting|Das ist sehr interessant.|That's very interesting.|
+Abend|n|m|Abende|evening|Guten Abend!|Good evening!|abends = in the evening
+Kampf|n|m|Kämpfe|fight, struggle|Der Kampf ist noch nicht vorbei.|The fight isn't over yet.|
+rot|adj|||red|Das Auto ist rot.|The car is red.|Cognate: red (d→t)
+Versuch|n|m|Versuche|attempt; experiment|Das war ein guter Versuch.|That was a good try.|
+planen|v|||plan|Wir planen eine Reise.|We're planning a trip.|
+Gedanke|n|m|Gedanken|thought|Das ist ein guter Gedanke.|That's a good thought.|des Gedankens
+auf·nehmen|v|||take in, admit; record; take up|Wir nehmen das Lied auf.|We're recording the song.|nimmt auf · nahm auf · aufgenommen
+zählen|v|||count|Ich zähle bis drei.|I'll count to three.|"zählen zu" = be among
+reichen|v|||be enough; pass, hand|Das reicht!|That's enough!|
+sowohl|conj|||sowohl … als auch = both … and|Sowohl Anna als auch Max kommen.|Both Anna and Max are coming.|
+vor·stellen|v|||introduce; sich etwas vorstellen = imagine|Stell dir das vor!|Imagine that!|die Vorstellung = idea; performance
+funktionieren|v|||work, function|Das Handy funktioniert nicht.|The phone doesn't work.|
+Spieler|n|m|Spieler|player|Er ist ein guter Spieler.|He's a good player.|
+Präsident|n|m|Präsidenten|president|Der Präsident hält eine Rede.|The president is giving a speech.|Weak noun: den/dem/des Präsidenten
+privat|adj|||private|Das ist privat.|That's private.|
+Gesicht|n|n|Gesichter|face|Er hat ein freundliches Gesicht.|He has a friendly face.|
+selten|adv|||rarely, seldom|Ich trinke selten Kaffee.|I rarely drink coffee.|
+Region|n|f|Regionen|region|Die Region ist sehr schön.|The region is very beautiful.|
+rufen|v|||call, shout|Ruf mich an!|Call me!|rief · gerufen. anrufen = phone
+gleichzeitig|adv|||at the same time|Ich kann nicht alles gleichzeitig machen.|I can't do everything at the same time.|
+interessieren|v|||interest; sich interessieren für = be interested in|Ich interessiere mich für Philosophie.|I'm interested in philosophy.|
+steigen|v|||climb; rise|Die Preise steigen.|Prices are rising.|stieg · ist gestiegen
+heiß|adj|||hot|Der Kaffee ist heiß.|The coffee is hot.|Cognate: hot (t→ß)
+Nacht|n|f|Nächte|night|Gute Nacht!|Good night!|nachts = at night
+insbesondere|adv|||in particular, especially|Insbesondere die Kinder …|The children in particular …|insb. = insbesondere
+Stand|n|m|Stände|state, status; stand|Wie ist der Stand?|What's the status?|"auf dem neuesten Stand" = up to date
+Gruppe|n|f|Gruppen|group|Wir arbeiten in Gruppen.|We work in groups.|
+enthalten|v|||contain|Das Buch enthält viele Bilder.|The book contains many pictures.|enthält · enthielt · enthalten

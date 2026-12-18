@@ -1,0 +1,359 @@
+# Drill content. Sections start with [name]; fields are separated by |.
+# Units refer to Martin & Ng, "A Foundation Course in Reading German" (16 units); an item unlocks with its unit.
+
+[verbs]
+# unit|sentence|English|hint
+# Markers: *finite verb of the main clause  ^part that completes it at the clause end
+#          =word that opens a subordinate or zu-clause  ~that clause's conjugated verb  -other verb part in it
+1|Ich *lese heute ein Buch.|I'm reading a book today.|
+1|Heute *lese ich ein Buch.|Today I'm reading a book.|Anything can take slot 1; the verb still comes second.
+2|Den Brief *schreibt meine Schwester.|My sister is writing the letter.|The object took slot 1; the verb is still second.
+2|Im Sommer *fahren wir nach Wien.|In summer we're going to Vienna.|
+2|Jeden Morgen *trinkt er zwei Tassen Kaffee.|Every morning he drinks two cups of coffee.|
+3|Gestern *war das Wetter schlecht.|Yesterday the weather was bad.|
+3|Damals *lebte die Familie in einem kleinen Dorf.|Back then the family lived in a small village.|
+4|Der Film *fängt um acht Uhr ^an.|The film starts at eight o'clock.|Separable verb: fängt … an = anfangen.
+4|Ich *rufe dich morgen ^an.|I'll call you tomorrow.|rufe … an = anrufen.
+4|Wann *kommt der Zug in Berlin ^an?|When does the train arrive in Berlin?|kommt … an = ankommen.
+4|Sie *stellt ihren Freund ihren Eltern ^vor.|She introduces her boyfriend to her parents.|stellt … vor = vorstellen.
+4|Er *nahm an der Diskussion nicht ^teil.|He didn't take part in the discussion.|nahm … teil = teilnehmen.
+5|Wir *freuen uns sehr auf die Ferien.|We're really looking forward to the holidays.|
+6|Ich *weiß, =dass du recht ~hast.|I know that you're right.|
+6|Sie *bleibt zu Hause, =weil sie krank ~ist.|She's staying at home because she's sick.|
+6|=Weil es ~regnet, *bleiben wir heute zu Hause.|Because it's raining, we're staying at home today.|The whole weil-clause is slot 1, so the main verb comes right after the comma.
+6|Er *fragt, =ob wir morgen Zeit ~haben.|He asks whether we have time tomorrow.|
+6|Ich *komme mit, =obwohl ich müde ~bin.|I'm coming along although I'm tired.|
+6|Kant *zeigt, =dass Raum und Zeit Formen der Anschauung ~sind.|Kant shows that space and time are forms of intuition.|
+6|Er *glaubt nicht, =dass die Arbeit allein den Wert ~bestimmt.|He doesn't believe that labor alone determines value.|
+7|Ich *habe gestern einen langen Brief ^geschrieben.|I wrote a long letter yesterday.|habe … geschrieben: the verb bracket.
+7|Gestern *ist mein Bruder nach Hamburg ^gefahren.|Yesterday my brother went to Hamburg.|
+7|Was *hast du am Wochenende ^gemacht?|What did you do at the weekend?|
+7|Er *sagt, =dass er dich gestern nicht -angerufen ~hat.|He says that he didn't call you yesterday.|In the dass-clause the conjugated verb is the very last word.
+7|Die Regierung *hat das Gesetz im Mai ^beschlossen.|The government passed the law in May.|
+7|Marx *hat den ersten Band des Kapitals 1867 ^veröffentlicht.|Marx published the first volume of Capital in 1867.|
+8|Morgen *wird es sicher ^regnen.|It will surely rain tomorrow.|wird … regnen = future.
+8|In diesem Kapitel *werden wir drei Fragen ^untersuchen.|In this chapter we will examine three questions.|
+8|Das Buch, =das ich gerade ~lese, *ist sehr spannend.|The book I'm reading right now is very exciting.|"Das Buch, das ich gerade lese" is all slot 1.
+8|Der Mann, =der dort ~steht, *ist mein Lehrer.|The man standing over there is my teacher.|
+8|Die Arbeit, =die in einer Ware -vergegenständlicht ~ist, *bildet ihren Wert.|The labor objectified in a commodity forms its value.|
+9|Das Haus *wurde 1890 ^gebaut.|The house was built in 1890.|wurde … gebaut = past passive.
+9|Hier *wird ein neues Museum ^gebaut.|A new museum is being built here.|
+9|Die Frage *kann hier nicht ^beantwortet ^werden.|The question can't be answered here.|Two parts at the end: beantwortet werden.
+9|Das Buch *ist von Marx ^geschrieben ^worden.|The book was written by Marx.|ist … geschrieben worden = perfect passive.
+9|Diese These *wird in der Forschung kaum noch ^vertreten.|This thesis is hardly held in research anymore.|
+10|Ich *muss heute noch drei Kapitel ^lesen.|I still have to read three chapters today.|
+10|Man *kann diesen Satz verschieden ^verstehen.|This sentence can be understood in different ways.|
+10|Er *hat das nicht ^machen ^wollen.|He didn't want to do that.|Double infinitive: machen wollen.
+10|Der Wert einer Ware *lässt sich nicht direkt ^beobachten.|The value of a commodity can't be observed directly.|lässt sich + infinitive = can be done.
+11|Es *ist schwer, diesen Text =zu ~verstehen.|It's hard to understand this text.|A zu-infinitive works like a mini-clause: its verb comes last.
+11|Er *versucht, das Problem =zu ~lösen.|He's trying to solve the problem.|
+11|Das Problem *ist nicht leicht =zu ~lösen.|The problem isn't easy to solve.|
+14|Er *sagte, er ~sei krank.|He said he was sick.|Reported speech without dass keeps verb-second order: "er sei".
+15|=Wenn ich Zeit ~hätte, *würde ich mehr ^lesen.|If I had time, I would read more.|
+
+[case]
+# unit|sentence|question|correct|wrong|why
+2|Den Hund sieht der Mann.|Who sees whom?|The man sees the dog.|The dog sees the man.|"den Hund" is accusative, so the dog is the object; "der Mann" is nominative, the subject. The article decides, not the position.
+2|Der Hund sieht den Mann.|Who sees whom?|The dog sees the man.|The man sees the dog.|"der Hund" is nominative (subject); "den Mann" is accusative (object).
+2|Den Lehrer fragt der Schüler.|Who asks whom?|The pupil asks the teacher.|The teacher asks the pupil.|"den Lehrer" is accusative; "der Schüler" is nominative.
+2|Die Frau sieht der Mann.|Who sees whom?|The man sees the woman.|The woman sees the man.|"der Mann" can only be nominative, so he's the subject; "die Frau" must be the object.
+2|Die Frau sieht den Mann.|Who sees whom?|The woman sees the man.|The man sees the woman.|"den Mann" is accusative, so "die Frau" is the subject.
+2|Das Kind sieht die Mutter.|Who sees whom?|Probably the child sees the mother.|Certainly the mother sees the child.|"das" and "die" look the same as subject and object. With no case cue, read the first noun as the subject unless context says otherwise.
+2|Ihn kennt sie nicht.|Who doesn't know whom?|She doesn't know him.|He doesn't know her.|"ihn" = him (accusative), so "sie" is the subject; "kennt" is singular, so sie = she.
+2|Sie kennen ihn nicht.|Who doesn't know him?|They (or "you", formal).|She.|"kennen" is plural, so "sie" here = they (or Sie = you).
+2|Den Wert bestimmt die Arbeit.|What determines what?|Labor determines value.|Value determines labor.|"den Wert" is accusative (object); "die Arbeit" is the subject.
+2|Wen hast du gesehen?|What is "wen"?|Whom (the object).|Who (the subject).|wen = accusative of wer.
+2|Wem gehört das Buch?|What is "wem"?|To whom (dative).|Who (the subject).|wem = dative of wer: "To whom does the book belong?"
+2|Mich interessiert Philosophie.|Who is interested?|I am: philosophy interests me.|Philosophy is interested in me.|"mich" is accusative, so it's the object; "Philosophie" is the subject.
+3|Einen Brief schreibt mir mein Vater.|Who is writing?|My father is writing me a letter.|I'm writing my father a letter.|"einen Brief" is accusative, "mir" dative (to me), "mein Vater" nominative.
+3|Dem Kind gibt die Lehrerin ein Buch.|Who gets the book?|The child.|The teacher.|"dem Kind" is dative: the receiver.
+3|Der Frau hilft der Mann.|Who helps whom?|The man helps the woman.|The woman helps the man.|"helfen" takes the dative: "der Frau" is dative feminine; "der Mann" is nominative.
+3|Ihm gefällt die Stadt.|Who likes the city?|He does.|The city likes him.|With "gefallen" the thing liked is the subject; the person who likes it is dative (ihm).
+3|Der Frau gefällt der Roman.|Who likes the novel?|The woman.|The novel likes the woman.|"der Roman" is nominative (the thing liked); "der Frau" is dative (the person who likes it).
+3|Das Buch des Lehrers liegt hier.|Whose book is it?|The teacher's.|The book belongs to here.|"des Lehrers" is genitive (des + -s): of the teacher.
+3|Den Vertrag unterschreibt morgen der Minister.|Who signs?|The minister.|The contract.|"den Vertrag" is the accusative object; "der Minister" is the subject.
+3|Diesen Satz hat Kant geschrieben.|Who wrote?|Kant wrote this sentence.|This sentence wrote Kant.|"diesen" is accusative masculine, so the sentence is the object.
+3|Dem Arbeiter gehört das Produkt nicht.|Who doesn't own the product?|The worker.|The product doesn't own the worker.|"gehören" + dative: "dem Arbeiter" is the owner.
+3|Der Kapitalist zahlt dem Arbeiter den Lohn.|Who gets the wage?|The worker.|The capitalist.|"dem Arbeiter" is dative (receiver); "den Lohn" accusative (thing given).
+3|Die Kinder geben den Eltern die Bücher.|Who gets the books?|The parents.|The children.|"den Eltern" is dative plural (den … -n): the receivers.
+3|Eines Tages kam ein Brief.|What does "eines Tages" mean?|One day.|Of a day.|An adverbial genitive of time: eines Tages = one day.
+5|Er legt das Buch auf den Tisch.|What does "auf den Tisch" tell you?|Movement: he's putting it onto the table.|Location: it's lying on the table.|auf + accusative = direction (where to?).
+5|Das Buch liegt auf dem Tisch.|What does "auf dem Tisch" tell you?|Location: it's on the table.|Movement onto the table.|auf + dative = location (where?).
+5|Er wartet auf seinen Freund.|Why accusative after "auf"?|warten auf always takes the accusative.|Because the friend is moving.|Verb + preposition pairs fix the case: warten auf + Akk.
+5|Mit dem Zug fährt sie nach Wien.|How is she traveling?|By train.|To the train.|mit always takes the dative: mit dem Zug.
+8|Der Mann, den ich sah, war alt.|Who saw whom?|I saw the man.|The man saw me.|"den" is the relative pronoun in the accusative: the man is the object of "sah".
+8|Der Mann, der mich sah, war alt.|Who saw whom?|The man saw me.|I saw the man.|"der" is the relative pronoun in the nominative: the man is the subject.
+8|Die Frau, der ich das Buch gab, ist Lehrerin.|Who got the book?|The woman.|I did.|"der" here is the relative pronoun, dative feminine: (to) whom.
+8|Der Autor, dessen Buch ich lese, lebt in Wien.|Whose book am I reading?|The author's.|My own.|"dessen" = whose (genitive relative pronoun, masculine/neuter).
+13|Der von Marx kritisierte Ökonom war Ricardo.|Who criticized whom?|Marx criticized the economist.|The economist criticized Marx.|"von Marx kritisiert" = criticized by Marx; it's packed between "der" and "Ökonom".
+
+[ff]
+# word|sentence|correct|trap|note
+aktuell|Das ist ein aktuelles Thema.|current, topical|actual|Spanish actual = current, so Spanish helps here.
+eventuell|Ich komme eventuell später.|possibly|eventually|Spanish eventual = possible, so Spanish helps here.
+sensibel|Er ist sehr sensibel.|sensitive|sensible|Spanish sensible = sensitive.
+sympathisch|Ich finde sie sympathisch.|likeable, nice|sympathetic|Spanish simpático = nice.
+realisieren|Wir realisieren das Projekt bis Mai.|carry out|notice, become aware of|Spanish realizar = carry out.
+Konkurrenz|Die Konkurrenz schläft nicht.|competition, rivals|agreement, concurrence|Spanish concurrencia = crowd, also a trap.
+konsequent|Sie bleibt konsequent bei ihrem Plan.|consistent(ly)|as a consequence|Spanish consecuente = consistent.
+bekommen|Ich habe ein Paket bekommen.|got, received|became|"became" = wurde.
+Gift|Das Essen enthielt Gift.|poison|a present|A present = ein Geschenk.
+also|Also gut, wir gehen.|so, well then|also, too|"also, too" = auch.
+bald|Er kommt bald.|soon|without hair|Bald (no hair) = kahl.
+fast|Ich bin fast fertig.|almost|quickly|Quick = schnell.
+Chef|Mein Chef ist im Urlaub.|boss|cook|A cook = ein Koch.
+Handy|Mein Handy ist leer.|mobile phone (the battery is dead)|useful|Useful = praktisch.
+Rat|Kannst du mir einen Rat geben?|a piece of advice|a rat|A rat = eine Ratte.
+Gymnasium|Meine Schwester geht aufs Gymnasium.|academic high school|a gym|A gym = ein Fitnessstudio.
+Hochschule|Er studiert an einer Hochschule.|university|high school|High school = Gymnasium, Schule.
+Termin|Ich habe morgen einen Termin.|an appointment|a term|A term = ein Begriff; ein Semester.
+Note|Er hat eine gute Note bekommen.|a grade|a written note|A written note = eine Notiz.
+Rente|Mein Opa bekommt eine Rente.|a pension|rent|Rent = die Miete.
+Mantel|Zieh deinen Mantel an!|coat|tablecloth|Spanish trap: mantel = tablecloth.
+Regal|Das Buch steht im Regal.|shelf|gift|Spanish trap: regalo = gift.
+Mund|Mach den Mund zu!|mouth|world|Spanish trap: mundo = world.
+Mal|Zum ersten Mal bin ich in Berlin.|time (occasion)|bad|Spanish trap: mal = bad.
+absolvieren|Sie hat die Prüfung absolviert.|completed (passed)|absolved|Spanish absolver = acquit, also a trap.
+notieren|Ich notiere die Adresse.|write down|notice|Spanish notar = notice, a trap.
+terminieren|Das Treffen ist auf Montag terminiert.|scheduled|terminated|Spanish terminar = finish, a trap.
+brav|Der Hund ist brav.|well-behaved|brave|Brave = mutig.
+Billion|Eine Billion ist eine Million Millionen.|trillion|billion|A billion = eine Milliarde.
+Fabrik|Die Fabrik schließt.|factory|fabric|Spanish fábrica = factory; fabric = Stoff.
+seriös|Das ist kein seriöses Angebot.|reputable, trustworthy|serious (grave)|Serious = ernst.
+genial|Das ist genial!|brilliant|friendly|Spanish genial = great.
+Kritik|Kants "Kritik der reinen Vernunft"|critique|critic (a person)|A critic = ein Kritiker.
+Art|Was für eine Art Buch ist das?|kind, type|art|Art = Kunst.
+Kind|Das Kind schläft.|child|kind|Kind (nice) = nett.
+Hut|Er trägt einen Hut.|hat|hut|A hut = eine Hütte.
+Rock|Sie trägt einen Rock.|skirt|a rock|A rock = ein Stein, ein Fels.
+Mist|So ein Mist!|rubbish, damn|fog|Mist (fog) = Nebel.
+Akte|Die Akte ist geschlossen.|file, record|act|An act = eine Tat, ein Akt.
+Prospekt|Hier ist ein Prospekt vom Hotel.|brochure|prospect|A prospect = eine Aussicht.
+Promotion|Sie arbeitet an ihrer Promotion.|doctorate|job promotion|A promotion = eine Beförderung.
+Hochzeit|Die Hochzeit ist im Mai.|wedding|high time|High time = höchste Zeit.
+wer|Wer kommt mit?|who|where|Where = wo.
+will|Er will nach Hause.|wants to|will (future)|Future "will" = wird.
+Brief|Ich schreibe einen Brief.|letter|brief (short)|Brief (short) = kurz.
+
+[shift]
+# rule|German|English cognate|what it means now (only when the meaning drifted)
+tz|zehn|ten|
+tz|Zunge|tongue|
+tz|zwei|two|
+tz|Salz|salt|
+tz|sitzen|sit|
+tz|Katze|cat|
+tz|Netz|net|
+tz|Herz|heart|
+tz|Zahn|tooth|
+tz|zahm|tame|
+tz|Zweig|twig|
+tz|Zoll|toll|customs, duty; also inch
+tz|Zeit|tide|time
+tz|Zaun|town|fence
+tz|Witz|wit|joke
+ts|Wasser|water|
+ts|essen|eat|
+ts|aus|out|
+ts|was|what|
+ts|das|that|
+ts|besser|better|
+ts|Fuß|foot|
+ts|groß|great|big
+ts|weiß|white|
+ts|heiß|hot|
+ts|Straße|street|
+ts|lassen|let|
+ts|vergessen|forget|
+ts|Nuss|nut|
+ts|beißen|bite|
+ts|hassen|hate|
+ts|schießen|shoot|
+ts|Schweiß|sweat|
+ppf|Pfeffer|pepper|
+ppf|Pfund|pound|
+ppf|Pflanze|plant|
+ppf|Pfanne|pan|
+ppf|Pfeife|pipe|
+ppf|Apfel|apple|
+ppf|Pflaume|plum|
+ppf|Pfad|path|
+ppf|Pfennig|penny|
+ppf|Kupfer|copper|
+ppf|Tropfen|drop|
+pf|Schiff|ship|
+pf|greifen|gripe|grab, reach for
+pf|Affe|ape|monkey, ape
+pf|helfen|help|
+pf|offen|open|
+pf|schlafen|sleep|
+pf|Schaf|sheep|
+pf|tief|deep|
+pf|scharf|sharp|
+pf|laufen|leap|run, walk
+pf|reif|ripe|
+pf|Hoffnung|hope|
+pf|Waffe|weapon|
+pf|Hafen|haven|harbor
+pf|Seife|soap|
+kch|Buch|book|
+kch|machen|make|
+kch|brechen|break|
+kch|Milch|milk|
+kch|Woche|week|
+kch|ich|I (Old English "ic")|
+kch|Kuchen|cake|
+kch|kochen|cook|
+kch|suchen|seek|look for
+kch|wach|wake|awake
+kch|Eiche|oak|
+kch|Sache|sake|thing, matter
+kch|weich|weak|soft
+kch|Dach|thatch|roof
+dt|Tür|door|
+dt|Tochter|daughter|
+dt|Tag|day|
+dt|trinken|drink|
+dt|Traum|dream|
+dt|Tod|death|
+dt|tun|do|
+dt|Bett|bed|
+dt|Gott|god|
+dt|gut|good|
+dt|rot|red|
+dt|Brot|bread|
+dt|kalt|cold|
+dt|Wort|word|
+dt|alt|old|
+dt|laut|loud|
+dt|hart|hard|
+dt|Garten|garden|
+dt|reiten|ride|ride (on a horse)
+dt|Teil|deal|part, share
+thd|Ding|thing|
+thd|drei|three|
+thd|Dorn|thorn|
+thd|danken|thank|
+thd|dick|thick|thick; fat
+thd|Bruder|brother|
+thd|Erde|earth|
+thd|Leder|leather|
+thd|dünn|thin|
+thd|Durst|thirst|
+thd|Feder|feather|
+ghch|Nacht|night|
+ghch|Licht|light|
+ghch|recht|right|
+ghch|acht|eight|
+ghch|Macht|might|power
+ghch|lachen|laugh|
+ghch|hoch|high|
+ghch|leicht|light|light (not heavy); easy
+ghch|Knecht|knight|servant (Hegel's bondsman)
+
+[bracket]
+# unit|phrase (#article @noun)|correct|wrong|wrong
+13|#die in Russland gefundenen @Kunstwerke|the works of art found in Russia|the works of art that found Russia|Russia found the works of art
+13|#der von Marx kritisierte @Ökonom|the economist criticized by Marx|the economist who criticized Marx|Marx, the critical economist
+13|#eine seit Jahren diskutierte @Frage|a question discussed for years|a question that has discussed for years|a discussion lasting years
+13|#die im ersten Kapitel entwickelte @Theorie|the theory developed in the first chapter|the first chapter, which the theory develops|the theory that developed in a chapter
+13|#das von allen Seiten kritisierte @Gesetz|the law criticized on all sides|the law that criticizes all sides|all sides criticize the law's critics
+13|#die in der Ware vergegenständlichte @Arbeit|the labor objectified in the commodity|the commodity objectified in labor|the labor that objectifies the commodity
+13|#ein schwer zu verstehender @Text|a text that is hard to understand|a text that understands hard things|a text about hard understanding
+13|#die ständig steigenden @Preise|the constantly rising prices|the prices that rose once|prices that constantly fall
+13|#der dem Leser bekannte @Begriff|the concept familiar to the reader|the reader who knows the concept|the concept that knows the reader
+13|#die nach dem Krieg wieder aufgebaute @Stadt|the city rebuilt after the war|the city that rebuilt the war|the city built before the war
+13|#den von der Regierung vorgeschlagenen @Plan|the plan proposed by the government|the government that proposed the plan|the plan that proposes a government
+13|#das in diesem Zusammenhang oft zitierte @Buch|the book often quoted in this context|the book that often quotes this context|the context the book often quotes
+13|#die von vielen Lesern geschätzte @Übersetzung|the translation valued by many readers|the readers who value many translations|the translation that values many readers
+13|#ein in Vergessenheit geratener @Philosoph|a philosopher who has fallen into oblivion|a philosopher who forgot everything|a forgotten philosophy
+
+[mc]
+# unit|topic|sentence|question|correct|wrong|wrong|why
+9|passiv|Das Problem ist zu lösen.|What does it mean?|The problem must (or can) be solved.|The problem is to be solving.|The problem is too loose.|sein + zu + infinitive = must or can be done.
+9|passiv|Das Problem lässt sich lösen.|What does it mean?|The problem can be solved.|The problem lets itself go.|The problem leaves something.|sich lassen + infinitive = can be done.
+9|passiv|Das Problem ist lösbar.|What does it mean?|The problem is solvable.|The problem has been solved.|The problem is loose.|-bar = -able.
+9|passiv|Man löst das Problem.|Best English?|The problem is (being) solved.|A man solves the problem.|The problem solves itself.|"man" + active verb often reads best as an English passive.
+9|passiv|Das Problem gilt als gelöst.|What does it mean?|The problem is considered solved.|The problem applies as a solution.|The problem was solved yesterday.|gelten als = be regarded as.
+11|passiv|Die Frage bleibt zu klären.|What does it mean?|The question remains to be clarified.|The question stays clear.|The question keeps clarifying itself.|bleiben + zu + infinitive = remains to be done.
+9|passiv|Hier darf nicht geraucht werden.|What does it mean?|Smoking isn't allowed here.|Here it has never smoked.|People here don't like smoke.|An impersonal passive: an activity with no subject.
+9|passiv|Es wurde viel gelacht.|What does it mean?|There was a lot of laughter.|It laughed a lot.|Many people were laughed at.|"es wurde" + participle = an activity that went on.
+9|passiv|Die Ware wird gegen Geld getauscht.|What does it mean?|The commodity is exchanged for money.|The commodity becomes money.|The commodity exchanges money.|werden + participle = passive.
+9|passiv|Das Buch wird gelesen werden.|What does it mean?|The book will be read.|The book is being read.|The book has become readable.|werden … werden = future passive.
+9|passiv|Er bekam das Buch geschenkt.|What does it mean?|He was given the book as a present.|He gave the book away.|He bought himself the book.|bekommen + participle = a "recipient passive".
+14|konj|Der Minister sagte, er sei nicht informiert worden.|Who claims he wasn't informed?|The minister: the writer is only reporting.|The writer, as a fact.|Nobody: it's a question.|Konjunktiv I (sei) marks reported speech.
+14|konj|Laut Polizei habe der Täter das Haus verlassen.|Does the writer vouch for this?|No: it's the police's claim.|Yes: it's stated as fact.|It's an order to the culprit.|"habe" (Konjunktiv I) = a reported claim.
+14|konj|Er behauptet, er habe das Geld nicht genommen.|What does "habe" signal?|Reported speech: his claim.|A command not to take the money.|That he took it after all.|Konjunktiv I keeps his claim apart from the writer's view.
+14|konj|Kant schreibt, der Raum sei keine empirische Vorstellung.|Whose claim is it that space isn't empirical?|Kant's, reported by the author.|The author's own claim.|Nobody's: it's hypothetical.|Scholars use Konjunktiv I to report what a source says.
+14|konj|Die Regierung erklärte, die Lage sei unter Kontrolle.|Does the newspaper say the situation is under control?|No: it reports the government's claim.|Yes, as a fact.|It says the opposite.|
+14|konj|Man nehme 200 Gramm Mehl.|What is this?|An instruction, as in a recipe.|A past statement.|A wish.|Konjunktiv I as a command: "Take 200 grams of flour."
+14|konj|Es sei x eine Zahl.|What does "sei" mean here?|Let x be a number.|x was a number.|x is never a number.|Konjunktiv I for assumptions in math and philosophy.
+15|konj|Wenn ich Zeit hätte, würde ich mehr lesen.|Do I have time?|No: it's hypothetical.|Yes, and I read more.|Yes, I had time last year.|hätte / würde = an unreal condition (Konjunktiv II).
+15|konj|Hätte ich das gewusst, wäre ich gekommen.|Did I know it?|No, and I didn't come.|Yes, and I came.|Yes, but I didn't come.|A verb-first clause = "if"; Konjunktiv II = unreal past.
+15|konj|Könnten Sie mir helfen?|What's the tone?|A polite request.|A question about past ability.|An order.|könnten = could (polite).
+15|konj|Er tut so, als ob er nichts wüsste.|Does he really know nothing?|Probably not: he only acts as if.|Yes, he knows nothing.|He knows that he knows nothing.|als ob + Konjunktiv II = as if.
+12|da|Ich denke oft daran, wie schön es war.|What does "daran" point to?|The clause that follows: how nice it was.|Something mentioned earlier.|A wall.|da-compounds often announce the clause that follows.
+12|da|Es kommt darauf an, ob er Zeit hat.|What does "darauf" point to?|The ob-clause: whether he has time.|A table.|Something earlier in the text.|"Es kommt darauf an, ob …" = It depends on whether …
+12|da|Er besteht darauf, dass wir bleiben.|What does he insist on?|That we stay.|That he stands on something.|That we pass the exam.|bestehen auf = insist on; "darauf" announces the dass-clause.
+12|da|Das Problem liegt darin, dass niemand fragt.|Where does the problem lie?|In the fact that nobody asks.|Inside a box.|In the question itself.|darin, dass … = in the fact that …
+12|da|Wir sind dafür, dass die Bibliothek länger offen bleibt.|What are we in favor of?|The library staying open longer.|Paying for the library.|Closing the library.|dafür sein = be in favor of.
+12|da|Marx unterscheidet Gebrauchswert und Tauschwert. Dabei betont er die Rolle der Arbeit.|What does "dabei" refer to?|Making that distinction.|Being present at an event.|The role of labor.|"Dabei" can point back: in doing so.
+
+[particle]
+# sentence|particle|question|correct|wrong|wrong
+Komm doch mit!|doch|What does "doch" add?|A friendly push: come on, come along!|It contradicts something false.|It turns it into a question.
+Das weißt du doch!|doch|What does "doch" add?|A reminder: you know that, surely!|Doubt: maybe you know it.|Politeness.
+Mach mal das Fenster zu.|mal|What does "mal" do?|Softens the request: just close the window.|Means "once", one time only.|Makes it urgent.
+Wo bist du denn?|denn|What does "denn" add?|Interest or mild impatience in a question.|"Because".|A contradiction.
+Das ist ja toll!|ja|What does "ja" add?|Surprise or emphasis: that's really great!|Agreement: yes, that's great.|Doubt.
+Das ist halt so.|halt|What does "halt" express?|Resignation: that's just how it is.|An order to stop.|Surprise.
+Er wird wohl krank sein.|wohl|What does "wohl" express?|An assumption: he's probably sick.|That he is well.|Certainty.
+Das wird schon klappen.|schon|What does "schon" add?|Reassurance: it'll work out, don't worry.|"Already".|A warning.
+Ruf mich doch mal an!|doch mal|What do "doch mal" add?|A friendly nudge: why don't you give me a call!|"Call me once, though."|An order.
+Dann eben nicht.|eben|What does it express?|Fine, then not (resignation).|Not even then.|A question.
+Hast du etwa keine Zeit?|etwa|What does "etwa" add?|Surprise: don't tell me you have no time!|"Approximately".|Politeness.
+Du bist ja schon da!|ja|What does "ja" add?|Surprise at something obvious: oh, you're already here!|"Yes, you're here."|A question.
+
+[precheck]
+# draft|check (v2, end, subj, es)|fixed version(s) separated by ;|why
+Morgen ich habe keine Zeit.|v2|Morgen habe ich keine Zeit.|"Morgen" took slot 1, so the verb comes next.
+Ich komme nicht, weil ich bin krank.|end|Ich komme nicht, weil ich krank bin.|After "weil" the verb goes to the end.
+Ich weiß nicht, ob kann ich kommen.|end|Ich weiß nicht, ob ich kommen kann.|After "ob" the conjugated verb goes to the very end.
+Gestern war im Kino.|subj|Gestern war ich im Kino.|"Gestern" took slot 1, so the subject can't be dropped (a Spanish habit).
+Ist gut, pero ich muss arbeiten.|es|Ist gut, aber ich muss arbeiten.|"pero" is Spanish: in German, aber.
+Heute ich bin müde.|v2|Heute bin ich müde.|Verb second: Heute bin ich …
+Ich glaube, dass er hat recht.|end|Ich glaube, dass er recht hat.|After "dass" the verb goes last.
+Wenn du hast Zeit, ruf mich an.|end|Wenn du Zeit hast, ruf mich an.|After "wenn" the verb goes last.
+Kommst morgen?|subj|Kommst du morgen?|Questions need their subject: Kommst du?
+Ich habe Hunger y Durst.|es|Ich habe Hunger und Durst.|"y" is Spanish: in German, und.
+Am Samstag wir gehen ins Kino.|v2|Am Samstag gehen wir ins Kino.|"Am Samstag" is slot 1; the verb is slot 2.
+Ich bleibe zu Hause, weil es regnet sehr.|end|Ich bleibe zu Hause, weil es sehr regnet.|Verb last: weil es sehr regnet.
+Sag mir, wann kommst du.|end|Sag mir, wann du kommst.|An indirect question (wann …) sends the verb to the end.
+Vielleicht wir sehen uns morgen.|v2|Vielleicht sehen wir uns morgen.|"Vielleicht" takes slot 1.
+Ich denke que das stimmt.|es|Ich denke, dass das stimmt.;Ich denke, das stimmt.|"que" is Spanish: dass (verb last), or a plain main clause.
+Es ist toll, aber es ist muy teuer.|es|Es ist toll, aber es ist sehr teuer.|"muy" = sehr.
+Danach haben gegessen.|subj|Danach haben wir gegessen.|"Danach" is slot 1; the subject must come after the verb.
+Ich hoffe, dass du kommst morgen.|end|Ich hoffe, dass du morgen kommst.|After "dass" the verb goes after everything else.
+Weißt du, wo ist der Bahnhof?|end|Weißt du, wo der Bahnhof ist?|An indirect question: verb last.
+Jetzt ich muss los.|v2|Jetzt muss ich los.|Jetzt + verb.
+
+[compose]
+# English prompt|model answers separated by ;|check
+Tell Jonas you can't come tonight because you have to work.|Ich kann heute Abend nicht kommen, weil ich arbeiten muss.;Ich kann heute nicht kommen, weil ich arbeiten muss.;Ich kann heute Abend nicht, weil ich arbeiten muss.|end
+Ask Lena if she has time on Saturday.|Hast du am Samstag Zeit?;Hast du Samstag Zeit?|v2
+Say you'll be there in ten minutes.|Ich bin in zehn Minuten da.;Bin in zehn Minuten da.|v2
+Write: "I think that's a good idea."|Ich glaube, das ist eine gute Idee.;Ich glaube, dass das eine gute Idee ist.;Ich finde, das ist eine gute Idee.;Ich finde, dass das eine gute Idee ist.|end
+Tell your friend you're looking forward to the weekend.|Ich freue mich auf das Wochenende.;Ich freue mich aufs Wochenende.|v2
+Write: "Tomorrow I have no time."|Morgen habe ich keine Zeit.|v2
+Ask: "Do you know whether the café is open?"|Weißt du, ob das Café offen ist?;Weißt du, ob das Café geöffnet ist?;Weißt du, ob das Café auf ist?|end
+Write: "Sorry, I forgot."|Sorry, ich habe es vergessen.;Tut mir leid, ich habe es vergessen.;Sorry, ich hab's vergessen.;Tut mir leid, ich hab's vergessen.|subj
+Write: "Let me know when you're home."|Sag Bescheid, wenn du zu Hause bist.;Sag mir Bescheid, wenn du zu Hause bist.;Sag Bescheid, wenn du daheim bist.|end
+Write: "Yesterday I read a lot."|Gestern habe ich viel gelesen.|v2
+Write: "I'm staying home because it's raining."|Ich bleibe zu Hause, weil es regnet.|end
+Say you don't feel like going to the movies.|Ich habe keine Lust auf Kino.;Ich hab keine Lust auf Kino.;Ich habe keine Lust, ins Kino zu gehen.;Ich hab keine Lust, ins Kino zu gehen.|v2
+Ask: "What are you doing tonight?"|Was machst du heute Abend?|v2
+Write: "I don't know if I can come."|Ich weiß nicht, ob ich kommen kann.|end
+Write: "Maybe we'll see each other tomorrow."|Vielleicht sehen wir uns morgen.|v2
+Write: "When I have time, I read."|Wenn ich Zeit habe, lese ich.|end
+Ask: "Have you already eaten?"|Hast du schon gegessen?|v2
+Write: "I'm on my way, see you in a bit!"|Ich bin unterwegs, bis gleich!;Bin unterwegs, bis gleich!|v2

@@ -1,0 +1,265 @@
+# headword|pos|gender|plural|English|example|example (English)|note
+Frühstück|n|n|Frühstücke|breakfast|Was gibt es zum Frühstück?|What's for breakfast?|
+Schlüssel|n|m|Schlüssel|key|Wo ist mein Schlüssel?|Where's my key?|
+Stuhl|n|m|Stühle|chair|Setz dich auf den Stuhl.|Sit on the chair.|
+Fleisch|n|n|–|meat|Ich esse kein Fleisch.|I don't eat meat.|
+Fisch|n|m|Fische|fish|Heute gibt es Fisch.|There's fish today.|
+Obst|n|n|–|fruit|Obst ist gesund.|Fruit is healthy.|
+Gemüse|n|n|–|vegetables|Ich esse viel Gemüse.|I eat a lot of vegetables.|
+Apfel|n|m|Äpfel|apple|Ich esse einen Apfel.|I'm eating an apple.|Cognate: apple (p→pf)
+Kuchen|n|m|Kuchen|cake|Der Kuchen schmeckt gut.|The cake tastes good.|Cognate: cake (k→ch)
+Zucker|n|m|–|sugar|Kaffee ohne Zucker, bitte.|Coffee without sugar, please.|
+Hunger|n|m|–|hunger|Ich habe Hunger.|I'm hungry.|
+Durst|n|m|–|thirst|Ich habe Durst.|I'm thirsty.|Cognate: thirst (th→d)
+Glas|n|n|Gläser|glass|Ein Glas Wein, bitte.|A glass of wine, please.|
+Tasse|n|f|Tassen|cup|Möchtest du eine Tasse Tee?|Would you like a cup of tea?|
+Tee|n|m|Tees|tea|Ich trinke lieber Tee.|I prefer tea.|
+Käse|n|m|–|cheese|Ich mag Käse.|I like cheese.|
+lecker|adj|||tasty, delicious|Das ist lecker!|That's delicious!|
+Getränk|n|n|Getränke|drink, beverage|Die Getränke sind kalt.|The drinks are cold.|
+ein·kaufen|v|||shop, go shopping|Ich gehe einkaufen.|I'm going shopping.|
+auf·stehen|v|||get up, stand up|Ich stehe um sieben auf.|I get up at seven.|stand auf · ist aufgestanden
+an·ziehen|v|||put on (clothes); attract; sich anziehen = get dressed|Zieh dich warm an!|Dress warmly!|zog an · angezogen
+waschen|v|||wash|Ich wasche meine Hände.|I'm washing my hands.|wäscht · wusch · gewaschen
+Kleidung|n|f|–|clothing, clothes|Ich brauche neue Kleidung.|I need new clothes.|
+Kleid|n|n|Kleider|dress|Das Kleid ist schön.|The dress is pretty.|
+Jacke|n|f|Jacken|jacket|Nimm eine Jacke mit!|Take a jacket!|
+Mantel|n|m|Mäntel|coat|Sie trägt einen Mantel.|She's wearing a coat.|Spanish trap: not a tablecloth
+Hemd|n|n|Hemden|shirt|Das Hemd ist zu groß.|The shirt is too big.|
+Brille|n|f|Brillen|glasses, spectacles|Ich brauche meine Brille.|I need my glasses.|
+Regal|n|n|Regale|shelf|Das Buch steht im Regal.|The book is on the shelf.|Spanish trap: not a gift (regalo)
+Schrank|n|m|Schränke|cupboard, wardrobe|Die Tassen sind im Schrank.|The cups are in the cupboard.|
+Treppe|n|f|Treppen|stairs|Er geht die Treppe hoch.|He goes up the stairs.|
+Wohnzimmer|n|n|Wohnzimmer|living room|Wir sitzen im Wohnzimmer.|We're sitting in the living room.|
+Kühlschrank|n|m|Kühlschränke|fridge|Die Milch ist im Kühlschrank.|The milk is in the fridge.|
+Toilette|n|f|Toiletten|toilet, restroom|Wo ist die Toilette?|Where's the restroom?|
+Fernseher|n|m|Fernseher|TV (set)|Der Fernseher ist an.|The TV is on.|fernsehen = watch TV
+Fernsehen|n|n|–|television (medium)|Was kommt heute im Fernsehen?|What's on TV today?|
+Sonne|n|f|Sonnen|sun|Die Sonne scheint.|The sun is shining.|
+Schnee|n|m|–|snow|Es liegt viel Schnee.|There's a lot of snow.|
+Frühling|n|m|Frühlinge|spring|Im Frühling blühen die Blumen.|In spring the flowers bloom.|
+Hitze|n|f|–|heat|Ich hasse diese Hitze.|I hate this heat.|
+Sturm|n|m|Stürme|storm|Der Sturm war heftig.|The storm was violent.|
+Mond|n|m|Monde|moon|Der Mond ist voll.|The moon is full.|
+März|n|m|–|March|Im März wird es wärmer.|It gets warmer in March.|The other months look like English: Januar, Februar, April, Mai, Juni, Juli …
+Nachmittag|n|m|Nachmittage|afternoon|Am Nachmittag habe ich Zeit.|I have time in the afternoon.|nachmittags = in the afternoon
+morgens|adv|||in the morning(s)|Morgens trinke ich Kaffee.|In the mornings I drink coffee.|
+abends|adv|||in the evening(s)|Abends lese ich.|In the evenings I read.|
+übermorgen|adv|||the day after tomorrow|Wir sehen uns übermorgen.|We'll see each other the day after tomorrow.|
+vorhin|adv|||a moment ago, earlier|Ich habe dich vorhin angerufen.|I called you earlier.|
+nachher|adv|||afterwards, later|Bis nachher!|See you later!|
+neulich|adv|||recently, the other day|Neulich habe ich ihn gesehen.|I saw him the other day.|
+Tante|n|f|Tanten|aunt|Meine Tante wohnt in Graz.|My aunt lives in Graz.|
+Onkel|n|m|Onkel|uncle|Mein Onkel ist Arzt.|My uncle is a doctor.|
+Opa|n|m|Opas|grandpa|Mein Opa erzählt gern Geschichten.|My grandpa likes telling stories.|
+Straßenbahn|n|f|Straßenbahnen|tram, streetcar|Ich nehme die Straßenbahn.|I'm taking the tram.|
+Fahrkarte|n|f|Fahrkarten|ticket (transport)|Ich kaufe eine Fahrkarte.|I'm buying a ticket.|
+Ticket|n|n|Tickets|ticket|Hast du schon ein Ticket?|Do you have a ticket yet?|
+Taxi|n|n|Taxis|taxi|Wir nehmen ein Taxi.|We're taking a taxi.|
+Koffer|n|m|Koffer|suitcase|Mein Koffer ist schwer.|My suitcase is heavy.|
+Strand|n|m|Strände|beach|Wir liegen am Strand.|We're lying on the beach.|
+Apotheke|n|f|Apotheken|pharmacy|Die Apotheke ist um die Ecke.|The pharmacy is around the corner.|
+Supermarkt|n|m|Supermärkte|supermarket|Ich gehe in den Supermarkt.|I'm going to the supermarket.|
+Café|n|n|Cafés|café|Treffen wir uns im Café?|Shall we meet at the café?|
+Pizza|n|f|Pizzas|pizza|Wir bestellen eine Pizza.|We're ordering a pizza.|
+Miete|n|f|Mieten|rent|Die Miete ist zu hoch.|The rent is too high.|
+mieten|v|||rent|Wir mieten ein Auto.|We're renting a car.|
+Kilo|n|n|Kilos|kilo|ein Kilo Äpfel|a kilo of apples|
+weiß|adj|||white|Das Hemd ist weiß.|The shirt is white.|Also: (ich/er) weiß = I/he know(s), from wissen. Cognate: white (t→ß)
+grau|adj|||gray|Der Himmel ist grau.|The sky is gray.|
+braun|adj|||brown|Er hat braune Augen.|He has brown eyes.|
+eins|num|||one|Eins, zwei, drei!|One, two, three!|
+neun|num|||nine|Der Zug fährt um neun.|The train leaves at nine.|
+elf|num|||eleven|Es ist elf Uhr.|It's eleven o'clock.|
+zwölf|num|||twelve|Das Jahr hat zwölf Monate.|The year has twelve months.|
+zwanzig|num|||twenty|Ich bin zwanzig.|I'm twenty.|
+schwimmen|v|||swim|Ich schwimme gern.|I like swimming.|schwamm · ist geschwommen
+frühstücken|v|||have breakfast|Wir frühstücken um acht.|We have breakfast at eight.|
+telefonieren|v|||talk on the phone|Ich telefoniere gerade.|I'm on the phone.|
+Pause|n|f|Pausen|break, pause|Machen wir eine Pause!|Let's take a break!|
+Freizeit|n|f|–|free time|Was machst du in deiner Freizeit?|What do you do in your free time?|
+Hobby|n|n|Hobbys|hobby|Lesen ist mein Hobby.|Reading is my hobby.|
+Schlaf|n|m|–|sleep|Ich brauche mehr Schlaf.|I need more sleep.|
+Stress|n|m|–|stress|Ich habe gerade viel Stress.|I'm very stressed right now.|
+Laune|n|f|Launen|mood|Er hat gute Laune.|He's in a good mood.|
+Pech|n|n|–|bad luck|So ein Pech!|What bad luck!|
+Ärger|n|m|–|trouble; annoyance|Ich will keinen Ärger.|I don't want any trouble.|
+ärgern|v|||annoy; sich ärgern = be annoyed|Ärger dich nicht!|Don't get upset!|
+auf·regen|v|||excite, upset; sich aufregen = get worked up|Reg dich nicht auf!|Don't get worked up!|
+vermissen|v|||miss|Ich vermisse dich.|I miss you.|
+lächeln|v|||smile|Sie lächelt.|She's smiling.|
+küssen|v|||kiss|Er küsst sie.|He kisses her.|
+Kuss|n|m|Küsse|kiss|Gib mir einen Kuss!|Give me a kiss!|
+verliebt|adj|||in love|Sie ist verliebt.|She's in love.|
+treu|adj|||loyal, faithful|Er ist ein treuer Freund.|He's a loyal friend.|
+klug|adj|||clever, smart|Sie ist sehr klug.|She's very smart.|
+dankbar|adj|||grateful|Ich bin dir sehr dankbar.|I'm very grateful to you.|
+enttäuscht|adj|||disappointed|Ich bin enttäuscht.|I'm disappointed.|
+einverstanden|adj|||agreed, in agreement|Einverstanden!|Agreed!|
+peinlich|adj|||embarrassing|Das ist mir peinlich.|I'm embarrassed.|
+verrückt|adj|||crazy|Bist du verrückt?|Are you crazy?|
+doof|adj|||(colloquial) stupid, dumb|Das ist doof.|That's dumb.|
+neugierig|adj|||curious|Ich bin neugierig.|I'm curious.|
+pünktlich|adj|||punctual, on time|Der Zug ist pünktlich.|The train is on time.|
+gemütlich|adj|||cozy, comfortable; relaxed|Das Café ist gemütlich.|The café is cozy.|
+bequem|adj|||comfortable|Die Schuhe sind bequem.|The shoes are comfortable.|
+sauer|adj|||sour; (colloquial) annoyed|Bist du sauer auf mich?|Are you mad at me?|
+fröhlich|adj|||cheerful, happy|Fröhliche Weihnachten!|Merry Christmas!|
+furchtbar|adj|||terrible, awful|Das Wetter ist furchtbar.|The weather is awful.|
+schrecklich|adj|||terrible, dreadful|Das ist schrecklich!|That's terrible!|
+herrlich|adj|||wonderful, glorious|Was für ein herrlicher Tag!|What a glorious day!|
+hässlich|adj|||ugly|Das Haus ist hässlich.|The house is ugly.|
+weich|adj|||soft|Das Bett ist weich.|The bed is soft.|Cognate: weak (k→ch), but means soft
+Bescheid|n|m|–|(Bescheid sagen/geben) let someone know|Sag mir Bescheid!|Let me know!|Texting staple: "Sag Bescheid, wenn …"
+Glückwunsch|n|m|Glückwünsche|congratulations|Herzlichen Glückwunsch!|Congratulations!|
+Einladung|n|f|Einladungen|invitation|Danke für die Einladung!|Thanks for the invitation!|
+Weihnachten|n|n|–|Christmas|Frohe Weihnachten!|Merry Christmas!|
+sowieso|adv|||anyway|Ich wollte sowieso gehen.|I wanted to go anyway.|
+umsonst|adv|||free; in vain|Der Eintritt ist umsonst.|Admission is free.|"Alles war umsonst" = It was all in vain
+heutzutage|adv|||nowadays|Heutzutage liest man online.|Nowadays people read online.|
+Hauptsache|n|f|Hauptsachen|main thing|Hauptsache, du bist gesund.|The main thing is that you're healthy.|
+höchstens|adv|||at most|Das dauert höchstens eine Stunde.|That takes an hour at most.|
+jederzeit|adv|||any time|Du kannst jederzeit anrufen.|You can call any time.|
+gelegentlich|adv|||occasionally|Ich trinke gelegentlich Wein.|I occasionally drink wine.|
+rechtzeitig|adv|||in time|Wir sind rechtzeitig angekommen.|We arrived in time.|
+dauernd|adv|||constantly|Er redet dauernd.|He talks constantly.|
+beinahe|adv|||almost|Ich hätte es beinahe vergessen.|I almost forgot.|
+mitten|adv|||in the middle (of)|mitten in der Nacht|in the middle of the night|
+einander|pron|||each other|Sie helfen einander.|They help each other.|
+miteinander|adv|||with each other, together|Wir reden miteinander.|We talk to each other.|
+näher|adj|||closer; more detailed|Komm näher!|Come closer!|
+vorn|adv|||at the front|Der Ausgang ist vorn.|The exit is at the front.|= vorne
+Wunder|n|n|Wunder|miracle, wonder|Kein Wunder!|No wonder!|
+Abenteuer|n|n|Abenteuer|adventure|Das war ein Abenteuer!|That was an adventure!|
+Erlebnis|n|n|Erlebnisse|experience (event)|Das war ein tolles Erlebnis.|That was a great experience.|
+Kindheit|n|f|–|childhood|In meiner Kindheit …|In my childhood …|
+Persönlichkeit|n|f|Persönlichkeiten|personality|Sie hat eine starke Persönlichkeit.|She has a strong personality.|
+Humor|n|m|–|humor|Er hat viel Humor.|He has a good sense of humor.|
+Gewissen|n|n|Gewissen|conscience|Ich habe ein schlechtes Gewissen.|I have a guilty conscience.|
+Ehre|n|f|Ehren|honor|Es ist mir eine Ehre.|It's an honor.|
+Schönheit|n|f|Schönheiten|beauty|die Schönheit der Natur|the beauty of nature|
+Lüge|n|f|Lügen|lie|Das ist eine Lüge!|That's a lie!|
+Unsinn|n|m|–|nonsense|Das ist Unsinn!|That's nonsense!|
+Quatsch|n|m|–|(colloquial) nonsense, rubbish|So ein Quatsch!|What nonsense!|
+Pflanze|n|f|Pflanzen|plant|Die Pflanze braucht Wasser.|The plant needs water.|
+Dach|n|n|Dächer|roof|Das Dach ist undicht.|The roof is leaking.|
+Papier|n|n|Papiere|paper|ein Blatt Papier|a sheet of paper|
+Boot|n|n|Boote|boat|Wir fahren mit dem Boot.|We're going by boat.|
+Ball|n|m|Bälle|ball|Wirf mir den Ball!|Throw me the ball!|
+Kasse|n|f|Kassen|cash register, checkout|Bitte zahlen Sie an der Kasse.|Please pay at the checkout.|
+Eingang|n|m|Eingänge|entrance|Der Eingang ist links.|The entrance is on the left.|der Ausgang = exit
+Parkplatz|n|m|Parkplätze|parking space, car park|Ich finde keinen Parkplatz.|I can't find a parking space.|
+Innenstadt|n|f|Innenstädte|city center, downtown|Wir gehen in die Innenstadt.|We're going downtown.|
+Hafen|n|m|Häfen|harbor, port|Das Schiff liegt im Hafen.|The ship is in the harbor.|
+Medikament|n|n|Medikamente|medicine, medication|Nimm das Medikament zweimal täglich.|Take the medicine twice a day.|
+Lebensmittel|n|pl||groceries, food|Ich kaufe Lebensmittel ein.|I'm buying groceries.|Usually plural
+Datum|n|n|Daten|date (calendar)|Welches Datum ist heute?|What's the date today?|
+Länge|n|f|Längen|length|Die Länge ist zwei Meter.|The length is two meters.|
+Stärke|n|f|Stärken|strength|Das ist seine Stärke.|That's his strength.|
+Abstand|n|m|Abstände|distance, gap|Bitte Abstand halten!|Please keep your distance!|
+Übung|n|f|Übungen|exercise, practice|Übung macht den Meister.|Practice makes perfect.|
+Unterricht|n|m|–|lessons, teaching|Der Unterricht beginnt um acht.|Lessons start at eight.|
+Fach|n|n|Fächer|subject (school); compartment|Mein Lieblingsfach ist Geschichte.|My favorite subject is history.|
+Buchstabe|n|m|Buchstaben|letter (of the alphabet)|Das Wort hat fünf Buchstaben.|The word has five letters.|des Buchstabens
+Kapitel|n|n|Kapitel|chapter|Lies das erste Kapitel.|Read the first chapter.|
+Schriftsteller|n|m|Schriftsteller|writer, author|Kafka ist ein bekannter Schriftsteller.|Kafka is a well-known writer.|
+Schauspieler|n|m|Schauspieler|actor|Er ist ein guter Schauspieler.|He's a good actor.|
+Presse|n|f|–|press|Die Presse berichtet darüber.|The press is reporting on it.|
+Meldung|n|f|Meldungen|report, news item; notification|Ich habe eine Meldung bekommen.|I got a notification.|
+Anzeige|n|f|Anzeigen|advertisement; display; (police) report|Ich lese die Anzeigen.|I'm reading the ads.|
+Chat|n|m|Chats|chat|Schreib mir im Chat!|Message me in the chat!|
+Klima|n|n|Klimas|climate|Das Klima ändert sich.|The climate is changing.|
+nachhaltig|adj|||sustainable; lasting|Wir müssen nachhaltig leben.|We have to live sustainably.|
+Reform|n|f|Reformen|reform|Die Reform ist umstritten.|The reform is controversial.|
+Verfassung|n|f|Verfassungen|constitution; condition|Er ist in guter Verfassung.|He's in good shape.|
+Entwurf|n|m|Entwürfe|draft, design|Das ist nur ein Entwurf.|It's just a draft.|
+Mord|n|m|Morde|murder|Die Polizei untersucht den Mord.|The police are investigating the murder.|
+Feind|n|m|Feinde|enemy|Er hat keine Feinde.|He has no enemies.|
+Strafe|n|f|Strafen|punishment, penalty, fine|Er muss eine Strafe zahlen.|He has to pay a fine.|
+schuldig|adj|||guilty; owing|Er ist schuldig.|He's guilty.|"Was bin ich schuldig?" = What do I owe?
+Mühe|n|f|Mühen|effort, trouble|Danke für die Mühe!|Thanks for the trouble!|"sich Mühe geben" = make an effort
+Mauer|n|f|Mauern|wall (outside)|die Berliner Mauer|the Berlin Wall|An inside wall: die Wand
+Knochen|n|m|Knochen|bone|Er hat sich einen Knochen gebrochen.|He broke a bone.|
+Koch|n|m|Köche|cook, chef|Er ist Koch.|He's a cook.|kochen = cook. A boss is "der Chef"
+Ausländer|n|m|Ausländer|foreigner|Viele Ausländer leben hier.|Many foreigners live here.|
+Arbeitnehmer|n|m|Arbeitnehmer|employee|Die Arbeitnehmer streiken.|The employees are on strike.|der Arbeitgeber = employer
+Beamte|n|m|Beamten|civil servant, official|Er ist Beamter.|He's a civil servant.|Adjective noun: ein Beamter
+Rente|n|f|Renten|(old-age) pension|Er geht in Rente.|He's retiring.|False friend: not "rent" (= Miete)
+Institution|n|f|Institutionen|institution|eine staatliche Institution|a state institution|
+Infrastruktur|n|f|Infrastrukturen|infrastructure|Die Infrastruktur ist alt.|The infrastructure is old.|
+Branche|n|f|Branchen|industry, sector|Sie arbeitet in der IT-Branche.|She works in the IT industry.|
+Handel|n|m|–|trade, commerce|Der Handel mit China wächst.|Trade with China is growing.|
+Mangel|n|m|Mängel|lack, shortage; defect|Es gibt einen Mangel an Lehrern.|There's a shortage of teachers.|
+Aussicht|n|f|Aussichten|view; prospect|Die Aussicht ist toll.|The view is great.|
+Identität|n|f|Identitäten|identity|die nationale Identität|national identity|
+Ebene|n|f|Ebenen|level, plane|auf politischer Ebene|at the political level|
+Bedürfnis|n|n|Bedürfnisse|need|Das ist ein menschliches Bedürfnis.|That's a human need.|
+Empfehlung|n|f|Empfehlungen|recommendation|Danke für die Empfehlung!|Thanks for the recommendation!|
+Angelegenheit|n|f|Angelegenheiten|matter, affair|Das ist meine Angelegenheit.|That's my business.|
+Umstand|n|m|Umstände|circumstance|unter diesen Umständen|under these circumstances|"Keine Umstände!" = Don't go to any trouble!
+Herkunft|n|f|–|origin, background|Woher kommst du? Was ist deine Herkunft?|Where are you from? What's your background?|
+Original|n|n|Originale|original|Ich lese das Original.|I'm reading the original.|
+Muster|n|n|Muster|pattern; sample|Das Muster ist schön.|The pattern is nice.|
+Mischung|n|f|Mischungen|mixture, mix|eine gute Mischung|a good mix|
+Fortschritt|n|m|Fortschritte|progress|Du machst gute Fortschritte!|You're making good progress!|
+Nachteil|n|m|Nachteile|disadvantage|Das hat auch Nachteile.|That has disadvantages too.|
+Erwartung|n|f|Erwartungen|expectation|Das hat meine Erwartungen übertroffen.|That exceeded my expectations.|
+Gerechtigkeit|n|f|–|justice|Wir wollen Gerechtigkeit.|We want justice.|
+gerecht|adj|||fair, just|Das ist nicht gerecht.|That's not fair.|
+moralisch|adj|||moral|Das ist eine moralische Frage.|That's a moral question.|
+psychisch|adj|||psychological, mental|psychische Gesundheit|mental health|
+friedlich|adj|||peaceful|Die Demonstration war friedlich.|The demonstration was peaceful.|
+spontan|adj|||spontaneous(ly)|Wir sind spontan gefahren.|We went on the spur of the moment.|
+stabil|adj|||stable, sturdy|Die Lage ist stabil.|The situation is stable.|
+lebendig|adj|||alive, lively|Die Stadt ist sehr lebendig.|The city is very lively.|
+tödlich|adj|||deadly, fatal|Das Gift ist tödlich.|The poison is deadly.|
+dauerhaft|adj|||lasting, permanent|eine dauerhafte Lösung|a lasting solution|
+kurzfristig|adj|||short-term; at short notice|Er hat kurzfristig abgesagt.|He canceled at short notice.|
+gewöhnlich|adj|||usual, ordinary|wie gewöhnlich|as usual|
+vergleichbar|adj|||comparable|Das ist nicht vergleichbar.|That's not comparable.|
+grundlegend|adj|||fundamental|eine grundlegende Frage|a fundamental question|
+umfassend|adj|||comprehensive|eine umfassende Studie|a comprehensive study|
+schriftlich|adj|||written, in writing|Bitte antworten Sie schriftlich.|Please reply in writing.|
+verständlich|adj|||understandable, comprehensible|Das ist verständlich.|That's understandable.|
+unnötig|adj|||unnecessary|Das ist unnötig.|That's unnecessary.|
+komplex|adj|||complex|Das Thema ist komplex.|The topic is complex.|
+kreativ|adj|||creative|Sie ist sehr kreativ.|She's very creative.|
+blind|adj|||blind|Er ist blind.|He's blind.|
+unendlich|adj|||infinite, endless|unendlich viel Zeit|endless time|
+städtisch|adj|||urban, municipal|die städtische Bibliothek|the municipal library|
+südlich|adj|||southern; south of|südlich von München|south of Munich|
+nördlich|adj|||northern; north of|nördlich von Berlin|north of Berlin|
+Süden|n|m|–|south|Wir fahren in den Süden.|We're driving south.|Norden, Osten, Westen = north, east, west
+Osten|n|m|–|east|Die Sonne geht im Osten auf.|The sun rises in the east.|
+vor·schlagen|v|||suggest, propose|Ich schlage vor, wir gehen.|I suggest we go.|schlägt vor · schlug vor · vorgeschlagen
+an·hören|v|||listen to; sich anhören = sound|Das hört sich gut an.|That sounds good.|
+ab·holen|v|||pick up, collect|Ich hole dich um acht ab.|I'll pick you up at eight.|
+auf·passen|v|||pay attention; look after|Pass auf!|Watch out!|"aufpassen auf" = look after
+heraus·finden|v|||find out|Ich finde es heraus.|I'll find out.|fand heraus · herausgefunden
+mit·machen|v|||join in, take part|Machst du mit?|Are you in?|
+aus·probieren|v|||try out|Ich probiere das mal aus.|I'll try it out.|
+vor·kommen|v|||happen, occur; seem|Das kommt vor.|That happens.|kam vor · ist vorgekommen
+fest·legen|v|||set, fix, determine|Wir legen einen Termin fest.|We're setting a date.|
+an·kündigen|v|||announce|Er kündigte seinen Rücktritt an.|He announced his resignation.|
+auf·heben|v|||pick up; keep; abolish; (Hegel) sublate|Heb das bitte auf!|Please pick that up!|hob auf · aufgehoben. Hegel's Aufhebung: cancel + preserve + lift up
+zu·stimmen|v|||agree (with)|Ich stimme dir zu.|I agree with you.|+ Dat
+verschieben|v|||postpone; move|Wir verschieben das Treffen.|We're postponing the meeting.|verschob · verschoben
+verlängern|v|||extend, renew|Ich verlängere meinen Vertrag.|I'm extending my contract.|
+vereinbaren|v|||agree (on), arrange|Wir haben einen Termin vereinbart.|We arranged an appointment.|
+bewahren|v|||keep, preserve|Bewahre die Ruhe!|Keep calm!|
+bearbeiten|v|||work on, edit, process|Ich bearbeite das Foto.|I'm editing the photo.|
+entfernen|v|||remove|Bitte entfernen Sie das.|Please remove that.|
+erfinden|v|||invent|Wer hat das Telefon erfunden?|Who invented the telephone?|erfand · erfunden
+loben|v|||praise|Der Lehrer lobt ihn.|The teacher praises him.|
+beraten|v|||advise; discuss|Er berät mich.|He's advising me.|berät · beriet · beraten
+befürchten|v|||fear|Ich befürchte, es ist zu spät.|I'm afraid it's too late.|
+gestehen|v|||confess, admit|Ich muss dir etwas gestehen.|I have to confess something to you.|gestand · gestanden
+entlassen|v|||dismiss, release|Er wurde entlassen.|He was fired.|entlässt · entließ · entlassen
+versorgen|v|||supply, provide for; look after|Wer versorgt die Kinder?|Who looks after the children?|
+gewöhnen|v|||sich gewöhnen an = get used to|Ich gewöhne mich daran.|I'm getting used to it.|
+riechen|v|||smell|Das riecht gut!|That smells good!|roch · gerochen
+schweigen|v|||be silent|Er schweigt.|He's silent.|schwieg · geschwiegen
+streiten|v|||argue, quarrel|Sie streiten oft.|They often argue.|stritt · gestritten
+achten|v|||achten auf = pay attention to; respect|Achte auf den Verkehr!|Watch the traffic!|
+spenden|v|||donate|Ich spende Geld.|I'm donating money.|"spendieren" = treat someone
+speichern|v|||save, store|Hast du die Datei gespeichert?|Did you save the file?|

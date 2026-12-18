@@ -1,0 +1,188 @@
+# headword|pos|gender|plural|English|example|example (English)|note
+Dienst|n|m|Dienste|service; duty, shift|Er hat heute Dienst.|He's on duty today.|
+Druck|n|m|–|pressure; print|Ich stehe unter Druck.|I'm under pressure.|
+außerhalb|prep|||outside (of)|Wir wohnen außerhalb der Stadt.|We live outside the city.|+ Gen
+Hinweis|n|m|Hinweise|hint, clue; note|Danke für den Hinweis!|Thanks for the tip!|
+begreifen|v|||grasp, comprehend|Ich begreife das nicht.|I don't get it.|begriff · begriffen. der Begriff = concept
+weisen|v|||point, show|Er weist auf ein Problem hin.|He points out a problem.|wies · gewiesen. "hinweisen auf" = point out
+greifen|v|||grab, reach for|Er greift nach dem Glas.|He reaches for the glass.|griff · gegriffen. Cognate: gripe (p→f)
+leer|adj|||empty|Die Flasche ist leer.|The bottle is empty.|
+staatlich|adj|||state, public, governmental|eine staatliche Schule|a state school|
+Richter|n|m|Richter|judge|Der Richter spricht das Urteil.|The judge pronounces the verdict.|
+Werbung|n|f|–|advertising, advertisement|Ich hasse Werbung.|I hate ads.|
+verschwinden|v|||disappear|Mein Schlüssel ist verschwunden.|My key has disappeared.|verschwand · ist verschwunden
+typisch|adj|||typical|Das ist typisch deutsch!|That's typically German!|
+Schritt|n|m|Schritte|step|Schritt für Schritt|step by step|
+Betrieb|n|m|Betriebe|business, plant; operation|Die Maschine ist in Betrieb.|The machine is running.|
+Trainer|n|m|Trainer|coach, trainer|Der Trainer ist zufrieden.|The coach is satisfied.|
+Vorstellung|n|f|Vorstellungen|idea, notion; performance; introduction|Ich habe keine Vorstellung davon.|I have no idea of it.|Schopenhauer: "Die Welt als Wille und Vorstellung" = representation
+hassen|v|||hate|Ich hasse Montage.|I hate Mondays.|Cognate: hate (t→ss)
+Menge|n|f|Mengen|amount, quantity; crowd|eine Menge Arbeit|a lot of work|
+verlangen|v|||demand, ask for|Das ist zu viel verlangt.|That's asking too much.|
+an·kommen|v|||arrive; (es kommt darauf an) it depends|Wann kommst du an?|When do you arrive?|kam an · ist angekommen
+verbessern|v|||improve; correct|Ich will mein Deutsch verbessern.|I want to improve my German.|
+sichern|v|||secure; save (a file)|Hast du die Datei gesichert?|Did you save the file?|
+Quelle|n|f|Quellen|source; spring|Was ist deine Quelle?|What's your source?|
+messen|v|||measure|Ich messe die Temperatur.|I'm taking the temperature.|misst · maß · gemessen
+sechs|num|||six|Es ist sechs Uhr.|It's six o'clock.|
+konkret|adj|||concrete, specific|Was heißt das konkret?|What does that mean in concrete terms?|
+genießen|v|||enjoy|Genieß den Tag!|Enjoy the day!|genoss · genossen
+warm|adj|||warm|Heute ist es warm.|It's warm today.|
+sammeln|v|||collect, gather|Er sammelt alte Bücher.|He collects old books.|
+gestalten|v|||design, shape|Wie gestalten wir den Raum?|How shall we design the room?|
+ermöglichen|v|||make possible, enable|Das Geld ermöglicht die Reise.|The money makes the trip possible.|
+Abschluss|n|m|Abschlüsse|conclusion; degree, diploma|Sie hat einen Abschluss in Physik.|She has a degree in physics.|
+geraten|v|||get (into), end up|Er ist in Schwierigkeiten geraten.|He got into trouble.|gerät · geriet · ist geraten
+aus·sehen|v|||look, appear|Du siehst müde aus.|You look tired.|sieht aus · sah aus · ausgesehen
+verbieten|v|||forbid, ban|Rauchen ist hier verboten.|Smoking is forbidden here.|verbot · verboten
+Generation|n|f|Generationen|generation|Die junge Generation denkt anders.|The young generation thinks differently.|
+Untersuchung|n|f|Untersuchungen|investigation; examination|Die Untersuchung läuft noch.|The investigation is still ongoing.|
+draußen|adv|||outside|Die Kinder spielen draußen.|The children are playing outside.|
+Jugend|n|f|–|youth|In meiner Jugend …|In my youth …|
+Maßnahme|n|f|Maßnahmen|measure, step|Die Regierung plant neue Maßnahmen.|The government is planning new measures.|
+möglichst|adv|||as … as possible|möglichst schnell|as fast as possible|
+Anlage|n|f|Anlagen|facility, plant; enclosure (in a letter); investment|Die Unterlagen finden Sie in der Anlage.|Please find the documents enclosed.|
+Ausgabe|n|f|Ausgaben|edition, issue; expense|die neue Ausgabe der Zeitung|the new edition of the newspaper|
+komisch|adj|||strange, odd; funny|Das ist komisch.|That's strange.|
+fein|adj|||fine; delicate|Das ist ein feiner Unterschied.|That's a fine distinction.|
+Geburtstag|n|m|Geburtstage|birthday|Alles Gute zum Geburtstag!|Happy birthday!|
+fördern|v|||promote, support, fund|Der Staat fördert das Projekt.|The state is funding the project.|
+Feld|n|n|Felder|field|Die Kühe stehen auf dem Feld.|The cows are standing in the field.|
+erzielen|v|||achieve, score|Sie haben ein gutes Ergebnis erzielt.|They achieved a good result.|
+fangen|v|||catch|Fang den Ball!|Catch the ball!|fängt · fing · gefangen
+Höhe|n|f|Höhen|height; level, amount|in einer Höhe von 100 Metern|at a height of 100 meters|
+Maschine|n|f|Maschinen|machine|Die Maschine ist kaputt.|The machine is broken.|
+Unfall|n|m|Unfälle|accident|Er hatte einen Unfall.|He had an accident.|
+fest·stellen|v|||establish, find; notice|Wir haben einen Fehler festgestellt.|We found an error.|
+zwingen|v|||force|Niemand zwingt dich.|Nobody's forcing you.|zwang · gezwungen
+bewusst|adj|||conscious(ly), aware|Das war mir nicht bewusst.|I wasn't aware of that.|das Bewusstsein = consciousness
+Flughafen|n|m|Flughäfen|airport|Ich hole dich am Flughafen ab.|I'll pick you up at the airport.|
+traurig|adj|||sad|Warum bist du traurig?|Why are you sad?|
+kümmern|v|||sich kümmern um = take care of, look after|Ich kümmere mich darum.|I'll take care of it.|
+Reaktion|n|f|Reaktionen|reaction|Die Reaktion war positiv.|The reaction was positive.|
+Kurs|n|m|Kurse|course; rate|Ich mache einen Deutschkurs.|I'm taking a German course.|
+singen|v|||sing|Sie singt sehr schön.|She sings very beautifully.|sang · gesungen
+Start|n|m|Starts|start|Der Start war schwer.|The start was hard.|
+Opfer|n|n|Opfer|victim; sacrifice|Er war das Opfer eines Unfalls.|He was the victim of an accident.|
+benötigen|v|||need, require|Wir benötigen mehr Zeit.|We need more time.|Formal = brauchen
+Professor|n|m|Professoren|professor|Die Professorin hält eine Vorlesung.|The professor is giving a lecture.|die Professorin = female professor
+stets|adv|||always|Er ist stets pünktlich.|He's always on time.|Formal = immer
+Gegner|n|m|Gegner|opponent|Der Gegner war stark.|The opponent was strong.|
+gucken|v|||(colloquial) look, watch|Guck mal!|Look!|
+Konzert|n|n|Konzerte|concert|Wir gehen heute ins Konzert.|We're going to a concert tonight.|
+prüfen|v|||check, examine, test|Bitte prüfen Sie die Daten.|Please check the data.|die Prüfung = exam
+aus·gehen|v|||go out; (davon ausgehen) assume|Ich gehe davon aus, dass er kommt.|I assume he's coming.|ging aus · ist ausgegangen
+zufrieden|adj|||satisfied, content|Bist du zufrieden?|Are you satisfied?|
+reagieren|v|||react|Wie hat er reagiert?|How did he react?|
+auf·bauen|v|||build up, set up|Sie bauen das Zelt auf.|They're putting up the tent.|
+behalten|v|||keep; remember|Du kannst das Buch behalten.|You can keep the book.|behält · behielt · behalten
+Wissenschaft|n|f|Wissenschaften|science, scholarship|Die Wissenschaft hat keine Antwort.|Science has no answer.|Covers the humanities too
+Vorschlag|n|m|Vorschläge|suggestion, proposal|Hast du einen Vorschlag?|Do you have a suggestion?|vorschlagen = suggest
+Mittel|n|n|Mittel|means; remedy; (die Mittel) funds|Das ist ein gutes Mittel gegen Kopfweh.|That's a good remedy for headaches.|
+Methode|n|f|Methoden|method|Die Methode funktioniert.|The method works.|
+Religion|n|f|Religionen|religion|Sie studiert Religion.|She studies religion.|
+kritisch|adj|||critical|Er sieht das kritisch.|He's critical of it.|
+Eindruck|n|m|Eindrücke|impression|Ich habe den Eindruck, dass …|I have the impression that …|
+Basis|n|f|Basen|basis, base|auf der Basis von Daten|on the basis of data|
+irgendwo|adv|||somewhere|Ich habe es irgendwo gelesen.|I read it somewhere.|
+Vertreter|n|m|Vertreter|representative|Er ist ein Vertreter der Firma.|He's a representative of the company.|
+links|adv|||left, on the left|Geh nach links!|Go left!|
+Reihe|n|f|Reihen|row; series; turn|Du bist an der Reihe.|It's your turn.|
+finanziell|adj|||financial|Er hat finanzielle Probleme.|He has financial problems.|
+Geist|n|m|Geister|mind, spirit; ghost|Der Geist ist willig, aber das Fleisch ist schwach.|The spirit is willing, but the flesh is weak.|Hegel: "Phänomenologie des Geistes" = Phenomenology of Spirit
+Bus|n|m|Busse|bus|Der Bus kommt gleich.|The bus is coming soon.|
+Figur|n|f|Figuren|figure; character|Die Hauptfigur ist ein Kind.|The main character is a child.|
+Karte|n|f|Karten|card; ticket; map; menu|Hast du die Karten?|Do you have the tickets?|
+ersetzen|v|||replace|Niemand kann dich ersetzen.|Nobody can replace you.|
+Forschung|n|f|Forschungen|research|Sie arbeitet in der Forschung.|She works in research.|
+Risiko|n|n|Risiken|risk|Das ist ein großes Risiko.|That's a big risk.|
+Rahmen|n|m|Rahmen|frame; framework|im Rahmen des Projekts|within the framework of the project|"im Rahmen" = as part of
+diskutieren|v|||discuss|Wir diskutieren das morgen.|We'll discuss that tomorrow.|
+perfekt|adj|||perfect|Dein Deutsch ist perfekt!|Your German is perfect!|
+her·stellen|v|||produce, manufacture|Die Firma stellt Autos her.|The company makes cars.|die Herstellung = production
+spannend|adj|||exciting, gripping|Das Buch ist sehr spannend.|The book is very exciting.|
+Post|n|f|–|mail; post office|Ist Post für mich da?|Is there any mail for me?|
+Bahn|n|f|Bahnen|railway, train; track|Ich fahre mit der Bahn.|I'm going by train.|
+erheben|v|||raise; levy; sich erheben = rise|Sie erheben Steuern.|They levy taxes.|erhob · erhoben
+unabhängig|adj|||independent|Sie ist finanziell unabhängig.|She's financially independent.|"unabhängig davon" = regardless of
+Umgebung|n|f|Umgebungen|surroundings, area|in der Umgebung von Berlin|in the area around Berlin|
+lohnen|v|||sich lohnen = be worth it|Das lohnt sich!|It's worth it!|
+organisieren|v|||organize|Wer organisiert die Party?|Who's organizing the party?|
+Pferd|n|n|Pferde|horse|Sie reitet ein Pferd.|She's riding a horse.|
+hinten|adv|||at the back, behind|Er sitzt hinten.|He's sitting at the back.|
+Vergangenheit|n|f|–|past|Das ist Vergangenheit.|That's in the past.|
+üblich|adj|||usual, customary|Das ist hier so üblich.|That's the custom here.|
+Behörde|n|f|Behörden|authority, government office|Die Behörde hat geantwortet.|The authorities have replied.|
+Nähe|n|f|–|vicinity, nearness|Wohnst du in der Nähe?|Do you live nearby?|
+falls|conj|||in case, if|Falls du Zeit hast, ruf an.|If you have time, call.|Sends the verb to the end
+rechts|adv|||right, on the right|Das Café ist rechts.|The café is on the right.|
+riesig|adj|||huge|Das Haus ist riesig.|The house is huge.|
+Termin|n|m|Termine|appointment; date, deadline|Ich habe einen Termin beim Arzt.|I have a doctor's appointment.|False friend: not "term"
+Gegensatz|n|m|Gegensätze|contrast, opposite|im Gegensatz zu dir|in contrast to you|
+Gehalt|n|n|Gehälter|salary|Er bekommt ein gutes Gehalt.|He gets a good salary.|der Gehalt = content
+Test|n|m|Tests|test|Der Test war leicht.|The test was easy.|
+Tat|n|f|Taten|act, deed|in der Tat|indeed|"in der Tat" = indeed
+Telefon|n|n|Telefone|telephone|Das Telefon klingelt.|The phone is ringing.|
+versprechen|v|||promise|Ich verspreche es dir.|I promise you.|verspricht · versprach · versprochen
+süß|adj|||sweet; cute|Der Kuchen ist sehr süß.|The cake is very sweet.|Cognate: sweet (t→ß)
+Literatur|n|f|–|literature|Sie liebt deutsche Literatur.|She loves German literature.|
+digital|adj|||digital|Alles wird digital.|Everything is going digital.|
+Leitung|n|f|Leitungen|management; line, pipe|unter der Leitung von …|under the direction of …|
+Gebiet|n|n|Gebiete|area, region; field|In diesem Gebiet …|In this area …|
+beschließen|v|||decide, resolve|Wir haben beschlossen zu bleiben.|We decided to stay.|beschloss · beschlossen
+Sieg|n|m|Siege|victory|Das war ein wichtiger Sieg.|That was an important victory.|
+begleiten|v|||accompany|Ich begleite dich nach Hause.|I'll walk you home.|
+Zusammenarbeit|n|f|–|cooperation|Danke für die Zusammenarbeit!|Thanks for the cooperation!|
+Ecke|n|f|Ecken|corner|Das Café ist um die Ecke.|The café is around the corner.|
+Meer|n|n|Meere|sea|Wir fahren ans Meer.|We're going to the seaside.|
+statt·finden|v|||take place|Das Konzert findet morgen statt.|The concert takes place tomorrow.|fand statt · stattgefunden
+Seele|n|f|Seelen|soul|Er hat eine gute Seele.|He has a good soul.|
+zehn|num|||ten|Es ist zehn nach acht.|It's ten past eight.|Cognate: ten (t→z)
+angeblich|adv|||supposedly, allegedly|Er ist angeblich krank.|He's supposedly sick.|
+gefallen|v|||please (es gefällt mir = I like it)|Das Buch gefällt mir.|I like the book.|gefällt · gefiel · gefallen. + Dat
+dick|adj|||thick; fat|Das Buch ist sehr dick.|The book is very thick.|Cognate: thick (th→d)
+Hof|n|m|Höfe|courtyard; farm; court (royal)|Die Kinder spielen im Hof.|The children are playing in the courtyard.|
+Zentrum|n|n|Zentren|center|Wir wohnen im Zentrum.|We live in the center.|
+Ausstellung|n|f|Ausstellungen|exhibition|Die Ausstellung ist kostenlos.|The exhibition is free.|
+leiten|v|||lead, direct, manage|Sie leitet das Projekt.|She's leading the project.|
+Praxis|n|f|Praxen|practice; doctor's office|In der Praxis ist das schwierig.|In practice that's difficult.|
+Theater|n|n|Theater|theater|Wir gehen ins Theater.|We're going to the theater.|
+verpassen|v|||miss (a bus, a chance)|Ich habe den Bus verpasst.|I missed the bus.|
+offensichtlich|adj|||obvious(ly)|Das ist offensichtlich falsch.|That's obviously wrong.|
+drücken|v|||press, push|Drück auf den Knopf.|Press the button.|
+verbringen|v|||spend (time)|Wo verbringst du den Sommer?|Where are you spending the summer?|verbrachte · verbracht. Money: ausgeben
+Schuh|n|m|Schuhe|shoe|Die Schuhe sind neu.|The shoes are new.|
+Roman|n|m|Romane|novel|Ich lese einen Roman von Kafka.|I'm reading a novel by Kafka.|
+retten|v|||save, rescue|Sie hat ihm das Leben gerettet.|She saved his life.|
+Student|n|m|Studenten|(university) student|Er ist Student in Wien.|He's a student in Vienna.|Weak noun. die Studentin = female student
+krank|adj|||sick, ill|Ich bin krank.|I'm sick.|
+Temperatur|n|f|Temperaturen|temperature|Die Temperatur steigt.|The temperature is rising.|
+Armee|n|f|Armeen|army|Er war in der Armee.|He was in the army.|
+Gerät|n|n|Geräte|device, appliance|Das Gerät ist neu.|The device is new.|
+Mund|n|m|Münder|mouth|Mach den Mund auf!|Open your mouth!|Spanish trap: not "mundo"
+Position|n|f|Positionen|position|Was ist deine Position?|What's your position?|
+verbreiten|v|||spread|Die Nachricht verbreitet sich schnell.|The news is spreading fast.|
+Witz|n|m|Witze|joke; wit|Erzähl mir einen Witz!|Tell me a joke!|
+Krankheit|n|f|Krankheiten|illness, disease|Die Krankheit ist selten.|The disease is rare.|
+Behandlung|n|f|Behandlungen|treatment|Die Behandlung dauert lange.|The treatment takes a long time.|
+Bezug|n|m|Bezüge|reference, relation; cover|in Bezug auf das Thema|with regard to the topic|"in Bezug auf" = with regard to
+Spiegel|n|m|Spiegel|mirror|Er schaut in den Spiegel.|He looks in the mirror.|Der Spiegel = a news magazine
+leiden|v|||suffer; (nicht leiden können) can't stand|Er leidet an Kopfschmerzen.|He suffers from headaches.|litt · gelitten
+Demokratie|n|f|Demokratien|democracy|Demokratie braucht Bürger.|Democracy needs citizens.|
+unmittelbar|adj|||immediate, direct|in unmittelbarer Nähe|in the immediate vicinity|
+Wirkung|n|f|Wirkungen|effect|Das Medikament hat keine Wirkung.|The medicine has no effect.|
+scharf|adj|||sharp; spicy|Das Essen ist sehr scharf.|The food is very spicy.|Cognate: sharp (p→f)
+verteilen|v|||distribute, hand out|Er verteilt die Blätter.|He's handing out the sheets.|
+Erklärung|n|f|Erklärungen|explanation; declaration|Gibt es eine Erklärung?|Is there an explanation?|
+Fläche|n|f|Flächen|area, surface|eine Fläche von 100 Quadratmetern|an area of 100 square meters|
+Führung|n|f|Führungen|leadership; guided tour; lead|Die Führung beginnt um zehn.|The tour starts at ten.|
+Begriff|n|m|Begriffe|concept; term|Der Begriff ist schwer zu erklären.|The concept is hard to explain.|Hegel: der Begriff = the Concept/Notion
+hallo|int|||hello, hi|Hallo, wie geht's?|Hi, how are you?|
+hingegen|adv|||on the other hand, however|Er hingegen bleibt hier.|He, on the other hand, is staying here.|Formal
+wiederum|adv|||in turn; again|Das wiederum ist wichtig.|That, in turn, is important.|Formal
+zugleich|adv|||at the same time|Er ist Lehrer und zugleich Autor.|He's a teacher and an author at the same time.|
+Ansicht|n|f|Ansichten|view, opinion|Meiner Ansicht nach …|In my view …|
+Charakter|n|m|Charaktere|character|Er hat einen starken Charakter.|He has a strong character.|
+Einheit|n|f|Einheiten|unit; unity|die deutsche Einheit|German unity|
+auf·hören|v|||stop, cease|Hör auf!|Stop it!|"aufhören zu" + infinitive = stop doing
+existieren|v|||exist|Das existiert nicht.|That doesn't exist.|

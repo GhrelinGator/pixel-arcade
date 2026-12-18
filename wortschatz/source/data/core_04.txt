@@ -1,0 +1,203 @@
+# headword|pos|gender|plural|English|example|example (English)|note
+nötig|adj|||necessary|Das ist nicht nötig.|That's not necessary.|
+Samstag|n|m|Samstage|Saturday|Am Samstag gehen wir einkaufen.|On Saturday we're going shopping.|
+Aktion|n|f|Aktionen|campaign; action; special offer|Die Aktion war ein Erfolg.|The campaign was a success.|
+arm|adj|||poor|Er war sehr arm.|He was very poor.|der Arm = arm
+schicken|v|||send|Schick mir eine Nachricht!|Send me a message!|
+Rolle|n|f|Rollen|role; roll|Das spielt keine Rolle.|That doesn't matter.|
+melden|v|||report; sich melden = get in touch|Meld dich, wenn du da bist!|Let me know when you're there!|
+einzeln|adj|||single, individual(ly)|Wir kommen einzeln.|We're coming separately.|
+erlauben|v|||allow, permit|Das ist nicht erlaubt.|That's not allowed.|+ Dat
+Prozess|n|m|Prozesse|process; trial|Das ist ein langer Prozess.|It's a long process.|Old spelling: Prozeß
+Kollege|n|m|Kollegen|colleague|Mein Kollege ist krank.|My colleague is sick.|Weak noun. die Kollegin = female colleague
+Funktion|n|f|Funktionen|function|Welche Funktion hat das?|What function does that have?|
+Gast|n|m|Gäste|guest|Wir haben heute Gäste.|We have guests today.|
+Plan|n|m|Pläne|plan; map|Hast du einen Plan?|Do you have a plan?|
+Organisation|n|f|Organisationen|organization|Die Organisation hilft Kindern.|The organization helps children.|
+Schluss|n|m|Schlüsse|end; conclusion|Zum Schluss …|Finally …|"Schluss machen" = break up; Old spelling: Schluß
+reich|adj|||rich|Er ist sehr reich.|He's very rich.|
+Antwort|n|f|Antworten|answer|Ich warte auf deine Antwort.|I'm waiting for your answer.|
+behandeln|v|||treat; deal with|Der Arzt behandelt den Patienten.|The doctor treats the patient.|
+Modell|n|n|Modelle|model|Das ist ein neues Modell.|That's a new model.|
+Natur|n|f|–|nature|Ich liebe die Natur.|I love nature.|
+Kraft|n|f|Kräfte|strength, force, power|Ich habe keine Kraft mehr.|I have no strength left.|"in Kraft treten" = come into force
+bewegen|v|||move|Beweg dich nicht!|Don't move!|
+Band|n|m|Bände|volume (book)|Der zweite Band erscheint 2027.|The second volume comes out in 2027.|Bd. = Band. die Band = (music) band; das Band = ribbon, tie
+Ordnung|n|f|–|order|Alles in Ordnung?|Everything OK?|
+normal|adj|||normal|Das ist ganz normal.|That's completely normal.|
+Wald|n|m|Wälder|forest, woods|Wir gehen im Wald spazieren.|We're going for a walk in the woods.|
+betrachten|v|||look at; regard, consider|Betrachten wir das Problem genauer.|Let's look at the problem more closely.|
+eng|adj|||narrow, tight; close|Die Straße ist eng.|The street is narrow.|
+Herz|n|n|Herzen|heart|Sie hat ein gutes Herz.|She has a good heart.|des Herzens. Cognate: heart (t→z)
+Werk|n|n|Werke|work (of art); plant, factory|Das ist sein bekanntestes Werk.|That's his best-known work.|
+überraschen|v|||surprise|Das überrascht mich nicht.|That doesn't surprise me.|
+anschließend|adv|||afterwards, then|Anschließend essen wir.|Afterwards we'll eat.|
+vermutlich|adv|||presumably, probably|Er kommt vermutlich später.|He'll presumably come later.|
+bisschen|pron|||(ein bisschen) a little, a bit|Ich spreche ein bisschen Deutsch.|I speak a little German.|
+ruhig|adj|||quiet, calm|Hier ist es sehr ruhig.|It's very quiet here.|
+Freitag|n|m|Freitage|Friday|Am Freitag habe ich frei.|I'm off on Friday.|
+Fahrzeug|n|n|Fahrzeuge|vehicle|Das Fahrzeug ist neu.|The vehicle is new.|
+vertreten|v|||represent; stand in for|Wer vertritt dich?|Who's standing in for you?|vertritt · vertrat · vertreten
+Regel|n|f|Regeln|rule|Das ist gegen die Regeln.|That's against the rules.|"in der Regel" (i. d. R.) = as a rule
+richten|v|||direct, aim; sich richten nach = follow, depend on|Das richtet sich nach dem Wetter.|That depends on the weather.|
+Spaß|n|m|Späße|fun; joke|Viel Spaß!|Have fun!|"Das macht Spaß" = That's fun
+übrig|adj|||left (over), remaining|Ist noch Kuchen übrig?|Is there any cake left?|"übrigens" = by the way
+günstig|adj|||cheap, good value; favorable|Das Hotel ist günstig.|The hotel is cheap.|
+betragen|v|||amount to|Der Preis beträgt 20 Euro.|The price is 20 euros.|beträgt · betrug · betragen. Formal
+laden|v|||load; charge (battery)|Ich muss mein Handy laden.|I have to charge my phone.|lädt · lud · geladen. einladen = invite
+Freiheit|n|f|Freiheiten|freedom|Freiheit ist wichtig.|Freedom is important.|
+Stück|n|n|Stücke|piece; play (theater)|Möchtest du ein Stück Kuchen?|Would you like a piece of cake?|
+entweder|conj|||entweder … oder = either … or|Entweder heute oder morgen.|Either today or tomorrow.|
+Kontakt|n|m|Kontakte|contact|Wir bleiben in Kontakt!|Let's stay in touch!|
+Zusammenhang|n|m|Zusammenhänge|connection, context|In diesem Zusammenhang …|In this context …|
+wissenschaftlich|adj|||scientific, academic|eine wissenschaftliche Arbeit|an academic paper|die Wissenschaft = science, scholarship
+an·sehen|v|||look at, watch|Sieh dir das an!|Look at that!|sieht an · sah an · angesehen
+teuer|adj|||expensive|Das ist zu teuer.|That's too expensive.|With an ending: teure
+Hintergrund|n|m|Hintergründe|background|Im Hintergrund läuft Musik.|There's music playing in the background.|
+Patient|n|m|Patienten|patient|Der Patient wartet.|The patient is waiting.|Weak noun
+national|adj|||national|ein nationales Problem|a national problem|
+stammen|v|||come (from), originate|Das Wort stammt aus dem Latein.|The word comes from Latin.|"stammen aus" = come from
+Blick|n|m|Blicke|look, glance; view|Was für ein Blick!|What a view!|"auf den ersten Blick" = at first sight
+Bildung|n|f|–|education; formation|Bildung ist der Schlüssel.|Education is the key.|
+beschreiben|v|||describe|Kannst du ihn beschreiben?|Can you describe him?|beschrieb · beschrieben
+jedenfalls|adv|||in any case, at any rate|Jedenfalls komme ich morgen.|In any case, I'm coming tomorrow.|
+nahe|adj|||near, close|Das Hotel liegt nahe am Bahnhof.|The hotel is close to the station.|die Nähe = vicinity: "in der Nähe" = nearby
+Handy|n|n|Handys|mobile phone|Mein Handy ist kaputt.|My phone is broken.|False friend: not "handy"
+Text|n|m|Texte|text|Lies den Text laut.|Read the text aloud.|
+Fenster|n|n|Fenster|window|Mach das Fenster auf!|Open the window!|
+Sorge|n|f|Sorgen|worry, concern|Mach dir keine Sorgen!|Don't worry!|
+Diskussion|n|f|Diskussionen|discussion|Die Diskussion war lang.|The discussion was long.|
+Sekunde|n|f|Sekunden|second|Eine Sekunde, bitte!|One second, please!|
+betreffen|v|||concern, affect|Das betrifft uns alle.|That concerns all of us.|betrifft · betraf · betroffen. "betreffend" = regarding
+speziell|adj|||special, specific(ally)|Das ist speziell für dich.|That's especially for you.|
+kämpfen|v|||fight, struggle|Sie kämpfen für ihre Rechte.|They're fighting for their rights.|
+praktisch|adj|||practical; practically, virtually|Das ist sehr praktisch.|That's very practical.|
+ursprünglich|adj|||original(ly)|Ursprünglich wollte ich bleiben.|Originally I wanted to stay.|
+Gewalt|n|f|–|violence; force; power|Gewalt ist keine Lösung.|Violence is not a solution.|
+Waffe|n|f|Waffen|weapon|Er trug keine Waffe.|He wasn't carrying a weapon.|Cognate: weapon (p→ff)
+beweisen|v|||prove|Kannst du das beweisen?|Can you prove that?|bewies · bewiesen. der Beweis = proof
+erfüllen|v|||fulfill|Er hat seinen Traum erfüllt.|He fulfilled his dream.|
+Arm|n|m|Arme|arm|Mir tut der Arm weh.|My arm hurts.|
+trinken|v|||drink|Was möchtest du trinken?|What would you like to drink?|trank · getrunken. Cognate: drink (d→t)
+positiv|adj|||positive|Das ist ein positives Zeichen.|That's a positive sign.|
+Anspruch|n|m|Ansprüche|claim, right; standard|Sie hat Anspruch auf Urlaub.|She's entitled to vacation.|"in Anspruch nehmen" = take up (time), use
+weltweit|adj|||worldwide|Das Lied ist weltweit bekannt.|The song is known worldwide.|
+gefährlich|adj|||dangerous|Das ist gefährlich!|That's dangerous!|
+Studium|n|n|Studien|(university) studies|Nach dem Studium …|After graduating …|
+kalt|adj|||cold|Mir ist kalt.|I'm cold.|Cognate: cold (d→t)
+wert|adj|||worth|Das ist es wert.|It's worth it.|der Wert = value
+lachen|v|||laugh|Wir haben viel gelacht.|We laughed a lot.|
+rechnen|v|||calculate; rechnen mit = expect, count on|Damit habe ich nicht gerechnet.|I didn't expect that.|die Rechnung = bill
+Bau|n|m|Bauten|construction; building|Der Bau dauert zwei Jahre.|The construction takes two years.|
+Grenze|n|f|Grenzen|border; limit|Wir fahren über die Grenze.|We're crossing the border.|
+Szene|n|f|Szenen|scene|Die letzte Szene war toll.|The last scene was great.|
+verfolgen|v|||follow, pursue; persecute|Ich verfolge die Nachrichten.|I follow the news.|
+Anteil|n|m|Anteile|share, portion|Der Anteil ist gestiegen.|The share has risen.|
+auf·geben|v|||give up; post (a letter); assign|Gib nicht auf!|Don't give up!|gibt auf · gab auf · aufgegeben
+Energie|n|f|Energien|energy|Ich habe keine Energie.|I have no energy.|
+wechseln|v|||change, switch; exchange|Wir wechseln das Thema.|Let's change the subject.|
+darunter|adv|||underneath; among them|Viele Leute, darunter auch Kinder|Many people, including children|da-compound
+irgendwann|adv|||sometime, at some point|Irgendwann verstehe ich es.|At some point I'll understand it.|
+offenbar|adv|||apparently, evidently|Er hat offenbar keine Zeit.|He apparently has no time.|
+Freude|n|f|Freuden|joy, pleasure|Das macht mir Freude.|That gives me pleasure.|
+Künstler|n|m|Künstler|artist|Er ist ein bekannter Künstler.|He's a well-known artist.|
+Zeichen|n|n|Zeichen|sign; character|Das ist ein gutes Zeichen.|That's a good sign.|
+Teilnehmer|n|m|Teilnehmer|participant|Der Kurs hat zehn Teilnehmer.|The course has ten participants.|
+zerstören|v|||destroy|Der Krieg hat die Stadt zerstört.|The war destroyed the city.|
+wirtschaftlich|adj|||economic(al)|Die wirtschaftliche Lage ist gut.|The economic situation is good.|
+Montag|n|m|Montage|Monday|Am Montag beginnt der Kurs.|The course begins on Monday.|
+Dorf|n|n|Dörfer|village|Sie wohnt in einem kleinen Dorf.|She lives in a small village.|
+geschehen|v|||happen|Was ist geschehen?|What happened?|geschieht · geschah · ist geschehen. Formal = passieren
+Stein|n|m|Steine|stone|Er wirft einen Stein.|He's throwing a stone.|Cognate: stone (after s the t stays)
+überlegen|v|||think about, consider|Ich überlege es mir.|I'll think about it.|Also adj.: superior
+Beginn|n|m|–|beginning|Zu Beginn des Kurses …|At the beginning of the course …|
+frisch|adj|||fresh|Das Brot ist frisch.|The bread is fresh.|
+Version|n|f|Versionen|version|Das ist die neue Version.|That's the new version.|
+schützen|v|||protect|Wir müssen die Natur schützen.|We have to protect nature.|der Schutz = protection
+informieren|v|||inform|Bitte informieren Sie uns.|Please let us know.|
+Schwester|n|f|Schwestern|sister; nurse|Meine Schwester ist älter.|My sister is older.|
+blau|adj|||blue; (colloquial) drunk|Der Himmel ist blau.|The sky is blue.|
+entsprechen|v|||correspond to, match|Das entspricht nicht der Wahrheit.|That doesn't correspond to the truth.|entspricht · entsprach · entsprochen. + Dat
+an·bieten|v|||offer|Darf ich dir etwas anbieten?|Can I offer you something?|bot an · angeboten
+See|n|m|Seen|lake|Wir schwimmen im See.|We're swimming in the lake.|die See = the sea
+fliegen|v|||fly|Wir fliegen nach Rom.|We're flying to Rome.|flog · ist geflogen
+niedrig|adj|||low|Die Preise sind niedrig.|Prices are low.|
+zuletzt|adv|||last, finally; most recently|Wann hast du ihn zuletzt gesehen?|When did you last see him?|
+beobachten|v|||observe, watch|Ich beobachte die Vögel.|I'm watching the birds.|
+Soldat|n|m|Soldaten|soldier|Der Soldat kehrt zurück.|The soldier returns.|Weak noun
+klassisch|adj|||classical; classic|Ich höre klassische Musik.|I listen to classical music.|
+Technik|n|f|Techniken|technology; technique|Die Technik ist neu.|The technology is new.|
+Kreis|n|m|Kreise|circle; district|Wir sitzen im Kreis.|We're sitting in a circle.|
+eröffnen|v|||open (a business), inaugurate|Das Café wurde gestern eröffnet.|The café opened yesterday.|
+gesund|adj|||healthy|Obst ist gesund.|Fruit is healthy.|
+Kosten|n|pl||costs, expenses|Die Kosten sind zu hoch.|The costs are too high.|Plural only
+vollständig|adj|||complete(ly)|Die Liste ist vollständig.|The list is complete.|
+trennen|v|||separate; sich trennen = split up|Sie haben sich getrennt.|They split up.|
+Vergleich|n|m|Vergleiche|comparison|Im Vergleich zu gestern …|Compared to yesterday …|
+ein·stellen|v|||hire; adjust; stop|Die Firma stellt neue Leute ein.|The company is hiring new people.|die Einstellung = attitude; setting
+Erinnerung|n|f|Erinnerungen|memory; reminder|Ich habe schöne Erinnerungen.|I have nice memories.|
+froh|adj|||glad|Ich bin froh, dass du da bist.|I'm glad you're here.|
+Typ|n|m|Typen|type; (colloquial) guy|Er ist ein netter Typ.|He's a nice guy.|
+bestellen|v|||order|Ich bestelle eine Pizza.|I'm ordering a pizza.|
+Hoffnung|n|f|Hoffnungen|hope|Es gibt noch Hoffnung.|There's still hope.|
+behaupten|v|||claim, assert|Er behauptet, dass er krank ist.|He claims that he's sick.|die Behauptung = claim
+Verhältnis|n|n|Verhältnisse|relationship; ratio; (die Verhältnisse) conditions|Wir haben ein gutes Verhältnis.|We have a good relationship.|Marx: Produktionsverhältnisse = relations of production
+Weise|n|f|Weisen|way, manner|auf diese Weise|in this way|"in gewisser Weise" = in a way
+verantwortlich|adj|||responsible|Wer ist dafür verantwortlich?|Who's responsible for that?|
+wachsen|v|||grow|Die Stadt wächst schnell.|The city is growing fast.|wächst · wuchs · ist gewachsen
+Bericht|n|m|Berichte|report|Hast du den Bericht gelesen?|Have you read the report?|
+Partner|n|m|Partner|partner|Er ist mein Partner.|He's my partner.|
+Auswahl|n|f|–|selection, choice|Die Auswahl ist groß.|The selection is large.|
+derzeit|adv|||currently, at present|Derzeit wohne ich in Berlin.|I'm currently living in Berlin.|
+Grundlage|n|f|Grundlagen|basis, foundation|auf der Grundlage dieser Daten|on the basis of this data|
+Sitz|n|m|Sitze|seat; headquarters|Die Firma hat ihren Sitz in München.|The company is based in Munich.|
+Traum|n|m|Träume|dream|Ich hatte einen schönen Traum.|I had a nice dream.|Cognate: dream (d→t)
+durch·führen|v|||carry out, conduct|Wir führen eine Studie durch.|We're conducting a study.|
+Einfluss|n|m|Einflüsse|influence|Er hat großen Einfluss.|He has great influence.|Old spelling: Einfluß
+Gemeinde|n|f|Gemeinden|municipality; community; parish|Die Gemeinde hat 3000 Einwohner.|The municipality has 3,000 inhabitants.|
+Markt|n|m|Märkte|market|Ich kaufe Obst auf dem Markt.|I buy fruit at the market.|
+Konzept|n|n|Konzepte|concept; draft|Das Konzept ist gut.|The concept is good.|
+Vertrag|n|m|Verträge|contract, treaty|Ich unterschreibe den Vertrag.|I'm signing the contract.|
+ab·schließen|v|||lock; conclude, complete|Hast du die Tür abgeschlossen?|Did you lock the door?|schloss ab · abgeschlossen. der Abschluss = degree; conclusion
+Bein|n|n|Beine|leg|Mir tut das Bein weh.|My leg hurts.|
+Zeitpunkt|n|m|Zeitpunkte|point in time, moment|zum jetzigen Zeitpunkt|at the present time|
+Vorteil|n|m|Vorteile|advantage|Das hat viele Vorteile.|That has many advantages.|der Nachteil = disadvantage
+Museum|n|n|Museen|museum|Wir gehen ins Museum.|We're going to the museum.|
+relativ|adv|||relatively|Das ist relativ einfach.|That's relatively simple.|
+töten|v|||kill|Er hat niemanden getötet.|He didn't kill anyone.|
+Einrichtung|n|f|Einrichtungen|institution, facility; furnishings|eine öffentliche Einrichtung|a public institution|
+enden|v|||end|Der Film endet gut.|The film ends well.|
+leisten|v|||achieve, perform; sich etwas leisten = afford|Das kann ich mir nicht leisten.|I can't afford that.|die Leistung = achievement
+daraus|adv|||out of it, from it|Was folgt daraus?|What follows from that?|da-compound
+erstmals|adv|||for the first time|Das Buch erschien erstmals 1867.|The book first appeared in 1867.|
+beenden|v|||end, finish|Wir beenden das Gespräch.|We're ending the conversation.|
+Schutz|n|m|–|protection|Schutz vor Regen|protection from rain|
+sparen|v|||save (money, time)|Ich spare für eine Reise.|I'm saving for a trip.|
+Geschäft|n|n|Geschäfte|shop; business; deal|Das Geschäft ist heute zu.|The shop is closed today.|
+siegen|v|||win, be victorious|Die bessere Mannschaft hat gesiegt.|The better team won.|der Sieg = victory
+Besuch|n|m|Besuche|visit; visitors|Wir haben Besuch.|We have visitors.|
+Winter|n|m|Winter|winter|Im Winter ist es kalt.|It's cold in winter.|
+derjenige|pron|||the one (who)|Diejenigen, die kommen, …|Those who come …|Formal: diejenige, dasjenige
+Krankenhaus|n|n|Krankenhäuser|hospital|Er liegt im Krankenhaus.|He's in the hospital.|krank (sick) + Haus
+brechen|v|||break|Er hat sich das Bein gebrochen.|He broke his leg.|bricht · brach · gebrochen. Cognate: break (k→ch)
+Anzahl|n|f|–|number, quantity|eine große Anzahl von Fragen|a large number of questions|
+erstmal|adv|||(colloquial) first (of all), for now|Ich trinke erstmal einen Kaffee.|First I'll have a coffee.|
+Größe|n|f|Größen|size; height; greatness|Welche Größe hast du?|What size are you?|
+immerhin|adv|||after all, at least|Immerhin hat er angerufen.|At least he called.|
+Lust|n|f|–|desire, wish to (Lust haben = feel like)|Ich habe keine Lust.|I don't feel like it.|
+sobald|conj|||as soon as|Ich rufe an, sobald ich da bin.|I'll call as soon as I'm there.|Sends the verb to the end
+solange|conj|||as long as|Solange du hier bist, …|As long as you're here, …|Sends the verb to the end
+präsentieren|v|||present|Sie präsentiert ihr Projekt.|She's presenting her project.|
+Qualität|n|f|Qualitäten|quality|Die Qualität ist sehr gut.|The quality is very good.|-tät nouns are feminine
+beteiligen|v|||involve; sich beteiligen an = take part in|Viele haben sich beteiligt.|Many took part.|
+gestern|adv|||yesterday|Gestern war ich müde.|Yesterday I was tired.|
+trotz|prep|||despite, in spite of|Trotz des Regens gingen wir.|Despite the rain, we went.|+ Gen
+Kontrolle|n|f|Kontrollen|control; check|Er hat die Kontrolle verloren.|He lost control.|
+aktiv|adj|||active|Sie ist politisch aktiv.|She's politically active.|
+Stern|n|m|Sterne|star|Die Sterne leuchten.|The stars are shining.|
+grundsätzlich|adj|||basic(ally), in principle|Grundsätzlich bin ich dafür.|In principle I'm in favor.|
+Kaffee|n|m|Kaffees|coffee|Trinkst du Kaffee?|Do you drink coffee?|
+fassen|v|||grasp, seize; comprehend|Ich kann es nicht fassen!|I can't believe it!|"zusammenfassen" = summarize
+Bund|n|m|Bünde|federation; federal government; union|Bund und Länder|the federal government and the states|der Bundestag = federal parliament
+schwach|adj|||weak|Ich fühle mich schwach.|I feel weak.|
+unglaublich|adj|||incredible|Das ist unglaublich!|That's incredible!|

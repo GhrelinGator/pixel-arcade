@@ -1,0 +1,75 @@
+# Philosophy and Kapital (deck "philo"): terms for Kant, Hegel, Marx. Same 8 fields.
+Ware|n|f|Waren|commodity; goods|Die Ware ist ein äußerer Gegenstand.|The commodity is an external object.|Marx, Kapital ch. 1 opens with die Ware
+Gebrauchswert|n|m|Gebrauchswerte|use value|Die Nützlichkeit eines Dings macht es zum Gebrauchswert.|The usefulness of a thing makes it a use value.|Marx
+Tauschwert|n|m|Tauschwerte|exchange value|Der Tauschwert erscheint als quantitatives Verhältnis.|Exchange value appears as a quantitative relation.|Marx
+Mehrwert|n|m|–|surplus value|Der Mehrwert entsteht in der Produktion.|Surplus value arises in production.|Marx. Also: VAT (Mehrwertsteuer)
+Wertform|n|f|Wertformen|value form|die einfache Wertform|the simple form of value|Marx, Kapital ch. 1.3
+Äquivalent|n|n|Äquivalente|equivalent|Der Rock gilt als Äquivalent der Leinwand.|The coat counts as the equivalent of the linen.|Marx: "Äquivalentform" = equivalent form
+Kapital|n|n|Kapitalien|capital|Geld wird zu Kapital.|Money becomes capital.|
+Arbeitskraft|n|f|Arbeitskräfte|labor power; worker|Der Kapitalist kauft Arbeitskraft.|The capitalist buys labor power.|Marx
+Arbeitszeit|n|f|Arbeitszeiten|working time, labor time|gesellschaftlich notwendige Arbeitszeit|socially necessary labor time|Marx
+Lohn|n|m|Löhne|wage|Der Lohn ist zu niedrig.|The wage is too low.|
+Profit|n|m|Profite|profit|Die Profitrate fällt.|The rate of profit falls.|
+Ausbeutung|n|f|–|exploitation|die Ausbeutung der Arbeiter|the exploitation of the workers|
+Akkumulation|n|f|–|accumulation|die ursprüngliche Akkumulation|primitive accumulation|Marx
+Zirkulation|n|f|–|circulation|die Zirkulation der Waren|the circulation of commodities|
+Austausch|n|m|–|exchange|der Austausch von Waren|the exchange of commodities|
+Eigentum|n|n|–|property|Privateigentum an Produktionsmitteln|private property in the means of production|
+Produktionsmittel|n|pl||means of production|Wem gehören die Produktionsmittel?|Who owns the means of production?|Plural
+Produktivkraft|n|f|Produktivkräfte|productive force|die Entwicklung der Produktivkräfte|the development of the productive forces|Marx
+Fetisch|n|m|Fetische|fetish|der Fetischcharakter der Ware|the fetish character of the commodity|Marx, Kapital ch. 1.4
+Gallerte|n|f|Gallerten|jelly (Marx: "congealed" labor)|eine bloße Gallerte unterschiedsloser menschlicher Arbeit|a mere congelation of homogeneous human labor|Marx's famous image in ch. 1
+Leinwand|n|f|Leinwände|linen; canvas; (cinema) screen|20 Ellen Leinwand = 1 Rock|20 yards of linen = 1 coat|Marx's running example
+gesellschaftlich notwendig|adj|||socially necessary|gesellschaftlich notwendige Arbeit|socially necessary labor|Marx
+Ideologie|n|f|Ideologien|ideology|Kritik der Ideologie|critique of ideology|
+Überbau|n|m|–|superstructure|Basis und Überbau|base and superstructure|Marx
+Entfremdung|n|f|–|alienation, estrangement|die Entfremdung der Arbeit|the alienation of labor|Marx, 1844 manuscripts
+Verdinglichung|n|f|–|reification|Verdinglichung des Bewusstseins|reification of consciousness|Lukács
+Gattung|n|f|Gattungen|species; genre|der Mensch als Gattungswesen|the human being as species-being|Marx: Gattungswesen
+Bewusstsein|n|n|–|consciousness|Das Sein bestimmt das Bewusstsein.|Being determines consciousness.|Marx
+Selbstbewusstsein|n|n|–|self-consciousness; self-confidence|Das Selbstbewusstsein ist Begierde.|Self-consciousness is desire.|Hegel, Phenomenology ch. 4
+Wesen|n|n|Wesen|essence; being, creature|das Wesen der Sache|the essence of the matter|Hegel: Wesen = essence
+Dasein|n|n|–|existence; (Heidegger) Dasein|das menschliche Dasein|human existence|
+Sein|n|n|–|being|Sein und Zeit|Being and Time|Heidegger
+Vernunft|n|f|–|reason|Kritik der reinen Vernunft|Critique of Pure Reason|Kant
+Verstand|n|m|–|understanding, intellect|Der Verstand denkt in Begriffen.|The understanding thinks in concepts.|Kant, Hegel: understanding vs. reason (Vernunft)
+Anschauung|n|f|Anschauungen|intuition; view|Anschauungen ohne Begriffe sind blind.|Intuitions without concepts are blind.|Kant
+Erscheinung|n|f|Erscheinungen|appearance, phenomenon|Wir erkennen nur Erscheinungen.|We only know appearances.|Kant
+Ding an sich|n|n|Dinge an sich|thing in itself|Das Ding an sich bleibt unerkennbar.|The thing in itself remains unknowable.|Kant
+Urteilskraft|n|f|–|(power of) judgment|Kritik der Urteilskraft|Critique of Judgment|Kant
+Sittlichkeit|n|f|–|ethical life, morality|Die Sittlichkeit ist die Idee der Freiheit.|Ethical life is the idea of freedom.|Hegel: Sittlichkeit vs. Moralität
+Tugend|n|f|Tugenden|virtue|Tugend und Glück|virtue and happiness|
+Maxime|n|f|Maximen|maxim|Handle nur nach derjenigen Maxime, …|Act only according to that maxim …|Kant's categorical imperative
+Zweck an sich|n|m|–|end in itself|Der Mensch existiert als Zweck an sich selbst.|The human being exists as an end in itself.|Kant
+Aufklärung|n|f|–|enlightenment; clarification|Was ist Aufklärung?|What is Enlightenment?|Kant's 1784 essay
+Mündigkeit|n|f|–|maturity, autonomy|Unmündigkeit ist das Unvermögen, sich seines Verstandes zu bedienen.|Immaturity is the inability to use one's own understanding.|Kant
+Dialektik|n|f|–|dialectic(s)|Hegels Dialektik|Hegel's dialectic|
+Aufhebung|n|f|Aufhebungen|sublation; abolition|Aufhebung heißt aufbewahren und aufhören lassen.|Sublation means to preserve and to make cease.|Hegel: cancel, preserve and raise up
+Negation|n|f|Negationen|negation|die Negation der Negation|the negation of the negation|Hegel
+Vermittlung|n|f|Vermittlungen|mediation|ohne Vermittlung|without mediation|Hegel
+Unmittelbarkeit|n|f|–|immediacy|die Unmittelbarkeit des Seins|the immediacy of being|Hegel
+das Allgemeine|n|n|–|the universal|das Allgemeine und das Besondere|the universal and the particular|Hegel: Allgemeines, Besonderes, Einzelnes
+das Besondere|n|n|–|the particular|Das Besondere vermittelt zwischen beiden.|The particular mediates between the two.|
+das Einzelne|n|n|–|the individual, the singular|das Einzelne als Allgemeines|the singular as universal|
+Bestimmung|n|f|Bestimmungen|determination; destiny; provision|die Bestimmung des Begriffs|the determination of the concept|Hegel: Bestimmung = determination
+Knecht|n|m|Knechte|servant, bondsman|Herr und Knecht|lord and bondsman|Hegel, Phenomenology ch. 4
+Anerkennung|n|f|–|recognition|der Kampf um Anerkennung|the struggle for recognition|Hegel, Honneth
+Begierde|n|f|Begierden|desire|Selbstbewusstsein ist Begierde überhaupt.|Self-consciousness is desire in general.|Hegel
+Subjekt|n|n|Subjekte|subject|das Subjekt der Erkenntnis|the subject of knowledge|
+Substanz|n|f|Substanzen|substance|Substanz als Subjekt|substance as subject|Hegel, Phenomenology preface
+Kausalität|n|f|–|causality|das Gesetz der Kausalität|the law of causality|
+Erkenntnistheorie|n|f|Erkenntnistheorien|epistemology|eine Frage der Erkenntnistheorie|a question of epistemology|
+Materialismus|n|m|–|materialism|der historische Materialismus|historical materialism|-ismus nouns are masculine
+Idealismus|n|m|–|idealism|der deutsche Idealismus|German idealism|
+transzendental|adj|||transcendental|die transzendentale Ästhetik|the Transcendental Aesthetic|Kant
+a priori|adv|||a priori|Erkenntnis a priori|a priori knowledge|Kant
+sinnlich|adj|||sensuous, sensory|die sinnliche Gewissheit|sense certainty|Hegel, Phenomenology ch. 1
+wirklich|adj|||actual, real|Was wirklich ist, das ist vernünftig.|What is actual is rational.|Hegel (also in core)
+vermittelt|adj|||mediated|Alles Unmittelbare ist vermittelt.|Everything immediate is mediated.|Hegel
+an und für sich|adv|||in and for itself|an und für sich seiend|being in and for itself|Hegel
+für sich|adv|||for itself; on its own|das Fürsichsein|being-for-itself|Hegel
+gleichgültig|adj|||indifferent|Der Tauschwert ist gegen den Gebrauchswert gleichgültig.|Exchange value is indifferent to use value.|
+veräußern|v|||sell, alienate (property)|Der Arbeiter veräußert seine Arbeitskraft.|The worker sells his labor power.|die Veräußerung = alienation (sale)
+an·eignen|v|||appropriate; sich aneignen = acquire|Der Kapitalist eignet sich den Mehrwert an.|The capitalist appropriates the surplus value.|die Aneignung = appropriation
+aus·beuten|v|||exploit|Die Arbeiter werden ausgebeutet.|The workers are exploited.|
+sich verwandeln|v|||transform, turn into|Geld verwandelt sich in Kapital.|Money is transformed into capital.|die Verwandlung = transformation (Kafka!)

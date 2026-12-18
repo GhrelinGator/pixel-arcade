@@ -1,0 +1,38 @@
+# False friends (deck "ff"), new cards. Same 8 fields as the core files.
+# Core cards that are also false friends are tagged in ff_tags.txt instead of duplicated here.
+sensibel|adj|||sensitive|Sie ist sehr sensibel.|She's very sensitive.|False friend: not "sensible" (= vernünftig). Spanish: sensible = sensitive (true friend)
+sympathisch|adj|||likeable, nice|Er ist mir sympathisch.|I like him.|False friend: not "sympathetic" (= mitfühlend). Spanish: simpático = nice (true friend)
+realisieren|v|||carry out, implement; (newer) realize|Das Projekt wurde schnell realisiert.|The project was carried out quickly.|Careful: classic meaning is "carry out". Spanish: realizar = carry out (true friend)
+Konkurrenz|n|f|Konkurrenzen|competition, rivals|Die Konkurrenz ist groß.|The competition is fierce.|False friend: not "concurrence". Spanish: concurrencia = crowd (also false!)
+konsequent|adj|||consistent, rigorous|Er ist sehr konsequent.|He's very consistent.|False friend: not "consequent". Spanish: consecuente = consistent (true friend)
+Gift|n|n|Gifte|poison|Das ist Gift für die Umwelt.|That's poison for the environment.|False friend: not a present (= Geschenk)
+Mal|n|n|Male|time (occasion)|Zum ersten Mal in Wien!|In Vienna for the first time!|"das Mal" = time; "mal" = times. Spanish trap: not "mal" (bad)
+absolvieren|v|||complete (a course, a program)|Sie hat ihr Studium absolviert.|She completed her studies.|False friend: not "absolve". Spanish trap: not "absolver"
+notieren|v|||write down, note|Ich notiere mir die Nummer.|I'm writing down the number.|False friend: not "notice" (= bemerken). Spanish trap: notar = notice
+terminieren|v|||schedule, set a date|Das Treffen ist auf Montag terminiert.|The meeting is scheduled for Monday.|False friend: not "terminate". Spanish trap: terminar = end
+brav|adj|||well-behaved, good|Die Kinder waren brav.|The children were well-behaved.|False friend: not "brave" (= mutig). Spanish: bravo = fierce
+Billion|n|f|Billionen|trillion (10¹²)|Die Schulden betragen eine Billion Euro.|The debt amounts to a trillion euros.|False friend: an English billion = eine Milliarde
+Fabrik|n|f|Fabriken|factory|Er arbeitet in einer Fabrik.|He works in a factory.|False friend: not "fabric" (= Stoff). Spanish: fábrica = factory (true friend)
+seriös|adj|||respectable, trustworthy, reputable|Das ist eine seriöse Firma.|It's a reputable company.|False friend: not "serious" (= ernst)
+genial|adj|||brilliant, ingenious|Das ist eine geniale Idee!|That's a brilliant idea!|False friend: not "genial" (= freundlich). Spanish: genial = great (true friend)
+familiär|adj|||family-related; informal, casual|aus familiären Gründen|for family reasons|Careful: "familiar" (known) = vertraut. Spanish: familiar = family-related (true friend)
+Pension|n|f|Pensionen|guesthouse; (civil servant's) pension|Wir übernachten in einer Pension.|We're staying at a guesthouse.|Mostly a B&B. Old-age pension = die Rente
+Menü|n|n|Menüs|set meal; (computer) menu|Ich nehme das Menü.|I'll have the set meal.|The menu card in a restaurant = die Speisekarte
+Rock|n|m|Röcke|skirt|Sie trägt einen roten Rock.|She's wearing a red skirt.|False friend: a rock = ein Stein, ein Fels (Rockmusik is rock music)
+Hut|n|m|Hüte|hat|Er trägt einen Hut.|He's wearing a hat.|False friend: a hut = eine Hütte
+Mist|n|m|–|manure; (colloquial) rubbish, damn|So ein Mist!|Damn it!|False friend: mist = der Nebel
+Akte|n|f|Akten|file, record|Die Akte liegt auf dem Tisch.|The file is on the table.|False friend: not "act" (= der Akt, die Tat)
+Mappe|n|f|Mappen|folder, portfolio|Die Papiere sind in der Mappe.|The papers are in the folder.|False friend: a map = eine Karte
+Promotion|n|f|Promotionen|doctorate (PhD)|Nach der Promotion ging sie nach Wien.|After her doctorate she went to Vienna.|False friend: a job promotion = die Beförderung
+Provision|n|f|Provisionen|commission (payment)|Der Makler bekommt eine Provision.|The agent gets a commission.|False friend: provisions = der Vorrat
+Prospekt|n|m|Prospekte|brochure|Hast du einen Prospekt für das Hotel?|Do you have a brochure for the hotel?|False friend: a prospect = die Aussicht
+Lokal|n|n|Lokale|pub, restaurant|Wir gehen in ein Lokal.|We're going to a pub.|"lokal" (adj.) = local
+Herd|n|m|Herde|stove, cooker|Das Essen steht auf dem Herd.|The food is on the stove.|False friend: a herd = eine Herde
+Stock|n|m|Stöcke|stick; (plural Stockwerke) floor, story|Ich wohne im dritten Stock.|I live on the third floor.|False friend: stock = der Vorrat; die Aktie
+Dom|n|m|Dome|cathedral|Der Kölner Dom ist berühmt.|Cologne Cathedral is famous.|False friend: a dome = eine Kuppel
+irritiert|adj|||confused, puzzled|Ich war etwas irritiert.|I was a bit puzzled.|Often "confused", not "annoyed" (= genervt)
+Lager|n|n|Lager|warehouse; camp; stock|Die Ware ist auf Lager.|The goods are in stock.|False friend: lager beer = das Helle
+Kaution|n|f|Kautionen|deposit (rent); bail|Die Kaution beträgt zwei Monatsmieten.|The deposit is two months' rent.|False friend: caution = die Vorsicht
+ordinär|adj|||vulgar, common|Das war ziemlich ordinär.|That was pretty vulgar.|False friend: ordinary = gewöhnlich
+Winkel|n|m|Winkel|angle; corner|ein rechter Winkel|a right angle|False friend: a winkle is a sea snail
+Novelle|n|f|Novellen|novella; amendment (law)|Kafkas Novelle "Die Verwandlung"|Kafka's novella "The Metamorphosis"|Not a novel (= ein Roman)

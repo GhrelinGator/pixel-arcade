@@ -1,0 +1,216 @@
+# headword|pos|gender|plural|English|example|example (English)|note
+gering|adj|||low, small, slight|Das Risiko ist gering.|The risk is low.|
+bezahlen|v|||pay (for)|Ich bezahle das Essen.|I'll pay for the meal.|
+Leistung|n|f|Leistungen|performance; achievement; service|Das ist eine tolle Leistung!|That's a great achievement!|
+technisch|adj|||technical|Es gibt ein technisches Problem.|There's a technical problem.|
+zusätzlich|adj|||additional(ly)|Das kostet zusätzlich fünf Euro.|That costs an additional five euros.|
+schlafen|v|||sleep|Hast du gut geschlafen?|Did you sleep well?|schläft · schlief · geschlafen. Cognate: sleep (p→f)
+antworten|v|||answer, reply|Er antwortet nicht.|He isn't answering.|+ Dat; "antworten auf" = reply to. die Antwort = answer
+erscheinen|v|||appear; be published|Das Buch erscheint im Mai.|The book comes out in May.|erschien · ist erschienen
+Kunst|n|f|Künste|art|Sie studiert Kunst.|She studies art.|
+zahlen|v|||pay|Zahlen, bitte!|The check, please!|
+Programm|n|n|Programme|program; schedule; channel|Was ist das Programm für heute?|What's the plan for today?|
+Titel|n|m|Titel|title|Wie ist der Titel des Buches?|What's the title of the book?|
+nämlich|adv|||namely; you see, because|Ich bleibe hier, ich bin nämlich krank.|I'm staying here – I'm sick, you see.|
+bezeichnen|v|||call, describe as|Man bezeichnet ihn als Genie.|People call him a genius.|die Bezeichnung = term
+veröffentlichen|v|||publish|Er hat einen Roman veröffentlicht.|He published a novel.|
+unterschiedlich|adj|||different, varying|Die Meinungen sind unterschiedlich.|Opinions differ.|
+Fehler|n|m|Fehler|mistake, error|Das war ein großer Fehler.|That was a big mistake.|
+Situation|n|f|Situationen|situation|Die Situation ist schwierig.|The situation is difficult.|
+besuchen|v|||visit; attend|Ich besuche meine Eltern.|I'm visiting my parents.|der Besuch = visit
+Arzt|n|m|Ärzte|doctor|Ich muss zum Arzt.|I have to go to the doctor.|die Ärztin = female doctor
+rein|adj|||pure; (colloquial) in|Das ist reiner Zufall.|That's pure coincidence.|"Komm rein!" = Come in!
+Sommer|n|m|Sommer|summer|Im Sommer fahren wir ans Meer.|In summer we go to the sea.|
+laut|adj|||loud; (prep.) according to|Die Musik ist zu laut.|The music is too loud.|"laut Bericht" = according to the report
+wohnen|v|||live, reside|Wo wohnst du?|Where do you live?|die Wohnung = apartment
+Kultur|n|f|Kulturen|culture|Die Stadt hat viel Kultur.|The city has a lot of culture.|
+Verbindung|n|f|Verbindungen|connection|Die Verbindung ist schlecht.|The connection is bad.|
+Medium|n|n|Medien|medium; (die Medien) the media|Die Medien berichten darüber.|The media are reporting on it.|
+Punkt|n|m|Punkte|point; dot; period|Das ist ein wichtiger Punkt.|That's an important point.|"um Punkt acht" = at eight sharp
+schwarz|adj|||black|Ich trinke den Kaffee schwarz.|I drink my coffee black.|
+leider|adv|||unfortunately|Leider habe ich keine Zeit.|Unfortunately I don't have time.|
+Job|n|m|Jobs|job|Er hat einen neuen Job.|He has a new job.|
+Sicherheit|n|f|–|safety; security; certainty|Sicherheit geht vor.|Safety first.|
+Hund|n|m|Hunde|dog|Der Hund bellt.|The dog is barking.|Cognate: hound (d→d, close)
+gründen|v|||found, establish|Sie haben eine Firma gegründet.|They founded a company.|
+Rede|n|f|Reden|speech; talk|Sie hält eine Rede.|She's giving a speech.|
+Satz|n|m|Sätze|sentence; set; leap|Lies den ersten Satz.|Read the first sentence.|
+fest|adj|||firm, solid; fixed|Wir haben einen festen Termin.|We have a fixed appointment.|
+grün|adj|||green|Die Ampel ist grün.|The light is green.|
+Grad|n|m|Grade|degree|Es sind zwanzig Grad.|It's twenty degrees.|After numbers: Grad
+Zeitung|n|f|Zeitungen|newspaper|Ich lese die Zeitung.|I'm reading the newspaper.|
+Schüler|n|m|Schüler|pupil, student (school)|Die Schüler haben Ferien.|The pupils are on vacation.|University: der Student
+derselbe|pron|||the same (dieselbe, dasselbe)|Wir haben dasselbe Handy.|We have the same phone.|
+fertig|adj|||finished, ready; exhausted|Bist du fertig?|Are you done?|
+zumindest|adv|||at least|Zumindest hat er es versucht.|At least he tried.|
+übrigens|adv|||by the way|Übrigens, ich komme morgen.|By the way, I'm coming tomorrow.|
+Kunde|n|m|Kunden|customer, client|Der Kunde ist König.|The customer is king.|Weak noun: den/dem/des Kunden
+Studie|n|f|Studien|study (research)|Eine neue Studie zeigt das.|A new study shows that.|
+Bank|n|f|Banken|bank; bench (plural Bänke)|Ich muss zur Bank.|I have to go to the bank.|
+Gefahr|n|f|Gefahren|danger|Es besteht keine Gefahr.|There's no danger.|
+hinaus|adv|||out (away from the speaker)|Er ging hinaus.|He went out.|"darüber hinaus" = beyond that, moreover
+mindestens|adv|||at least|Das dauert mindestens eine Stunde.|That takes at least an hour.|
+französisch|adj|||French|Ich mag französischen Käse.|I like French cheese.|
+klingen|v|||sound|Das klingt gut!|That sounds good!|klang · geklungen
+Wunsch|n|m|Wünsche|wish|Hast du einen Wunsch?|Do you have a wish?|
+Wirtschaft|n|f|–|economy|Die Wirtschaft wächst.|The economy is growing.|
+Wert|n|m|Werte|value, worth|Das hat keinen Wert.|That has no value.|Marx: Tauschwert = exchange value
+Aufgabe|n|f|Aufgaben|task; exercise; assignment|Das ist eine schwere Aufgabe.|That's a difficult task.|aufgeben = give up
+werfen|v|||throw|Wirf den Ball!|Throw the ball!|wirft · warf · geworfen
+vergessen|v|||forget|Ich habe es vergessen.|I forgot.|vergisst · vergaß · vergessen. Cognate: forget (t→ss)
+öffnen|v|||open|Kannst du das Fenster öffnen?|Can you open the window?|
+Körper|n|m|Körper|body|Der Körper braucht Wasser.|The body needs water.|
+entscheiden|v|||decide|Du musst dich entscheiden.|You have to decide.|entschied · entschieden
+historisch|adj|||historical; historic|Das ist ein historischer Tag.|It's a historic day.|
+weiterhin|adv|||still; furthermore; in future|Er arbeitet weiterhin hier.|He still works here.|
+überall|adv|||everywhere|Ich habe überall gesucht.|I looked everywhere.|
+Boden|n|m|Böden|floor; ground; soil|Das Buch liegt auf dem Boden.|The book is on the floor.|
+Flüchtling|n|m|Flüchtlinge|refugee|Viele Flüchtlinge kamen 2015.|Many refugees came in 2015.|
+ehemalig|adj|||former|Er ist ein ehemaliger Student.|He's a former student.|
+Mannschaft|n|f|Mannschaften|team (sports); crew|Die Mannschaft hat gewonnen.|The team won.|
+gehören|v|||belong (to)|Wem gehört das?|Whose is this?|+ Dat. "gehören zu" = be part of
+Linie|n|f|Linien|line|In erster Linie …|First and foremost …|
+Politiker|n|m|Politiker|politician|Der Politiker gibt ein Interview.|The politician is giving an interview.|
+dennoch|adv|||nevertheless, yet|Es ist schwer, dennoch versuche ich es.|It's hard, but I'll try anyway.|
+somit|adv|||thus, consequently|Somit ist das Problem gelöst.|The problem is thus solved.|Formal
+Sonntag|n|m|Sonntage|Sunday|Am Sonntag schlafe ich lange.|On Sunday I sleep in.|
+dauern|v|||last, take (time)|Das dauert nicht lange.|That won't take long.|
+Erfolg|n|m|Erfolge|success|Viel Erfolg!|Good luck!|
+Licht|n|n|Lichter|light|Mach bitte das Licht an.|Please turn on the light.|Cognate: light (gh→ch)
+verbinden|v|||connect, link; bandage|Die Brücke verbindet zwei Städte.|The bridge connects two cities.|verband · verbunden
+an·fangen|v|||begin, start|Der Film fängt um acht an.|The film starts at eight.|fängt an · fing an · angefangen
+plötzlich|adv|||suddenly|Plötzlich war es still.|Suddenly it was quiet.|
+unterscheiden|v|||distinguish; sich unterscheiden = differ|Wie unterscheiden sie sich?|How do they differ?|unterschied · unterschieden. der Unterschied = difference
+offiziell|adj|||official|Das ist jetzt offiziell.|It's official now.|
+erleben|v|||experience|Wir haben viel erlebt.|We experienced a lot.|das Erlebnis = experience, adventure
+Freundin|n|f|Freundinnen|(female) friend; girlfriend|Sie ist meine beste Freundin.|She's my best friend.|
+Volk|n|n|Völker|people, nation|Das Volk hat gewählt.|The people have voted.|
+regeln|v|||regulate, settle|Wir regeln das morgen.|We'll sort that out tomorrow.|die Regel = rule
+dumm|adj|||stupid|Das war eine dumme Idee.|That was a stupid idea.|
+nett|adj|||nice, kind|Sie ist sehr nett.|She's very nice.|
+erneut|adv|||again, anew|Er hat es erneut versucht.|He tried again.|Formal
+Luft|n|f|–|air|Ich brauche frische Luft.|I need fresh air.|
+glücklich|adj|||happy|Ich bin sehr glücklich.|I'm very happy.|
+jeweils|adv|||each, in each case|Die Karten kosten jeweils zehn Euro.|The tickets cost ten euros each.|
+vorher|adv|||before(hand)|Ruf vorher an!|Call beforehand!|
+heutig|adj|||today's, present-day|In der heutigen Zeit …|Nowadays …|
+absolut|adj|||absolute(ly)|Das ist absolut richtig.|That's absolutely right.|
+halb|adj|||half|Es ist halb acht.|It's half past seven.|"halb acht" = 7:30, not 8:30!
+lösen|v|||solve; loosen; buy (a ticket)|Wie lösen wir das Problem?|How do we solve the problem?|die Lösung = solution
+ein·setzen|v|||use, deploy; insert; sich einsetzen für = stand up for|Sie setzt sich für Kinder ein.|She stands up for children.|
+Fest|n|n|Feste|festival, party, celebration|Das Fest war toll.|The party was great.|
+wesentlich|adj|||essential; (adv.) considerably|Das ist wesentlich besser.|That's considerably better.|"im Wesentlichen" = essentially
+Kritik|n|f|Kritiken|criticism; review; critique|Er übt Kritik an der Regierung.|He criticizes the government.|Kant: "Kritik der reinen Vernunft"
+modern|adj|||modern|Die Wohnung ist sehr modern.|The apartment is very modern.|
+bereit|adj|||ready, prepared, willing|Bist du bereit?|Are you ready?|
+Gewinn|n|m|Gewinne|profit; win, prize|Die Firma macht Gewinn.|The company is making a profit.|
+besitzen|v|||own, possess|Er besitzt zwei Autos.|He owns two cars.|besaß · besessen
+Tür|n|f|Türen|door|Mach die Tür zu!|Close the door!|Cognate: door (d→t)
+Serie|n|f|Serien|series|Ich schaue eine neue Serie.|I'm watching a new series.|
+Gebäude|n|n|Gebäude|building|Das Gebäude ist sehr hoch.|The building is very tall.|
+erwähnen|v|||mention|Er hat es nicht erwähnt.|He didn't mention it.|
+Bürger|n|m|Bürger|citizen|Die Bürger wählen am Sonntag.|The citizens vote on Sunday.|
+dar·stellen|v|||represent, depict; constitute|Das stellt ein Problem dar.|That constitutes a problem.|die Darstellung = depiction
+Produkt|n|n|Produkte|product|Das Produkt ist neu.|The product is new.|
+betreiben|v|||operate, run; pursue|Sie betreiben ein Café.|They run a café.|betrieb · betrieben
+Verein|n|m|Vereine|club, association|Er spielt in einem Verein.|He plays for a club.|
+feiern|v|||celebrate|Wir feiern heute!|We're celebrating today!|die Feier = celebration
+regelmäßig|adj|||regular(ly)|Ich lese regelmäßig.|I read regularly.|
+vergleichen|v|||compare|Vergleich die beiden Texte.|Compare the two texts.|verglich · verglichen. der Vergleich = comparison
+heraus|adv|||out (toward the speaker)|Komm heraus!|Come out!|"herausfinden" = find out
+nochmal|adv|||(colloquial) again, once more|Sag das nochmal!|Say that again!|= noch einmal
+unten|adv|||below; downstairs|Er wartet unten.|He's waiting downstairs.|
+ergeben|v|||result in, yield; sich ergeben = arise|Das ergibt keinen Sinn.|That doesn't make sense.|ergibt · ergab · ergeben. das Ergebnis = result
+Ausbildung|n|f|Ausbildungen|training, education, apprenticeship|Sie macht eine Ausbildung.|She's doing vocational training.|
+Autor|n|m|Autoren|author|Wer ist der Autor?|Who is the author?|
+Bevölkerung|n|f|–|population|Die Bevölkerung wächst.|The population is growing.|
+merken|v|||notice; sich etwas merken = remember|Das musst du dir merken.|You have to remember that.|
+Beziehung|n|f|Beziehungen|relationship; relation|Sie haben eine gute Beziehung.|They have a good relationship.|
+Inhalt|n|m|Inhalte|content(s)|Der Inhalt ist wichtig.|The content is important.|
+lustig|adj|||funny|Der Film ist sehr lustig.|The film is very funny.|
+darin|adv|||in it, in that|Was steht darin?|What does it say (in it)?|da-compound
+bestätigen|v|||confirm|Bitte bestätigen Sie den Termin.|Please confirm the appointment.|
+verlassen|v|||leave; sich verlassen auf = rely on|Er hat das Haus verlassen.|He left the house.|verlässt · verließ · verlassen
+Bedeutung|n|f|Bedeutungen|meaning; significance|Was ist die Bedeutung?|What's the meaning?|
+empfehlen|v|||recommend|Kannst du mir ein Buch empfehlen?|Can you recommend a book?|empfiehlt · empfahl · empfohlen
+beschäftigen|v|||occupy, employ; sich beschäftigen mit = deal with|Ich beschäftige mich mit Kant.|I'm working on Kant.|
+Gespräch|n|n|Gespräche|conversation, talk|Wir hatten ein gutes Gespräch.|We had a good conversation.|
+tief|adj|||deep|Der See ist sehr tief.|The lake is very deep.|Cognate: deep (d→t, p→f)
+Gericht|n|n|Gerichte|court; dish (food)|Der Fall kommt vor Gericht.|The case is going to court.|
+Stimme|n|f|Stimmen|voice; vote|Sie hat eine schöne Stimme.|She has a beautiful voice.|
+Wochenende|n|n|Wochenenden|weekend|Schönes Wochenende!|Have a nice weekend!|
+beispielsweise|adv|||for example|Beispielsweise Berlin …|Berlin, for example …|
+deswegen|adv|||that's why|Deswegen bin ich hier.|That's why I'm here.|= deshalb
+mittlerweile|adv|||meanwhile, by now|Mittlerweile wohne ich in Wien.|By now I live in Vienna.|
+teilweise|adv|||partly, partially|Das stimmt teilweise.|That's partly true.|
+weder|conj|||weder … noch = neither … nor|Ich habe weder Zeit noch Geld.|I have neither time nor money.|
+ständig|adv|||constantly|Er ist ständig müde.|He's constantly tired.|
+fünf|num|||five|Ich komme in fünf Minuten.|I'll be there in five minutes.|
+entdecken|v|||discover|Wer hat Amerika entdeckt?|Who discovered America?|
+Hälfte|n|f|Hälften|half|Die Hälfte ist für dich.|Half is for you.|
+Form|n|f|Formen|form, shape|In welcher Form?|In what form?|Marx: Wertform = value form
+Klasse|n|f|Klassen|class; (colloquial) great|In meiner Klasse sind 25 Schüler.|There are 25 pupils in my class.|
+hängen|v|||hang|Das Bild hängt an der Wand.|The picture is hanging on the wall.|hing · gehangen (be hanging); "hängen von" = depend on
+verändern|v|||change, alter|Das hat alles verändert.|That changed everything.|die Veränderung = change
+blicken|v|||look, glance|Sie blickt aus dem Fenster.|She looks out of the window.|der Blick = look, view
+unbedingt|adv|||absolutely, by all means|Du musst den Film unbedingt sehen!|You absolutely have to see the film!|
+Veranstaltung|n|f|Veranstaltungen|event|Die Veranstaltung beginnt um acht.|The event starts at eight.|
+knapp|adj|||scarce, tight; just under|Das Geld ist knapp.|Money is tight.|"knapp zwei Stunden" = just under two hours
+sowas|pron|||(colloquial) something like that|Sowas gibt's nicht!|There's no such thing!|= so etwas
+unterwegs|adv|||on the way, out and about|Ich bin schon unterwegs.|I'm already on my way.|
+wenigstens|adv|||at least|Wenigstens regnet es nicht.|At least it isn't raining.|
+zuvor|adv|||before, previously|Am Tag zuvor …|The day before …|
+Bewegung|n|f|Bewegungen|movement; exercise|Du brauchst mehr Bewegung.|You need more exercise.|
+tot|adj|||dead|Der Fisch ist tot.|The fish is dead.|der Tod = death
+Lehrer|n|m|Lehrer|teacher|Mein Lehrer ist streng.|My teacher is strict.|
+schwierig|adj|||difficult|Die Frage ist schwierig.|The question is difficult.|
+verhindern|v|||prevent|Wir müssen das verhindern.|We have to prevent that.|
+ehrlich|adj|||honest(ly)|Ehrlich gesagt …|To be honest …|
+liefern|v|||deliver, supply|Wir liefern morgen.|We'll deliver tomorrow.|
+Universität|n|f|Universitäten|university|Sie studiert an der Universität Wien.|She studies at the University of Vienna.|Short: die Uni
+Raum|n|m|Räume|room; space|Der Raum ist groß.|The room is big.|
+Sinn|n|m|Sinne|sense; meaning|Das macht keinen Sinn.|That makes no sense.|"im Sinne von" = in the sense of
+vorhanden|adj|||available, present, existing|Die Daten sind vorhanden.|The data is available.|
+erhöhen|v|||raise, increase|Sie erhöhen die Preise.|They're raising prices.|
+gegenüber|prep|||opposite; toward|Er wohnt gegenüber.|He lives opposite.|+ Dat; can follow its noun: "mir gegenüber"
+hart|adj|||hard; harsh|Das war ein harter Tag.|That was a hard day.|
+ernst|adj|||serious|Das ist ernst.|This is serious.|
+entfernt|adj|||distant, away|Das Dorf ist zehn Kilometer entfernt.|The village is ten kilometers away.|
+jener|pron|||that (formal), those|in jener Zeit|in those days|Formal; jene, jenes
+Ahnung|n|f|Ahnungen|idea, notion; hunch|Keine Ahnung!|No idea!|Chat: ka = keine Ahnung
+indem|conj|||by (doing)|Man lernt, indem man übt.|You learn by practicing.|Sends the verb to the end
+Sport|n|m|–|sport(s)|Ich mache viel Sport.|I do a lot of sports.|
+zuerst|adv|||first, at first|Zuerst essen wir.|First we eat.|
+Reich|n|n|Reiche|empire, realm|das Römische Reich|the Roman Empire|reich (adj.) = rich
+wagen|v|||dare|Ich wage es nicht.|I don't dare.|
+breit|adj|||wide, broad|Die Straße ist breit.|The street is wide.|
+Lied|n|n|Lieder|song|Sie singt ein Lied.|She's singing a song.|
+verletzen|v|||injure, hurt|Er hat sich verletzt.|He hurt himself.|
+reisen|v|||travel|Ich reise gern.|I like traveling.|ist gereist. die Reise = trip
+amerikanisch|adj|||American|Das ist ein amerikanischer Film.|That's an American film.|
+stecken|v|||put, stick; be (stuck)|Der Schlüssel steckt.|The key is in the lock.|
+genauso|adv|||just as, exactly the same|Ich sehe das genauso.|I see it exactly the same way.|
+lediglich|adv|||merely, only|Das ist lediglich ein Beispiel.|That's merely an example.|Formal
+soweit|adv|||as far as; ready|Soweit ich weiß, …|As far as I know, …|
+los|adv|||off; wrong|Was ist los?|What's wrong?|"Los geht's!" = Let's go!
+an·geben|v|||state, indicate; show off|Bitte geben Sie Ihren Namen an.|Please state your name.|gibt an · gab an · angegeben. die Angabe = information
+an·nehmen|v|||accept; assume|Ich nehme an, dass er kommt.|I assume he's coming.|nimmt an · nahm an · angenommen
+sogenannt|adj|||so-called|die sogenannte Mittelschicht|the so-called middle class|sog. = sogenannt
+Farbe|n|f|Farben|color; paint|Welche Farbe magst du?|What color do you like?|
+Glück|n|n|–|luck; happiness|Viel Glück!|Good luck!|"zum Glück" = luckily
+drehen|v|||turn; shoot (a film)|Dreh dich um!|Turn around!|
+Wahrheit|n|f|Wahrheiten|truth|Sag die Wahrheit!|Tell the truth!|
+Chef|n|m|Chefs|boss|Mein Chef ist nett.|My boss is nice.|False friend: not a cook (= Koch)
+Nummer|n|f|Nummern|number|Was ist deine Nummer?|What's your number?|Telephone/room number; a quantity is "Zahl"
+kostenlos|adj|||free (of charge)|Der Eintritt ist kostenlos.|Admission is free.|
+Rest|n|m|Reste|rest, remainder|Den Rest mache ich morgen.|I'll do the rest tomorrow.|
+beziehen|v|||cover; receive; sich beziehen auf = refer to|Worauf bezieht sich das?|What does that refer to?|bezog · bezogen. die Beziehung = relation
+Verfügung|n|f|Verfügungen|disposal (zur Verfügung stehen = be available)|Das Zimmer steht Ihnen zur Verfügung.|The room is at your disposal.|
+täglich|adj|||daily|Ich lese täglich.|I read daily.|
+notwendig|adj|||necessary|Das ist nicht notwendig.|That's not necessary.|
+durchaus|adv|||quite, absolutely|Das ist durchaus möglich.|That's quite possible.|
+inzwischen|adv|||meanwhile, by now|Inzwischen ist es spät.|By now it's late.|
+niemals|adv|||never|Das mache ich niemals!|I'll never do that!|
+Unterstützung|n|f|–|support|Danke für deine Unterstützung.|Thanks for your support.|
+Amt|n|n|Ämter|office (public), post|Er ist seit zwei Jahren im Amt.|He has been in office for two years.|
+Macht|n|f|Mächte|power|Wissen ist Macht.|Knowledge is power.|
